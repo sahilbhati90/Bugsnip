@@ -1,0 +1,136 @@
+---
+import Logo from "./Logo.astro";
+import { ShieldCheck } from "lucide-react";
+---
+
+<footer class="w-full bg-[#040812] border-t border-white/10 pt-12 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <!-- Top Footer Multi-Column Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+      <!-- Brand & Mission -->
+      <div class="space-y-3 md:col-span-1">
+        <a href="/" class="inline-flex items-center gap-2 focus:outline-none">
+          <Logo size="sm" />
+        </a>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Free online developer tools & client-side web utilities. 100% private
+          WebAssembly processing with zero server uploads.
+        </p>
+        <div
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-mono font-semibold text-emerald-400"
+        >
+          <ShieldCheck size={14} strokeWidth={2} />
+          <span>100% Client-Side</span>
+        </div>
+      </div>
+
+      <!-- Navigation Column 1: Company & Info -->
+      <div class="space-y-3">
+        <h3
+          class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider"
+        >
+          Company & Info
+        </h3>
+        <ul class="space-y-2 text-xs text-slate-400 font-medium">
+          <li>
+            <a href="/about" class="hover:text-[#FF5722] transition-colors"
+              >About Us</a
+            >
+          </li>
+          <li>
+            <a href="/docs" class="hover:text-[#FF5722] transition-colors"
+              >Documentation</a
+            >
+          </li>
+          <li>
+            <a href="/contact" class="hover:text-[#FF5722] transition-colors"
+              >Contact Support</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- Navigation Column 2: Legal & Safety -->
+      <div class="space-y-3">
+        <h3
+          class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider"
+        >
+          Legal & Safety
+        </h3>
+        <ul class="space-y-2 text-xs text-slate-400 font-medium">
+          <li>
+            <a href="/privacy" class="hover:text-[#FF5722] transition-colors"
+              >Privacy Policy</a
+            >
+          </li>
+          <li>
+            <a href="/terms" class="hover:text-[#FF5722] transition-colors"
+              >Terms & Conditions</a
+            >
+          </li>
+          <li>
+            <a
+              href="/#faq-section"
+              class="hover:text-[#FF5722] transition-colors"
+              >Architecture FAQs</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- Navigation Column 3: Tool Suites -->
+      <div class="space-y-3">
+        <h3
+          class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider"
+        >
+          Tool Suites
+        </h3>
+        <ul class="space-y-2 text-xs text-slate-400 font-medium">
+          <li>
+            <a
+              href="/dev/json-formatter"
+              class="hover:text-[#FF5722] transition-colors">JSON Formatter</a
+            >
+          </li>
+          <li>
+            <a
+              href="/dev/jwt-decoder-encoder"
+              class="hover:text-[#FF5722] transition-colors">JWT Decoder</a
+            >
+          </li>
+          <li>
+            <a
+              href="/student/merge-split-pdf"
+              class="hover:text-[#22C55E] transition-colors">PDF Merger</a
+            >
+          </li>
+          <li>
+            <a
+              href="/media/image-compressor"
+              class="hover:text-[#EAB308] transition-colors">Image Compressor</a
+            >
+          </li>
+          <li>
+            <a
+              href="/ai"
+              class="hover:text-[#A855F7] transition-colors">AI & Smart Tools</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Divider -->
+    <div
+      class="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400"
+    >
+      <div>
+        &copy; {new Date().getFullYear()} Bugsnip. All rights reserved. Built for
+        developers & privacy advocates.
+      </div>
+      <div class="font-mono text-[11px] text-slate-400">
+        Multi-Page Application (MPA) Architecture
+      </div>
+    </div>
+  </div>
+</footer>

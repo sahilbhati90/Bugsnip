@@ -1,0 +1,772 @@
+---
+/**
+ * Chatbot ROI Calculator Component (AI Suite)
+ * Production-ready client-side interactive financial calculator for Bugsnip
+ * Pure client-side calculations, zero external API calls.
+ */
+import { 
+  Calculator, 
+  ShieldCheck, 
+  TrendingUp, 
+  DollarSign, 
+  Users, 
+  Clock, 
+  Sparkles, 
+  CheckCircle2,
+  RefreshCw,
+  HelpCircle,
+  AlertTriangle,
+  BarChart3,
+  ChevronDown,
+  Percent,
+  Layers,
+  ArrowRight
+} from 'lucide-react';
+---
+
+<div id="chatbot-roi-app" class="space-y-8 select-none-children">
+  
+  <!-- Header Control Card -->
+  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- Title & Badges -->
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-[#A855F7]/15 border border-[#A855F7]/30 flex items-center justify-center text-[#A855F7] shrink-0 shadow-lg shadow-[#A855F7]/10">
+          <Calculator size={24} strokeWidth={1.75} />
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Chatbot ROI Calculator
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#A855F7]/10 border border-[#A855F7]/25 text-[10px] font-mono font-semibold text-[#A855F7] uppercase tracking-wider flex items-center gap-1">
+              <Sparkles size={10} /> AI SUITE
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Calculate cost savings, efficiency gains, payback timeline, and financial ROI from implementing AI chatbots.
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Controls & Badges -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Preset Controls -->
+        <button id="roi-btn-preset-smb" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 transition-all cursor-pointer">
+          <Users size={13} className="text-[#A855F7]" />
+          <span>SMB Presets</span>
+        </button>
+        <button id="roi-btn-preset-ent" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 transition-all cursor-pointer">
+          <Layers size={13} className="text-blue-400" />
+          <span>Enterprise Presets</span>
+        </button>
+        <button id="roi-btn-reset" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#A855F7]/15 hover:bg-[#A855F7]/25 border border-[#A855F7]/30 text-xs font-mono font-semibold text-[#A855F7] transition-all cursor-pointer">
+          <RefreshCw size={13} />
+          <span>Reset Defaults</span>
+        </button>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-emerald-400 font-mono">
+          <ShieldCheck size={14} />
+          <span>100% Client-Side Engine</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Workspace Grid: 2 Columns (Inputs & Output Analytics) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- Left Column: Parameters Input Panel (5 Cols) -->
+    <div class="lg:col-span-5 space-y-6">
+      
+      <!-- Currency & Operational Parameters Card -->
+      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-5">
+        
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <Users size={15} className="text-[#A855F7]" />
+            <span>Support Operations Input</span>
+          </h2>
+
+          <!-- Currency Selector Dropdown -->
+          <div class="flex items-center gap-1.5">
+            <label for="roi-select-currency" class="text-[11px] font-mono text-slate-400">Currency:</label>
+            <select id="roi-select-currency" class="px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-[#A855F7] transition-all cursor-pointer">
+              <option value="$" selected>$ (USD)</option>
+              <option value="€">€ (EUR)</option>
+              <option value="£">£ (GBP)</option>
+              <option value="₹">₹ (INR)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          
+          <!-- Input 1: Monthly Tickets -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <label for="roi-num-tickets" class="font-mono text-slate-300 flex items-center gap-1.5">
+                <span>Monthly Support Conversations</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <input id="roi-num-tickets" type="number" min="0" max="100000" step="100" value="5000" class="w-24 px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs text-right focus:outline-none focus:border-[#A855F7] transition-all" />
+                <span class="text-[11px] font-mono text-slate-500">/mo</span>
+              </div>
+            </div>
+            <input id="roi-range-tickets" type="range" min="0" max="50000" step="100" value="5000" class="w-full accent-[#A855F7] bg-slate-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
+            <p class="text-[10px] text-slate-400 font-sans">Total monthly customer inquiries across email, chat, and tickets.</p>
+          </div>
+
+          <!-- Input 2: Avg Handling Time -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <label for="roi-num-time" class="font-mono text-slate-300 flex items-center gap-1.5">
+                <span>Avg Time per Conversation</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <input id="roi-num-time" type="number" min="0.5" max="120" step="0.5" value="12" class="w-24 px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs text-right focus:outline-none focus:border-[#A855F7] transition-all" />
+                <span class="text-[11px] font-mono text-slate-500">mins</span>
+              </div>
+            </div>
+            <input id="roi-range-time" type="range" min="1" max="60" step="0.5" value="12" class="w-full accent-[#A855F7] bg-slate-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
+            <p class="text-[10px] text-slate-400 font-sans">Average time a human support agent spends resolving one conversation.</p>
+          </div>
+
+          <!-- Input 3: Hourly Agent Cost -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <label for="roi-num-hourly" class="font-mono text-slate-300 flex items-center gap-1.5">
+                <span>Agent Hourly Labor Cost</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <span class="roi-curr-sym text-xs font-mono text-[#A855F7] font-bold">$</span>
+                <input id="roi-num-hourly" type="number" min="0" max="300" step="1" value="25" class="w-24 px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs text-right focus:outline-none focus:border-[#A855F7] transition-all" />
+                <span class="text-[11px] font-mono text-slate-500">/hr</span>
+              </div>
+            </div>
+            <input id="roi-range-hourly" type="range" min="5" max="150" step="1" value="25" class="w-full accent-[#A855F7] bg-slate-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
+            <p class="text-[10px] text-slate-400 font-sans">Fully loaded agent wage (salary + overhead, benefits, tooling).</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Chatbot Investment & Deflection Card -->
+      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-5">
+        
+        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2 border-b border-white/10 pb-3">
+          <Sparkles size={15} className="text-[#A855F7]" />
+          <span>AI Chatbot Tool Cost & Efficiency</span>
+        </h2>
+
+        <div class="space-y-4">
+          
+          <!-- Input 4: Deflection Rate -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <label for="roi-num-deflection" class="font-mono text-slate-300 flex items-center gap-1.5">
+                <span>Expected AI Deflection Rate</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <input id="roi-num-deflection" type="number" min="0" max="100" step="1" value="60" class="w-20 px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs text-right focus:outline-none focus:border-[#A855F7] transition-all" />
+                <span class="text-[11px] font-mono text-slate-500">%</span>
+              </div>
+            </div>
+            <input id="roi-range-deflection" type="range" min="0" max="100" step="1" value="60" class="w-full accent-[#A855F7] bg-slate-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
+            <p class="text-[10px] text-slate-400 font-sans">% of routine conversations handled completely by chatbot without human agent.</p>
+          </div>
+
+          <!-- Input 5: Monthly Chatbot Cost -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <label for="roi-num-botcost" class="font-mono text-slate-300 flex items-center gap-1.5">
+                <span>Chatbot Monthly Subscription</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <span class="roi-curr-sym text-xs font-mono text-[#A855F7] font-bold">$</span>
+                <input id="roi-num-botcost" type="number" min="0" max="20000" step="25" value="500" class="w-24 px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs text-right focus:outline-none focus:border-[#A855F7] transition-all" />
+                <span class="text-[11px] font-mono text-slate-500">/mo</span>
+              </div>
+            </div>
+            <input id="roi-range-botcost" type="range" min="0" max="5000" step="25" value="500" class="w-full accent-[#A855F7] bg-slate-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
+            <p class="text-[10px] text-slate-400 font-sans">SaaS plan fee, AI token usage fee, or platform license cost.</p>
+          </div>
+
+          <!-- Input 6: One-Time Setup Cost -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <label for="roi-num-setupcost" class="font-mono text-slate-300 flex items-center gap-1.5">
+                <span>One-Time Implementation Cost</span>
+                <span class="text-[10px] text-slate-500 font-normal">(Optional)</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <span class="roi-curr-sym text-xs font-mono text-[#A855F7] font-bold">$</span>
+                <input id="roi-num-setupcost" type="number" min="0" max="50000" step="100" value="0" class="w-24 px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs text-right focus:outline-none focus:border-[#A855F7] transition-all" />
+              </div>
+            </div>
+            <input id="roi-range-setupcost" type="range" min="0" max="10000" step="100" value="0" class="w-full accent-[#A855F7] bg-slate-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
+            <p class="text-[10px] text-slate-400 font-sans">Initial training, custom integration, or workflow design cost.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Live Output Analytics (7 Cols) -->
+    <div class="lg:col-span-7 space-y-6 lg:sticky lg:top-6">
+      
+      <!-- Primary ROI Metric Cards Grid -->
+      <div class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-6">
+        
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <div class="flex items-center gap-2">
+            <TrendingUp size={18} className="text-[#A855F7]" />
+            <h2 class="text-sm font-mono font-bold text-white uppercase tracking-wider">
+              Projected ROI & Savings Summary
+            </h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] flex items-center gap-1 font-semibold">
+            <CheckCircle2 size={12} /> Live Engine
+          </span>
+        </div>
+
+        <!-- 4 Key Financial Indicator Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-2 gap-3 sm:gap-4">
+          
+          <!-- Net Monthly Savings Card -->
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5 relative overflow-hidden">
+            <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Net Monthly Savings</span>
+            <div id="roi-card-netmonthly" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono tracking-tight">$14,500</div>
+            <span class="text-[10px] text-slate-400 font-sans block">Labor savings minus AI cost</span>
+          </div>
+
+          <!-- Annual Projected Savings Card -->
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5 relative overflow-hidden">
+            <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Annual Net Savings</span>
+            <div id="roi-card-annual" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono tracking-tight">$174,000</div>
+            <span class="text-[10px] text-slate-400 font-sans block">Net savings over 12 months</span>
+          </div>
+
+          <!-- ROI % Card -->
+          <div class="p-4 rounded-2xl bg-[#A855F7]/10 border border-[#A855F7]/30 space-y-1.5 relative overflow-hidden">
+            <span class="text-[10px] font-mono text-[#A855F7] uppercase tracking-wider block">Estimated ROI %</span>
+            <div id="roi-card-roi" class="text-2xl sm:text-3xl font-extrabold text-[#A855F7] font-mono tracking-tight">2,900%</div>
+            <span class="text-[10px] text-slate-400 font-sans block">Return on AI subscription</span>
+          </div>
+
+          <!-- Payback Period Card -->
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5 relative overflow-hidden">
+            <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Payback Period</span>
+            <div id="roi-card-payback" class="text-xl sm:text-2xl font-extrabold text-white font-mono tracking-tight">Immediate</div>
+            <span class="text-[10px] text-slate-400 font-sans block">Time to recover setup cost</span>
+          </div>
+
+        </div>
+
+        <!-- Secondary Efficiency Metrics Bar -->
+        <div class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[#030712] border border-white/10 text-center font-mono">
+          <div>
+            <span class="text-[9px] text-slate-400 uppercase block">Deflected Tickets</span>
+            <span id="roi-sub-deflected" class="text-xs sm:text-sm font-bold text-white">3,000 / mo</span>
+          </div>
+          <div class="border-x border-white/10">
+            <span class="text-[9px] text-slate-400 uppercase block">Hours Saved</span>
+            <span id="roi-sub-hours" class="text-xs sm:text-sm font-bold text-emerald-400">600 hrs / mo</span>
+          </div>
+          <div>
+            <span class="text-[9px] text-slate-400 uppercase block">Gross Labor Savings</span>
+            <span id="roi-sub-gross" class="text-xs sm:text-sm font-bold text-white">$15,000 / mo</span>
+          </div>
+        </div>
+
+        <!-- Honest Tonal Feedback Banner -->
+        <div id="roi-feedback-banner" class="p-4 rounded-2xl transition-all duration-300 font-mono text-xs flex items-start gap-3 border">
+          <div id="roi-feedback-icon" class="shrink-0 mt-0.5"></div>
+          <div class="space-y-1 font-sans">
+            <div id="roi-feedback-title" class="font-bold font-mono text-xs"></div>
+            <div id="roi-feedback-desc" class="text-xs leading-relaxed opacity-90"></div>
+          </div>
+        </div>
+
+        <!-- Visual Cost Comparison Bar -->
+        <div class="space-y-3 pt-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+              <BarChart3 size={15} className="text-[#A855F7]" />
+              <span>Monthly Support Cost Comparison</span>
+            </span>
+            <span id="roi-bar-diff-tag" class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold">
+              90.6% Cost Reduction
+            </span>
+          </div>
+
+          <!-- Bar 1: Current Cost (100% Human) -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] font-mono text-slate-300">
+              <span>Current Cost (100% Human Agents)</span>
+              <span id="roi-bar-val-human" class="font-bold text-slate-200">$15,000 / mo</span>
+            </div>
+            <div class="w-full h-4 rounded-lg bg-slate-800 overflow-hidden relative">
+              <div id="roi-bar-fill-human" class="h-full bg-slate-600 rounded-lg transition-all duration-300" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- Bar 2: New Cost (Chatbot + Remaining Human) -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] font-mono text-slate-300">
+              <span>New Cost (Chatbot + Residual Human)</span>
+              <span id="roi-bar-val-new" class="font-bold text-emerald-400">$1,400 / mo</span>
+            </div>
+            <div class="w-full h-4 rounded-lg bg-slate-800 overflow-hidden relative">
+              <div id="roi-bar-fill-new" class="h-full bg-[#A855F7] rounded-lg transition-all duration-300" style="width: 9.3%;"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Collapsible Accordion: How this is calculated -->
+      <div class="rounded-2xl bg-[#091124] border border-white/10 overflow-hidden">
+        <button id="roi-toggle-formulas" type="button" class="w-full p-4 flex items-center justify-between text-left text-xs font-mono font-bold text-white hover:bg-white/5 transition-colors cursor-pointer">
+          <span class="flex items-center gap-2">
+            <HelpCircle size={15} className="text-[#A855F7]" />
+            <span>How This is Calculated (Formulas & Logic)</span>
+          </span>
+          <ChevronDown id="roi-formula-chevron" size={16} className="text-slate-400 transition-transform duration-200" />
+        </button>
+
+        <div id="roi-formulas-container" class="hidden p-5 bg-[#030712] border-t border-white/10 text-xs font-mono text-slate-300 space-y-4">
+          
+          <div class="space-y-1">
+            <span class="text-[#A855F7] font-bold block">1. Deflected Conversations / Month</span>
+            <p class="text-slate-400 text-[11px] font-sans">
+              <code class="text-white bg-white/5 px-1.5 py-0.5 rounded">Total Monthly Tickets × (Deflection Rate % ÷ 100)</code>
+            </p>
+          </div>
+
+          <div class="space-y-1">
+            <span class="text-[#A855F7] font-bold block">2. Human Agent Hours Saved / Month</span>
+            <p class="text-slate-400 text-[11px] font-sans">
+              <code class="text-white bg-white/5 px-1.5 py-0.5 rounded">(Deflected Conversations × Avg Handling Time in Mins) ÷ 60</code>
+            </p>
+          </div>
+
+          <div class="space-y-1">
+            <span class="text-[#A855F7] font-bold block">3. Gross Monthly Labor Savings</span>
+            <p class="text-slate-400 text-[11px] font-sans">
+              <code class="text-white bg-white/5 px-1.5 py-0.5 rounded">Human Hours Saved × Hourly Agent Labor Cost</code>
+            </p>
+          </div>
+
+          <div class="space-y-1">
+            <span class="text-[#A855F7] font-bold block">4. Net Monthly Savings</span>
+            <p class="text-slate-400 text-[11px] font-sans">
+              <code class="text-white bg-white/5 px-1.5 py-0.5 rounded">Gross Monthly Labor Savings − Chatbot Monthly Subscription Cost</code>
+            </p>
+          </div>
+
+          <div class="space-y-1">
+            <span class="text-[#A855F7] font-bold block">5. Financial Return on Investment (ROI %)</span>
+            <p class="text-slate-400 text-[11px] font-sans">
+              <code class="text-white bg-white/5 px-1.5 py-0.5 rounded">(Net Monthly Savings ÷ Chatbot Monthly Subscription Cost) × 100</code>
+            </p>
+          </div>
+
+          <div class="space-y-1">
+            <span class="text-[#A855F7] font-bold block">6. Payback Period (Months)</span>
+            <p class="text-slate-400 text-[11px] font-sans">
+              <code class="text-white bg-white/5 px-1.5 py-0.5 rounded">One-Time Implementation Cost ÷ Net Monthly Savings</code>
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Client-Side Engine Script -->
+<script>
+  // State Interface
+  interface CalculatorState {
+    currency: string;
+    tickets: number;
+    timeMins: number;
+    hourlyCost: number;
+    deflectionRate: number;
+    botMonthlyCost: number;
+    setupCost: number;
+  }
+
+  // Initial State Defaults
+  const state: CalculatorState = {
+    currency: '$',
+    tickets: 5000,
+    timeMins: 12,
+    hourlyCost: 25,
+    deflectionRate: 60,
+    botMonthlyCost: 500,
+    setupCost: 0
+  };
+
+  // DOM Input Elements
+  const currencySelect = document.getElementById('roi-select-currency') as HTMLSelectElement;
+
+  const numTickets = document.getElementById('roi-num-tickets') as HTMLInputElement;
+  const rangeTickets = document.getElementById('roi-range-tickets') as HTMLInputElement;
+
+  const numTime = document.getElementById('roi-num-time') as HTMLInputElement;
+  const rangeTime = document.getElementById('roi-range-time') as HTMLInputElement;
+
+  const numHourly = document.getElementById('roi-num-hourly') as HTMLInputElement;
+  const rangeHourly = document.getElementById('roi-range-hourly') as HTMLInputElement;
+
+  const numDeflection = document.getElementById('roi-num-deflection') as HTMLInputElement;
+  const rangeDeflection = document.getElementById('roi-range-deflection') as HTMLInputElement;
+
+  const numBotcost = document.getElementById('roi-num-botcost') as HTMLInputElement;
+  const rangeBotcost = document.getElementById('roi-range-botcost') as HTMLInputElement;
+
+  const numSetupcost = document.getElementById('roi-num-setupcost') as HTMLInputElement;
+  const rangeSetupcost = document.getElementById('roi-range-setupcost') as HTMLInputElement;
+
+  // DOM Output Elements
+  const cardNetMonthly = document.getElementById('roi-card-netmonthly');
+  const cardAnnual = document.getElementById('roi-card-annual');
+  const cardRoi = document.getElementById('roi-card-roi');
+  const cardPayback = document.getElementById('roi-card-payback');
+
+  const subDeflected = document.getElementById('roi-sub-deflected');
+  const subHours = document.getElementById('roi-sub-hours');
+  const subGross = document.getElementById('roi-sub-gross');
+
+  const feedbackBanner = document.getElementById('roi-feedback-banner');
+  const feedbackIcon = document.getElementById('roi-feedback-icon');
+  const feedbackTitle = document.getElementById('roi-feedback-title');
+  const feedbackDesc = document.getElementById('roi-feedback-desc');
+
+  const barValHuman = document.getElementById('roi-bar-val-human');
+  const barValNew = document.getElementById('roi-bar-val-new');
+  const barFillHuman = document.getElementById('roi-bar-fill-human');
+  const barFillNew = document.getElementById('roi-bar-fill-new');
+  const barDiffTag = document.getElementById('roi-bar-diff-tag');
+
+  const formulaToggle = document.getElementById('roi-toggle-formulas');
+  const formulaContainer = document.getElementById('roi-formulas-container');
+  const formulaChevron = document.getElementById('roi-formula-chevron');
+
+  // Preset & Reset Buttons
+  const btnReset = document.getElementById('roi-btn-reset');
+  const btnPresetSmb = document.getElementById('roi-btn-preset-smb');
+  const btnPresetEnt = document.getElementById('roi-btn-preset-ent');
+
+  // Helper: Currency Formatter
+  function formatCurrency(val: number, symbol: string): string {
+    const absVal = Math.abs(val);
+    const formatted = new Intl.NumberFormat('en-US', {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    }).format(absVal);
+
+    if (val < 0) {
+      return `-${symbol}${formatted}`;
+    }
+    return `${symbol}${formatted}`;
+  }
+
+  // Helper: Number Formatter
+  function formatNumber(val: number): string {
+    return new Intl.NumberFormat('en-US', {
+      maximumFractionDigits: 1
+    }).format(val);
+  }
+
+  // Update Currency Symbols across UI
+  function updateCurrencySymbols() {
+    const currSymEls = document.querySelectorAll('.roi-curr-sym');
+    currSymEls.forEach(el => {
+      el.textContent = state.currency;
+    });
+  }
+
+  // Synchronize state values to input elements
+  function syncStateToUI() {
+    currencySelect.value = state.currency;
+
+    numTickets.value = state.tickets.toString();
+    rangeTickets.value = state.tickets.toString();
+
+    numTime.value = state.timeMins.toString();
+    rangeTime.value = state.timeMins.toString();
+
+    numHourly.value = state.hourlyCost.toString();
+    rangeHourly.value = state.hourlyCost.toString();
+
+    numDeflection.value = state.deflectionRate.toString();
+    rangeDeflection.value = state.deflectionRate.toString();
+
+    numBotcost.value = state.botMonthlyCost.toString();
+    rangeBotcost.value = state.botMonthlyCost.toString();
+
+    numSetupcost.value = state.setupCost.toString();
+    rangeSetupcost.value = state.setupCost.toString();
+
+    updateCurrencySymbols();
+  }
+
+  // Main Calculation Engine
+  function calculate() {
+    const { currency, tickets, timeMins, hourlyCost, deflectionRate, botMonthlyCost, setupCost } = state;
+
+    // 1. Deflected Conversations
+    const deflectedTickets = tickets * (deflectionRate / 100);
+
+    // 2. Hours Saved per Month
+    const hoursSaved = (deflectedTickets * timeMins) / 60;
+
+    // 3. Current Monthly Human Cost (100% Human)
+    const currentHumanCost = (tickets * (timeMins / 60)) * hourlyCost;
+
+    // 4. Gross Monthly Savings
+    const grossMonthlySavings = hoursSaved * hourlyCost;
+
+    // 5. Residual Human Cost & New Total Cost
+    const residualHumanCost = currentHumanCost - grossMonthlySavings;
+    const newTotalCost = residualHumanCost + botMonthlyCost;
+
+    // 6. Net Monthly Savings
+    const netMonthlySavings = grossMonthlySavings - botMonthlyCost;
+
+    // 7. Annual Savings
+    const annualSavings = netMonthlySavings * 12;
+
+    // 8. ROI Percentage
+    let roiString = '';
+    if (botMonthlyCost === 0) {
+      if (netMonthlySavings > 0) {
+        roiString = 'Instant';
+      } else if (netMonthlySavings === 0) {
+        roiString = '0%';
+      } else {
+        roiString = 'N/A';
+      }
+    } else {
+      const roiVal = (netMonthlySavings / botMonthlyCost) * 100;
+      roiString = `${formatNumber(roiVal)}%`;
+    }
+
+    // 9. Payback Period
+    let paybackString = '';
+    if (netMonthlySavings <= 0) {
+      paybackString = 'N/A';
+    } else if (setupCost === 0) {
+      paybackString = 'Immediate';
+    } else {
+      const paybackMonths = setupCost / netMonthlySavings;
+      paybackString = paybackMonths < 0.1 ? '< 0.1 mos' : `${formatNumber(paybackMonths)} mos`;
+    }
+
+    // --- Update UI Display Cards ---
+
+    // Net Monthly Card
+    if (cardNetMonthly) {
+      cardNetMonthly.textContent = formatCurrency(netMonthlySavings, currency);
+      cardNetMonthly.className = 'text-2xl sm:text-3xl font-extrabold font-mono tracking-tight ' + 
+        (netMonthlySavings > 0 ? 'text-emerald-400' : netMonthlySavings < 0 ? 'text-rose-400' : 'text-slate-300');
+    }
+
+    // Annual Card
+    if (cardAnnual) {
+      cardAnnual.textContent = formatCurrency(annualSavings, currency);
+      cardAnnual.className = 'text-2xl sm:text-3xl font-extrabold font-mono tracking-tight ' + 
+        (annualSavings > 0 ? 'text-emerald-400' : annualSavings < 0 ? 'text-rose-400' : 'text-slate-300');
+    }
+
+    // ROI Card
+    if (cardRoi) {
+      cardRoi.textContent = roiString;
+      cardRoi.className = 'text-2xl sm:text-3xl font-extrabold font-mono tracking-tight ' + 
+        (netMonthlySavings > 0 ? 'text-[#A855F7]' : netMonthlySavings < 0 ? 'text-rose-400' : 'text-slate-300');
+    }
+
+    // Payback Card
+    if (cardPayback) {
+      cardPayback.textContent = paybackString;
+    }
+
+    // Supporting Stats
+    if (subDeflected) subDeflected.textContent = `${formatNumber(deflectedTickets)} / mo`;
+    if (subHours) subHours.textContent = `${formatNumber(hoursSaved)} hrs / mo`;
+    if (subGross) subGross.textContent = `${formatCurrency(grossMonthlySavings, currency)} / mo`;
+
+    // --- Visual Cost Comparison Bar ---
+    const maxBarVal = Math.max(currentHumanCost, newTotalCost, 1);
+    const humanPct = Math.min(100, Math.max(5, (currentHumanCost / maxBarVal) * 100));
+    const newPct = Math.min(100, Math.max(5, (newTotalCost / maxBarVal) * 100));
+
+    if (barValHuman) barValHuman.textContent = `${formatCurrency(currentHumanCost, currency)} / mo`;
+    if (barValNew) barValNew.textContent = `${formatCurrency(newTotalCost, currency)} / mo`;
+
+    if (barFillHuman) barFillHuman.style.width = `${humanPct}%`;
+    if (barFillNew) {
+      barFillNew.style.width = `${newPct}%`;
+      barFillNew.className = 'h-full rounded-lg transition-all duration-300 ' + 
+        (newTotalCost < currentHumanCost ? 'bg-[#A855F7]' : newTotalCost > currentHumanCost ? 'bg-rose-500' : 'bg-slate-500');
+    }
+
+    if (barDiffTag) {
+      if (currentHumanCost > 0) {
+        const diffPct = ((currentHumanCost - newTotalCost) / currentHumanCost) * 100;
+        if (diffPct > 0) {
+          barDiffTag.textContent = `${formatNumber(diffPct)}% Cost Reduction`;
+          barDiffTag.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold';
+        } else if (diffPct < 0) {
+          barDiffTag.textContent = `${formatNumber(Math.abs(diffPct))}% Cost Increase`;
+          barDiffTag.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20 font-semibold';
+        } else {
+          barDiffTag.textContent = 'Break-even';
+          barDiffTag.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-slate-500/10 text-slate-300 border border-slate-500/20 font-semibold';
+        }
+      } else {
+        barDiffTag.textContent = '0 Support Volume';
+        barDiffTag.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-slate-500/10 text-slate-300 border border-slate-500/20 font-semibold';
+      }
+    }
+
+    // --- Honest Tonal Feedback Banner ---
+    if (feedbackBanner && feedbackIcon && feedbackTitle && feedbackDesc) {
+      if (netMonthlySavings > 0) {
+        feedbackBanner.className = 'p-4 rounded-2xl transition-all duration-300 font-mono text-xs flex items-start gap-3 border bg-emerald-950/40 border-emerald-500/30 text-emerald-300';
+        feedbackIcon.innerHTML = '✅';
+        feedbackTitle.textContent = 'Strong Positive Financial Return';
+        feedbackDesc.textContent = `Deploying an AI chatbot at your current ticket volume (${formatNumber(tickets)} tickets/mo) is projected to generate ${formatCurrency(annualSavings, currency)} in net annual savings with a payback period of ${paybackString}.`;
+      } else if (netMonthlySavings < 0) {
+        feedbackBanner.className = 'p-4 rounded-2xl transition-all duration-300 font-mono text-xs flex items-start gap-3 border bg-rose-950/40 border-rose-500/30 text-rose-300';
+        feedbackIcon.innerHTML = '⚠️';
+        feedbackTitle.textContent = 'Negative Financial Return Detected';
+        
+        // Calculate break-even deflection rate
+        let reqDeflection = 0;
+        if (currentHumanCost > 0) {
+          reqDeflection = Math.min(100, Math.ceil((botMonthlyCost / currentHumanCost) * 100));
+        }
+        
+        feedbackDesc.textContent = `At your current inputs, total monthly support costs will increase by ${formatCurrency(Math.abs(netMonthlySavings), currency)}/month. To make this chatbot cost-effective, consider negotiating subscription costs or increasing deflection rate to at least ${reqDeflection}%.`;
+      } else {
+        feedbackBanner.className = 'p-4 rounded-2xl transition-all duration-300 font-mono text-xs flex items-start gap-3 border bg-slate-900 border-slate-700 text-slate-300';
+        feedbackIcon.innerHTML = '⚖️';
+        feedbackTitle.textContent = 'Break-even Financial Return';
+        feedbackDesc.textContent = 'Chatbot subscription costs exactly equal the labor savings generated by automated ticket deflection.';
+      }
+    }
+  }
+
+  // Input Event Binding Helpers
+  function bindInputSync(
+    numEl: HTMLInputElement, 
+    rangeEl: HTMLInputElement, 
+    key: keyof CalculatorState,
+    minVal: number,
+    maxVal: number
+  ) {
+    rangeEl.addEventListener('input', () => {
+      const val = parseFloat(rangeEl.value) || 0;
+      state[key] = val as any;
+      numEl.value = val.toString();
+      calculate();
+    });
+
+    numEl.addEventListener('input', () => {
+      let val = parseFloat(numEl.value);
+      if (isNaN(val)) val = 0;
+      // Clamp values
+      if (val < minVal) val = minVal;
+      if (val > maxVal) val = maxVal;
+      
+      state[key] = val as any;
+      rangeEl.value = val.toString();
+      calculate();
+    });
+  }
+
+  // Bind All Control Listeners
+  currencySelect.addEventListener('change', () => {
+    state.currency = currencySelect.value;
+    updateCurrencySymbols();
+    calculate();
+  });
+
+  bindInputSync(numTickets, rangeTickets, 'tickets', 0, 100000);
+  bindInputSync(numTime, rangeTime, 'timeMins', 0.5, 120);
+  bindInputSync(numHourly, rangeHourly, 'hourlyCost', 0, 300);
+  bindInputSync(numDeflection, rangeDeflection, 'deflectionRate', 0, 100);
+  bindInputSync(numBotcost, rangeBotcost, 'botMonthlyCost', 0, 20000);
+  bindInputSync(numSetupcost, rangeSetupcost, 'setupCost', 0, 50000);
+
+  // Accordion Toggle
+  if (formulaToggle && formulaContainer && formulaChevron) {
+    formulaToggle.addEventListener('click', () => {
+      const isHidden = formulaContainer.classList.contains('hidden');
+      if (isHidden) {
+        formulaContainer.classList.remove('hidden');
+        formulaChevron.classList.add('rotate-180');
+      } else {
+        formulaContainer.classList.add('hidden');
+        formulaChevron.classList.remove('rotate-180');
+      }
+    });
+  }
+
+  // Presets & Reset Listeners
+  if (btnReset) {
+    btnReset.addEventListener('click', () => {
+      state.currency = '$';
+      state.tickets = 5000;
+      state.timeMins = 12;
+      state.hourlyCost = 25;
+      state.deflectionRate = 60;
+      state.botMonthlyCost = 500;
+      state.setupCost = 0;
+      syncStateToUI();
+      calculate();
+    });
+  }
+
+  if (btnPresetSmb) {
+    btnPresetSmb.addEventListener('click', () => {
+      state.currency = '$';
+      state.tickets = 1500;
+      state.timeMins = 10;
+      state.hourlyCost = 20;
+      state.deflectionRate = 50;
+      state.botMonthlyCost = 199;
+      state.setupCost = 0;
+      syncStateToUI();
+      calculate();
+    });
+  }
+
+  if (btnPresetEnt) {
+    btnPresetEnt.addEventListener('click', () => {
+      state.currency = '$';
+      state.tickets = 25000;
+      state.timeMins = 15;
+      state.hourlyCost = 35;
+      state.deflectionRate = 65;
+      state.botMonthlyCost = 2500;
+      state.setupCost = 5000;
+      syncStateToUI();
+      calculate();
+    });
+  }
+
+  // Initial Calculation on Page Load
+  syncStateToUI();
+  calculate();
+</script>

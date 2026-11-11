@@ -1,0 +1,485 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import JsonFormatterTool from '../../components/tools/dev/JsonFormatterTool.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Code2, 
+  Table as TableIcon, 
+  Network, 
+  FileCode, 
+  ShieldCheck, 
+  Zap, 
+  Copy, 
+  Download, 
+  HelpCircle, 
+  ChevronDown, 
+  ChevronRight, 
+  ArrowRight,
+  Minimize2,
+  ArrowLeftRight,
+  KeyRound,
+  Type
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'json-formatter' || t.id === 'json-formatter') || {
+  id: 'json-formatter',
+  slug: 'json-formatter',
+  category: 'dev' as const,
+  title: 'JSON Formatter, Validator & TS Converter',
+  shortDescription: 'Format, validate, inspect tree structures, and convert JSON to TypeScript interfaces offline.',
+  fullDescription: 'Format, validate, beautify, and convert JSON into TypeScript interfaces instantly in your browser. 100% private, client-side execution with zero server uploads.',
+  keywords: [
+    'JSON Formatter',
+    'JSON Validator',
+    'JSON to TypeScript Converter',
+    'JSON Pretty Printer',
+    'Format JSON',
+    'Validate JSON',
+    'JSON Formatter Online',
+    'JSON to TS',
+    'JSON to TypeScript',
+    'beautify json',
+    'json tree view',
+    'json validator online'
+  ],
+  icon: 'Code2',
+  faqs: [
+    {
+      question: 'Is my JSON data secure and private on Bugsnip?',
+      answer: 'Yes, 100% private and secure. All JSON formatting, syntax validation, collapsible tree rendering, and TypeScript interface generation execute entirely inside your local browser memory using client-side JavaScript. Your raw data, API responses, authorization tokens, and configuration files are never transmitted to or stored on any external server.'
+    },
+    {
+      question: 'How does the JSON syntax validation and error detection work?',
+      answer: 'As you type or paste JSON into the editor, the validator automatically parses the payload and checks for syntax violations such as trailing commas, unquoted keys, unclosed brackets, or invalid literals. If an error is detected, an alert banner displays the exact parse error description and highlights the error line number in real time.'
+    },
+    {
+      question: 'How do I convert JSON objects into TypeScript interfaces?',
+      answer: 'Click the "Type" tab in either the left or right editor toolbar. The built-in generator automatically parses your JSON structure, infers appropriate TypeScript primitive types, arrays, and nested sub-interfaces, and generates exportable TypeScript code with customizable root interface naming.'
+    },
+    {
+      question: 'Can I view nested JSON objects as an interactive tree or table?',
+      answer: 'Yes. Switch to the "Tree" tab to explore deeply nested JSON data with collapsible, color-coded node branches, or select the "Table" tab to inspect arrays of objects in a structured, spreadsheet-like tabular grid with sortable columns.'
+    },
+    {
+      question: 'Can I format or minify JSON offline without an internet connection?',
+      answer: 'Yes. Because Bugsnip is built as a client-side web application, all formatting, beautification, minification, tree rendering, and TypeScript code generation happen locally in your browser. Once loaded, the tool works completely offline with zero network latency.'
+    },
+    {
+      question: 'Does this tool support file upload and download?',
+      answer: 'Yes. You can upload .json and .txt files directly into the editor using the upload button, and download your formatted JSON (.json), minified payloads, or generated TypeScript definitions (.ts) with a single click.'
+    }
+  ]
+};
+
+const title = "JSON Formatter, Validator & TS Converter | Bugsnip";
+const description = "Format, validate, and convert JSON to TypeScript online with this free browser-based tool. Process and inspect JSON locally with zero server uploads.";
+const canonicalUrl = "https://bugsnip.com/dev/json-formatter";
+const ogImage = "/favicon.svg";
+
+// Single unified JSON-LD schema graph passed to Layout
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "JSON Formatter, Validator & TypeScript Converter — Bugsnip",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Real-time JSON syntax validation and error detection with exact line numbers",
+        "Beautify and format JSON with custom indentation spacing",
+        "Convert JSON payloads into TypeScript interfaces and type definitions",
+        "Interactive collapsible tree view for nested data structure exploration",
+        "Tabular grid view for object arrays and key-value pairs",
+        "JSON payload minification and whitespace compression",
+        "Local file upload (.json, .txt) and direct export download (.json, .ts)",
+        "One-click clipboard copying for formatted JSON and TypeScript types",
+        "100% private in-browser client-side execution with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Developer Tools",
+          "item": "https://bugsnip.com/dev"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "JSON Formatter, Validator & TS Converter",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related developer utilities for internal linking
+const relatedTools = [
+  {
+    title: "JSON Minifier",
+    description: "Compress JSON payloads by stripping whitespace and line breaks to minimize API transmission latency.",
+    href: "/dev/json-minifier",
+    icon: Minimize2,
+    badge: "JSON Suite"
+  },
+  {
+    title: "JSON to CSV / CSV to JSON",
+    description: "Convert structured JSON arrays into CSV spreadsheets and parse CSV data into JSON objects instantly.",
+    href: "/dev/json-to-csv",
+    icon: ArrowLeftRight,
+    badge: "JSON Suite"
+  },
+  {
+    title: "Base64 Encoder & Decoder",
+    description: "Encode text, binary files, and image data to Base64 strings or decode Base64 strings back to plain text.",
+    href: "/dev/base64-encoder-decoder",
+    icon: Type,
+    badge: "Data Encoding"
+  },
+  {
+    title: "JWT Token Decoder",
+    description: "Safely decode and inspect JSON Web Token authentication headers, payload claims, and expiration timestamps.",
+    href: "/dev/jwt-decoder-encoder",
+    icon: KeyRound,
+    badge: "Data Encoding"
+  }
+];
+
+// Modes & visualizations breakdown
+const supportedModes = [
+  {
+    name: "Formatted JSON Editor",
+    badge: "Prettifier",
+    description: "Beautifies unformatted or minified JSON strings with clean two-space indentation, syntax highlighting, and line number indicators.",
+    icon: Code2
+  },
+  {
+    name: "TypeScript Interface Generator",
+    badge: "Type Engine",
+    description: "Automatically infers data types from nested objects and arrays to generate clean, production-ready TypeScript interfaces.",
+    icon: FileCode
+  },
+  {
+    name: "Interactive Collapsible Tree",
+    badge: "Inspector",
+    description: "Visualizes complex nested objects and array hierarchies with expandable branches and color-coded primitive values.",
+    icon: Network
+  },
+  {
+    name: "Tabular Data Grid",
+    badge: "Spreadsheet",
+    description: "Transforms arrays of objects into structured tables with auto-detected column headers for easy data scanning.",
+    icon: TableIcon
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+        <a href="/" class="hover:text-[#FF5722] transition-colors flex items-center gap-1">
+          <span>Home</span>
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <a href="/dev" class="hover:text-[#FF5722] transition-colors">
+          Developer Tools
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <span class="text-[#FF5722] font-semibold truncate" aria-current="page">
+          JSON Formatter, Validator &amp; TS Converter
+        </span>
+      </nav>
+
+      <!-- Primary Heading & Detailed Tool Intro -->
+      <div class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[#FF5722]" />
+          <span>JSON Suite • 100% Client-Side Engine</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+          JSON Formatter, Validator &amp; TypeScript Converter
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+          Format, validate, inspect tree structures, and convert JSON to TypeScript interfaces in real time with 100% private client-side execution.
+        </p>
+      </div>
+
+      <!-- Main Interactive Dual-Pane JSON Editor & Workspace -->
+      <JsonFormatterTool hideSeoSection={true} />
+
+      <!-- SEO Content Section: Guides, Supported Modes, Value Props, Related Tools & FAQs -->
+      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+        
+        <!-- How-To Guide Section -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              How to Format, Validate &amp; Convert JSON
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Format, validate, or generate TypeScript types in four simple steps:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                1
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Paste or Upload JSON</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Paste raw JSON text into the left editor pane or click the <strong class="text-slate-300">Upload</strong> icon to load a <code class="text-[#FF5722] text-xs">.json</code> or <code class="text-[#FF5722] text-xs">.txt</code> file from your computer.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                2
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Validate Syntax &amp; Prettify</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                The validator parses your input on keystroke. If syntax errors exist, an alert banner highlights the exact line number; otherwise, clean formatted JSON is rendered instantly.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                3
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Inspect Tree, Table, or Types</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Switch views via the toolbar tabs: select <strong class="text-slate-300">Type</strong> for TypeScript interfaces, <strong class="text-slate-300">Tree</strong> for collapsible nodes, or <strong class="text-slate-300">Table</strong> for spreadsheet views.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                4
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Copy or Download Output</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Click <strong class="text-slate-300">Copy</strong> to send formatted JSON or generated TypeScript types to your clipboard, or click <strong class="text-slate-300">Download</strong> to save the file locally.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supported Modes & Visualizations Breakdown -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Supported Modes &amp; Data Visualizations
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Bugsnip offers multiple visual perspectives and transformation modes to inspect and utilize your JSON payloads:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {supportedModes.map((mode) => {
+              const ModeIcon = mode.icon;
+              return (
+                <div class="p-5 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-3 flex flex-col justify-between">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                      <div class="w-9 h-9 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722]">
+                        <ModeIcon size={18} />
+                      </div>
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60">
+                        {mode.badge}
+                      </span>
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-100">{mode.name}</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                      {mode.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- Key Features & Privacy Architecture Grid -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Why Use Bugsnip's Client-Side JSON Tool?
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Engineered for developer productivity, zero-latency feedback, and guaranteed data security.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <ShieldCheck size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">100% Client-Side Privacy</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Formatting, parsing, and TypeScript generation run strictly within your browser memory. Authentication tokens, API keys, and customer records never touch external servers.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+                <Zap size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Real-Time Syntax Validation</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Catches unclosed braces, invalid escape sequences, and trailing commas as you type, reporting exact line and character positions for instant debugging.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                <Download size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Instant Export &amp; Download</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Export beautified payloads as formatted <code class="text-blue-300 text-xs">.json</code> files, minified strings for production APIs, or download generated <code class="text-blue-300 text-xs">.ts</code> interface definitions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Internal Linking: Related Tools -->
+        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-white tracking-tight">
+                Related Developer Utilities
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Explore complementary utilities in the Bugsnip Developer Suite.
+              </p>
+            </div>
+            <a
+              href="/dev"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] hover:text-[#ff6c3b] transition-colors shrink-0"
+            >
+              <span>View all developer tools</span>
+              <ChevronRight size={14} />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {relatedTools.map((relTool) => {
+              const IconComponent = relTool.icon;
+              return (
+                <a
+                  href={relTool.href}
+                  class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FF5722]/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                >
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="w-9 h-9 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] group-hover:scale-105 transition-transform">
+                        <IconComponent size={18} />
+                      </div>
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                        {relTool.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-white group-hover:text-[#FF5722] transition-colors">
+                        {relTool.title}
+                      </h3>
+                      <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        {relTool.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] group-hover:translate-x-1 transition-transform">
+                    <span>Open tool</span>
+                    <ArrowRight size={12} />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- FAQ Accordion Section -->
+        <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
+              <HelpCircle size={28} className="text-[#FF5722]" />
+              <span>Frequently Asked Questions</span>
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Find answers to common questions about JSON formatting, TypeScript interface generation, validation, and privacy.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            {tool.faqs?.map((faq, index) => (
+              <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+                  <span class="flex items-center gap-3 pr-4 text-left">
+                    <span class="text-xs font-mono text-[#FF5722] font-bold bg-[#FF5722]/10 px-2.5 py-1 rounded-md border border-[#FF5722]/20 shrink-0">
+                      Q{index + 1}
+                    </span>
+                    <span>{faq.question}</span>
+                  </span>
+                  <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                </summary>
+                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</Layout>

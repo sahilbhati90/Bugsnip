@@ -1,0 +1,350 @@
+---
+import { 
+  Minimize2, 
+  Upload, 
+  FileText, 
+  Download, 
+  AlertCircle, 
+  Sparkles,
+  ShieldCheck,
+  CheckCircle2,
+  Gauge
+} from 'lucide-react';
+---
+
+<div class="w-full max-w-5xl mx-auto space-y-8">
+  <!-- Tool Header Banner -->
+  <div class="p-8 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl relative overflow-hidden">
+    <div class="absolute -top-16 -right-16 w-44 h-44 bg-[#FF5722]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="flex items-start gap-4 mb-4 relative z-10">
+      <div class="w-12 h-12 rounded-2xl bg-[#FF5722]/20 border border-[#FF5722]/40 flex items-center justify-center text-[#FF5722] shrink-0">
+        <Minimize2 size={26} strokeWidth={1.75} />
+      </div>
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-[#FF5722]">
+            Server-Side SSR Utility
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono text-emerald-400 font-semibold flex items-center gap-1">
+            <ShieldCheck size={12} />
+            <span>Ghostscript Engine</span>
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Compress PDF Size
+        </h1>
+      </div>
+    </div>
+
+    <p class="text-slate-300 text-sm leading-relaxed max-w-3xl relative z-10">
+      Reduce PDF file sizes to fit Canvas, Blackboard, Moodle, and email upload limits. Powered by native Ghostscript vector stream compression.
+    </p>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <div class="bg-[#091124] border border-white/10 rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 space-y-6">
+    
+    <!-- Drag and Drop File Upload Area -->
+    <div 
+      id="pdf-drop-zone"
+      class="border-2 border-dashed border-white/20 hover:border-[#FF5722]/60 bg-[#060b17]/60 hover:bg-[#060b17]/90 rounded-2xl p-8 sm:p-12 text-center transition-all cursor-pointer group relative"
+    >
+      <input 
+        type="file" 
+        id="pdf-file-input" 
+        accept="application/pdf,.pdf" 
+        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
+      />
+
+      <div class="flex flex-col items-center justify-center space-y-4 relative z-10">
+        <div class="w-16 h-16 rounded-2xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722] group-hover:scale-110 transition-transform">
+          <Upload size={32} strokeWidth={1.75} />
+        </div>
+
+        <div class="space-y-1">
+          <p class="text-base font-bold text-white group-hover:text-[#FF5722] transition-colors">
+            Drop your PDF document here, or <span class="text-[#FF5722] underline underline-offset-4">browse</span>
+          </p>
+          <p class="text-xs text-slate-400 font-mono">
+            Supports PDF files up to 20MB
+          </p>
+        </div>
+
+        <!-- Selected File Indicator -->
+        <div id="selected-file-info" class="hidden items-center gap-3 px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-slate-200">
+          <FileText size={16} className="text-[#FF5722]" />
+          <span id="selected-file-name" class="font-semibold truncate max-w-xs"></span>
+          <span id="selected-file-size" class="font-mono text-slate-400"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compression Level Controls -->
+    <div class="space-y-3 pt-2">
+      <label class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+        <Gauge size={14} className="text-[#FF5722]" />
+        <span>Select Compression Preset</span>
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Low Level -->
+        <label class="preset-card cursor-pointer block p-4 rounded-xl border border-white/10 bg-[#060b17] hover:border-[#FF5722]/40 transition-all">
+          <input type="radio" name="compressionLevel" value="low" class="sr-only" />
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-sm font-bold text-white">Low</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 font-semibold">300 DPI</span>
+          </div>
+          <p class="text-xs text-slate-400">Light compression, maximum print clarity & resolution.</p>
+        </label>
+
+        <!-- Medium Level (Default) -->
+        <label class="preset-card active cursor-pointer block p-4 rounded-xl border border-[#FF5722] bg-[#060b17] hover:border-[#FF5722] transition-all">
+          <input type="radio" name="compressionLevel" value="medium" checked class="sr-only" />
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-sm font-bold text-white">Medium</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FF5722]/20 text-[#FF5722] font-semibold">Recommended</span>
+          </div>
+          <p class="text-xs text-slate-400">Optimal balance between size reduction & visual quality.</p>
+        </label>
+
+        <!-- High Level -->
+        <label class="preset-card cursor-pointer block p-4 rounded-xl border border-white/10 bg-[#060b17] hover:border-[#FF5722]/40 transition-all">
+          <input type="radio" name="compressionLevel" value="high" class="sr-only" />
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-sm font-bold text-white">High</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold">Max Shrink</span>
+          </div>
+          <p class="text-xs text-slate-400">Maximum compression (72 DPI), ideal for email & web uploads.</p>
+        </label>
+      </div>
+    </div>
+
+    <!-- Actions & Error Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div id="error-banner" class="hidden flex-1 items-center gap-2.5 px-4 py-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-medium">
+        <AlertCircle size={16} className="text-red-400 shrink-0" />
+        <span id="error-message"></span>
+      </div>
+
+      <div class="flex items-center gap-3 ml-auto">
+        <button
+          id="compress-btn"
+          disabled
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5722] text-white font-bold text-sm hover:bg-[#ff6c3b] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shadow-lg shadow-[#FF5722]/20"
+        >
+          <span id="compress-btn-icon"><Sparkles size={16} /></span>
+          <span id="compress-btn-text">Compress PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Display Section -->
+    <div id="results-container" class="hidden space-y-6 pt-6 border-t border-white/10">
+      
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <div class="flex items-center gap-2 text-xs font-mono font-bold text-white uppercase tracking-wider">
+          <CheckCircle2 size={18} className="text-emerald-400" />
+          <span>Compression Completed</span>
+        </div>
+
+        <button
+          id="download-btn"
+          class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-600 transition-all cursor-pointer shadow-lg shadow-emerald-500/20"
+        >
+          <Download size={16} />
+          <span>Download Compressed PDF</span>
+        </button>
+      </div>
+
+      <!-- Comparison Metrics Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-[#060b17] border border-white/10 space-y-1">
+          <span class="text-[11px] font-mono text-slate-400 uppercase">Original Size</span>
+          <p id="stat-original-size" class="text-xl font-bold font-mono text-slate-200">-</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#060b17] border border-white/10 space-y-1">
+          <span class="text-[11px] font-mono text-slate-400 uppercase">Compressed Size</span>
+          <p id="stat-compressed-size" class="text-xl font-bold font-mono text-emerald-400">-</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#060b17] border border-white/10 space-y-1">
+          <span class="text-[11px] font-mono text-slate-400 uppercase">Reduction</span>
+          <p id="stat-reduction" class="text-xl font-bold font-mono text-[#FF5722]">-</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  import { compressPdfClient } from '../lib/compressPdf.js';
+
+  let selectedFile: File | null = null;
+  let compressedBlob: Blob | null = null;
+
+  const fileInput = document.getElementById('pdf-file-input') as HTMLInputElement | null;
+  const dropZone = document.getElementById('pdf-drop-zone');
+  const selectedFileInfo = document.getElementById('selected-file-info');
+  const selectedFileName = document.getElementById('selected-file-name');
+  const selectedFileSize = document.getElementById('selected-file-size');
+  const compressBtn = document.getElementById('compress-btn') as HTMLButtonElement | null;
+  const compressBtnText = document.getElementById('compress-btn-text');
+  const compressBtnIcon = document.getElementById('compress-btn-icon');
+  const errorBanner = document.getElementById('error-banner');
+  const errorMessage = document.getElementById('error-message');
+  const resultsContainer = document.getElementById('results-container');
+  const downloadBtn = document.getElementById('download-btn');
+
+  const statOriginalSize = document.getElementById('stat-original-size');
+  const statCompressedSize = document.getElementById('stat-compressed-size');
+  const statReduction = document.getElementById('stat-reduction');
+
+  const presetCards = document.querySelectorAll('.preset-card');
+  presetCards.forEach(card => {
+    card.addEventListener('click', () => {
+      presetCards.forEach(c => c.classList.remove('active', 'border-[#FF5722]'));
+      presetCards.forEach(c => c.classList.add('border-white/10'));
+      card.classList.add('active', 'border-[#FF5722]');
+      card.classList.remove('border-white/10');
+      const radio = card.querySelector('input[type="radio"]') as HTMLInputElement;
+      if (radio) radio.checked = true;
+    });
+  });
+
+  function showError(msg: string) {
+    if (errorMessage && errorBanner) {
+      errorMessage.textContent = msg;
+      errorBanner.classList.remove('hidden');
+      errorBanner.classList.add('flex');
+    }
+  }
+
+  function hideError() {
+    if (errorBanner) {
+      errorBanner.classList.add('hidden');
+      errorBanner.classList.remove('flex');
+    }
+  }
+
+  function formatBytes(bytes: number) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  function handleFileSelect(file: File | undefined) {
+    hideError();
+    if (!file) return;
+
+    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+      showError('Please select a valid PDF document (.pdf).');
+      selectedFile = null;
+      if (compressBtn) compressBtn.disabled = true;
+      if (selectedFileInfo) {
+        selectedFileInfo.classList.add('hidden');
+        selectedFileInfo.classList.remove('flex');
+      }
+      return;
+    }
+
+    selectedFile = file;
+    if (selectedFileName) selectedFileName.textContent = file.name;
+    if (selectedFileSize) selectedFileSize.textContent = `(${formatBytes(file.size)})`;
+    if (selectedFileInfo) {
+      selectedFileInfo.classList.remove('hidden');
+      selectedFileInfo.classList.add('flex');
+    }
+    if (compressBtn) compressBtn.disabled = false;
+  }
+
+  fileInput?.addEventListener('change', (e: Event) => {
+    const target = e.target as HTMLInputElement;
+    const file = target.files?.[0];
+    handleFileSelect(file);
+  });
+
+  dropZone?.addEventListener('dragover', (e: DragEvent) => {
+    e.preventDefault();
+    dropZone.classList.add('border-[#FF5722]', 'bg-[#060b17]');
+  });
+
+  dropZone?.addEventListener('dragleave', () => {
+    dropZone.classList.remove('border-[#FF5722]', 'bg-[#060b17]');
+  });
+
+  dropZone?.addEventListener('drop', (e: DragEvent) => {
+    e.preventDefault();
+    dropZone.classList.remove('border-[#FF5722]', 'bg-[#060b17]');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) {
+      handleFileSelect(file);
+    }
+  });
+
+  compressBtn?.addEventListener('click', async () => {
+    if (!selectedFile) return;
+
+    hideError();
+    compressBtn.disabled = true;
+    if (compressBtnText) compressBtnText.textContent = 'Compressing PDF...';
+    if (compressBtnIcon) {
+      compressBtnIcon.innerHTML = `<svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+    }
+
+    const selectedRadio = document.querySelector('input[name="compressionLevel"]:checked') as HTMLInputElement | null;
+    const level = (selectedRadio?.value || 'medium') as 'low' | 'medium' | 'high';
+
+    try {
+      const { blob, originalSize, compressedSize } = await compressPdfClient(selectedFile, level);
+      compressedBlob = blob;
+
+      const diff = originalSize - compressedSize;
+      const percent = originalSize > 0 ? ((diff / originalSize) * 100).toFixed(1) : '0';
+
+      if (statOriginalSize) statOriginalSize.textContent = formatBytes(originalSize);
+      if (statCompressedSize) statCompressedSize.textContent = formatBytes(compressedSize);
+      if (statReduction) {
+        if (diff > 0) {
+          statReduction.textContent = `-${percent}% (${formatBytes(diff)} saved)`;
+          statReduction.className = 'text-xl font-bold font-mono text-emerald-400';
+        } else {
+          statReduction.textContent = 'Already Optimized';
+          statReduction.className = 'text-xl font-bold font-mono text-slate-400';
+        }
+      }
+
+      if (resultsContainer) {
+        resultsContainer.classList.remove('hidden');
+        resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    } catch (err: any) {
+      showError(err.message || 'PDF compression failed.');
+      if (resultsContainer) resultsContainer.classList.add('hidden');
+    } finally {
+      if (compressBtn) compressBtn.disabled = false;
+      if (compressBtnText) compressBtnText.textContent = 'Compress PDF';
+      if (compressBtnIcon) {
+        compressBtnIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`;
+      }
+    }
+  });
+
+  downloadBtn?.addEventListener('click', () => {
+    if (!compressedBlob) return;
+    const url = URL.createObjectURL(compressedBlob);
+    const a = document.createElement('a');
+    a.href = url;
+    const baseName = selectedFile?.name?.replace(/\.[^/.]+$/, '') || 'document';
+    a.download = `${baseName}-compressed.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+</script>

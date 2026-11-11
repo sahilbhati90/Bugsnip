@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SeoContentSection from '../components/home/SeoContentSection.astro';
+
+const pageTitle = "Free Online Developer Tools Documentation — Bugsnip | 100% Private & Client-Side";
+const pageDescription = "Comprehensive documentation for Bugsnip's free online developer tools and client-side web utilities. Learn how WASM enables 100% private JSON formatting, JWT decoding, regex testing, PDF merging, image compression, and video trimming.";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl="https://bugsnip.com/docs"
+>
+  <section class="py-16 bg-[#060b17] min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SeoContentSection />
+    </div>
+  </section>
+</Layout>

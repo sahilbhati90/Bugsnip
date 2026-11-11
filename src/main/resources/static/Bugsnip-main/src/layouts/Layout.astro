@@ -1,0 +1,184 @@
+---
+import Navbar from '../components/common/Navbar.astro';
+import Footer from '../components/common/Footer.astro';
+import SearchModal from '../components/common/SearchModal.astro';
+import ToolRunnerModal from '../components/common/ToolRunnerModal.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string[];
+  canonicalUrl?: string;
+  ogImage?: string;
+  type?: string;
+  jsonLd?: object;
+}
+
+const defaultKeywords = [
+  "free online developer tools",
+  "client side web utilities",
+  "browser based dev tools",
+  "privacy focused online tools",
+  "fast web utilities no server",
+  "free web apps for developers",
+  "no signup dev utilities",
+  "zero server upload developer tools",
+  "instant browser tools for devs",
+  "offline capabale web utilities",
+  "json formatter online",
+  "beautify json",
+  "json validator client side",
+  "format json offline",
+  "json tree view online",
+  "fast json beautifier",
+  "check json syntax errors",
+  "minify json online",
+  "jwt decoder online",
+  "decode jwt token",
+  "jwt debugger browser",
+  "parse jwt header payload",
+  "check jwt token expiration",
+  "secure jwt decoder no upload",
+  "jwt inspect online",
+  "regex tester online",
+  "test regex pattern",
+  "regex match highlighter",
+  "regex playground online",
+  "javascript regex tester",
+  "regex cheat sheet tester",
+  "instant regex debugger",
+  "merge pdf online free",
+  "compress pdf in browser",
+  "split pdf pages",
+  "combine pdf files without uploading",
+  "fast pdf joiner zero server",
+  "reduce pdf file size offline",
+  "safe pdf editor free",
+  "case converter online",
+  "convert text uppercase lowercase",
+  "word count checker",
+  "character count tool",
+  "clean text formatting online",
+  "title case converter",
+  "strip line breaks from text",
+  "compress image online free",
+  "convert png to webp",
+  "reduce image size in browser",
+  "bulk image compressor client side",
+  "convert jpg to png without quality loss",
+  "image resizer zero upload",
+  "privacy image optimizer",
+  "mp3 trimmer online",
+  "audio cutter browser",
+  "trim audio file free",
+  "cut mp3 fast no server",
+  "browser based audio editor",
+  "instant ringtone maker online"
+];
+
+const { 
+  title = "Free Online Developer Tools — Bugsnip | 100% Private & Client-Side",
+  description = "Free online developer tools and client-side web utilities. Format JSON, decode JWT, test regex, merge PDF, compress images, and edit audio/video offline with zero server uploads.",
+  keywords = defaultKeywords,
+  canonicalUrl = Astro.url.href,
+  ogImage = "/favicon.svg",
+  type = "website",
+  jsonLd
+} = Astro.props;
+
+const keywordsString = Array.isArray(keywords) ? keywords.join(", ") : keywords;
+
+const jsonLdSchema = jsonLd || {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://bugsnip.com/#website",
+      "url": "https://bugsnip.com",
+      "name": "Bugsnip",
+      "description": "Free Online Developer Tools & Client-Side Web Utilities",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Bugsnip"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://bugsnip.com/#webapp",
+      "url": "https://bugsnip.com",
+      "name": title,
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript and WebAssembly",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Core SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywordsString} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Bugsnip" />
+    <meta name="theme-color" content="#080c14" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- OpenGraph / Facebook Social Meta Tags -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Bugsnip" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- JSON-LD Structured Data for Search Engines -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdSchema)} />
+
+    <!-- Google Fonts: Geist & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#080c14] text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-[#FF5722] selection:text-white">
+    <!-- Top Sticky Glass Navbar -->
+    <Navbar />
+
+    <!-- Main Content Area -->
+    <main class="flex-1 w-full">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+
+    <!-- Command Palette (Ctrl+K Search Modal) -->
+    <SearchModal />
+
+    <!-- Client-Side Interactive Tool Runner Modal -->
+    <ToolRunnerModal />
+  </body>
+</html>

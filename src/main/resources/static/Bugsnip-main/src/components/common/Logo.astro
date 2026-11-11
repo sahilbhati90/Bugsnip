@@ -1,0 +1,41 @@
+---
+import { Bug } from 'lucide-react';
+
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  showText?: boolean;
+}
+
+const { size = 'md', showText = true } = Astro.props;
+
+const pixelSizes = {
+  sm: 18,
+  md: 24,
+  lg: 32
+};
+
+const textSizes = {
+  sm: 'text-base',
+  md: 'text-lg',
+  lg: 'text-2xl'
+};
+---
+
+<div class="inline-flex items-center gap-2.5 group cursor-pointer select-none">
+  <!-- Minimalist Orange Bug Icon -->
+  <div class="relative flex items-center justify-center">
+    <Bug 
+      size={pixelSizes[size]} 
+      strokeWidth={2} 
+      className="text-orange-500 transition-transform duration-300 group-hover:scale-110" 
+    />
+    <!-- Soft Glow behind icon -->
+    <div class="absolute inset-0 bg-orange-500 blur-md opacity-20 group-hover:opacity-40 transition-opacity"></div>
+  </div>
+
+  {showText && (
+    <span class={`font-bold tracking-tight text-white ${textSizes[size]}`}>
+      Bugsnip
+    </span>
+  )}
+</div>

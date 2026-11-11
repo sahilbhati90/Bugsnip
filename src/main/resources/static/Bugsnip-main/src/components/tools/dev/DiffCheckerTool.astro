@@ -1,0 +1,1102 @@
+---
+import { 
+  GitCompare, 
+  Split, 
+  Eye, 
+  ArrowLeftRight, 
+  Trash2, 
+  Copy, 
+  Upload, 
+  FileCode, 
+  Check, 
+  Sparkles, 
+  ShieldCheck, 
+  HelpCircle,
+  Settings2,
+  RefreshCw,
+  Sliders,
+  ChevronDown
+} from 'lucide-react';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  headingTitle?: string;
+  seoParagraph1?: string;
+  seoParagraph2?: string;
+  faqs?: FaqItem[];
+  hideSeoSection?: boolean;
+}
+
+const defaultFaqs: FaqItem[] = [
+  {
+    question: "Are my code or text files uploaded to a server?",
+    answer: "No, all diff processing runs 100% locally in your browser memory."
+  },
+  {
+    question: "Can I compare large files or different programming languages?",
+    answer: "Yes, you can paste raw text/code or upload files in any language to visually inspect line and character variations instantly."
+  }
+];
+
+const {
+  headingTitle = "Fast Client-Side Text & Code Diff Checker",
+  seoParagraph1 = "Bugsnip’s high-performance Text & Code Diff Checker is engineered for software developers, system administrators, and technical writers who require immediate visual comparison between two snippets or code files. Compare source code, JSON configs, Markdown documents, environment variables, or raw text side-by-side with high-precision line-by-line and character-level diff highlighting.",
+  seoParagraph2 = "Unlike cloud diff tools that store your code snippets on external servers, Bugsnip executes 100% client-side inside your web browser. Sensitive API keys, database credentials, and proprietary source code remain completely confidential in local browser memory. Toggle between Split (Side-by-Side) and Unified (Inline) diff view modes, upload files in any language, ignore whitespace variations, and export diff summary statistics instantly.",
+  faqs = defaultFaqs,
+  hideSeoSection = false
+} = Astro.props;
+---
+
+<div class="space-y-8 min-h-[500px]">
+  <!-- Tool Card Container -->
+  <div class="rounded-2xl bg-[#091124] border border-white/10 p-4 sm:p-6 shadow-2xl space-y-6">
+    
+    <!-- Top Controls & Action Bar -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+      
+      <!-- Left: View Mode Toggle -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#060b17] border border-white/10">
+          <button
+            type="button"
+            id="view-split-btn"
+            class="view-mode-btn flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all bg-[#FF5722] text-white shadow-lg cursor-pointer"
+            data-mode="split"
+            title="Side-by-Side Split View"
+          >
+            <Split size={14} />
+            <span>Side-by-Side</span>
+          </button>
+          <button
+            type="button"
+            id="view-unified-btn"
+            class="view-mode-btn flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+            data-mode="unified"
+            title="Unified Inline View"
+          >
+            <Eye size={14} />
+            <span>Unified (Inline)</span>
+          </button>
+        </div>
+
+        <!-- Ignore Whitespace Toggle -->
+        <label class="flex items-center gap-2 bg-[#060b17] border border-white/10 px-3 py-1.5 rounded-lg text-xs font-mono text-slate-300 cursor-pointer hover:border-white/20 transition-all select-none">
+          <input 
+            type="checkbox" 
+            id="opt-ignore-whitespace" 
+            class="rounded border-white/20 bg-white/5 text-[#FF5722] focus:ring-0 cursor-pointer w-3.5 h-3.5"
+          />
+          <span>Ignore Whitespace</span>
+        </label>
+      </div>
+
+      <!-- Right: Action Buttons (Load Example, Swap, Clear, Copy Summary) -->
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <button
+          type="button"
+          id="load-example-btn"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer"
+          title="Load sample code for demonstration"
+        >
+          <Sparkles size={13} className="text-amber-400" />
+          <span>Load Example</span>
+        </button>
+
+        <button
+          type="button"
+          id="swap-inputs-btn"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer"
+          title="Swap Left (Original) & Right (Modified) Text"
+        >
+          <ArrowLeftRight size={13} className="text-blue-400" />
+          <span>Swap Panels</span>
+        </button>
+
+        <button
+          type="button"
+          id="clear-all-btn"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition-colors cursor-pointer"
+          title="Clear both inputs"
+        >
+          <Trash2 size={13} />
+          <span>Clear All</span>
+        </button>
+
+        <button
+          type="button"
+          id="copy-summary-btn"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#FF5722]/10 hover:bg-[#FF5722]/20 text-[#FF5722] font-semibold border border-[#FF5722]/30 transition-colors cursor-pointer"
+          title="Copy Diff Summary to Clipboard"
+        >
+          <Copy size={13} />
+          <span id="copy-summary-text">Copy Diff Summary</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Dual Text/Code Input Panes -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      
+      <!-- Left Editor Pane: Original -->
+      <div class="flex flex-col bg-[#12141c] border border-white/10 rounded-xl overflow-hidden shadow-inner">
+        <!-- Panel Header -->
+        <div class="px-4 py-2.5 bg-[#181a29] border-b border-white/10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+            <span class="text-xs font-mono font-bold text-slate-200">Original (Left)</span>
+          </div>
+
+          <div class="flex items-center gap-2 text-[11px] font-mono">
+            <span id="left-stats" class="text-slate-400">0 lines • 0 chars</span>
+            <label class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 cursor-pointer transition-colors">
+              <Upload size={12} className="text-slate-400" />
+              <span>Upload</span>
+              <input type="file" id="upload-left-file" class="hidden" accept=".txt,.js,.ts,.tsx,.jsx,.json,.py,.html,.css,.md,.cpp,.java,.go,.rs,.php,.sql,.xml,.yaml,.yml" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Textarea Input -->
+        <textarea
+          id="text-original"
+          rows="14"
+          spellcheck="false"
+          placeholder="Paste original text or code here, or click Upload..."
+          style="min-height: 300px; height: 300px;"
+          class="w-full min-h-[300px] p-3 bg-[#0d0e17] text-slate-200 font-mono text-xs sm:text-sm leading-relaxed border-none resize-y focus:outline-none focus:ring-1 focus:ring-[#FF5722]/50"
+        ></textarea>
+      </div>
+
+      <!-- Right Editor Pane: Modified -->
+      <div class="flex flex-col bg-[#12141c] border border-white/10 rounded-xl overflow-hidden shadow-inner">
+        <!-- Panel Header -->
+        <div class="px-4 py-2.5 bg-[#181a29] border-b border-white/10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+            <span class="text-xs font-mono font-bold text-slate-200">Modified (Right)</span>
+          </div>
+
+          <div class="flex items-center gap-2 text-[11px] font-mono">
+            <span id="right-stats" class="text-slate-400">0 lines • 0 chars</span>
+            <label class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 cursor-pointer transition-colors">
+              <Upload size={12} className="text-slate-400" />
+              <span>Upload</span>
+              <input type="file" id="upload-right-file" class="hidden" accept=".txt,.js,.ts,.tsx,.jsx,.json,.py,.html,.css,.md,.cpp,.java,.go,.rs,.php,.sql,.xml,.yaml,.yml" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Textarea Input -->
+        <textarea
+          id="text-modified"
+          rows="14"
+          spellcheck="false"
+          placeholder="Paste modified text or code here, or click Upload..."
+          style="min-height: 300px; height: 300px;"
+          class="w-full min-h-[300px] p-3 bg-[#0d0e17] text-slate-200 font-mono text-xs sm:text-sm leading-relaxed border-none resize-y focus:outline-none focus:ring-1 focus:ring-[#FF5722]/50"
+        ></textarea>
+      </div>
+
+    </div>
+
+    <!-- Live Interactive Diff Viewer Container -->
+    <div class="bg-[#12141c] border border-white/10 rounded-xl overflow-hidden shadow-2xl flex flex-col">
+      
+      <!-- Diff Viewer Header Bar -->
+      <div class="px-4 py-3 bg-[#181a29] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <GitCompare size={16} className="text-[#FF5722]" />
+          <span class="text-xs font-mono font-bold text-white tracking-wide uppercase" id="diff-view-title">
+            Side-by-Side Diff Output
+          </span>
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400" id="sync-scroll-badge">
+            Scroll Synced
+          </span>
+        </div>
+
+        <div class="flex items-center gap-4 text-xs font-mono">
+          <div class="flex items-center gap-3">
+            <span class="flex items-center gap-1.5 text-rose-400">
+              <span class="w-2.5 h-2.5 rounded bg-rose-500/80"></span>
+              <span>Removed</span>
+            </span>
+            <span class="flex items-center gap-1.5 text-emerald-400">
+              <span class="w-2.5 h-2.5 rounded bg-emerald-500/80"></span>
+              <span>Added</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Split (Side-by-Side) Diff Viewer View -->
+      <div id="diff-split-container" class="w-full grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-white/10 bg-[#0b0d17] font-mono text-xs sm:text-sm overflow-x-auto min-h-[300px] max-h-[600px]">
+        
+        <!-- Left Side: Original File Output -->
+        <div id="diff-split-left" class="overflow-y-auto overflow-x-auto h-full scroll-pane divide-y divide-white/[0.03]">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Right Side: Modified File Output -->
+        <div id="diff-split-right" class="overflow-y-auto overflow-x-auto h-full scroll-pane divide-y divide-white/[0.03]">
+          <!-- Rendered via JS -->
+        </div>
+
+      </div>
+
+      <!-- Unified (Inline) Diff Viewer View (Hidden by default) -->
+      <div id="diff-unified-container" class="hidden w-full bg-[#0b0d17] font-mono text-xs sm:text-sm overflow-y-auto overflow-x-auto min-h-[300px] max-h-[600px] divide-y divide-white/[0.03]">
+        <!-- Rendered via JS -->
+      </div>
+
+    </div>
+
+    <!-- Bottom Metrics Bar -->
+    <div class="bg-[#141622] border border-white/10 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+      
+      <!-- Metrics Badges -->
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-bold">
+          <span id="metric-added">+0</span> lines added
+        </span>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 font-bold">
+          <span id="metric-removed">-0</span> lines removed
+        </span>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-500/10 border border-slate-500/20 text-slate-300">
+          <span id="metric-unchanged">0</span> unchanged
+        </span>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400">
+          <span id="metric-total-changes">0</span> total changes
+        </span>
+      </div>
+
+      <!-- Match / Similarity Percentage -->
+      <div class="flex items-center gap-2 text-slate-400">
+        <span>Similarity Score:</span>
+        <span id="metric-similarity" class="font-bold text-white bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-md">
+          100%
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Below-the-Fold Unboxed SEO Content & FAQ Section -->
+  {!hideSeoSection && (
+    <div id="seo-content-container" class="max-w-6xl mx-auto px-4 py-12 space-y-12 font-sans transition-colors">
+      
+      <!-- SEO Heading & Article -->
+      <div class="space-y-4 max-w-4xl">
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-100 tracking-tight">
+          {headingTitle}
+        </h1>
+
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          {seoParagraph1}
+        </p>
+
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          {seoParagraph2}
+        </p>
+      </div>
+
+      <!-- Privacy & Feature Highlights Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm mb-2">
+            <ShieldCheck className="w-5 h-5 min-w-[20px] min-h-[20px] text-emerald-400 shrink-0" width="20" height="20" />
+            <span>100% Client-Side Privacy</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Diff computations execute strictly within your browser JavaScript thread. Code snippets and uploaded files are never sent over network connections.
+          </p>
+        </div>
+
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="flex items-center gap-2 text-[#FF5722] font-semibold text-sm mb-2">
+            <GitCompare className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+            <span>Character & Line Precision</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Automatically pinpoints exact line additions and deletions alongside micro character-level changes within modified code lines.
+          </p>
+        </div>
+
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="flex items-center gap-2 text-blue-400 font-semibold text-sm mb-2">
+            <Split className="w-5 h-5 min-w-[20px] min-h-[20px] text-blue-400 shrink-0" width="20" height="20" />
+            <span>Split & Unified Modes</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Seamlessly switch between side-by-side split panels and unified git-style inline views with synchronized line-by-line scroll lock.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Interactive FAQ Accordion -->
+      <div class="space-y-4 max-w-4xl mx-auto">
+        <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2 mb-6">
+          <HelpCircle className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+          <span>Frequently Asked Questions</span>
+        </h2>
+
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden transition-all">
+            <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 rounded-xl transition-all font-semibold text-slate-100 text-sm select-none">
+              <span>{faq.question}</span>
+              <ChevronDown className="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" width="20" height="20" />
+            </summary>
+            <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+
+    </div>
+  )}
+</div>
+
+<!-- Pure Client-Side Interactive Diff Engine Script -->
+<script>
+  function initDiffChecker() {
+    const textOriginal = document.getElementById('text-original') as HTMLTextAreaElement | null;
+    const textModified = document.getElementById('text-modified') as HTMLTextAreaElement | null;
+
+    const viewSplitBtn = document.getElementById('view-split-btn') as HTMLButtonElement | null;
+    const viewUnifiedBtn = document.getElementById('view-unified-btn') as HTMLButtonElement | null;
+    const optIgnoreWhitespace = document.getElementById('opt-ignore-whitespace') as HTMLInputElement | null;
+
+    const loadExampleBtn = document.getElementById('load-example-btn') as HTMLButtonElement | null;
+    const swapInputsBtn = document.getElementById('swap-inputs-btn') as HTMLButtonElement | null;
+    const clearAllBtn = document.getElementById('clear-all-btn') as HTMLButtonElement | null;
+    const copySummaryBtn = document.getElementById('copy-summary-btn') as HTMLButtonElement | null;
+    const copySummaryText = document.getElementById('copy-summary-text') as HTMLSpanElement | null;
+
+    const uploadLeftFile = document.getElementById('upload-left-file') as HTMLInputElement | null;
+    const uploadRightFile = document.getElementById('upload-right-file') as HTMLInputElement | null;
+
+    const leftStats = document.getElementById('left-stats') as HTMLSpanElement | null;
+    const rightStats = document.getElementById('right-stats') as HTMLSpanElement | null;
+
+    const diffViewTitle = document.getElementById('diff-view-title') as HTMLSpanElement | null;
+    const diffSplitContainer = document.getElementById('diff-split-container') as HTMLDivElement | null;
+    const diffUnifiedContainer = document.getElementById('diff-unified-container') as HTMLDivElement | null;
+
+    const diffSplitLeft = document.getElementById('diff-split-left') as HTMLDivElement | null;
+    const diffSplitRight = document.getElementById('diff-split-right') as HTMLDivElement | null;
+
+    const metricAdded = document.getElementById('metric-added') as HTMLSpanElement | null;
+    const metricRemoved = document.getElementById('metric-removed') as HTMLSpanElement | null;
+    const metricUnchanged = document.getElementById('metric-unchanged') as HTMLSpanElement | null;
+    const metricTotalChanges = document.getElementById('metric-total-changes') as HTMLSpanElement | null;
+    const metricSimilarity = document.getElementById('metric-similarity') as HTMLSpanElement | null;
+
+    if (!textOriginal || !textModified || !diffSplitLeft || !diffSplitRight || !diffUnifiedContainer) {
+      return;
+    }
+
+    let currentViewMode: 'split' | 'unified' = 'split';
+
+    function escapeHtml(str: string): string {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // --- Character-Level LCS Diff Helper ---
+    function computeCharDiff(s1: string, s2: string): { html1: string; html2: string } {
+      if (s1 === s2) {
+        const esc = escapeHtml(s1);
+        return { html1: esc, html2: esc };
+      }
+
+      const n = s1.length;
+      const m = s2.length;
+
+      if (n === 0) {
+        return { 
+          html1: '', 
+          html2: s2 ? `<mark class="bg-emerald-500/40 text-emerald-100 rounded px-[2px] font-semibold">${escapeHtml(s2)}</mark>` : '' 
+        };
+      }
+      if (m === 0) {
+        return { 
+          html1: s1 ? `<mark class="bg-rose-500/40 text-rose-100 rounded px-[2px] font-semibold">${escapeHtml(s1)}</mark>` : '', 
+          html2: '' 
+        };
+      }
+
+      let start = 0;
+      while (start < n && start < m && s1[start] === s2[start]) {
+        start++;
+      }
+
+      let end1 = n - 1;
+      let end2 = m - 1;
+      while (end1 >= start && end2 >= start && s1[end1] === s2[end2]) {
+        end1--;
+        end2--;
+      }
+
+      const prefix = s1.slice(0, start);
+      const suffix = s1.slice(end1 + 1);
+
+      const mid1 = s1.slice(start, end1 + 1);
+      const mid2 = s2.slice(start, end2 + 1);
+
+      if (mid1.length > 500 || mid2.length > 500) {
+        const m1 = mid1 ? `<mark class="bg-rose-500/40 text-rose-100 rounded px-[2px] font-semibold">${escapeHtml(mid1)}</mark>` : '';
+        const m2 = mid2 ? `<mark class="bg-emerald-500/40 text-emerald-100 rounded px-[2px] font-semibold">${escapeHtml(mid2)}</mark>` : '';
+        return {
+          html1: escapeHtml(prefix) + m1 + escapeHtml(suffix),
+          html2: escapeHtml(prefix) + m2 + escapeHtml(suffix)
+        };
+      }
+
+      const midN = mid1.length;
+      const midM = mid2.length;
+      const dp = Array.from({ length: midN + 1 }, () => new Int32Array(midM + 1));
+
+      for (let i = midN - 1; i >= 0; i--) {
+        for (let j = midM - 1; j >= 0; j--) {
+          if (mid1[i] === mid2[j]) {
+            dp[i][j] = 1 + dp[i + 1][j + 1];
+          } else {
+            dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+          }
+        }
+      }
+
+      let i = 0, j = 0;
+      let midHtml1 = '';
+      let midHtml2 = '';
+
+      let delBuf = '';
+      let addBuf = '';
+
+      const flushDel = () => {
+        if (delBuf) {
+          midHtml1 += `<mark class="bg-rose-500/40 text-rose-100 rounded px-[2px] font-semibold">${escapeHtml(delBuf)}</mark>`;
+          delBuf = '';
+        }
+      };
+      const flushAdd = () => {
+        if (addBuf) {
+          midHtml2 += `<mark class="bg-emerald-500/40 text-emerald-100 rounded px-[2px] font-semibold">${escapeHtml(addBuf)}</mark>`;
+          addBuf = '';
+        }
+      };
+
+      while (i < midN && j < midM) {
+        if (mid1[i] === mid2[j]) {
+          flushDel();
+          flushAdd();
+          const charEsc = escapeHtml(mid1[i]);
+          midHtml1 += charEsc;
+          midHtml2 += charEsc;
+          i++;
+          j++;
+        } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+          delBuf += mid1[i];
+          i++;
+        } else {
+          addBuf += mid2[j];
+          j++;
+        }
+      }
+
+      while (i < midN) {
+        delBuf += mid1[i];
+        i++;
+      }
+      while (j < midM) {
+        addBuf += mid2[j];
+        j++;
+      }
+
+      flushDel();
+      flushAdd();
+
+      return {
+        html1: escapeHtml(prefix) + midHtml1 + escapeHtml(suffix),
+        html2: escapeHtml(prefix) + midHtml2 + escapeHtml(suffix)
+      };
+    }
+
+    // --- Line-by-Line LCS Diff Algorithm ---
+    function computeLineDiff(text1: string, text2: string, ignoreWhitespace: boolean) {
+      const lines1 = text1 ? text1.split(/\r?\n/) : [];
+      const lines2 = text2 ? text2.split(/\r?\n/) : [];
+
+      const norm = (str: string) => ignoreWhitespace ? (str || '').trim().replace(/\s+/g, ' ') : (str || '');
+
+      const N = lines1.length;
+      const M = lines2.length;
+
+      const dp = Array.from({ length: N + 1 }, () => new Int32Array(M + 1));
+
+      for (let i = N - 1; i >= 0; i--) {
+        for (let j = M - 1; j >= 0; j--) {
+          if (norm(lines1[i]) === norm(lines2[j])) {
+            dp[i][j] = 1 + dp[i + 1][j + 1];
+          } else {
+            dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+          }
+        }
+      }
+
+      let i = 0, j = 0;
+      const rawOps: any[] = [];
+
+      while (i < N && j < M) {
+        if (norm(lines1[i]) === norm(lines2[j])) {
+          rawOps.push({ type: 'same', lineA: lines1[i], lineB: lines2[j], lineNumA: i + 1, lineNumB: j + 1 });
+          i++;
+          j++;
+        } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+          rawOps.push({ type: 'removed', lineA: lines1[i], lineNumA: i + 1 });
+          i++;
+        } else {
+          rawOps.push({ type: 'added', lineB: lines2[j], lineNumB: j + 1 });
+          j++;
+        }
+      }
+
+      while (i < N) {
+        rawOps.push({ type: 'removed', lineA: lines1[i], lineNumA: i + 1 });
+        i++;
+      }
+
+      while (j < M) {
+        rawOps.push({ type: 'added', lineB: lines2[j], lineNumB: j + 1 });
+        j++;
+      }
+
+      return { rawOps, lines1Count: N, lines2Count: M };
+    }
+
+    // --- Process Raw Ops into Aligned Split Rows ---
+    function alignSplitRows(rawOps: any[]) {
+      const rows: any[] = [];
+      let idx = 0;
+
+      while (idx < rawOps.length) {
+        const op = rawOps[idx];
+
+        if (op.type === 'same') {
+          const esc = escapeHtml(op.lineA);
+          rows.push({
+            type: 'same',
+            leftNum: op.lineNumA,
+            rightNum: op.lineNumB,
+            leftHtml: esc,
+            rightHtml: esc,
+            lineA: op.lineA,
+            lineB: op.lineB
+          });
+          idx++;
+        } else {
+          const removedBlock: any[] = [];
+          const addedBlock: any[] = [];
+
+          while (idx < rawOps.length && rawOps[idx].type === 'removed') {
+            removedBlock.push(rawOps[idx]);
+            idx++;
+          }
+          while (idx < rawOps.length && rawOps[idx].type === 'added') {
+            addedBlock.push(rawOps[idx]);
+            idx++;
+          }
+
+          const pairedCount = Math.min(removedBlock.length, addedBlock.length);
+
+          for (let k = 0; k < pairedCount; k++) {
+            const rem = removedBlock[k];
+            const add = addedBlock[k];
+            const { html1, html2 } = computeCharDiff(rem.lineA, add.lineB);
+
+            rows.push({
+              type: 'modified',
+              leftNum: rem.lineNumA,
+              rightNum: add.lineNumB,
+              leftHtml: html1,
+              rightHtml: html2,
+              lineA: rem.lineA,
+              lineB: add.lineB
+            });
+          }
+
+          for (let k = pairedCount; k < removedBlock.length; k++) {
+            const rem = removedBlock[k];
+            rows.push({
+              type: 'removed',
+              leftNum: rem.lineNumA,
+              rightNum: null,
+              leftHtml: escapeHtml(rem.lineA),
+              rightHtml: '',
+              lineA: rem.lineA,
+              lineB: null
+            });
+          }
+
+          for (let k = pairedCount; k < addedBlock.length; k++) {
+            const add = addedBlock[k];
+            rows.push({
+              type: 'added',
+              leftNum: null,
+              rightNum: add.lineNumB,
+              leftHtml: '',
+              rightHtml: escapeHtml(add.lineB),
+              lineA: null,
+              lineB: add.lineB
+            });
+          }
+        }
+      }
+
+      return rows;
+    }
+
+    // --- Main Render Function ---
+    function renderDiff() {
+      if (!textOriginal || !textModified) return;
+
+      const valOriginal = textOriginal.value;
+      const valModified = textModified.value;
+      const ignoreWs = optIgnoreWhitespace ? optIgnoreWhitespace.checked : false;
+
+      const linesA = valOriginal ? valOriginal.split(/\r?\n/) : [];
+      const linesB = valModified ? valModified.split(/\r?\n/) : [];
+
+      if (leftStats) leftStats.textContent = `${linesA.length} line${linesA.length === 1 ? '' : 's'} • ${valOriginal.length} char${valOriginal.length === 1 ? '' : 's'}`;
+      if (rightStats) rightStats.textContent = `${linesB.length} line${linesB.length === 1 ? '' : 's'} • ${valModified.length} char${valModified.length === 1 ? '' : 's'}`;
+
+      if (!valOriginal && !valModified) {
+        if (diffSplitLeft) diffSplitLeft.innerHTML = `<div class="p-8 text-center text-slate-500 font-mono text-xs font-semibold">Original code or text is empty</div>`;
+        if (diffSplitRight) diffSplitRight.innerHTML = `<div class="p-8 text-center text-slate-500 font-mono text-xs font-semibold">Modified code or text is empty</div>`;
+        if (diffUnifiedContainer) diffUnifiedContainer.innerHTML = `<div class="p-8 text-center text-slate-500 font-mono text-xs font-semibold">No text provided for comparison</div>`;
+
+        if (metricAdded) metricAdded.textContent = '+0';
+        if (metricRemoved) metricRemoved.textContent = '-0';
+        if (metricUnchanged) metricUnchanged.textContent = '0';
+        if (metricTotalChanges) metricTotalChanges.textContent = '0';
+        if (metricSimilarity) metricSimilarity.textContent = '100%';
+        return;
+      }
+
+      const { rawOps, lines1Count, lines2Count } = computeLineDiff(valOriginal, valModified, ignoreWs);
+      const alignedRows = alignSplitRows(rawOps);
+
+      let addedCount = 0;
+      let removedCount = 0;
+      let unchangedCount = 0;
+
+      let leftHtml = '';
+      let rightHtml = '';
+      let unifiedHtml = '';
+
+      alignedRows.forEach((row) => {
+        if (row.type === 'same') {
+          unchangedCount++;
+
+          const leftNumStr = row.leftNum !== null ? row.leftNum : '';
+          const rightNumStr = row.rightNum !== null ? row.rightNum : '';
+
+          leftHtml += `
+            <div class="flex items-start hover:bg-white/[0.02] text-slate-300 min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-600 bg-[#090b14] border-r border-white/5 shrink-0">${leftNumStr}</span>
+              <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
+            </div>`;
+
+          rightHtml += `
+            <div class="flex items-start hover:bg-white/[0.02] text-slate-300 min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-600 bg-[#090b14] border-r border-white/5 shrink-0">${rightNumStr}</span>
+              <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.rightHtml || ' '}</span>
+            </div>`;
+
+          unifiedHtml += `
+            <div class="flex items-start hover:bg-white/[0.02] text-slate-300 min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-600 bg-[#090b14] border-r border-white/5 shrink-0">${leftNumStr}</span>
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-600 bg-[#090b14] border-r border-white/5 shrink-0">${rightNumStr}</span>
+              <span class="w-8 py-0.5 text-center font-mono text-slate-600 select-none shrink-0">&nbsp;</span>
+              <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
+            </div>`;
+
+        } else if (row.type === 'modified') {
+          removedCount++;
+          addedCount++;
+
+          leftHtml += `
+            <div class="flex items-start bg-rose-950/40 text-rose-200 border-l-2 border-rose-500 hover:bg-rose-950/60 min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-rose-400/70 bg-rose-950/60 border-r border-rose-500/20 shrink-0">${row.leftNum}</span>
+              <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
+            </div>`;
+
+          rightHtml += `
+            <div class="flex items-start bg-emerald-950/40 text-emerald-200 border-l-2 border-emerald-500 hover:bg-emerald-950/60 min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-emerald-400/70 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">${row.rightNum}</span>
+              <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.rightHtml || ' '}</span>
+            </div>`;
+
+          unifiedHtml += `
+            <div class="flex items-start bg-rose-950/40 text-rose-200 border-l-2 border-rose-500 hover:bg-rose-950/60 min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-rose-400/70 bg-rose-950/60 border-r border-rose-500/20 shrink-0">${row.leftNum}</span>
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-700 bg-rose-950/60 border-r border-rose-500/20 shrink-0">-</span>
+              <span class="w-8 py-0.5 text-center font-mono text-rose-400 select-none font-bold shrink-0">-</span>
+              <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
+            </div>
+            <div class="flex items-start bg-emerald-950/40 text-emerald-200 border-l-2 border-emerald-500 hover:bg-emerald-950/60 min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-700 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">+</span>
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-emerald-400/70 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">${row.rightNum}</span>
+              <span class="w-8 py-0.5 text-center font-mono text-emerald-400 select-none font-bold shrink-0">+</span>
+              <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.rightHtml || ' '}</span>
+            </div>`;
+
+        } else if (row.type === 'removed') {
+          removedCount++;
+
+          leftHtml += `
+            <div class="flex items-start bg-rose-950/40 text-rose-200 border-l-2 border-rose-500 hover:bg-rose-950/60 min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-rose-400/70 bg-rose-950/60 border-r border-rose-500/20 shrink-0">${row.leftNum}</span>
+              <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
+            </div>`;
+
+          rightHtml += `
+            <div class="flex items-start bg-white/[0.01] text-slate-600 min-h-[22px] select-none">
+              <span class="w-12 py-0.5 px-2 text-right font-mono text-slate-700 bg-[#090b14] border-r border-white/5 shrink-0">-</span>
+              <span class="py-0.5 px-3 font-mono opacity-20 flex-1">&nbsp;</span>
+            </div>`;
+
+          unifiedHtml += `
+            <div class="flex items-start bg-rose-950/40 text-rose-200 border-l-2 border-rose-500 hover:bg-rose-950/60 min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-rose-400/70 bg-rose-950/60 border-r border-rose-500/20 shrink-0">${row.leftNum}</span>
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-700 bg-rose-950/60 border-r border-rose-500/20 shrink-0">-</span>
+              <span class="w-8 py-0.5 text-center font-mono text-rose-400 select-none font-bold shrink-0">-</span>
+              <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
+            </div>`;
+
+        } else if (row.type === 'added') {
+          addedCount++;
+
+          leftHtml += `
+            <div class="flex items-start bg-white/[0.01] text-slate-600 min-h-[22px] select-none">
+              <span class="w-12 py-0.5 px-2 text-right font-mono text-slate-700 bg-[#090b14] border-r border-white/5 shrink-0">-</span>
+              <span class="py-0.5 px-3 font-mono opacity-20 flex-1">&nbsp;</span>
+            </div>`;
+
+          rightHtml += `
+            <div class="flex items-start bg-emerald-950/40 text-emerald-200 border-l-2 border-emerald-500 hover:bg-emerald-950/60 min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-emerald-400/70 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">${row.rightNum}</span>
+              <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.rightHtml || ' '}</span>
+            </div>`;
+
+          unifiedHtml += `
+            <div class="flex items-start bg-emerald-950/40 text-emerald-200 border-l-2 border-emerald-500 hover:bg-emerald-950/60 min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-700 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">+</span>
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-emerald-400/70 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">${row.rightNum}</span>
+              <span class="w-8 py-0.5 text-center font-mono text-emerald-400 select-none font-bold shrink-0">+</span>
+              <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.rightHtml || ' '}</span>
+            </div>`;
+        }
+      });
+
+      if (diffSplitLeft) diffSplitLeft.innerHTML = leftHtml || `<div class="p-8 text-center text-slate-500 font-mono text-xs">No lines</div>`;
+      if (diffSplitRight) diffSplitRight.innerHTML = rightHtml || `<div class="p-8 text-center text-slate-500 font-mono text-xs">No lines</div>`;
+      if (diffUnifiedContainer) diffUnifiedContainer.innerHTML = unifiedHtml || `<div class="p-8 text-center text-slate-500 font-mono text-xs">No lines</div>`;
+
+      if (metricAdded) metricAdded.textContent = `+${addedCount}`;
+      if (metricRemoved) metricRemoved.textContent = `-${removedCount}`;
+      if (metricUnchanged) metricUnchanged.textContent = `${unchangedCount}`;
+
+      const totalChanges = addedCount + removedCount;
+      if (metricTotalChanges) metricTotalChanges.textContent = `${totalChanges}`;
+
+      const totalLinesSum = lines1Count + lines2Count;
+      if (metricSimilarity) {
+        if (totalLinesSum === 0) {
+          metricSimilarity.textContent = '100%';
+        } else {
+          const simScore = Math.round((2 * unchangedCount / totalLinesSum) * 100);
+          metricSimilarity.textContent = `${simScore}%`;
+        }
+      }
+    }
+
+    // --- Synchronized Scrolling ---
+    let activeScrollElement: HTMLElement | null = null;
+
+    diffSplitLeft.addEventListener('mouseenter', () => { activeScrollElement = diffSplitLeft; });
+    diffSplitRight.addEventListener('mouseenter', () => { activeScrollElement = diffSplitRight; });
+    diffSplitLeft.addEventListener('touchstart', () => { activeScrollElement = diffSplitLeft; });
+    diffSplitRight.addEventListener('touchstart', () => { activeScrollElement = diffSplitRight; });
+
+    diffSplitLeft.addEventListener('scroll', () => {
+      if (activeScrollElement === diffSplitLeft || !activeScrollElement) {
+        diffSplitRight.scrollTop = diffSplitLeft.scrollTop;
+        diffSplitRight.scrollLeft = diffSplitLeft.scrollLeft;
+      }
+    });
+
+    diffSplitRight.addEventListener('scroll', () => {
+      if (activeScrollElement === diffSplitRight || !activeScrollElement) {
+        diffSplitLeft.scrollTop = diffSplitRight.scrollTop;
+        diffSplitLeft.scrollLeft = diffSplitRight.scrollLeft;
+      }
+    });
+
+    // --- View Mode Toggles ---
+    function setViewMode(mode: 'split' | 'unified') {
+      currentViewMode = mode;
+      if (mode === 'split') {
+        if (viewSplitBtn) {
+          viewSplitBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+          viewSplitBtn.classList.add('bg-[#FF5722]', 'text-white', 'shadow-lg');
+        }
+        if (viewUnifiedBtn) {
+          viewUnifiedBtn.classList.remove('bg-[#FF5722]', 'text-white', 'shadow-lg');
+          viewUnifiedBtn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+        }
+        if (diffSplitContainer) diffSplitContainer.classList.remove('hidden');
+        if (diffUnifiedContainer) diffUnifiedContainer.classList.add('hidden');
+        if (diffViewTitle) diffViewTitle.textContent = 'Side-by-Side Diff Output';
+      } else {
+        if (viewUnifiedBtn) {
+          viewUnifiedBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+          viewUnifiedBtn.classList.add('bg-[#FF5722]', 'text-white', 'shadow-lg');
+        }
+        if (viewSplitBtn) {
+          viewSplitBtn.classList.remove('bg-[#FF5722]', 'text-white', 'shadow-lg');
+          viewSplitBtn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+        }
+        if (diffSplitContainer) diffSplitContainer.classList.add('hidden');
+        if (diffUnifiedContainer) diffUnifiedContainer.classList.remove('hidden');
+        if (diffViewTitle) diffViewTitle.textContent = 'Unified Inline Diff Output';
+      }
+    }
+
+    if (viewSplitBtn) viewSplitBtn.addEventListener('click', () => setViewMode('split'));
+    if (viewUnifiedBtn) viewUnifiedBtn.addEventListener('click', () => setViewMode('unified'));
+
+    // --- Debounced Live Input Triggers ---
+    let timer: any = null;
+    function triggerDiffUpdate() {
+      clearTimeout(timer);
+      timer = setTimeout(renderDiff, 40);
+    }
+
+    textOriginal.addEventListener('input', triggerDiffUpdate);
+    textModified.addEventListener('input', triggerDiffUpdate);
+    if (optIgnoreWhitespace) optIgnoreWhitespace.addEventListener('change', renderDiff);
+
+    // --- File Upload Handlers ---
+    if (uploadLeftFile) {
+      uploadLeftFile.addEventListener('change', (e: any) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          textOriginal.value = (evt.target?.result as string) || '';
+          renderDiff();
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    if (uploadRightFile) {
+      uploadRightFile.addEventListener('change', (e: any) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          textModified.value = (evt.target?.result as string) || '';
+          renderDiff();
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    // --- Swap Inputs Handler ---
+    if (swapInputsBtn) {
+      swapInputsBtn.addEventListener('click', () => {
+        const temp = textOriginal.value;
+        textOriginal.value = textModified.value;
+        textModified.value = temp;
+        renderDiff();
+      });
+    }
+
+    // --- Clear All Handler ---
+    if (clearAllBtn) {
+      clearAllBtn.addEventListener('click', () => {
+        textOriginal.value = '';
+        textModified.value = '';
+        if (uploadLeftFile) uploadLeftFile.value = '';
+        if (uploadRightFile) uploadRightFile.value = '';
+        renderDiff();
+      });
+    }
+
+    // --- Copy Diff Summary Handler with Fallback ---
+    if (copySummaryBtn) {
+      copySummaryBtn.addEventListener('click', () => {
+        const valOriginal = textOriginal.value;
+        const valModified = textModified.value;
+        const ignoreWs = optIgnoreWhitespace ? optIgnoreWhitespace.checked : false;
+
+        const { rawOps, lines1Count, lines2Count } = computeLineDiff(valOriginal, valModified, ignoreWs);
+        
+        let added = 0;
+        let removed = 0;
+        let unchanged = 0;
+
+        let gitPatch = `--- Original (${lines1Count} lines)\n+++ Modified (${lines2Count} lines)\n@@ -1,${lines1Count} +1,${lines2Count} @@\n`;
+
+        rawOps.forEach((op: any) => {
+          if (op.type === 'same') {
+            unchanged++;
+            gitPatch += ` ${op.lineA}\n`;
+          } else if (op.type === 'removed') {
+            removed++;
+            gitPatch += `-${op.lineA}\n`;
+          } else if (op.type === 'added') {
+            added++;
+            gitPatch += `+${op.lineB}\n`;
+          }
+        });
+
+        const summaryText = [
+          '=== Bugsnip Text & Code Diff Summary ===',
+          `Original Lines: ${lines1Count}`,
+          `Modified Lines: ${lines2Count}`,
+          `Additions (+): ${added}`,
+          `Deletions (-): ${removed}`,
+          `Unchanged: ${unchanged}`,
+          `Similarity: ${lines1Count + lines2Count === 0 ? '100%' : Math.round((2 * unchanged / (lines1Count + lines2Count)) * 100) + '%'}`,
+          '\n--- Unified Git Diff Patch ---',
+          gitPatch
+        ].join('\n');
+
+        const showFeedback = () => {
+          if (copySummaryText) {
+            copySummaryText.textContent = 'Copied Summary!';
+            setTimeout(() => {
+              copySummaryText.textContent = 'Copy Diff Summary';
+            }, 2000);
+          }
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summaryText).then(showFeedback).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = summaryText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showFeedback();
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = summaryText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showFeedback();
+        }
+      });
+    }
+
+    // --- Sample Code Preset ---
+    if (loadExampleBtn) {
+      loadExampleBtn.addEventListener('click', () => {
+        textOriginal.value = `function calculateDiscount(user, cart) {
+  let discount = 0;
+  if (user.isVip) {
+    discount = cart.total * 0.2;
+  } else if (cart.items.length > 5) {
+    discount = cart.total * 0.1;
+  }
+  return discount;
+}`;
+
+        textModified.value = `function calculateDiscount(user, cart) {
+  let discount = 0;
+  if (user.isVip || user.isSubscriber) {
+    discount = cart.total * 0.25;
+  } else if (cart.items.length >= 5) {
+    discount = cart.total * 0.15;
+  } else {
+    discount = 5; // Default promo discount
+  }
+  return Math.round(discount * 100) / 100;
+}`;
+
+        renderDiff();
+      });
+    }
+
+    // --- Synchronized Textarea Resizing ---
+    if ('ResizeObserver' in window && textOriginal && textModified) {
+      let isSyncingResize = false;
+
+      const observerLeft = new ResizeObserver((entries) => {
+        if (isSyncingResize) return;
+        isSyncingResize = true;
+        for (let entry of entries) {
+          const h = entry.borderBoxSize && entry.borderBoxSize[0] ? entry.borderBoxSize[0].blockSize : entry.target.offsetHeight;
+          if (h > 0 && Math.abs(textModified.offsetHeight - h) > 2) {
+            textModified.style.height = h + 'px';
+          }
+        }
+        requestAnimationFrame(() => { isSyncingResize = false; });
+      });
+
+      const observerRight = new ResizeObserver((entries) => {
+        if (isSyncingResize) return;
+        isSyncingResize = true;
+        for (let entry of entries) {
+          const h = entry.borderBoxSize && entry.borderBoxSize[0] ? entry.borderBoxSize[0].blockSize : entry.target.offsetHeight;
+          if (h > 0 && Math.abs(textOriginal.offsetHeight - h) > 2) {
+            textOriginal.style.height = h + 'px';
+          }
+        }
+        requestAnimationFrame(() => { isSyncingResize = false; });
+      });
+
+      observerLeft.observe(textOriginal);
+      observerRight.observe(textModified);
+    }
+
+    // Initial Example Load
+    if (loadExampleBtn) {
+      loadExampleBtn.click();
+    } else {
+      renderDiff();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDiffChecker);
+  } else {
+    initDiffChecker();
+  }
+  document.addEventListener('astro:page-load', initDiffChecker);
+</script>

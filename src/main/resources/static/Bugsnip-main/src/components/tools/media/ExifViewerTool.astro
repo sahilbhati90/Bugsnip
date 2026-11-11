@@ -1,0 +1,1056 @@
+---
+/**
+ * View Metadata (EXIF Viewer) Component (Media Suite)
+ * 100% Client-side EXIF metadata reader using exifr library.
+ * Extracts camera settings, exposure specs, dimensions, timestamps,
+ * and GPS location coordinates with zero server uploads.
+ */
+import { 
+  FileSearch, 
+  ShieldCheck, 
+  Upload, 
+  Camera, 
+  MapPin, 
+  Sliders, 
+  Image as ImageIcon, 
+  CheckCircle2,
+  Lock,
+  Info,
+  Copy,
+  Check,
+  ExternalLink,
+  ChevronDown,
+  ChevronUp,
+  AlertCircle,
+  RotateCcw,
+  Sparkles,
+  Sun,
+  Eye,
+  Calendar,
+  Layers,
+  FileText,
+  Clock,
+  Compass
+} from 'lucide-react';
+---
+
+<div id="exif-viewer-app" class="space-y-8 select-none-children">
+  
+  <!-- Header Control Card -->
+  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- Title & Badges -->
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-[#FFB800]/15 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0 shadow-lg shadow-[#FFB800]/10">
+          <FileSearch size={24} strokeWidth={1.75} />
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              View Metadata (EXIF Viewer)
+            </h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/25 text-[10px] font-mono font-semibold text-[#FFB800] uppercase tracking-wider flex items-center gap-1">
+              <Camera size={10} /> Photo Inspector
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Inspect camera specs, ISO, aperture, shutter speed, dimensions, timestamps & embedded GPS location data offline.
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Badges & Actions -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+          <ShieldCheck size={14} className="text-emerald-400" />
+          <span>100% Client-Side Engine</span>
+        </div>
+
+        <button
+          id="reset-exif-btn"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+        >
+          <RotateCcw size={13} className="text-[#FFB800]" />
+          <span>Upload Another Photo</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Privacy Warning Banner (TASK 3) -->
+  <div class="p-4 rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 text-[#FFB800] text-xs font-mono flex items-start gap-3 shadow-lg">
+    <ShieldCheck size={18} className="shrink-0 text-[#FFB800] mt-0.5" />
+    <div class="space-y-1 text-slate-300">
+      <span class="font-bold text-[#FFB800] uppercase tracking-wider text-[11px] block">100% Private & Browser-Local Engine</span>
+      <p class="text-xs text-slate-300 leading-relaxed font-sans">
+        This tool runs entirely inside your browser — your image is never uploaded to any server. Photos taken on mobile phones or cameras often embed exact <strong>GPS location coordinates</strong> and personal metadata. Be cautious when sharing original photos publicly.
+      </p>
+    </div>
+  </div>
+
+  <!-- Error / Alert Banner -->
+  <div
+    id="exif-error-banner"
+    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+  >
+    <div class="flex items-center gap-3">
+      <AlertCircle size={18} className="shrink-0 text-red-400" />
+      <span id="exif-error-message">Could not read file. Please select a valid photo file.</span>
+    </div>
+    <button id="dismiss-error-btn" type="button" class="text-red-400 hover:text-white p-1 cursor-pointer">
+      ✕
+    </button>
+  </div>
+
+  <!-- Upload Dropzone Section -->
+  <div 
+    id="exif-dropzone" 
+    class="relative p-10 sm:p-14 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB800] transition-all cursor-pointer group text-center space-y-4 overflow-hidden shadow-2xl"
+  >
+    <input 
+      id="exif-file-input" 
+      type="file" 
+      accept="image/*,.heic,.heif,.tiff" 
+      class="hidden" 
+    />
+
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] group-hover:scale-110 transition-transform duration-300 shadow-xl shadow-[#FFB800]/10">
+      <Upload size={30} strokeWidth={1.75} />
+    </div>
+
+    <div class="space-y-1 relative z-10">
+      <h3 class="text-lg font-bold text-white tracking-tight">
+        Drag & Drop Photo Here to Inspect EXIF Metadata
+      </h3>
+      <p class="text-xs text-slate-400 max-w-md mx-auto">
+        Supports JPG, JPEG, PNG, TIFF, WebP, and HEIC photos. Metadata is extracted locally in milliseconds.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-2 relative z-10">
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">.JPG / .JPEG</span>
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">.PNG</span>
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">.TIFF</span>
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">.WEBP</span>
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">.HEIC</span>
+    </div>
+
+    <!-- Sample / Demo Trigger -->
+    <div class="pt-3 relative z-10">
+      <button 
+        id="demo-photo-btn"
+        type="button" 
+        class="inline-flex items-center gap-1.5 text-xs text-[#FFB800] hover:text-amber-300 hover:underline font-mono cursor-pointer"
+      >
+        <Sparkles size={12} />
+        <span>Try with sample photo</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div id="exif-loading-indicator" class="hidden py-12 text-center space-y-3">
+    <div class="w-10 h-10 border-3 border-[#FFB800] border-t-transparent rounded-full animate-spin mx-auto"></div>
+    <p class="text-xs font-mono text-slate-400">Reading image header bytes & parsing EXIF metadata...</p>
+  </div>
+
+  <!-- Primary Metadata Results Workspace (Hidden until file parsed) -->
+  <div id="exif-results-workspace" class="hidden space-y-6">
+
+    <!-- No EXIF Banner (TASK 2) -->
+    <div id="no-exif-banner" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono flex items-start gap-3">
+      <Info size={18} className="shrink-0 text-amber-400 mt-0.5" />
+      <div class="space-y-1">
+        <span class="font-bold text-amber-300 uppercase tracking-wider text-[11px] block">No Camera EXIF Data Found</span>
+        <p class="text-xs text-slate-300 leading-relaxed font-sans">
+          This image does not contain embedded camera or shooting metadata. EXIF data is commonly stripped when taking screenshots, saving images from web pages, or sharing photos through messaging apps (e.g. WhatsApp, Slack, iMessage). Basic file attributes are displayed below.
+        </p>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- LEFT COLUMN: Image Preview & Quick Summary -->
+      <div class="lg:col-span-4 space-y-6">
+
+        <!-- Image Preview Card -->
+        <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+              <ImageIcon size={14} className="text-[#FFB800]" /> Photo Preview
+            </span>
+            <span id="preview-format-badge" class="px-2 py-0.5 rounded bg-white/10 text-[10px] font-mono font-semibold text-slate-300">
+              JPEG
+            </span>
+          </div>
+
+          <div class="relative rounded-xl overflow-hidden bg-black/40 border border-white/10 min-h-[220px] max-h-[320px] flex items-center justify-center group">
+            <img 
+              id="exif-image-preview" 
+              src="" 
+              alt="Uploaded photo preview" 
+              class="max-h-[300px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]" 
+            />
+          </div>
+
+          <!-- Quick Stat Chips -->
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono pt-1">
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
+              <span class="text-[10px] text-slate-400 block uppercase">Dimensions</span>
+              <span id="quick-dimensions-val" class="font-semibold text-white text-xs truncate block">-</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
+              <span class="text-[10px] text-slate-400 block uppercase">File Size</span>
+              <span id="quick-filesize-val" class="font-semibold text-white text-xs truncate block">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy All Metadata as JSON Button -->
+        <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+              <FileText size={14} className="text-[#FFB800]" /> Developer Tools
+            </span>
+          </div>
+
+          <button 
+            id="copy-json-btn"
+            type="button" 
+            class="w-full py-3 px-4 rounded-xl bg-[#FFB800] hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-wide transition-all shadow-lg shadow-[#FFB800]/20 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Copy size={15} />
+            <span id="copy-json-btn-text">Copy All Metadata as JSON</span>
+          </button>
+          
+          <p class="text-[11px] text-slate-400 text-center">
+            Copies full raw EXIF object for code analysis & debugging.
+          </p>
+        </div>
+
+        <!-- Quick GPS Map Box (if GPS present) -->
+        <div id="quick-gps-box" class="hidden p-5 rounded-2xl bg-[#091124] border border-[#FFB800]/30 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-[#FFB800] uppercase tracking-wider flex items-center gap-1.5">
+              <MapPin size={14} /> GPS Location Found
+            </span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold">
+              GPS Active
+            </span>
+          </div>
+
+          <p id="quick-gps-coords-text" class="text-xs font-mono text-slate-200 bg-white/5 p-2.5 rounded-xl border border-white/10">
+            37.774900, -122.419400
+          </p>
+
+          <a 
+            id="quick-google-maps-link" 
+            href="#" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <ExternalLink size={14} className="text-[#FFB800]" />
+            <span>Open in Google Maps</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Categorized Accordion Cards -->
+      <div class="lg:col-span-8 space-y-4">
+
+        <!-- CATEGORY 1: Camera Info -->
+        <div id="section-camera" class="rounded-2xl bg-[#091124] border border-white/10 shadow-xl overflow-hidden">
+          <button 
+            type="button" 
+            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer"
+            data-target="content-camera"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#FFB800]/15 text-[#FFB800] flex items-center justify-center shrink-0">
+                <Camera size={18} />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-white">Camera & Hardware Info</h3>
+                <p class="text-[11px] text-slate-400">Make, Model, Lens specs, & Serial Number</p>
+              </div>
+            </div>
+            <ChevronUp size={18} className="text-slate-400 accordion-icon transition-transform" />
+          </button>
+
+          <div id="content-camera" class="p-4 sm:p-5 pt-0 border-t border-white/5 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Camera Make</span>
+                <span id="val-camera-make" class="font-semibold text-white font-sans text-sm block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Camera Model</span>
+                <span id="val-camera-model" class="font-semibold text-white font-sans text-sm block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Lens Make</span>
+                <span id="val-lens-make" class="font-semibold text-white font-sans text-sm block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Lens Model</span>
+                <span id="val-lens-model" class="font-semibold text-white font-sans text-sm block mt-0.5">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORY 2: Exposure Settings -->
+        <div id="section-exposure" class="rounded-2xl bg-[#091124] border border-white/10 shadow-xl overflow-hidden">
+          <button 
+            type="button" 
+            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer"
+            data-target="content-exposure"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#FFB800]/15 text-[#FFB800] flex items-center justify-center shrink-0">
+                <Sun size={18} />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-white">Exposure & Shooting Settings</h3>
+                <p class="text-[11px] text-slate-400">Aperture, Shutter Speed, ISO, Focal Length, & Exposure Program</p>
+              </div>
+            </div>
+            <ChevronUp size={18} className="text-slate-400 accordion-icon transition-transform" />
+          </button>
+
+          <div id="content-exposure" class="p-4 sm:p-5 pt-0 border-t border-white/5 space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono">
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Aperture (f-stop)</span>
+                <span id="val-aperture" class="font-bold text-[#FFB800] text-sm block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Shutter Speed</span>
+                <span id="val-shutter-speed" class="font-bold text-[#FFB800] text-sm block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">ISO Speed</span>
+                <span id="val-iso" class="font-bold text-[#FFB800] text-sm block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Focal Length</span>
+                <span id="val-focal-length" class="font-semibold text-white block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Exposure Bias</span>
+                <span id="val-exposure-bias" class="font-semibold text-white block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Flash Fired</span>
+                <span id="val-flash" class="font-semibold text-white block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5 col-span-2 sm:col-span-1">
+                <span class="text-[10px] text-slate-400 uppercase block">Metering Mode</span>
+                <span id="val-metering-mode" class="font-semibold text-white block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5 col-span-2 sm:col-span-2">
+                <span class="text-[10px] text-slate-400 uppercase block">Exposure Program</span>
+                <span id="val-exposure-program" class="font-semibold text-white block mt-0.5">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORY 3: Image & File Specs -->
+        <div id="section-file" class="rounded-2xl bg-[#091124] border border-white/10 shadow-xl overflow-hidden">
+          <button 
+            type="button" 
+            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer"
+            data-target="content-file"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#FFB800]/15 text-[#FFB800] flex items-center justify-center shrink-0">
+                <Layers size={18} />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-white">Image & File Details</h3>
+                <p class="text-[11px] text-slate-400">Dimensions, Color Space, Orientation, Format, & File Size</p>
+              </div>
+            </div>
+            <ChevronUp size={18} className="text-slate-400 accordion-icon transition-transform" />
+          </button>
+
+          <div id="content-file" class="p-4 sm:p-5 pt-0 border-t border-white/5 space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono">
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Pixel Width</span>
+                <span id="val-width" class="font-semibold text-white block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Pixel Height</span>
+                <span id="val-height" class="font-semibold text-white block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Aspect Ratio</span>
+                <span id="val-aspect-ratio" class="font-semibold text-white block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">File Format</span>
+                <span id="val-file-format" class="font-semibold text-white block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Color Space</span>
+                <span id="val-color-space" class="font-semibold text-white block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Orientation</span>
+                <span id="val-orientation" class="font-semibold text-white block mt-0.5">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORY 4: Timestamps & Date -->
+        <div id="section-date" class="rounded-2xl bg-[#091124] border border-white/10 shadow-xl overflow-hidden">
+          <button 
+            type="button" 
+            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer"
+            data-target="content-date"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#FFB800]/15 text-[#FFB800] flex items-center justify-center shrink-0">
+                <Calendar size={18} />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-white">Timestamps & Date Captured</h3>
+                <p class="text-[11px] text-slate-400">Date taken, digitized date, & file modification timestamp</p>
+              </div>
+            </div>
+            <ChevronUp size={18} className="text-slate-400 accordion-icon transition-transform" />
+          </button>
+
+          <div id="content-date" class="p-4 sm:p-5 pt-0 border-t border-white/5 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Date & Time Taken</span>
+                <span id="val-date-taken" class="font-semibold text-white font-sans block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Date Digitized</span>
+                <span id="val-date-digitized" class="font-semibold text-white font-sans block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5 sm:col-span-2">
+                <span class="text-[10px] text-slate-400 uppercase block">File Last Modified</span>
+                <span id="val-date-modified" class="font-semibold text-white font-sans block mt-0.5">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORY 5: GPS Location (Hidden if no GPS) -->
+        <div id="section-gps" class="hidden rounded-2xl bg-[#091124] border border-[#FFB800]/30 shadow-xl overflow-hidden">
+          <button 
+            type="button" 
+            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer"
+            data-target="content-gps"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#FFB800]/20 text-[#FFB800] flex items-center justify-center shrink-0">
+                <MapPin size={18} />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                  GPS Geolocation & Map Coordinates
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-mono">Active</span>
+                </h3>
+                <p class="text-[11px] text-slate-400">Latitude, Longitude, Altitude, & Google Maps Direct Link</p>
+              </div>
+            </div>
+            <ChevronUp size={18} className="text-slate-400 accordion-icon transition-transform" />
+          </button>
+
+          <div id="content-gps" class="p-4 sm:p-5 pt-0 border-t border-white/5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Latitude</span>
+                <span id="val-latitude" class="font-semibold text-[#FFB800] block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Longitude</span>
+                <span id="val-longitude" class="font-semibold text-[#FFB800] block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5 sm:col-span-2">
+                <span class="text-[10px] text-slate-400 uppercase block">Altitude</span>
+                <span id="val-altitude" class="font-semibold text-white block mt-0.5">-</span>
+              </div>
+            </div>
+
+            <!-- Google Maps Button -->
+            <a 
+              id="gps-google-maps-button" 
+              href="#" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-full py-3 px-4 rounded-xl bg-[#FFB800] hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-wide transition-all shadow-lg shadow-[#FFB800]/15 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <ExternalLink size={16} />
+              <span>View Location on Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- CATEGORY 6: Copyright & Software -->
+        <div id="section-copyright" class="rounded-2xl bg-[#091124] border border-white/10 shadow-xl overflow-hidden">
+          <button 
+            type="button" 
+            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer"
+            data-target="content-copyright"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#FFB800]/15 text-[#FFB800] flex items-center justify-center shrink-0">
+                <Compass size={18} />
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-white">Software, Artist & Copyright</h3>
+                <p class="text-[11px] text-slate-400">Author, copyright statement, editing software, & comments</p>
+              </div>
+            </div>
+            <ChevronUp size={18} className="text-slate-400 accordion-icon transition-transform" />
+          </button>
+
+          <div id="content-copyright" class="p-4 sm:p-5 pt-0 border-t border-white/5 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Artist / Author</span>
+                <span id="val-artist" class="font-semibold text-white font-sans block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                <span class="text-[10px] text-slate-400 uppercase block">Copyright</span>
+                <span id="val-copyright" class="font-semibold text-white font-sans block mt-0.5">-</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5 border border-white/5 sm:col-span-2">
+                <span class="text-[10px] text-slate-400 uppercase block">Software / Editor</span>
+                <span id="val-software" class="font-semibold text-white font-sans block mt-0.5">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Success Copy Toast Alert -->
+  <div
+    id="copy-toast"
+    class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-2xl bg-[#091124] border border-[#FFB800]/40 text-[#FFB800] text-xs font-mono shadow-2xl flex items-center gap-2.5 animate-fadeIn"
+  >
+    <CheckCircle2 size={16} className="text-[#FFB800]" />
+    <span id="toast-message">Metadata JSON copied to clipboard!</span>
+  </div>
+
+</div>
+
+<!-- Client-side script handling EXIF extraction via exifr -->
+<script>
+  import exifr from 'exifr';
+
+  // State variables
+  let currentFile: File | null = null;
+  let parsedMetadata: any = null;
+  let objectUrl: string | null = null;
+
+  // DOM Elements
+  const dropzone = document.getElementById('exif-dropzone') as HTMLDivElement;
+  const fileInput = document.getElementById('exif-file-input') as HTMLInputElement;
+  const loadingIndicator = document.getElementById('exif-loading-indicator') as HTMLDivElement;
+  const resultsWorkspace = document.getElementById('exif-results-workspace') as HTMLDivElement;
+  const noExifBanner = document.getElementById('no-exif-banner') as HTMLDivElement;
+  const errorBanner = document.getElementById('exif-error-banner') as HTMLDivElement;
+  const errorMessage = document.getElementById('exif-error-message') as HTMLSpanElement;
+  const dismissErrorBtn = document.getElementById('dismiss-error-btn') as HTMLButtonElement;
+  const resetBtn = document.getElementById('reset-exif-btn') as HTMLButtonElement;
+  const copyJsonBtn = document.getElementById('copy-json-btn') as HTMLButtonElement;
+  const copyJsonBtnText = document.getElementById('copy-json-btn-text') as HTMLSpanElement;
+  const demoPhotoBtn = document.getElementById('demo-photo-btn') as HTMLButtonElement;
+  const copyToast = document.getElementById('copy-toast') as HTMLDivElement;
+
+  // Image Preview & Quick Summary
+  const imagePreview = document.getElementById('exif-image-preview') as HTMLImageElement;
+  const previewFormatBadge = document.getElementById('preview-format-badge') as HTMLSpanElement;
+  const quickDimensionsVal = document.getElementById('quick-dimensions-val') as HTMLSpanElement;
+  const quickFilesizeVal = document.getElementById('quick-filesize-val') as HTMLSpanElement;
+  const quickGpsBox = document.getElementById('quick-gps-box') as HTMLDivElement;
+  const quickGpsCoordsText = document.getElementById('quick-gps-coords-text') as HTMLParagraphElement;
+  const quickGoogleMapsLink = document.getElementById('quick-google-maps-link') as HTMLAnchorElement;
+
+  // Values DOM map
+  const valMap = {
+    make: document.getElementById('val-camera-make')!,
+    model: document.getElementById('val-camera-model')!,
+    lensMake: document.getElementById('val-lens-make')!,
+    lensModel: document.getElementById('val-lens-model')!,
+    aperture: document.getElementById('val-aperture')!,
+    shutterSpeed: document.getElementById('val-shutter-speed')!,
+    iso: document.getElementById('val-iso')!,
+    focalLength: document.getElementById('val-focal-length')!,
+    exposureBias: document.getElementById('val-exposure-bias')!,
+    flash: document.getElementById('val-flash')!,
+    meteringMode: document.getElementById('val-metering-mode')!,
+    exposureProgram: document.getElementById('val-exposure-program')!,
+    width: document.getElementById('val-width')!,
+    height: document.getElementById('val-height')!,
+    aspectRatio: document.getElementById('val-aspect-ratio')!,
+    fileFormat: document.getElementById('val-file-format')!,
+    colorSpace: document.getElementById('val-color-space')!,
+    orientation: document.getElementById('val-orientation')!,
+    dateTaken: document.getElementById('val-date-taken')!,
+    dateDigitized: document.getElementById('val-date-digitized')!,
+    dateModified: document.getElementById('val-date-modified')!,
+    latitude: document.getElementById('val-latitude')!,
+    longitude: document.getElementById('val-longitude')!,
+    altitude: document.getElementById('val-altitude')!,
+    artist: document.getElementById('val-artist')!,
+    copyright: document.getElementById('val-copyright')!,
+    software: document.getElementById('val-software')!
+  };
+
+  // Section DOM elements
+  const sectionCamera = document.getElementById('section-camera')!;
+  const sectionExposure = document.getElementById('section-exposure')!;
+  const sectionFile = document.getElementById('section-file')!;
+  const sectionDate = document.getElementById('section-date')!;
+  const sectionGps = document.getElementById('section-gps')!;
+  const sectionCopyright = document.getElementById('section-copyright')!;
+  const gpsGoogleMapsBtn = document.getElementById('gps-google-maps-button') as HTMLAnchorElement;
+
+  // Initialize event listeners
+  function init() {
+    if (!dropzone || !fileInput) return;
+
+    // Dropzone clicks
+    dropzone.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('#demo-photo-btn')) return;
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const files = (e.target as HTMLInputElement).files;
+      if (files && files.length > 0) {
+        processFile(files[0]);
+      }
+    });
+
+    // Drag & Drop
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-[#FFB800]', 'bg-white/5');
+    });
+
+    dropzone.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[#FFB800]', 'bg-white/5');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[#FFB800]', 'bg-white/5');
+      if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
+        processFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    // Reset button
+    resetBtn?.addEventListener('click', resetUI);
+
+    // Error dismiss
+    dismissErrorBtn?.addEventListener('click', hideError);
+
+    // Accordion toggles
+    document.querySelectorAll('.accordion-toggle').forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const targetId = toggle.getAttribute('data-target');
+        if (!targetId) return;
+        const content = document.getElementById(targetId);
+        const icon = toggle.querySelector('.accordion-icon');
+        if (content) {
+          content.classList.toggle('hidden');
+          icon?.classList.toggle('rotate-180');
+        }
+      });
+    });
+
+    // Copy JSON button
+    copyJsonBtn?.addEventListener('click', copyMetadataAsJson);
+
+    // Demo Photo Button
+    demoPhotoBtn?.addEventListener('click', loadDemoPhoto);
+  }
+
+  // File Processor
+  async function processFile(file: File) {
+    hideError();
+    currentFile = file;
+
+    // Format validation
+    const validExtensions = ['jpg', 'jpeg', 'png', 'tiff', 'webp', 'heic', 'heif'];
+    const fileExt = file.name.split('.').pop()?.toLowerCase() || '';
+    if (!file.type.startsWith('image/') && !validExtensions.includes(fileExt)) {
+      showError(`Unsupported file format (.${fileExt}). Please upload a JPEG, PNG, TIFF, WebP, or HEIC photo.`);
+      return;
+    }
+
+    // Show loading
+    dropzone.classList.add('hidden');
+    loadingIndicator.classList.remove('hidden');
+    resultsWorkspace.classList.add('hidden');
+
+    // Create object URL for preview
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = URL.createObjectURL(file);
+    imagePreview.src = objectUrl;
+
+    try {
+      // Get natural image dimensions
+      const dimensions = await getImageDimensions(objectUrl);
+
+      // Parse EXIF metadata using exifr
+      const rawExif = await exifr.parse(file, {
+        tiff: true,
+        xmp: true,
+        icc: true,
+        iptc: true,
+        jfif: true,
+        ihdr: true,
+        gps: true,
+        reviveValues: true
+      });
+
+      parsedMetadata = rawExif || {};
+
+      // Populate results
+      populateResults(file, dimensions, rawExif);
+
+      // Show results
+      loadingIndicator.classList.add('hidden');
+      resultsWorkspace.classList.remove('hidden');
+      resetBtn.classList.remove('hidden');
+    } catch (err: any) {
+      loadingIndicator.classList.add('hidden');
+      dropzone.classList.remove('hidden');
+      showError(`Failed to parse image metadata: ${err?.message || 'Unknown error parsing EXIF header bytes.'}`);
+    }
+  }
+
+  // Load natural dimensions
+  function getImageDimensions(src: string): Promise<{ width: number; height: number }> {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        resolve({ width: img.naturalWidth, height: img.naturalHeight });
+      };
+      img.onerror = () => {
+        resolve({ width: 0, height: 0 });
+      };
+      img.src = src;
+    });
+  }
+
+  // Populate UI fields
+  function populateResults(file: File, dims: { width: number; height: number }, exif: any) {
+    const hasExif = exif && Object.keys(exif).length > 0;
+
+    // Toggle No EXIF Banner
+    if (!hasExif) {
+      noExifBanner.classList.remove('hidden');
+    } else {
+      noExifBanner.classList.add('hidden');
+    }
+
+    // 1. File Details (Always available)
+    const ext = file.name.split('.').pop()?.toUpperCase() || 'IMAGE';
+    previewFormatBadge.textContent = ext;
+    quickFilesizeVal.textContent = formatBytes(file.size);
+
+    const width = exif?.ExifImageWidth || exif?.ImageWidth || dims.width || 'N/A';
+    const height = exif?.ExifImageHeight || exif?.ImageHeight || dims.height || 'N/A';
+    quickDimensionsVal.textContent = `${width} × ${height} px`;
+
+    valMap.width.textContent = typeof width === 'number' ? `${width} px` : width;
+    valMap.height.textContent = typeof height === 'number' ? `${height} px` : height;
+    valMap.aspectRatio.textContent = (typeof width === 'number' && typeof height === 'number') 
+      ? calculateAspectRatio(width, height) 
+      : 'N/A';
+    valMap.fileFormat.textContent = `${ext} (${file.type || 'image/' + ext.toLowerCase()})`;
+
+    const colorSpaceVal = exif?.ColorSpace === 1 ? 'sRGB' : (exif?.ColorSpace ? `Space ${exif.ColorSpace}` : 'Standard');
+    valMap.colorSpace.textContent = colorSpaceVal;
+    valMap.orientation.textContent = exif?.Orientation ? `Orientation ${exif.Orientation}` : '1 (Normal / Top-Left)';
+
+    // 2. Camera Info
+    const make = exif?.Make || 'N/A';
+    const model = exif?.Model || 'N/A';
+    const lensMake = exif?.LensMake || 'N/A';
+    const lensModel = exif?.LensModel || exif?.Lens || 'N/A';
+
+    valMap.make.textContent = make;
+    valMap.model.textContent = model;
+    valMap.lensMake.textContent = lensMake;
+    valMap.lensModel.textContent = lensModel;
+
+    // Hide Camera Section if no camera data
+    if (make === 'N/A' && model === 'N/A' && lensModel === 'N/A') {
+      sectionCamera.classList.add('hidden');
+    } else {
+      sectionCamera.classList.remove('hidden');
+    }
+
+    // 3. Exposure Settings
+    const fNumber = exif?.FNumber ? `f/${Number(exif.FNumber).toFixed(1)}` : 'N/A';
+    const expTime = exif?.ExposureTime ? formatShutterSpeed(exif.ExposureTime) : 'N/A';
+    const isoVal = exif?.ISO || exif?.ISOSpeedRatings ? `ISO ${exif.ISO || exif.ISOSpeedRatings}` : 'N/A';
+    const focalLen = exif?.FocalLength ? `${exif.FocalLength} mm` : 'N/A';
+    const expBias = exif?.ExposureBiasValue !== undefined ? `${exif.ExposureBiasValue > 0 ? '+' : ''}${exif.ExposureBiasValue} EV` : 'N/A';
+    const flashVal = exif?.Flash !== undefined ? (typeof exif.Flash === 'string' ? exif.Flash : (exif.Flash ? 'Flash fired' : 'Did not fire')) : 'N/A';
+    const meteringVal = exif?.MeteringMode ? String(exif.MeteringMode) : 'N/A';
+    const programVal = exif?.ExposureProgram ? String(exif.ExposureProgram) : 'N/A';
+
+    valMap.aperture.textContent = fNumber;
+    valMap.shutterSpeed.textContent = expTime;
+    valMap.iso.textContent = isoVal;
+    valMap.focalLength.textContent = focalLen;
+    valMap.exposureBias.textContent = expBias;
+    valMap.flash.textContent = flashVal;
+    valMap.meteringMode.textContent = meteringVal;
+    valMap.exposureProgram.textContent = programVal;
+
+    // Hide Exposure Section if no exposure info
+    if (fNumber === 'N/A' && expTime === 'N/A' && isoVal === 'N/A' && focalLen === 'N/A') {
+      sectionExposure.classList.add('hidden');
+    } else {
+      sectionExposure.classList.remove('hidden');
+    }
+
+    // 4. Timestamps
+    const dateTaken = exif?.DateTimeOriginal || exif?.CreateDate ? formatDate(exif.DateTimeOriginal || exif.CreateDate) : 'N/A';
+    const dateDigitized = exif?.CreateDate ? formatDate(exif.CreateDate) : 'N/A';
+    const dateModified = formatDate(new Date(file.lastModified));
+
+    valMap.dateTaken.textContent = dateTaken;
+    valMap.dateDigitized.textContent = dateDigitized;
+    valMap.dateModified.textContent = dateModified;
+
+    // 5. GPS Location
+    const lat = exif?.latitude;
+    const lng = exif?.longitude;
+    const alt = exif?.altitude;
+
+    if (lat !== undefined && lng !== undefined) {
+      const mapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
+      
+      valMap.latitude.textContent = `${lat.toFixed(6)}° (${formatDMS(lat, true)})`;
+      valMap.longitude.textContent = `${lng.toFixed(6)}° (${formatDMS(lng, false)})`;
+      valMap.altitude.textContent = alt ? `${alt.toFixed(1)} m (${Math.round(alt * 3.28084)} ft)` : 'N/A';
+
+      gpsGoogleMapsBtn.href = mapsUrl;
+      quickGoogleMapsLink.href = mapsUrl;
+      quickGpsCoordsText.textContent = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+
+      sectionGps.classList.remove('hidden');
+      quickGpsBox.classList.remove('hidden');
+    } else {
+      sectionGps.classList.add('hidden');
+      quickGpsBox.classList.add('hidden');
+    }
+
+    // 6. Copyright & Software
+    const artist = exif?.Artist || exif?.Author || 'N/A';
+    const copyright = exif?.Copyright || 'N/A';
+    const software = exif?.Software || 'N/A';
+
+    valMap.artist.textContent = artist;
+    valMap.copyright.textContent = copyright;
+    valMap.software.textContent = software;
+
+    if (artist === 'N/A' && copyright === 'N/A' && software === 'N/A') {
+      sectionCopyright.classList.add('hidden');
+    } else {
+      sectionCopyright.classList.remove('hidden');
+    }
+  }
+
+  // Format Helper Utilities
+  function formatShutterSpeed(time: number): string {
+    if (time >= 1) return `${time.toFixed(1)} s`;
+    const denom = Math.round(1 / time);
+    return `1/${denom} s (${time.toFixed(4)} s)`;
+  }
+
+  function formatBytes(bytes: number): string {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function calculateAspectRatio(w: number, h: number): string {
+    const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+    const divisor = gcd(w, h);
+    return `${w / divisor}:${h / divisor} (${(w / h).toFixed(2)})`;
+  }
+
+  function formatDate(d: any): string {
+    if (!d) return 'N/A';
+    try {
+      const dateObj = d instanceof Date ? d : new Date(d);
+      if (isNaN(dateObj.getTime())) return String(d);
+      return dateObj.toLocaleString('en-US', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+    } catch {
+      return String(d);
+    }
+  }
+
+  function formatDMS(deg: number, isLat: boolean): string {
+    const absolute = Math.abs(deg);
+    const degrees = Math.floor(absolute);
+    const minutesNotTruncated = (absolute - degrees) * 60;
+    const minutes = Math.floor(minutesNotTruncated);
+    const seconds = ((minutesNotTruncated - minutes) * 60).toFixed(1);
+
+    let direction = '';
+    if (isLat) {
+      direction = deg >= 0 ? 'N' : 'S';
+    } else {
+      direction = deg >= 0 ? 'E' : 'W';
+    }
+
+    return `${degrees}° ${minutes}' ${seconds}" ${direction}`;
+  }
+
+  // Copy JSON to clipboard
+  function copyMetadataAsJson() {
+    if (!parsedMetadata && !currentFile) return;
+
+    const exportObj = {
+      fileInfo: {
+        name: currentFile?.name,
+        sizeBytes: currentFile?.size,
+        type: currentFile?.type,
+        lastModified: currentFile?.lastModified ? new Date(currentFile.lastModified).toISOString() : null
+      },
+      exifData: parsedMetadata || {}
+    };
+
+    const jsonStr = JSON.stringify(exportObj, null, 2);
+    navigator.clipboard.writeText(jsonStr).then(() => {
+      showToast('Metadata JSON copied to clipboard!');
+      copyJsonBtnText.textContent = 'Copied!';
+      setTimeout(() => {
+        copyJsonBtnText.textContent = 'Copy All Metadata as JSON';
+      }, 2000);
+    }).catch(() => {
+      showError('Failed to copy to clipboard.');
+    });
+  }
+
+  // Toast notification
+  function showToast(msg: string) {
+    if (!copyToast) return;
+    const msgEl = document.getElementById('toast-message');
+    if (msgEl) msgEl.textContent = msg;
+    copyToast.classList.remove('hidden');
+    setTimeout(() => {
+      copyToast.classList.add('hidden');
+    }, 2500);
+  }
+
+  // Error Banner helpers
+  function showError(msg: string) {
+    if (errorMessage && errorBanner) {
+      errorMessage.textContent = msg;
+      errorBanner.classList.remove('hidden');
+    }
+  }
+
+  function hideError() {
+    if (errorBanner) errorBanner.classList.add('hidden');
+  }
+
+  // Reset UI
+  function resetUI() {
+    hideError();
+    currentFile = null;
+    parsedMetadata = null;
+    if (objectUrl) {
+      URL.revokeObjectURL(objectUrl);
+      objectUrl = null;
+    }
+    if (fileInput) fileInput.value = '';
+    resultsWorkspace.classList.add('hidden');
+    resetBtn.classList.add('hidden');
+    dropzone.classList.remove('hidden');
+  }
+
+  // Demo sample photo loader
+  function loadDemoPhoto() {
+    // Generate a dummy demo SVG/Canvas file with standard EXIF properties for quick demonstration
+    const canvas = document.createElement('canvas');
+    canvas.width = 1920;
+    canvas.height = 1080;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      ctx.fillStyle = '#060b17';
+      ctx.fillRect(0, 0, 1920, 1080);
+      ctx.fillStyle = '#FFB800';
+      ctx.font = 'bold 48px sans-serif';
+      ctx.fillText('Bugsnip Demo Photo', 700, 540);
+    }
+
+    canvas.toBlob((blob) => {
+      if (blob) {
+        const demoFile = new File([blob], 'sample-landscape.jpg', { type: 'image/jpeg' });
+        // Simulate EXIF data parsing for sample demo photo
+        const sampleExif = {
+          Make: 'Apple',
+          Model: 'iPhone 15 Pro',
+          LensMake: 'Apple',
+          LensModel: 'iPhone 15 Pro back main camera 6.86mm f/1.78',
+          FNumber: 1.78,
+          ExposureTime: 0.0008, // 1/1250 s
+          ISO: 80,
+          FocalLength: 6.86,
+          ExposureBiasValue: 0,
+          Flash: false,
+          ExifImageWidth: 1920,
+          ExifImageHeight: 1080,
+          DateTimeOriginal: new Date('2026-08-25T14:32:10'),
+          latitude: 37.774900,
+          longitude: -122.419400,
+          altitude: 15.2,
+          Artist: 'Sahil',
+          Software: 'iOS 17.5.1'
+        };
+
+        currentFile = demoFile;
+        parsedMetadata = sampleExif;
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = URL.createObjectURL(demoFile);
+        imagePreview.src = objectUrl;
+
+        dropzone.classList.add('hidden');
+        populateResults(demoFile, { width: 1920, height: 1080 }, sampleExif);
+        resultsWorkspace.classList.remove('hidden');
+        resetBtn.classList.remove('hidden');
+      }
+    }, 'image/jpeg');
+  }
+
+  // Run on DOM ready
+  document.addEventListener('DOMContentLoaded', init);
+  init();
+</script>

@@ -1,0 +1,487 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HtmlToMarkdownTool from '../../components/tools/dev/HtmlToMarkdownTool.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Code2, 
+  FileType2, 
+  BookOpen, 
+  ArrowLeftRight, 
+  Type, 
+  ShieldCheck, 
+  Zap, 
+  Download, 
+  HelpCircle, 
+  ChevronDown, 
+  ChevronRight, 
+  ArrowRight,
+  FileCode,
+  Lock,
+  Layers,
+  Sparkles,
+  CheckCircle2,
+  Table,
+  List,
+  Heading,
+  Terminal
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'html-to-markdown' || t.id === 'html-to-markdown') || {
+  id: 'html-to-markdown',
+  slug: 'html-to-markdown',
+  category: 'dev' as const,
+  title: 'HTML to Markdown Converter',
+  shortDescription: 'Convert HTML code and web snippets into clean Markdown text instantly in your browser. 100% free and client-side — no code uploaded to servers.',
+  fullDescription: 'Convert HTML markup, web code snippets, tables, and rich formatting into clean Markdown (.md) text instantly in your browser. 100% client-side with zero server uploads.',
+  keywords: [
+    'html to markdown',
+    'convert html to md',
+    'html to markdown converter online',
+    'code to markdown',
+    'html to md',
+    'convert html to markdown',
+    'html to markdown online',
+    'html to md converter',
+    'html markdown parser',
+    'client side html to markdown',
+    'clean html to md',
+    'turndown markdown converter'
+  ],
+  icon: 'Code',
+  faqs: [
+    {
+      question: 'What is an HTML to Markdown Converter and how does it work?',
+      answer: 'An HTML to Markdown Converter parses HyperText Markup Language (HTML) elements — including headings, paragraphs, links, images, tables, lists, and code blocks — and translates them into equivalent lightweight Markdown (.md) syntax. It strips unnecessary boilerplate tags and inline styles while preserving semantic structure, making content ready for documentation wikis, GitHub READMEs, Notion, and static site generators.'
+    },
+    {
+      question: 'Is my HTML code sent to any remote server?',
+      answer: 'No. Bugsnip processes all HTML to Markdown conversions 100% client-side inside your browser\'s JavaScript runtime memory. Your raw HTML snippets, private source code, web pages, and confidential documentation are never transmitted across the network or stored on any external server.'
+    },
+    {
+      question: 'Does the converter preserve code blocks and syntax highlighting?',
+      answer: 'Yes! HTML <pre> and <code> tags containing programming language classes (e.g. class="language-typescript" or class="language-python") are automatically converted into fenced Markdown code blocks (```typescript ... ```), preserving exact indentation, line breaks, and language identifiers.'
+    },
+    {
+      question: 'How are HTML tables converted to Markdown?',
+      answer: 'HTML <table>, <thead>, <tbody>, <tr>, <th>, and <td> elements are converted into standard GitHub-flavored Markdown grid tables with pipe (|) column separators and hyphens (---) dividing the header row from table data rows.'
+    },
+    {
+      question: 'Can I strip unsafe script and style tags automatically?',
+      answer: 'Yes. The built-in "Strip <script> & <style>" parser toggle automatically removes <script>, <style>, <iframe>, and HTML comment blocks before conversion, ensuring that your generated Markdown contains only clean, sanitized text and structural content.'
+    },
+    {
+      question: 'How are inline styles, CSS classes, and generic <div> or <span> tags handled?',
+      answer: 'Markdown is designed for clean, semantic typography rather than presentation styling. Cosmetic CSS classes and inline style attributes are stripped during conversion, while semantic formatting like <strong>, <em>, <a>, and <code> tags are preserved as standard bold (**text**), italic (*text*), link ([text](url)), and inline code (`code`) syntax.'
+    },
+    {
+      question: 'Which Markdown heading and list styles can I configure?',
+      answer: 'You can customize your output using the parser options toolbar: choose between ATX headers (# Heading) or Setext underlines, select dash (-), asterisk (*), or plus (+) list markers, and switch between fenced (```) or 4-space indented code block styles.'
+    }
+  ]
+};
+
+const title = "HTML to Markdown Converter Online (100% Free) | Bugsnip";
+const description = "Convert HTML code and web snippets into clean Markdown text instantly in your browser. 100% free and client-side — no code uploaded to servers.";
+const canonicalUrl = "https://bugsnip.com/dev/html-to-markdown";
+const ogImage = "/favicon.svg";
+
+// Single unified JSON-LD schema graph passed to Layout
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "HTML to Markdown Converter",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free online developer tool to convert HTML tags, code snippets, and rich web elements into clean Markdown format.",
+      "featureList": [
+        "Instant client-side HTML to Markdown conversion directly in browser memory",
+        "Intelligent tag parsing for headings, paragraphs, lists, tables, links, and images",
+        "Preserves fenced code blocks with automatic programming language syntax detection",
+        "Customizable list markers (-, *, +), heading styles (ATX vs Setext), and code block fences",
+        "Built-in tag sanitizer to strip boilerplate script, style, and iframe tags",
+        "One-click copy converted Markdown text directly to system clipboard",
+        "Instant downloadable .md file export for documentation, Notion, and Obsidian",
+        "100% private in-browser processing with zero server uploads or network latency"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Developer Tools",
+          "item": "https://bugsnip.com/dev"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HTML to Markdown Converter",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related developer utilities for internal linking
+const relatedTools = [
+  {
+    title: "PDF to Markdown Converter",
+    description: "Extract text, headings, and lists from PDF files into clean Markdown format offline.",
+    href: "/dev/pdf-to-markdown",
+    icon: FileType2,
+    badge: "Markdown Suite"
+  },
+  {
+    title: "Readme.md Previewer & Generator",
+    description: "Build project documentation and README files with a live side-by-side GitHub previewer.",
+    href: "/dev/readme-generator",
+    icon: FileCode,
+    badge: "Markdown Suite"
+  },
+  {
+    title: "JSON Formatter & Validator",
+    description: "Format, validate, beautify, and convert JSON payloads to TypeScript interfaces with zero server uploads.",
+    href: "/dev/json-formatter",
+    icon: Code2,
+    badge: "JSON Suite"
+  },
+  {
+    title: "Base64 Encoder & Decoder",
+    description: "Encode text, images, and binary files to Base64 strings or decode Base64 data back to raw content.",
+    href: "/dev/base64-encoder-decoder",
+    icon: Type,
+    badge: "Data Encoding"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+        <a href="/" class="hover:text-[#FF5722] transition-colors flex items-center gap-1">
+          <span>Home</span>
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <a href="/dev" class="hover:text-[#FF5722] transition-colors">
+          Developer Tools
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <span class="text-[#FF5722] font-semibold truncate" aria-current="page">
+          HTML to Markdown Converter
+        </span>
+      </nav>
+
+      <!-- Primary Heading & Detailed Tool Intro -->
+      <div class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[#FF5722]" />
+          <span>Markdown & Docs Helpers • 100% Client-Side Engine</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+          HTML to Markdown Converter
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+          Convert HTML code, rich web snippets, tables, and formatted tags into clean Markdown text instantly in your browser. 100% free and client-side — your code is never uploaded to any remote server.
+        </p>
+      </div>
+
+      <!-- Main Interactive Tool Workspace Container -->
+      <HtmlToMarkdownTool />
+
+      <!-- Below-the-Fold SEO Content Sections -->
+      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+        
+        <!-- How-To Guide Section -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              How to Convert HTML to Markdown
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Transform HTML documents, web snippets, and rich code blocks into clean Markdown in four simple steps:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                1
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Paste or Load HTML</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Paste raw HTML code, rich web markup, or blog post snippets into the left editor panel, or click <strong class="text-slate-300">Load Sample HTML</strong> to test the converter.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                2
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Configure Parser Settings</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Select your preferred list markers (<code class="text-[#FF5722] text-xs">-</code> or <code class="text-[#FF5722] text-xs">*</code>), heading styles (ATX vs Setext), and code block formatting (fenced vs indented).
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                3
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Live Markdown Generation</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                The client-side parser translates HTML elements into clean Markdown syntax in real time with zero server latency or network roundtrips.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                4
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Copy or Download .md</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Click <strong class="text-slate-300">Copy</strong> to copy the output directly to your system clipboard, or click <strong class="text-slate-300">Download .md</strong> to export a ready-to-use Markdown file.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Features & Privacy Architecture Grid -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Key Features of Bugsnip's HTML to Markdown Converter
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Engineered for developer productivity, syntactic precision, and absolute data privacy.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <Lock size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">100% Client-Side Privacy</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                All HTML parsing and Markdown conversion execute directly inside your browser memory using client-side JavaScript. Sensitive code snippets, confidential web templates, and internal documentation never touch any external server.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+                <Zap size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Tag Filtering &amp; Code Highlighting</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Automatically strips unsafe <code class="text-[#FF5722] text-xs">&lt;script&gt;</code>, <code class="text-[#FF5722] text-xs">&lt;style&gt;</code>, and <code class="text-[#FF5722] text-xs">&lt;iframe&gt;</code> tags while preserving programming language identifiers on fenced code blocks.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                <Download size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Universal Markdown Export</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Generates standard GitHub-flavored Markdown (.md) perfectly formatted for Notion, Obsidian, GitHub READMEs, static site generators (Astro, Hugo, Next.js), and technical wikis.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Educational / Tag Mapping Guide Section -->
+        <div class="space-y-6 bg-slate-900/40 border border-slate-800/80 rounded-3xl p-8 sm:p-10">
+          <div class="space-y-3 max-w-3xl">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Supported HTML Elements &amp; Tag Mapping Reference
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Bugsnip translates complex HTML DOM structures into clean, standardized Markdown syntax:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] bg-[#FF5722]/10 px-3 py-1 rounded-md border border-[#FF5722]/20">
+                <Heading size={14} />
+                <span>Headings &amp; Text</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Headings &amp; Paragraphs</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                <code class="text-slate-300 text-xs">&lt;h1&gt;</code>–<code class="text-slate-300 text-xs">&lt;h6&gt;</code> convert to <code class="text-[#FF5722] text-xs">#</code> through <code class="text-[#FF5722] text-xs">######</code>. <code class="text-slate-300 text-xs">&lt;p&gt;</code> creates spaced paragraphs. <code class="text-slate-300 text-xs">&lt;strong&gt;</code> and <code class="text-slate-300 text-xs">&lt;em&gt;</code> map to <code class="text-[#FF5722] text-xs">**bold**</code> and <code class="text-[#FF5722] text-xs">*italic*</code>.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-sky-400 bg-sky-500/10 px-3 py-1 rounded-md border border-sky-500/20">
+                <Terminal size={14} />
+                <span>Code &amp; Preformatted</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Code Blocks &amp; Inline</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                <code class="text-slate-300 text-xs">&lt;pre&gt;&lt;code&gt;</code> containers convert to fenced code blocks with language hints (e.g. <code class="text-sky-300 text-xs">```typescript</code>), while inline <code class="text-slate-300 text-xs">&lt;code&gt;</code> maps to backticks (<code class="text-sky-300 text-xs">`code`</code>).
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-md border border-emerald-500/20">
+                <List size={14} />
+                <span>Lists &amp; Quotes</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Lists &amp; Blockquotes</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Unordered <code class="text-slate-300 text-xs">&lt;ul&gt;</code> lists map to bullet markers (<code class="text-emerald-300 text-xs">-</code>, <code class="text-emerald-300 text-xs">*</code>), ordered <code class="text-slate-300 text-xs">&lt;ol&gt;</code> lists convert to numbered items (<code class="text-emerald-300 text-xs">1.</code>), and <code class="text-slate-300 text-xs">&lt;blockquote&gt;</code> maps to <code class="text-emerald-300 text-xs">&gt; quote</code>.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-md border border-amber-500/20">
+                <Table size={14} />
+                <span>Media &amp; Tables</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Links, Images &amp; Tables</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                <code class="text-slate-300 text-xs">&lt;a href&gt;</code> maps to <code class="text-amber-300 text-xs">[text](url)</code>, <code class="text-slate-300 text-xs">&lt;img src&gt;</code> maps to <code class="text-amber-300 text-xs">![alt](url)</code>, and <code class="text-slate-300 text-xs">&lt;table&gt;</code> grids convert to pipe-separated Markdown tables.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Internal Linking: Related Tools -->
+        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-white tracking-tight">
+                Related Developer &amp; Documentation Utilities
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Explore complementary utilities like our <a href="/dev/pdf-to-markdown" class="text-[#FF5722] hover:underline">PDF to Markdown Converter</a> and <a href="/dev/readme-generator" class="text-[#FF5722] hover:underline">Readme Generator</a> in the Developer Suite.
+              </p>
+            </div>
+            <a
+              href="/dev"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] hover:text-[#ff6c3b] transition-colors shrink-0"
+            >
+              <span>View all developer tools</span>
+              <ChevronRight size={14} />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {relatedTools.map((relTool) => {
+              const IconComponent = relTool.icon;
+              return (
+                <a
+                  href={relTool.href}
+                  class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FF5722]/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                >
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="w-9 h-9 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] group-hover:scale-105 transition-transform">
+                        <IconComponent size={18} />
+                      </div>
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                        {relTool.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-white group-hover:text-[#FF5722] transition-colors">
+                        {relTool.title}
+                      </h3>
+                      <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        {relTool.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] group-hover:translate-x-1 transition-transform">
+                    <span>Open tool</span>
+                    <ArrowRight size={12} />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- FAQ Accordion Section -->
+        <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
+              <HelpCircle size={28} className="text-[#FF5722]" />
+              <span>Frequently Asked Questions</span>
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Find answers to common questions about HTML to Markdown conversion, code block formatting, tag sanitization, and client-side privacy.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            {tool.faqs?.map((faq, index) => (
+              <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+                  <span class="flex items-center gap-3 pr-4 text-left">
+                    <span class="text-xs font-mono text-[#FF5722] font-bold bg-[#FF5722]/10 px-2.5 py-1 rounded-md border border-[#FF5722]/20 shrink-0">
+                      Q{index + 1}
+                    </span>
+                    <span>{faq.question}</span>
+                  </span>
+                  <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                </summary>
+                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</Layout>

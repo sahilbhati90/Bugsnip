@@ -1,0 +1,390 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CollageMakerTool from '../../components/tools/media/CollageMakerTool.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  LayoutGrid, 
+  ChevronRight, 
+  ShieldCheck, 
+  Lock, 
+  Maximize2, 
+  Sliders, 
+  Image as ImageIcon,
+  ArrowLeftRight,
+  Scissors,
+  ArrowRight
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'collage-maker' || t.id === 'collage-maker') || {
+  id: 'collage-maker',
+  slug: 'collage-maker',
+  category: 'media' as const,
+  title: 'Photo Collage Maker',
+  shortDescription: 'Create custom photo collages with grid templates, cell spacing, corner rounding, and center-cropping.',
+  fullDescription: 'Create modern photo collages in your browser. Choose preset grid templates (2x2 grid, 3-row, 1 large + 2 small, etc.), customize border spacing, apply corner rounding, and download high-resolution PNG/JPG collages.',
+  keywords: [
+    'photo collage maker',
+    'photo collage',
+    'collage maker',
+    'photo collage maker online',
+    'collage maker online',
+    'free photo collage maker',
+    'online photo collage maker',
+    'grid collage maker',
+    'make a photo collage',
+    'create photo collage online',
+    'picture collage creator',
+    'photo layout generator'
+  ],
+  icon: 'LayoutGrid',
+  faqs: [
+    {
+      question: 'What is the Photo Collage Maker and how does it work?',
+      answer: 'The Photo Collage Maker is a free, browser-based utility that lets you combine 2 or more photos into a clean grid collage. You can choose from preset layout templates, customize cell spacing and corner rounding, adjust gap border colors, and download high-resolution PNG or JPG output without installing software or uploading files.'
+    },
+    {
+      question: 'Which grid layout templates are supported?',
+      answer: 'The tool features 6 preset grid layout templates: 2×2 Grid (4 slots), 3 Across (3 horizontal slots), 3 Down (3 vertical slots), 2×3 Grid (6 slots), 1 Large + 2 Small (featured left slot with 2 stacked right slots), and 1 Large + 3 Small (featured left slot with 3 stacked right slots).'
+    },
+    {
+      question: 'How does center-cropping work in collage grid cells?',
+      answer: 'Each template cell automatically center-crops assigned images using a cover rendering algorithm (object-fit: cover logic). This ensures every photo completely fills its grid slot without stretching, squishing, or distorting its natural aspect ratio.'
+    },
+    {
+      question: 'Can I customize cell spacing, rounded corners, and background border colors?',
+      answer: 'Yes! You can adjust the Cell Gap slider (0 to 50px) to set spacing between images, use the Corner Radius slider (0 to 50px) to smooth individual cell edges, and choose any background/gap color using the color picker, hex input, or preset swatches (including transparent gap fills).'
+    },
+    {
+      question: 'Can I reorder or swap photos between collage slots?',
+      answer: 'Yes. You can assign any uploaded photo to specific template slots using slot dropdown menus or click the "Swap" button on any slot to interchange images between two grid positions seamlessly.'
+    },
+    {
+      question: 'Which image formats can I upload and export?',
+      answer: 'You can upload PNG, JPG, JPEG, and WebP images. For export, you can download your final collage as a high-quality PNG (which preserves transparent gap fills) or compressed JPEG with adjustable quality settings (10% to 100%).'
+    },
+    {
+      question: 'Is my photo collage private and processed locally?',
+      answer: 'Yes. All image decoding, cell layout calculation, center-cropping, and canvas rendering take place 100% locally inside your web browser. Your photos are never sent to external servers or cloud storage.'
+    }
+  ]
+};
+
+const title = "Photo Collage Maker Online — Free Grid Generator | Bugsnip";
+const description = "Create photo collages online with grid templates, cell gap controls, rounded corners, center-cropping, and 100% private client-side canvas processing.";
+const canonicalUrl = "https://bugsnip.com/media/collage-maker";
+const ogImage = "/favicon.svg";
+
+// Structured Data (Schema.org JSON-LD @graph)
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Photo Collage Maker — Bugsnip",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "6 Preset grid layout templates (2x2, 3x1, 1x3, 2x3, 1 Large + 2 Small, 1 Large + 3 Small)",
+        "Center-crop cover rendering algorithm preventing image distortion",
+        "Adjustable cell gap spacing (0-50px) and corner rounding (0-50px)",
+        "Custom gap & background border color picker with transparency support",
+        "Interactive slot assignment & click-to-swap controls",
+        "PNG and JPEG export formats with custom quality settings",
+        "100% private in-browser client-side canvas rendering engine"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Media Utilities",
+          "item": "https://bugsnip.com/media"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Photo Collage Maker",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: 'Image Compressor',
+    description: 'Shrink PNG, JPG, and WebP image sizes up to 80% with live quality controls and batch ZIP download.',
+    href: '/media/image-compressor',
+    icon: ImageIcon,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Format Converter',
+    description: 'Convert images between PNG, JPG, WebP, and AVIF formats with live quality adjustments offline.',
+    href: '/media/image-format-converter',
+    icon: ArrowLeftRight,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Combine Images',
+    description: 'Stitch multiple photos sequentially into a single row or column without template slot constraints.',
+    href: '/media/combine-images',
+    icon: LayoutGrid,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Crop & Resize Image',
+    description: 'Crop photo regions, adjust pixel dimensions, and lock aspect ratios offline in your browser.',
+    href: '/media/crop-resize-image',
+    icon: Scissors,
+    badge: 'Media Suite'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-[#FFB900] transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/media" class="hover:text-[#FFB900] transition-colors">
+              <span>Media Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#FFB900] font-semibold" aria-current="page">Photo Collage Maker</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB900]/10 border border-[#FFB900]/20 text-xs font-mono font-semibold text-[#FFB900] uppercase tracking-wider">
+          <ShieldCheck size={14} strokeWidth={2} />
+          <span>Media Utilities • HTML5 Canvas Engine</span>
+        </div>
+      </nav>
+
+      <!-- Main Interactive Tool Component -->
+      <CollageMakerTool hideSeoSection={true} />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip Photo Collage Maker?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and customizable browser-based photo collage generator with preset grid templates.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              All image decoding, grid layout rendering, and canvas export happen directly in your browser. Your photos are never uploaded to remote servers.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900]">
+              <LayoutGrid size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Preset Grid Templates</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Choose from 6 resolution-independent grid layouts (2×2, 3 Across, 3 Down, 2×3, and featured left hero slot variations) for fast compositions.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Maximize2 size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Center-Crop Algorithm</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Uses cover rendering logic (object-fit: cover) to automatically center-crop assigned photos so slots fill completely without stretching or distortion.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Sliders size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Spacing & Rounding Controls</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Fine-tune cell gaps (0–50px), individual cell corner rounding (0–50px), and background gap border colors with instant live preview.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How to Create Photo Collages in Your Browser
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Easily combine photos into grid layouts, adjust border spacing, smooth cell corners, and export high-resolution PNG or JPG collages.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Upload & Select Photos</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Drag and drop 2+ photos (.PNG, .JPG, .JPEG, .WEBP) or click "Try with sample photos" to populate the grid canvas instantly.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Pick Layout & Customize</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Select a grid layout template (2×2, 3 Across, 2×3, etc.), adjust cell gap spacing, round cell corners, and swap slot assignments as desired.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Choose Format & Download</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Select your export format (PNG for transparency or JPEG with quality slider), preview the final render, and click Download Collage.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Media & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing. If you need to reduce file size after creating your collage, try Bugsnip's Image Compressor.
+            </p>
+          </div>
+          <a
+            href="/media"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] hover:underline"
+          >
+            <span>View all media tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FFB900]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#FFB900] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="Photo Collage Maker" 
+        renderJsonLd={false} 
+      />
+
+    </div>
+  </section>
+</Layout>

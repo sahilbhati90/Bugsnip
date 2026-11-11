@@ -1,0 +1,843 @@
+---
+/**
+ * Image Format Converter Tool Component (Media Suite)
+ * 100% Client-Side execution using HTML5 Canvas API & JSZip.
+ * Converts between PNG, JPG/JPEG, WEBP, and AVIF formats locally in the browser.
+ * Supports batch uploads, transparency handling for JPG, live quality controls,
+ * original vs converted file size comparison, and ZIP bulk download.
+ */
+import {
+  Upload,
+  Download,
+  RotateCcw,
+  Image as ImageIcon,
+  AlertCircle,
+  ShieldCheck,
+  Zap,
+  Sliders,
+  Sparkles,
+  FileImage,
+  ArrowRight,
+  CheckCircle2,
+  FileType,
+  Layers,
+  Info,
+  X,
+  Archive,
+  Check,
+  Loader2,
+  Trash2,
+} from "lucide-react";
+---
+
+<div id="image-converter-app" class="space-y-8 select-none-children">
+  <!-- Header Control Card -->
+  <div
+    class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all"
+  >
+    <div
+      class="flex flex-col md:flex-row md:items-center justify-between gap-4"
+    >
+      <!-- Title & Badges -->
+      <div class="flex items-center gap-4">
+        <div
+          class="w-12 h-12 rounded-2xl bg-[#FFB800]/15 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0 shadow-lg shadow-[#FFB800]/10"
+        >
+          <ImageIcon size={24} strokeWidth={1.75} />
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Image Format Converter
+            </h1>
+            <span
+              class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/25 text-[10px] font-mono font-semibold text-[#FFB800] uppercase tracking-wider"
+            >
+              JPG • PNG • WEBP • AVIF
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Convert images between formats locally using HTML5 Canvas. Zero server uploads — 100% private in-browser tool.
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Action / Info Badges -->
+      <div class="flex items-center gap-2">
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono"
+        >
+          <ShieldCheck size={14} className="text-emerald-400" />
+          <span>100% Client-Side</span>
+        </div>
+        <button
+          id="clear-all-header-btn"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+        >
+          <Trash2 size={13} className="text-red-400" />
+          <span>Clear All</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Notification / Error Banner -->
+  <div
+    id="global-error-banner"
+    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+  >
+    <div class="flex items-center gap-3">
+      <AlertCircle size={18} className="shrink-0 text-red-400" />
+      <span id="global-error-message"
+        >Invalid file format. Please upload valid JPG, PNG, WEBP, or AVIF images.</span
+      >
+    </div>
+    <button id="dismiss-error-btn" type="button" class="text-red-400 hover:text-white p-1">
+      <X size={14} />
+    </button>
+  </div>
+
+  <!-- Drag-and-Drop Upload Dropzone -->
+  <div
+    id="dropzone"
+    class="relative p-8 sm:p-12 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB800] transition-all cursor-pointer group text-center space-y-4 overflow-hidden"
+  >
+    <!-- Background Ambient Glow -->
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#FFB800]/5 blur-3xl rounded-full pointer-events-none group-hover:bg-[#FFB800]/10 transition-colors"
+    ></div>
+
+    <input
+      type="file"
+      id="file-input"
+      accept=".jpg,.jpeg,.png,.webp,.avif,image/jpeg,image/png,image/webp,image/avif"
+      multiple
+      class="hidden"
+    />
+
+    <div class="relative z-10 flex flex-col items-center justify-center space-y-3">
+      <div
+        class="w-16 h-16 rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/25 flex items-center justify-center text-[#FFB800] group-hover:scale-110 transition-transform shadow-lg shadow-[#FFB800]/5"
+      >
+        <Upload size={28} strokeWidth={1.75} />
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-white tracking-tight">
+          Drop your images here, or <span class="text-[#FFB800] underline underline-offset-4">browse files</span>
+        </h3>
+        <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+          Supports JPG, PNG, WebP, and AVIF image formats. Select multiple files for batch conversion.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] font-mono text-slate-400">
+        <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Batch Upload</span>
+        <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Preserve Dimensions</span>
+        <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Zero Server Uploads</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Queue Controls & Output Options Panel (Hidden until files uploaded) -->
+  <div id="converter-controls-panel" class="hidden space-y-6">
+    <!-- Format Selector & Quality Control Bar -->
+    <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        
+        <!-- Target Format Selector -->
+        <div class="space-y-2">
+          <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
+            Select Target Format:
+          </label>
+          <div class="inline-flex flex-wrap p-1.5 rounded-xl bg-[#060b17] border border-white/10 gap-1.5">
+            <button
+              type="button"
+              data-format="JPG"
+              class="format-btn px-4 py-2 rounded-lg text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer bg-[#FFB800] text-black shadow-md shadow-[#FFB800]/20"
+            >
+              <span>JPG</span>
+              <Check size={14} className="format-check" />
+            </button>
+            <button
+              type="button"
+              data-format="PNG"
+              class="format-btn px-4 py-2 rounded-lg text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer bg-white/5 text-slate-300 hover:bg-white/10"
+            >
+              <span>PNG</span>
+              <Check size={14} className="format-check hidden" />
+            </button>
+            <button
+              type="button"
+              data-format="WEBP"
+              class="format-btn px-4 py-2 rounded-lg text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer bg-white/5 text-slate-300 hover:bg-white/10"
+            >
+              <span>WEBP</span>
+              <Check size={14} className="format-check hidden" />
+            </button>
+            <button
+              type="button"
+              data-format="AVIF"
+              class="format-btn px-4 py-2 rounded-lg text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer bg-white/5 text-slate-300 hover:bg-white/10"
+            >
+              <span>AVIF</span>
+              <Check size={14} className="format-check hidden" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Quality Slider (For JPG/WEBP/AVIF) -->
+        <div id="quality-slider-container" class="space-y-2 lg:w-72 transition-opacity duration-200">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-400 font-semibold uppercase tracking-wider">Output Quality:</span>
+            <span id="quality-val-display" class="text-[#FFB800] font-bold">85%</span>
+          </div>
+          <input
+            type="range"
+            id="quality-slider"
+            min="10"
+            max="100"
+            value="85"
+            class="w-full h-2 bg-[#060b17] rounded-lg appearance-none cursor-pointer accent-[#FFB800] border border-white/10"
+          />
+          <p id="quality-help-text" class="text-[10px] font-mono text-slate-400">
+            Higher quality = sharper detail, larger file size.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- JPG Transparency Notice Banner -->
+      <div
+        id="jpg-transparency-notice"
+        class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-mono flex items-center gap-3"
+      >
+        <Info size={16} className="shrink-0 text-amber-400" />
+        <span>
+          <strong>JPG Format Note:</strong> JPG does not support alpha transparency. Transparent areas will automatically be flattened onto a clean white background.
+        </span>
+      </div>
+
+      <!-- Queue Action Bar -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-white/5">
+        <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <Layers size={15} className="text-[#FFB800]" />
+          <span>Queue Status: <strong id="queue-count-badge" class="text-white">0 Files</strong></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+          <button
+            id="clear-queue-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono font-semibold text-slate-300 hover:text-white transition-all cursor-pointer flex items-center gap-2"
+          >
+            <Trash2 size={14} className="text-red-400" />
+            <span>Clear Queue</span>
+          </button>
+
+          <button
+            id="convert-all-btn"
+            type="button"
+            class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-[#FFB800] hover:bg-[#ffa800] text-black font-bold text-xs transition-all shadow-lg shadow-[#FFB800]/20 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Zap size={16} strokeWidth={2.5} />
+            <span id="convert-btn-text">Convert 0 Files</span>
+          </button>
+
+          <button
+            id="download-zip-btn"
+            type="button"
+            class="hidden px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Archive size={16} strokeWidth={2.2} />
+            <span>Download All (ZIP)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- File Cards Grid Queue -->
+    <div id="file-queue-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Dynamically rendered file item cards -->
+    </div>
+  </div>
+</div>
+
+<script>
+  import JSZip from "jszip";
+  import { validateImageFile, validateCanvasImageData } from "../../../utils/imageValidation";
+
+  // Data State
+  interface QueueItem {
+    id: string;
+    file: File;
+    name: string;
+    origSize: number;
+    origFormat: string;
+    previewUrl: string;
+    convertedBlob: Blob | null;
+    convertedSize: number | null;
+    convertedUrl: string | null;
+    status: 'pending' | 'converting' | 'success' | 'error';
+    errorMessage?: string;
+  }
+
+  let queue: QueueItem[] = [];
+  let selectedTargetFormat: 'JPG' | 'PNG' | 'WEBP' | 'AVIF' = 'JPG';
+  let currentQuality = 85; // Integer percentage 10-100 (single source of truth)
+
+  // Format MIME dictionary
+  const mimeTypes: Record<string, string> = {
+    JPG: 'image/jpeg',
+    PNG: 'image/png',
+    WEBP: 'image/webp',
+    AVIF: 'image/avif',
+  };
+
+  // Extension dictionary
+  const extensions: Record<string, string> = {
+    JPG: 'jpg',
+    PNG: 'png',
+    WEBP: 'webp',
+    AVIF: 'avif',
+  };
+
+  // DOM Elements
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('file-input') as HTMLInputElement;
+  const controlsPanel = document.getElementById('converter-controls-panel');
+  const fileQueueGrid = document.getElementById('file-queue-grid');
+  const queueCountBadge = document.getElementById('queue-count-badge');
+  const convertBtnText = document.getElementById('convert-btn-text');
+  const convertAllBtn = document.getElementById('convert-all-btn') as HTMLButtonElement;
+  const downloadZipBtn = document.getElementById('download-zip-btn') as HTMLButtonElement;
+  const clearQueueBtn = document.getElementById('clear-queue-btn');
+  const clearAllHeaderBtn = document.getElementById('clear-all-header-btn');
+  const qualitySlider = document.getElementById('quality-slider') as HTMLInputElement;
+  const qualityValDisplay = document.getElementById('quality-val-display');
+  const qualityHelpText = document.getElementById('quality-help-text');
+  const qualitySliderContainer = document.getElementById('quality-slider-container');
+  const jpgNotice = document.getElementById('jpg-transparency-notice');
+  const globalErrorBanner = document.getElementById('global-error-banner');
+  const globalErrorMessage = document.getElementById('global-error-message');
+  const dismissErrorBtn = document.getElementById('dismiss-error-btn');
+
+  // Format size helper
+  function formatBytes(bytes: number): string {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  // Helper: Read live quality parameter (0.10 to 1.00) for canvas.toBlob()
+  function getLiveQuality(): number | undefined {
+    if (selectedTargetFormat === 'PNG') {
+      return undefined; // PNG is lossless format, quality parameter is ignored
+    }
+    const sliderEl = document.getElementById('quality-slider') as HTMLInputElement | null;
+    const val = sliderEl ? parseInt(sliderEl.value, 10) : currentQuality;
+    const finalPercent = (!isNaN(val) && val >= 10 && val <= 100) ? val : currentQuality;
+    return finalPercent / 100; // Returns 0.10 to 1.00 float
+  }
+
+  // Detect format from file
+  function getFileFormat(file: File): string {
+    const ext = file.name.split('.').pop()?.toUpperCase() || '';
+    if (['JPG', 'JPEG'].includes(ext)) return 'JPG';
+    if (ext === 'PNG') return 'PNG';
+    if (ext === 'WEBP') return 'WEBP';
+    if (ext === 'AVIF') return 'AVIF';
+    
+    if (file.type === 'image/jpeg') return 'JPG';
+    if (file.type === 'image/png') return 'PNG';
+    if (file.type === 'image/webp') return 'WEBP';
+    if (file.type === 'image/avif') return 'AVIF';
+    return 'IMAGE';
+  }
+
+  // Add files to queue with deterministic byte-level validation
+  async function handleFiles(files: FileList | File[]) {
+    hideGlobalError();
+    const validExtensions = ['jpg', 'jpeg', 'png', 'webp', 'avif'];
+    let addedCount = 0;
+    let corruptCount = 0;
+
+    for (const file of Array.from(files)) {
+      const ext = file.name.split('.').pop()?.toLowerCase() || '';
+      const isImage = file.type.startsWith('image/') || validExtensions.includes(ext);
+
+      if (isImage) {
+        // Deterministic format-level byte structure integrity check
+        const validation = await validateImageFile(file);
+        if (!validation.valid) {
+          corruptCount++;
+          showGlobalError(validation.error || `File "${file.name}" appears to be incomplete or corrupted.`);
+          continue;
+        }
+
+        const id = 'item-' + Math.random().toString(36).substr(2, 9);
+        const previewUrl = URL.createObjectURL(file);
+        
+        queue.push({
+          id,
+          file,
+          name: file.name,
+          origSize: file.size,
+          origFormat: getFileFormat(file),
+          previewUrl,
+          convertedBlob: null,
+          convertedSize: null,
+          convertedUrl: null,
+          status: 'pending'
+        });
+        addedCount++;
+      }
+    }
+
+    if (addedCount === 0 && files.length > 0 && corruptCount === 0) {
+      showGlobalError('Please select valid JPG, PNG, WEBP, or AVIF image files.');
+    }
+
+    renderQueue();
+  }
+
+  // Reset existing converted queue items to pending status when settings change
+  function invalidateQueueState() {
+    let resetCount = 0;
+    queue.forEach((item) => {
+      if (item.status === 'success' || item.status === 'error') {
+        if (item.convertedUrl) URL.revokeObjectURL(item.convertedUrl);
+        item.convertedBlob = null;
+        item.convertedSize = null;
+        item.convertedUrl = null;
+        item.status = 'pending';
+        item.errorMessage = undefined;
+        resetCount++;
+      }
+    });
+    if (resetCount > 0) {
+      renderQueue();
+    }
+  }
+
+  // Render file queue cards
+  function renderQueue() {
+    if (!controlsPanel || !fileQueueGrid || !queueCountBadge || !convertBtnText || !clearAllHeaderBtn) return;
+
+    if (queue.length === 0) {
+      controlsPanel.classList.add('hidden');
+      clearAllHeaderBtn.classList.add('hidden');
+      downloadZipBtn?.classList.add('hidden');
+      return;
+    }
+
+    controlsPanel.classList.remove('hidden');
+    clearAllHeaderBtn.classList.remove('hidden');
+
+    queueCountBadge.textContent = `${queue.length} ${queue.length === 1 ? 'File' : 'Files'}`;
+    convertBtnText.textContent = `Convert ${queue.length} ${queue.length === 1 ? 'File' : 'Files'}`;
+
+    // Check if any success files exist to toggle ZIP button
+    const successCount = queue.filter(item => item.status === 'success').length;
+    if (successCount >= 2 && downloadZipBtn) {
+      downloadZipBtn.classList.remove('hidden');
+    } else if (downloadZipBtn) {
+      downloadZipBtn.classList.add('hidden');
+    }
+
+    fileQueueGrid.innerHTML = '';
+
+    queue.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'p-4 rounded-2xl bg-[#091124] border border-white/10 space-y-3 relative group transition-all hover:border-white/20';
+
+      // Reduction calculation
+      let sizeBadgeHtml = '';
+      if (item.status === 'success' && item.convertedSize && item.origSize) {
+        const diff = item.convertedSize - item.origSize;
+        const percent = Math.round((diff / item.origSize) * 100);
+        const isSmaller = diff <= 0;
+        const colorClass = isSmaller ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/25' : 'text-slate-300 bg-white/5 border-white/10';
+        const sign = isSmaller ? '' : '+';
+        sizeBadgeHtml = `
+          <span class="px-2 py-0.5 rounded-md border text-[10px] font-mono font-bold ${colorClass}">
+            ${sign}${percent}%
+          </span>
+        `;
+      }
+
+      // Status indicator
+      let statusBadge = '';
+      if (item.status === 'pending') {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400 text-[10px] font-mono">Ready</span>`;
+      } else if (item.status === 'converting') {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-[10px] font-mono flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> Converting...</span>`;
+      } else if (item.status === 'success') {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[10px] font-mono flex items-center gap-1">✓ Converted</span>`;
+      } else if (item.status === 'error') {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full bg-red-500/10 border border-red-500/25 text-red-400 text-[10px] font-mono">Failed</span>`;
+      }
+
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-14 h-14 rounded-xl bg-[#060b17] border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+              <img src="${item.previewUrl}" alt="${item.name} preview thumbnail" class="w-full h-full object-cover" />
+            </div>
+            <div class="min-w-0 space-y-1">
+              <h3 class="text-xs font-bold text-white truncate max-w-[180px] sm:max-w-[220px]" title="${item.name}">${item.name}</h3>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono font-semibold text-[#FFB800] uppercase">${item.origFormat}</span>
+                <span class="text-[11px] font-mono text-slate-400">${formatBytes(item.origSize)}</span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            data-remove-id="${item.id}"
+            type="button"
+            class="p-1.5 rounded-lg bg-white/5 hover:bg-red-500/20 text-slate-400 hover:text-red-400 transition-colors cursor-pointer"
+            title="Remove from queue"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        ${item.status === 'error' ? `
+          <div class="p-2 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-[11px] font-mono">
+            ${item.errorMessage || 'Conversion error occurred.'}
+          </div>
+        ` : ''}
+
+        ${item.status === 'success' && item.convertedSize ? `
+          <div class="p-2.5 rounded-xl bg-[#060b17] border border-white/5 flex items-center justify-between text-xs font-mono">
+            <div class="flex items-center gap-2">
+              <span class="text-slate-400">Converted (${selectedTargetFormat}):</span>
+              <strong class="text-white">${formatBytes(item.convertedSize)}</strong>
+              ${sizeBadgeHtml}
+            </div>
+            <button
+              data-download-id="${item.id}"
+              type="button"
+              class="px-3 py-1 rounded-lg bg-[#FFB800] hover:bg-[#ffa800] text-black font-bold text-[11px] transition-all flex items-center gap-1 cursor-pointer shadow-sm"
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span>Download</span>
+            </button>
+          </div>
+        ` : `
+          <div class="flex items-center justify-between pt-1 text-[11px] font-mono text-slate-400">
+            <span>Status:</span>
+            ${statusBadge}
+          </div>
+        `}
+      `;
+
+      fileQueueGrid.appendChild(card);
+    });
+
+    // Attach listeners for remove and download buttons
+    fileQueueGrid.querySelectorAll('[data-remove-id]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const id = (e.currentTarget as HTMLElement).getAttribute('data-remove-id');
+        if (id) removeFile(id);
+      });
+    });
+
+    fileQueueGrid.querySelectorAll('[data-download-id]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const id = (e.currentTarget as HTMLElement).getAttribute('data-download-id');
+        if (id) downloadSingleFile(id);
+      });
+    });
+  }
+
+  // Remove single file
+  function removeFile(id: string) {
+    const item = queue.find((q) => q.id === id);
+    if (item) {
+      if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+      if (item.convertedUrl) URL.revokeObjectURL(item.convertedUrl);
+    }
+    queue = queue.filter((q) => q.id !== id);
+    renderQueue();
+  }
+
+  // Clear entire queue
+  function clearQueue() {
+    queue.forEach((item) => {
+      if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+      if (item.convertedUrl) URL.revokeObjectURL(item.convertedUrl);
+    });
+    queue = [];
+    renderQueue();
+  }
+
+  // Convert single image via HTML5 Canvas using LIVE quality value
+  function convertImage(item: QueueItem): Promise<{ blob: Blob; size: number }> {
+    return new Promise(async (resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.src = item.previewUrl;
+
+      try {
+        await img.decode();
+        if (
+          !img.naturalWidth ||
+          !img.naturalHeight ||
+          img.naturalWidth <= 0 ||
+          img.naturalHeight <= 0
+        ) {
+          throw new Error('This image appears to be corrupted or invalid and could not be processed.');
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          return reject(new Error('Canvas 2D context creation failed.'));
+        }
+
+        // If target format is JPG, draw solid white background to flatten transparency
+        if (selectedTargetFormat === 'JPG') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        // Secondary canvas image data heuristic validation
+        const canvasValidation = validateCanvasImageData(canvas);
+        if (!canvasValidation.valid) {
+          throw new Error(canvasValidation.error || 'This image appears to have truncated rendering.');
+        }
+
+        const mimeType = mimeTypes[selectedTargetFormat];
+        const quality = getLiveQuality(); // Live quality value (0.10 to 1.00 float)
+
+        canvas.toBlob(
+          (blob) => {
+            if (blob) {
+              resolve({ blob, size: blob.size });
+            } else {
+              if (selectedTargetFormat === 'AVIF') {
+                reject(new Error('Your browser does not support encoding to AVIF format via Canvas. Try WEBP or JPG instead.'));
+              } else {
+                reject(new Error(`Failed to convert image to ${selectedTargetFormat} format.`));
+              }
+            }
+          },
+          mimeType,
+          quality
+        );
+      } catch (err: any) {
+        reject(new Error('This image appears to be corrupted or invalid and could not be processed.'));
+      }
+    });
+  }
+
+  // Execute batch conversion
+  async function convertAll() {
+    if (queue.length === 0) return;
+
+    hideGlobalError();
+    convertAllBtn.disabled = true;
+    convertAllBtn.classList.add('opacity-75', 'cursor-wait');
+
+    for (let i = 0; i < queue.length; i++) {
+      queue[i].status = 'converting';
+      renderQueue();
+
+      try {
+        const { blob, size } = await convertImage(queue[i]);
+        if (queue[i].convertedUrl) {
+          URL.revokeObjectURL(queue[i].convertedUrl!);
+        }
+        queue[i].convertedBlob = blob;
+        queue[i].convertedSize = size;
+        queue[i].convertedUrl = URL.createObjectURL(blob);
+        queue[i].status = 'success';
+      } catch (err: any) {
+        queue[i].status = 'error';
+        queue[i].errorMessage = err.message || 'Conversion failed.';
+      }
+
+      renderQueue();
+    }
+
+    convertAllBtn.disabled = false;
+    convertAllBtn.classList.remove('opacity-75', 'cursor-wait');
+  }
+
+  // Download single converted file
+  function downloadSingleFile(id: string) {
+    const item = queue.find((q) => q.id === id);
+    if (!item || !item.convertedUrl || !item.convertedBlob) return;
+
+    const baseName = item.name.substring(0, item.name.lastIndexOf('.')) || item.name;
+    const newFileName = `${baseName}_converted.${extensions[selectedTargetFormat]}`;
+
+    const a = document.createElement('a');
+    a.href = item.convertedUrl;
+    a.download = newFileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  // Download all converted files as a ZIP archive
+  async function downloadZip() {
+    const successfulItems = queue.filter((q) => q.status === 'success' && q.convertedBlob);
+    if (successfulItems.length === 0) return;
+
+    const zip = new JSZip();
+    const folder = zip.folder("converted_images") || zip;
+
+    successfulItems.forEach((item) => {
+      const baseName = item.name.substring(0, item.name.lastIndexOf('.')) || item.name;
+      const fileName = `${baseName}_converted.${extensions[selectedTargetFormat]}`;
+      folder.file(fileName, item.convertedBlob!);
+    });
+
+    const content = await zip.generateAsync({ type: "blob" });
+    const zipUrl = URL.createObjectURL(content);
+
+    const a = document.createElement('a');
+    a.href = zipUrl;
+    a.download = `bugsnip_converted_images_${selectedTargetFormat.toLowerCase()}.zip`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(zipUrl);
+  }
+
+  // Update Quality Slider UI state based on target format (Lossy vs Lossless)
+  function updateQualityUI() {
+    if (!qualitySlider || !qualityValDisplay || !qualitySliderContainer || !qualityHelpText) return;
+
+    if (selectedTargetFormat === 'PNG') {
+      qualitySlider.disabled = true;
+      qualitySliderContainer.classList.add('opacity-40', 'pointer-events-none');
+      qualityValDisplay.textContent = '100% (Lossless)';
+      qualityHelpText.textContent = 'PNG is a lossless format (quality slider disabled).';
+    } else {
+      qualitySlider.disabled = false;
+      qualitySliderContainer.classList.remove('opacity-40', 'pointer-events-none');
+      qualityValDisplay.textContent = `${currentQuality}%`;
+      qualityHelpText.textContent = 'Higher quality = sharper detail, larger file size.';
+    }
+  }
+
+  // Format selection toggle handler
+  function setupFormatToggle() {
+    const formatBtns = document.querySelectorAll('.format-btn');
+    formatBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const targetFormat = (e.currentTarget as HTMLElement).getAttribute('data-format') as 'JPG' | 'PNG' | 'WEBP' | 'AVIF';
+        if (!targetFormat || targetFormat === selectedTargetFormat) return;
+
+        selectedTargetFormat = targetFormat;
+
+        // Update UI buttons
+        formatBtns.forEach((b) => {
+          const checkIcon = b.querySelector('.format-check');
+          if (b.getAttribute('data-format') === selectedTargetFormat) {
+            b.className = 'format-btn px-4 py-2 rounded-lg text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer bg-[#FFB800] text-black shadow-md shadow-[#FFB800]/20';
+            checkIcon?.classList.remove('hidden');
+          } else {
+            b.className = 'format-btn px-4 py-2 rounded-lg text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer bg-white/5 text-slate-300 hover:bg-white/10';
+            checkIcon?.classList.add('hidden');
+          }
+        });
+
+        // Toggle JPG transparency notice
+        if (jpgNotice) {
+          if (selectedTargetFormat === 'JPG') {
+            jpgNotice.classList.remove('hidden');
+          } else {
+            jpgNotice.classList.add('hidden');
+          }
+        }
+
+        // Update Quality UI for format
+        updateQualityUI();
+
+        // Invalidate previous conversions so user can re-convert with new format
+        invalidateQueueState();
+      });
+    });
+  }
+
+  // Error banners helper
+  function showGlobalError(msg: string) {
+    if (globalErrorBanner && globalErrorMessage) {
+      globalErrorMessage.textContent = msg;
+      globalErrorBanner.classList.remove('hidden');
+    }
+  }
+
+  function hideGlobalError() {
+    if (globalErrorBanner) {
+      globalErrorBanner.classList.add('hidden');
+    }
+  }
+
+  // Event Listeners Initialization
+  dropzone?.addEventListener('click', () => fileInput?.click());
+
+  dropzone?.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzone.classList.add('border-[#FFB800]', 'bg-[#FFB800]/5');
+  });
+
+  dropzone?.addEventListener('dragleave', () => {
+    dropzone.classList.remove('border-[#FFB800]', 'bg-[#FFB800]/5');
+  });
+
+  dropzone?.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('border-[#FFB800]', 'bg-[#FFB800]/5');
+    if (e.dataTransfer?.files) {
+      handleFiles(e.dataTransfer.files);
+    }
+  });
+
+  fileInput?.addEventListener('change', (e) => {
+    const target = e.target as HTMLInputElement;
+    if (target.files) {
+      handleFiles(target.files);
+      target.value = '';
+    }
+  });
+
+  // Handle Quality slider input & change events
+  function handleQualityChange(valStr: string) {
+    const val = parseInt(valStr, 10);
+    if (!isNaN(val) && val >= 10 && val <= 100) {
+      currentQuality = val;
+      updateQualityUI();
+      invalidateQueueState();
+    }
+  }
+
+  qualitySlider?.addEventListener('input', (e) => {
+    handleQualityChange((e.target as HTMLInputElement).value);
+  });
+
+  qualitySlider?.addEventListener('change', (e) => {
+    handleQualityChange((e.target as HTMLInputElement).value);
+  });
+
+  convertAllBtn?.addEventListener('click', convertAll);
+  downloadZipBtn?.addEventListener('click', downloadZip);
+  clearQueueBtn?.addEventListener('click', clearQueue);
+  clearAllHeaderBtn?.addEventListener('click', clearQueue);
+  dismissErrorBtn?.addEventListener('click', hideGlobalError);
+
+  // Initialize controls
+  setupFormatToggle();
+  updateQualityUI();
+</script>

@@ -1,0 +1,75 @@
+---
+import type { FaqItem } from '../../config/tools';
+import { ChevronDown, HelpCircle } from 'lucide-react';
+
+interface Props {
+  faqs?: FaqItem[];
+  toolTitle: string;
+  renderJsonLd?: boolean;
+  accentColor?: 'yellow' | 'purple' | string;
+}
+
+const { faqs = [], toolTitle, renderJsonLd = true, accentColor = 'yellow' } = Astro.props;
+
+const isPurple = accentColor === 'purple' || accentColor === '#A855F7';
+const isOrange = accentColor === 'orange' || accentColor === '#FF5722';
+
+const iconColorClass = isPurple
+  ? 'text-[#A855F7]'
+  : isOrange
+  ? 'text-[#FF5722]'
+  : 'text-[#FFB800]';
+
+const badgeColorClass = isPurple
+  ? 'text-[#A855F7] bg-[#A855F7]/10 border-[#A855F7]/20'
+  : isOrange
+  ? 'text-[#FF5722] bg-[#FF5722]/10 border-[#FF5722]/20'
+  : 'text-[#FFB800] bg-[#FFB800]/10 border-[#FFB800]/20';
+
+const faqJsonLd = (faqs.length > 0 && renderJsonLd) ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+} : null;
+---
+
+{faqs.length > 0 && (
+  <div class="max-w-6xl mx-auto px-4 py-12 space-y-12">
+    <div class="space-y-4 max-w-4xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
+        <HelpCircle class={`w-6 h-6 min-w-[24px] min-h-[24px] ${iconColorClass} shrink-0`} width="24" height="24" />
+        <span>Frequently Asked Questions about {toolTitle}</span>
+      </h2>
+    </div>
+
+    <div class="space-y-4 max-w-4xl mx-auto">
+      {faqs.map((faq, index) => (
+        <details class="group rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden transition-all">
+          <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 rounded-xl transition-all font-semibold text-slate-100 text-base select-none">
+            <span class="flex items-center gap-3 pr-4 text-left">
+              <span class={`text-xs font-mono font-bold px-2.5 py-1 rounded-md border shrink-0 ${badgeColorClass}`}>
+                Q{index + 1}
+              </span>
+              <span>{faq.question}</span>
+            </span>
+            <ChevronDown class="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" width="20" height="20" />
+          </summary>
+          <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-4 text-sm sm:text-base border-t border-slate-800/50 mt-1">
+            {faq.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+
+    {faqJsonLd && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(faqJsonLd)} />
+    )}
+  </div>
+)}

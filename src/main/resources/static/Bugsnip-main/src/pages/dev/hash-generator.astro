@@ -1,0 +1,484 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HashGeneratorTool from '../../components/tools/dev/HashGeneratorTool.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Hash, 
+  ShieldCheck, 
+  Key, 
+  Zap, 
+  Copy, 
+  HelpCircle, 
+  ChevronDown, 
+  ChevronRight, 
+  ArrowRight, 
+  FileCode, 
+  Lock, 
+  KeyRound, 
+  Type, 
+  Code2, 
+  Layers, 
+  Sparkles,
+  Upload
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'hash-generator' || t.id === 'hash-generator') || {
+  id: 'hash-generator',
+  slug: 'hash-generator',
+  category: 'dev' as const,
+  title: 'Hash Generator (MD5, SHA-1, SHA-256, SHA-512)',
+  shortDescription: 'Generate MD5, SHA-1, SHA-256, SHA-512, and HMAC cryptographic hashes online with 100% client-side security.',
+  fullDescription: 'Generate MD5, SHA-1, SHA-256, SHA-512, and CRC32 hashes instantly in your browser. 100% client-side and secure — your text never leaves your device.',
+  keywords: [
+    'hash generator',
+    'online hash generator',
+    'sha256 generator',
+    'md5 hash online',
+    'sha512 generator',
+    'hash generator online',
+    'md5 hash generator',
+    'sha256 checksum tool',
+    'sha512 checksum generator',
+    'sha1 generator',
+    'hmac hash generator',
+    'file checksum generator client side',
+    'cryptographic hash generator',
+    'client side hash generator'
+  ],
+  icon: 'Hash',
+  faqs: [
+    {
+      question: 'Is my text or file uploaded to a remote server to generate hashes?',
+      answer: 'No. All MD5, SHA-1, SHA-256, and SHA-512 cryptographic calculations and file checksum audits run 100% locally inside your browser memory using the native Web Crypto API (window.crypto.subtle) and client-side JavaScript. Your text strings, secret keys, passwords, and uploaded files are never transmitted across the network or stored on any external server.'
+    },
+    {
+      question: 'What is the difference between MD5, SHA-1, SHA-256, and SHA-512?',
+      answer: 'MD5 produces a 128-bit (32-character hex) digest and SHA-1 produces a 160-bit (40-character hex) digest; both are legacy algorithms widely used for non-cryptographic checksum verification but deprecated for cryptographic security due to known collision vulnerabilities. SHA-256 (256-bit / 64-character hex) and SHA-512 (512-bit / 128-character hex) are modern members of the SHA-2 family, providing robust, collision-resistant security for digital signatures, blockchain transactions, and data integrity validation.'
+    },
+    {
+      question: 'Which hashing algorithm should I use for passwords and sensitive credentials?',
+      answer: 'Fast cryptographic hashes like MD5, SHA-1, SHA-256, and SHA-512 are designed to be fast, which makes them vulnerable to brute-force and dictionary attacks if used directly for password storage without key stretching. For password storage, modern applications use adaptive key-derivation functions such as Argon2, bcrypt, or PBKDF2 with unique salts. However, SHA-256 and SHA-512 are excellent for API authentication tokens, message digests, and digital signatures.'
+    },
+    {
+      question: 'What is a hash collision and why is MD5 considered broken for security?',
+      answer: 'A hash collision occurs when two distinct input messages produce the exact same hash output digest. Researchers have demonstrated practical collision attacks against MD5 and SHA-1 where specially crafted different inputs produce matching hashes. Because of this, MD5 and SHA-1 should never be used for digital certificates or cryptographic security, though MD5 remains useful for quick file integrity checks and legacy checksum comparisons.'
+    },
+    {
+      question: 'How does HMAC secret key hashing work and when should I use it?',
+      answer: 'HMAC (Hash-based Message Authentication Code) combines a cryptographic hash function (such as SHA-256) with a secret shared key. HMAC verifies both the data integrity (that the payload has not been modified) and the authenticity of the sender (that whoever generated the hash holds the shared secret key). It is widely used in API request signing (e.g. AWS Signature Version 4, GitHub webhooks) and JSON Web Tokens (JWT HS256).'
+    },
+    {
+      question: 'Can I verify file integrity and checksums for downloaded software or ISOs?',
+      answer: 'Yes. Switch to the "File Checksum" tab and drop or browse any local file from your computer. Bugsnip reads the file as an ArrayBuffer directly in browser memory and computes MD5, SHA-1, SHA-256, and SHA-512 checksums simultaneously so you can compare them against the publisher\'s published verification hashes.'
+    },
+    {
+      question: 'Is cryptographic hashing the same as data encryption or encoding?',
+      answer: 'No. Hashing is a one-way mathematical function that transforms arbitrary-length input into a fixed-length digest that cannot be reversed. Encryption is a two-way function intended to conceal data that can be decrypted with a corresponding key. Encoding (like Base64) is a reversible data representation format designed to ensure binary data survives transmission over text-based protocols.'
+    }
+  ]
+};
+
+const title = "Online Hash Generator (MD5, SHA-1, SHA-256, SHA-512) | Bugsnip";
+const description = "Generate MD5, SHA-1, SHA-256, SHA-512, and CRC32 hashes instantly in your browser. 100% client-side and secure — your text never leaves your device.";
+const canonicalUrl = "https://bugsnip.com/dev/hash-generator";
+const ogImage = "/favicon.svg";
+
+// Single unified JSON-LD schema graph passed to Layout
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Hash Generator",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free online tool to generate cryptographic hashes like MD5, SHA-256, and SHA-512 securely in your browser.",
+      "featureList": [
+        "Instant cryptographic hash generation for MD5, SHA-1, SHA-256, and SHA-512",
+        "Keyed HMAC digest calculation with optional secret key authentication support",
+        "Local file checksum auditing for binary file integrity verification",
+        "Live typing recalculation with zero network latency",
+        "UPPERCASE and lowercase hexadecimal string formatting toggle",
+        "Individual hash copy buttons and one-click bulk export for all hashes",
+        "100% private in-browser client-side execution with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Developer Tools",
+          "item": "https://bugsnip.com/dev"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hash Generator",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related developer utilities for internal linking
+const relatedTools = [
+  {
+    title: "Token Decoder & Debugger",
+    description: "Safely decode and inspect JSON Web Token authentication headers, payload claims, and expiration timestamps.",
+    href: "/dev/jwt-decoder-encoder",
+    icon: KeyRound,
+    badge: "Security"
+  },
+  {
+    title: "Base64 Encoder & Decoder",
+    description: "Encode plain text, images, and binary files to Base64 strings and decode back with 100% client-side privacy.",
+    href: "/dev/base64-encoder-decoder",
+    icon: Type,
+    badge: "Data Encoding"
+  },
+  {
+    title: "UUID & Random Key Generator",
+    description: "Generate cryptographically secure v4 UUIDs, random API secrets, alphanumeric strings, and hex keys in bulk.",
+    href: "/dev/uuid-generator",
+    icon: Key,
+    badge: "Security"
+  },
+  {
+    title: "JSON Formatter & Validator",
+    description: "Beautify, inspect tree hierarchies, and generate TypeScript interfaces from JSON payloads.",
+    href: "/dev/json-formatter",
+    icon: Code2,
+    badge: "JSON Suite"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+        <a href="/" class="hover:text-[#FF5722] transition-colors flex items-center gap-1">
+          <span>Home</span>
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <a href="/dev" class="hover:text-[#FF5722] transition-colors">
+          Developer Tools
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <span class="text-[#FF5722] font-semibold truncate" aria-current="page">
+          Hash Generator
+        </span>
+      </nav>
+
+      <!-- Primary Heading & Detailed Tool Intro -->
+      <div class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[#FF5722]" />
+          <span>Security Suite • 100% Client-Side Engine</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+          Online Hash Generator
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+          Generate MD5, SHA-1, SHA-256, and SHA-512 cryptographic hashes and file checksums instantly in your browser. Calculate keyed HMAC digests, audit file integrity, and format hex strings with 100% client-side privacy.
+        </p>
+      </div>
+
+      <!-- Main Interactive Hash Generator Tool (hideSeoSection disables internal duplicated SEO block) -->
+      <HashGeneratorTool hideSeoSection={true} />
+
+      <!-- Below-the-Fold SEO Content Sections -->
+      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+        
+        <!-- How-To Guide Section -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              How to Generate Cryptographic Hashes Online
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Calculate message digests, HMAC authentication codes, and file checksums in four simple steps:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                1
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Select Input Mode</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Choose <strong class="text-slate-300">Text Input</strong> to type or paste strings, or click <strong class="text-slate-300">File Checksum</strong> to drop a binary file or ISO image from your computer.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                2
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Optional HMAC Key &amp; Formatting</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Optionally provide a shared secret key to generate keyed HMAC message authentication codes, or toggle the <strong class="text-slate-300">UPPERCASE Hex</strong> option for capitalized digest strings.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                3
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Instant Simultaneous Hashes</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                The client-side Web Crypto API calculates MD5, SHA-1, SHA-256, and SHA-512 hashes simultaneously in real time as you type with zero network lag.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                4
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Copy Hashes to Clipboard</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Click <strong class="text-slate-300">Copy</strong> next to any individual algorithm digest, or click <strong class="text-slate-300">Copy All Hashes</strong> to export a complete checksum summary report.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supported Algorithms & Specs Grid -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Supported Hashing Algorithms &amp; Cryptographic Specifications
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Compare output bit lengths, digest characteristics, and security recommendations across all supported hash functions:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-orange-500/10 text-orange-400 border border-orange-500/20">
+                  128-bit Digest
+                </span>
+                <span class="text-[11px] font-mono text-slate-500">32 Hex Chars</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">MD5 (Message Digest 5)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Widely used historically for file integrity checks and database partitioning. Fast computation, but vulnerable to collision attacks — not recommended for security-critical applications or digital signatures.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">
+                  160-bit Digest
+                </span>
+                <span class="text-[11px] font-mono text-slate-500">40 Hex Chars</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">SHA-1 (Secure Hash Algorithm 1)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Designed by the NSA and widely used in legacy Git commits and TLS certificates. Deprecated by NIST for cryptographic security due to theoretical and practical collision demonstrations.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  256-bit Digest
+                </span>
+                <span class="text-[11px] font-mono text-slate-500">64 Hex Chars</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">SHA-256 (SHA-2 Family)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                The gold standard for modern cryptographic security. Used in Bitcoin blockchain proofs, TLS 1.3 certificates, DKIM email authentication, and HMAC-SHA256 API request signatures.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                  512-bit Digest
+                </span>
+                <span class="text-[11px] font-mono text-slate-500">128 Hex Chars</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">SHA-512 (SHA-2 Family)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                High-strength 512-bit digest designed for 64-bit hardware architectures. Delivers maximum cryptographic resistance against collision and pre-image attacks for high-security environments.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Educational / Informational Section: Cryptographic Hashes vs HMAC & Privacy -->
+        <div class="space-y-6 bg-slate-900/40 border border-slate-800/80 rounded-3xl p-8 sm:p-10">
+          <div class="space-y-3 max-w-3xl">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              How Cryptographic Hashes Work &amp; Why Client-Side Security Matters
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Cryptographic hash functions are one-way mathematical algorithms that transform arbitrary-length input data into a fixed-length string of hexadecimal characters:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] bg-[#FF5722]/10 px-3 py-1 rounded-md border border-[#FF5722]/20">
+                <FileCode size={14} />
+                <span>The Avalanche Effect &amp; Integrity</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Deterministic &amp; Irreversible</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                A hash function is deterministic: the exact same input will always generate the exact same hash output. However, even modifying a single character or punctuation mark completely scrambles the output digest due to the cryptographic <strong class="text-slate-300">avalanche effect</strong>. Because hashing is strictly one-way, you cannot mathematically reverse-engineer the original plaintext from the digest.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-md border border-emerald-500/20">
+                <ShieldCheck size={14} />
+                <span>Zero Server Transmission</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">100% In-Browser Privacy Architecture</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Online hash tools that transmit inputs to remote servers present severe security hazards, exposing confidential API tokens, secret keys, and passwords to web server access logs and intermediate interception. Bugsnip executes hashing entirely inside your browser's local sandbox via the native <code class="text-emerald-300 text-xs">Web Crypto API</code> (<code class="text-emerald-300 text-xs">window.crypto.subtle</code>), guaranteeing zero data leakage.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Internal Linking: Related Tools -->
+        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-white tracking-tight">
+                Related Developer Utilities
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Explore complementary security, encoding, and data manipulation tools in the Bugsnip Developer Suite.
+              </p>
+            </div>
+            <a
+              href="/dev"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] hover:text-[#ff6c3b] transition-colors shrink-0"
+            >
+              <span>View all developer tools</span>
+              <ChevronRight size={14} />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {relatedTools.map((relTool) => {
+              const IconComponent = relTool.icon;
+              return (
+                <a
+                  href={relTool.href}
+                  class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FF5722]/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                >
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="w-9 h-9 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] group-hover:scale-105 transition-transform">
+                        <IconComponent size={18} />
+                      </div>
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                        {relTool.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-white group-hover:text-[#FF5722] transition-colors">
+                        {relTool.title}
+                      </h3>
+                      <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        {relTool.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] group-hover:translate-x-1 transition-transform">
+                    <span>Open tool</span>
+                    <ArrowRight size={12} />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- FAQ Accordion Section -->
+        <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
+              <HelpCircle size={28} className="text-[#FF5722]" />
+              <span>Frequently Asked Questions</span>
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Find answers to common questions about cryptographic hashes, HMAC authentication, collision resistance, and file checksums.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            {tool.faqs?.map((faq, index) => (
+              <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+                  <span class="flex items-center gap-3 pr-4 text-left">
+                    <span class="text-xs font-mono text-[#FF5722] font-bold bg-[#FF5722]/10 px-2.5 py-1 rounded-md border border-[#FF5722]/20 shrink-0">
+                      Q{index + 1}
+                    </span>
+                    <span>{faq.question}</span>
+                  </span>
+                  <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                </summary>
+                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</Layout>

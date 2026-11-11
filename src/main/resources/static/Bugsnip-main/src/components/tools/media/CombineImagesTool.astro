@@ -1,0 +1,970 @@
+---
+/**
+ * Combine Images Component (Media Suite)
+ * 100% Client-Side Canvas-based image stitching and merging utility.
+ * Supports Horizontal & Vertical layout modes, custom gap spacing,
+ * dynamic alignment (Top/Center/Bottom for horizontal, Left/Center/Right for vertical),
+ * background color picker with transparent mode, drag-and-drop thumbnail reordering,
+ * file validation, and format export (PNG transparency preservation & JPEG).
+ */
+import { 
+  Layers, 
+  Upload, 
+  Download, 
+  ShieldCheck, 
+  AlertCircle, 
+  Sliders, 
+  Palette,
+  ArrowRightLeft,
+  ArrowUpDown,
+  Plus,
+  Info,
+  Sparkles,
+  GripVertical,
+  RotateCcw,
+  Check,
+  FileImage,
+  Eye
+} from 'lucide-react';
+
+export interface Props {
+  hideSeoSection?: boolean;
+}
+
+const { hideSeoSection = false } = Astro.props;
+---
+
+<div id="combine-images-app" class="space-y-8 select-none-children">
+  
+  <!-- Top Header Control Card -->
+  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- Title & Badges -->
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-[#FFB800]/15 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0 shadow-lg shadow-[#FFB800]/10">
+          <Layers size={24} strokeWidth={1.75} />
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Combine Images Online
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/25 text-[10px] font-mono font-semibold text-[#FFB800] uppercase tracking-wider">
+              Horizontal • Vertical • Joiner
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Merge multiple photos side-by-side or stacked vertically with custom gap spacing, alignment, and background colors. Zero server uploads.
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Action / Info Badges -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+          <ShieldCheck size={14} className="text-emerald-400" />
+          <span>100% Client-Side Engine</span>
+        </div>
+
+        <button
+          id="btn-reset-all"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+        >
+          <RotateCcw size={13} className="text-[#FFB800]" />
+          <span>Clear & Start Over</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Inline Error / Alert Banner -->
+  <div 
+    id="error-banner-combine" 
+    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+  >
+    <div class="flex items-center gap-3">
+      <AlertCircle size={18} className="shrink-0 text-red-400" />
+      <span id="error-msg-combine">Please upload at least 2 valid images to combine.</span>
+    </div>
+    <button id="dismiss-error-combine" type="button" class="text-red-400 hover:text-white p-1 cursor-pointer">
+      ✕
+    </button>
+  </div>
+
+  <!-- Warning Banner for Oversized Canvas or Single Image Prompt -->
+  <div 
+    id="warn-banner-combine" 
+    class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+  >
+    <div class="flex items-center gap-3">
+      <Info size={18} className="shrink-0 text-amber-400" />
+      <span id="warn-msg-combine">Warning: Combined output dimensions exceed 10,000px.</span>
+    </div>
+    <button id="dismiss-warn-combine" type="button" class="text-amber-400 hover:text-white p-1 cursor-pointer">
+      ✕
+    </button>
+  </div>
+
+  <!-- Drag-and-Drop Upload Dropzone -->
+  <div 
+    id="dropzone-combine" 
+    class="relative p-10 sm:p-14 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB800] transition-all cursor-pointer group text-center space-y-4 overflow-hidden shadow-2xl"
+  >
+    <input 
+      type="file" 
+      id="file-input-combine" 
+      accept="image/png, image/jpeg, image/jpg, image/webp" 
+      multiple 
+      class="hidden" 
+    />
+
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] group-hover:scale-110 transition-transform duration-300 shadow-xl shadow-[#FFB800]/10">
+      <Upload size={30} strokeWidth={1.75} />
+    </div>
+
+    <div class="space-y-1 relative z-10">
+      <h3 class="text-lg font-bold text-white tracking-tight">
+        Click or Drag & Drop 2+ Images to Combine
+      </h3>
+      <p class="text-xs text-slate-400 max-w-md mx-auto">
+        Stitch multiple photos side-by-side or stacked vertically. Customize spacing, colors, & alignment instantly.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-2 relative z-10">
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .PNG
+      </span>
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .JPG / .JPEG
+      </span>
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .WEBP
+      </span>
+    </div>
+
+    <!-- Sample / Demo Trigger -->
+    <div class="pt-3 relative z-10">
+      <button 
+        id="demo-photo-btn"
+        type="button" 
+        class="inline-flex items-center gap-1.5 text-xs text-[#FFB800] hover:text-amber-300 hover:underline font-mono cursor-pointer"
+      >
+        <Sparkles size={12} />
+        <span>Try with sample images</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div id="loading-indicator" class="hidden py-12 text-center space-y-3">
+    <div class="w-10 h-10 border-3 border-[#FFB800] border-t-transparent rounded-full animate-spin mx-auto"></div>
+    <p id="loading-text" class="text-xs font-mono text-slate-400">Validating byte structures & decoding images...</p>
+  </div>
+
+  <!-- Main Combine Workspace (Hidden until images loaded) -->
+  <div id="workspace-combine" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- LEFT COLUMN: Controls & Thumbnail Reordering (5 Cols) -->
+    <div class="lg:col-span-5 space-y-6">
+      
+      <!-- Layout Direction Toggle Card -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+        <label class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center justify-between">
+          <span class="flex items-center gap-2">
+            <Sliders size={14} className="text-[#FFB800]" />
+            <span>Layout Direction</span>
+          </span>
+        </label>
+
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-950/80 rounded-xl border border-white/5 text-xs font-mono">
+          <button
+            type="button"
+            id="btn-layout-horizontal"
+            class="layout-btn flex items-center justify-center gap-2 py-2.5 rounded-lg font-bold transition-all bg-[#FFB800] text-slate-950 shadow-md shadow-[#FFB800]/20 cursor-pointer"
+            data-layout="horizontal"
+          >
+            <ArrowRightLeft size={14} />
+            <span>Horizontal</span>
+          </button>
+          <button
+            type="button"
+            id="btn-layout-vertical"
+            class="layout-btn flex items-center justify-center gap-2 py-2.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all cursor-pointer"
+            data-layout="vertical"
+          >
+            <ArrowUpDown size={14} />
+            <span>Vertical</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Gap & Alignment Card -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-5">
+        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
+          <Sliders size={14} className="text-[#FFB800]" />
+          <span>Spacing & Alignment</span>
+        </h2>
+
+        <!-- Gap Slider -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-xs font-mono">
+            <span class="text-slate-300 font-medium">Image Gap / Spacing:</span>
+            <span id="lbl-gap-val" class="text-[#FFB800] font-bold">10 px</span>
+          </div>
+          <input 
+            type="range" 
+            id="input-gap" 
+            min="0" 
+            max="100" 
+            value="10" 
+            class="w-full accent-[#FFB800] bg-slate-900 rounded-lg cursor-pointer h-2"
+          />
+        </div>
+
+        <!-- Dynamic Alignment Control -->
+        <div class="space-y-2">
+          <label class="text-xs font-mono font-medium text-slate-300 block" id="lbl-align-title">
+            Image Alignment (Unequal Sizes):
+          </label>
+          <select 
+            id="select-align" 
+            class="w-full bg-slate-950 text-slate-200 border border-white/10 rounded-xl px-3 py-2.5 text-xs font-mono focus:outline-none focus:border-[#FFB800] cursor-pointer"
+          >
+            <option value="center">Center (Pad unequal images)</option>
+            <option value="start">Top / Left</option>
+            <option value="end">Bottom / Right</option>
+          </select>
+          <p class="text-[11px] text-slate-500 font-mono">
+            Smaller images are padded within their slot without stretching or distortion.
+          </p>
+        </div>
+      </div>
+
+      <!-- Background Color Picker Card -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <label class="text-white font-bold uppercase tracking-wider flex items-center gap-2">
+            <Palette size={14} className="text-[#FFB800]" />
+            <span>Background Color</span>
+          </label>
+          <span id="color-hex-val" class="text-slate-200 font-bold font-mono">#FFFFFF</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label class="relative w-11 h-11 rounded-xl border border-white/20 cursor-pointer overflow-hidden shrink-0 shadow-inner group">
+            <span id="color-swatch-bg" class="absolute inset-0 bg-white transition-colors"></span>
+            <input 
+              type="color" 
+              id="color-picker-input" 
+              value="#ffffff" 
+              class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" 
+            />
+          </label>
+          <div class="relative flex-1">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-mono text-xs">#</span>
+            <input 
+              type="text" 
+              id="color-hex-input" 
+              value="FFFFFF" 
+              maxlength="6" 
+              class="w-full pl-7 pr-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white font-mono text-xs uppercase focus:outline-none focus:border-[#FFB800]" 
+            />
+          </div>
+        </div>
+
+        <!-- Color Preset Swatches including Transparent -->
+        <div class="flex flex-wrap items-center gap-2 pt-1" id="swatches-bar">
+          <button 
+            type="button" 
+            data-color="transparent" 
+            class="swatch-btn px-2.5 py-1.5 rounded-lg border border-white/20 text-[11px] font-mono font-semibold text-slate-300 hover:text-white bg-slate-950/80 hover:bg-slate-900 transition-all cursor-pointer flex items-center gap-1.5"
+            title="Transparent background"
+          >
+            <span class="w-3.5 h-3.5 rounded-full border border-white/30 bg-[linear-gradient(45deg,#ccc_25%,transparent_25%),linear-gradient(-45deg,#ccc_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#ccc_75%),linear-gradient(-45deg,transparent_75%,#ccc_75%)] bg-[length:6px_6px]"></span>
+            <span>Transparent</span>
+          </button>
+          <button type="button" data-color="#FFFFFF" class="swatch-btn w-7 h-7 rounded-lg bg-white border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="White"></button>
+          <button type="button" data-color="#000000" class="swatch-btn w-7 h-7 rounded-lg bg-black border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Black"></button>
+          <button type="button" data-color="#0F172A" class="swatch-btn w-7 h-7 rounded-lg bg-slate-900 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Dark Slate"></button>
+          <button type="button" data-color="#E2E8F0" class="swatch-btn w-7 h-7 rounded-lg bg-slate-200 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Light Gray"></button>
+          <button type="button" data-color="#EAB308" class="swatch-btn w-7 h-7 rounded-lg bg-amber-500 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Amber"></button>
+          <button type="button" data-color="#3B82F6" class="swatch-btn w-7 h-7 rounded-lg bg-blue-500 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Blue"></button>
+        </div>
+      </div>
+
+      <!-- Thumbnail List & Drag-and-Drop Reordering Card -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-white font-bold uppercase tracking-wider">
+            Uploaded Images (<span id="img-count-val">0</span>):
+          </span>
+          <button 
+            type="button" 
+            id="btn-add-more" 
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[#FFB800] hover:text-amber-300 transition-colors text-xs font-mono font-medium cursor-pointer"
+          >
+            <Plus size={13} />
+            <span>Add More</span>
+          </button>
+        </div>
+
+        <p class="text-[11px] text-slate-400 font-mono">
+          Drag and drop items or use the arrow buttons to reorder images.
+        </p>
+
+        <!-- Thumbnail Container -->
+        <div id="thumbnail-list-container" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Format & Export Controls Card -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4 text-xs font-mono">
+        <div class="flex items-center justify-between">
+          <span class="text-white font-bold uppercase tracking-wider">Export Format:</span>
+          <select 
+            id="select-export-format" 
+            class="bg-slate-950 text-slate-200 border border-white/10 rounded-xl px-3 py-2 focus:outline-none focus:border-[#FFB800] cursor-pointer"
+          >
+            <option value="image/png">PNG (Preserves Alpha / Quality)</option>
+            <option value="image/jpeg">JPEG (Smaller File Size)</option>
+          </select>
+        </div>
+
+        <div id="quality-wrapper" class="hidden space-y-2 pt-3 border-t border-white/5">
+          <div class="flex justify-between items-center">
+            <span class="text-slate-300">JPEG Quality:</span>
+            <span id="lbl-quality-val" class="text-[#FFB800] font-bold">90%</span>
+          </div>
+          <input 
+            type="range" 
+            id="input-quality" 
+            min="10" 
+            max="100" 
+            value="90" 
+            class="w-full accent-[#FFB800] bg-slate-900 rounded-lg cursor-pointer h-2" 
+          />
+        </div>
+
+        <!-- Download Action Button -->
+        <button
+          type="button"
+          id="btn-download-combined"
+          class="w-full py-3.5 rounded-xl bg-[#FFB800] hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#FFB800]/20 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <Download size={16} />
+          <span>Download Combined Image</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Output Canvas Preview (7 Cols) -->
+    <div class="lg:col-span-7 space-y-4">
+      <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
+        <span class="flex items-center gap-2 font-bold text-white uppercase tracking-wider">
+          <Eye size={15} className="text-[#FFB800]" />
+          Live Preview
+        </span>
+        <span id="combined-dims-val" class="text-[#FFB800] font-bold">0 × 0 px</span>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-[#060b17] border border-white/10 shadow-2xl flex items-center justify-center min-h-[480px] overflow-auto relative group">
+        <canvas 
+          id="combine-canvas" 
+          class="max-w-full max-h-[600px] object-contain shadow-2xl rounded-xl border border-white/10 transition-all"
+        ></canvas>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  import { validateImageFile } from '../../../utils/imageValidation';
+
+  interface LoadedImageItem {
+    id: string;
+    file: File;
+    img: HTMLImageElement;
+    name: string;
+    width: number;
+    height: number;
+    hasAlpha?: boolean;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const dropzone = document.getElementById('dropzone-combine');
+    const fileInput = document.getElementById('file-input-combine') as HTMLInputElement | null;
+    const workspace = document.getElementById('workspace-combine');
+    const loadingIndicator = document.getElementById('loading-indicator');
+    const loadingText = document.getElementById('loading-text');
+
+    const btnResetAll = document.getElementById('btn-reset-all');
+    const demoPhotoBtn = document.getElementById('demo-photo-btn');
+
+    const btnLayoutHorizontal = document.getElementById('btn-layout-horizontal');
+    const btnLayoutVertical = document.getElementById('btn-layout-vertical');
+    const inputGap = document.getElementById('input-gap') as HTMLInputElement | null;
+    const lblGapVal = document.getElementById('lbl-gap-val');
+    const selectAlign = document.getElementById('select-align') as HTMLSelectElement | null;
+    const lblAlignTitle = document.getElementById('lbl-align-title');
+
+    const colorPickerInput = document.getElementById('color-picker-input') as HTMLInputElement | null;
+    const colorHexInput = document.getElementById('color-hex-input') as HTMLInputElement | null;
+    const colorHexVal = document.getElementById('color-hex-val');
+    const colorSwatchBg = document.getElementById('color-swatch-bg');
+    const swatchesBar = document.getElementById('swatches-bar');
+
+    const btnAddMore = document.getElementById('btn-add-more');
+    const thumbnailList = document.getElementById('thumbnail-list-container');
+    const imgCountVal = document.getElementById('img-count-val');
+
+    const selectExportFormat = document.getElementById('select-export-format') as HTMLSelectElement | null;
+    const qualityWrapper = document.getElementById('quality-wrapper');
+    const inputQuality = document.getElementById('input-quality') as HTMLInputElement | null;
+    const lblQualityVal = document.getElementById('lbl-quality-val');
+    const btnDownload = document.getElementById('btn-download-combined') as HTMLButtonElement | null;
+
+    const combinedDimsVal = document.getElementById('combined-dims-val');
+    const canvas = document.getElementById('combine-canvas') as HTMLCanvasElement | null;
+    const ctx = canvas?.getContext('2d');
+
+    const errorBanner = document.getElementById('error-banner-combine');
+    const errorMsg = document.getElementById('error-msg-combine');
+    const dismissError = document.getElementById('dismiss-error-combine');
+    
+    const warnBanner = document.getElementById('warn-banner-combine');
+    const warnMsg = document.getElementById('warn-msg-combine');
+    const dismissWarn = document.getElementById('dismiss-warn-combine');
+
+    let loadedImages: LoadedImageItem[] = [];
+    let currentLayout: 'horizontal' | 'vertical' = 'horizontal';
+    let currentGap = 10;
+    let currentBgColor = '#FFFFFF'; // or 'transparent'
+    let currentAlign: 'start' | 'center' | 'end' = 'center';
+    let draggedIndex: number | null = null;
+
+    function showError(msg: string) {
+      if (errorBanner && errorMsg) {
+        errorMsg.textContent = msg;
+        errorBanner.classList.remove('hidden');
+      }
+    }
+
+    function hideError() {
+      if (errorBanner) errorBanner.classList.add('hidden');
+    }
+
+    dismissError?.addEventListener('click', hideError);
+
+    function showWarn(msg: string) {
+      if (warnBanner && warnMsg) {
+        warnMsg.textContent = msg;
+        warnBanner.classList.remove('hidden');
+      }
+    }
+
+    function hideWarn() {
+      if (warnBanner) warnBanner.classList.add('hidden');
+    }
+
+    dismissWarn?.addEventListener('click', hideWarn);
+
+    // Color picker helpers
+    function setBgColor(color: string) {
+      if (color.toLowerCase() === 'transparent') {
+        currentBgColor = 'transparent';
+        if (colorHexVal) colorHexVal.textContent = 'TRANSPARENT';
+        if (colorHexInput) colorHexInput.value = 'TRANSPARENT';
+        if (colorSwatchBg) {
+          colorSwatchBg.style.backgroundColor = 'transparent';
+          colorSwatchBg.style.backgroundImage = 'linear-gradient(45deg,#ccc 25%,transparent 25%),linear-gradient(-45deg,#ccc 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ccc 75%),linear-gradient(-45deg,transparent 75%,#ccc 75%)';
+          colorSwatchBg.style.backgroundSize = '6px 6px';
+        }
+      } else {
+        const hex = color.startsWith('#') ? color.toUpperCase() : '#' + color.toUpperCase();
+        currentBgColor = hex;
+        if (colorHexVal) colorHexVal.textContent = currentBgColor;
+        if (colorHexInput) colorHexInput.value = currentBgColor.replace('#', '');
+        if (colorPickerInput) colorPickerInput.value = currentBgColor;
+        if (colorSwatchBg) {
+          colorSwatchBg.style.backgroundImage = 'none';
+          colorSwatchBg.style.backgroundColor = currentBgColor;
+        }
+      }
+      renderCombinedCanvas();
+    }
+
+    colorPickerInput?.addEventListener('input', (e) => {
+      setBgColor((e.target as HTMLInputElement).value);
+    });
+
+    colorHexInput?.addEventListener('input', (e) => {
+      const val = (e.target as HTMLInputElement).value.trim();
+      if (val.toLowerCase() === 'transparent') {
+        setBgColor('transparent');
+      } else if (/^[0-9A-Fa-f]{6}$/.test(val)) {
+        setBgColor('#' + val);
+      }
+    });
+
+    swatchesBar?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('.swatch-btn') as HTMLButtonElement | null;
+      if (btn) {
+        const color = btn.dataset.color;
+        if (color) setBgColor(color);
+      }
+    });
+
+    // Layout Alignment Options Updater
+    function updateAlignmentDropdown() {
+      if (!selectAlign) return;
+      const currentVal = selectAlign.value;
+      if (currentLayout === 'horizontal') {
+        if (lblAlignTitle) lblAlignTitle.textContent = 'Horizontal Alignment (Vertical axis):';
+        selectAlign.innerHTML = `
+          <option value="center" ${currentVal === 'center' ? 'selected' : ''}>Center (Pad top & bottom)</option>
+          <option value="start" ${currentVal === 'start' ? 'selected' : ''}>Align Top</option>
+          <option value="end" ${currentVal === 'end' ? 'selected' : ''}>Align Bottom</option>
+        `;
+      } else {
+        if (lblAlignTitle) lblAlignTitle.textContent = 'Vertical Alignment (Horizontal axis):';
+        selectAlign.innerHTML = `
+          <option value="center" ${currentVal === 'center' ? 'selected' : ''}>Center (Pad left & right)</option>
+          <option value="start" ${currentVal === 'start' ? 'selected' : ''}>Align Left</option>
+          <option value="end" ${currentVal === 'end' ? 'selected' : ''}>Align Right</option>
+        `;
+      }
+    }
+
+    // Layout Toggle Listeners
+    btnLayoutHorizontal?.addEventListener('click', () => {
+      currentLayout = 'horizontal';
+      btnLayoutHorizontal.className = 'layout-btn flex items-center justify-center gap-2 py-2.5 rounded-lg font-bold transition-all bg-[#FFB800] text-slate-950 shadow-md shadow-[#FFB800]/20 cursor-pointer';
+      btnLayoutVertical!.className = 'layout-btn flex items-center justify-center gap-2 py-2.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all cursor-pointer';
+      updateAlignmentDropdown();
+      renderCombinedCanvas();
+    });
+
+    btnLayoutVertical?.addEventListener('click', () => {
+      currentLayout = 'vertical';
+      btnLayoutVertical.className = 'layout-btn flex items-center justify-center gap-2 py-2.5 rounded-lg font-bold transition-all bg-[#FFB800] text-slate-950 shadow-md shadow-[#FFB800]/20 cursor-pointer';
+      btnLayoutHorizontal!.className = 'layout-btn flex items-center justify-center gap-2 py-2.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all cursor-pointer';
+      updateAlignmentDropdown();
+      renderCombinedCanvas();
+    });
+
+    inputGap?.addEventListener('input', () => {
+      currentGap = parseInt(inputGap.value, 10) || 0;
+      if (lblGapVal) lblGapVal.textContent = `${currentGap} px`;
+      renderCombinedCanvas();
+    });
+
+    selectAlign?.addEventListener('change', () => {
+      currentAlign = selectAlign.value as 'start' | 'center' | 'end';
+      renderCombinedCanvas();
+    });
+
+    selectExportFormat?.addEventListener('change', () => {
+      if (qualityWrapper) {
+        if (selectExportFormat.value === 'image/jpeg') {
+          qualityWrapper.classList.remove('hidden');
+        } else {
+          qualityWrapper.classList.add('hidden');
+        }
+      }
+    });
+
+    inputQuality?.addEventListener('input', () => {
+      if (lblQualityVal) lblQualityVal.textContent = `${inputQuality.value}%`;
+    });
+
+    btnResetAll?.addEventListener('click', () => {
+      loadedImages = [];
+      updateUIState();
+    });
+
+    // File Processing & Validation Pipeline
+    async function processFiles(files: FileList | File[]) {
+      hideError();
+      const fileArr = Array.from(files);
+      if (fileArr.length === 0) return;
+
+      if (loadingIndicator) loadingIndicator.classList.remove('hidden');
+      let loadedCount = 0;
+      let hasAlphaFormatDetected = false;
+
+      for (const file of fileArr) {
+        try {
+          // 1. Shared byte-level file structure check
+          const valRes = await validateImageFile(file);
+          if (!valRes.valid) {
+            showError(valRes.error || `File "${file.name}" is corrupted or invalid.`);
+            continue;
+          }
+
+          if (valRes.format === 'PNG' || valRes.format === 'WEBP') {
+            hasAlphaFormatDetected = true;
+          }
+
+          // 2. Decode via HTMLImageElement and img.decode()
+          const objectUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.src = objectUrl;
+
+          await new Promise<void>((resolve, reject) => {
+            img.onload = async () => {
+              try {
+                if ('decode' in img) await img.decode();
+                resolve();
+              } catch {
+                reject(new Error(`Failed to decode image data for "${file.name}".`));
+              }
+            };
+            img.onerror = () => reject(new Error(`Failed to load image "${file.name}".`));
+          });
+
+          loadedImages.push({
+            id: 'img_' + Math.random().toString(36).substring(2, 9),
+            file,
+            img,
+            name: file.name,
+            width: img.naturalWidth || img.width,
+            height: img.naturalHeight || img.height,
+            hasAlpha: valRes.format === 'PNG' || valRes.format === 'WEBP'
+          });
+          loadedCount++;
+        } catch (err: any) {
+          showError(err.message || `Failed to read file "${file.name}"`);
+        }
+      }
+
+      if (loadingIndicator) loadingIndicator.classList.add('hidden');
+
+      // If alpha image loaded, default format to PNG to prevent losing transparency
+      if (hasAlphaFormatDetected && selectExportFormat) {
+        selectExportFormat.value = 'image/png';
+        if (qualityWrapper) qualityWrapper.classList.add('hidden');
+      }
+
+      updateUIState();
+    }
+
+    // Demo Sample Images Creator
+    demoPhotoBtn?.addEventListener('click', () => {
+      if (loadingIndicator) loadingIndicator.classList.remove('hidden');
+
+      const createSampleBlob = (text: string, color: string, w: number, h: number): Promise<File> => {
+        return new Promise((resolve) => {
+          const sampleCanvas = document.createElement('canvas');
+          sampleCanvas.width = w;
+          sampleCanvas.height = h;
+          const sCtx = sampleCanvas.getContext('2d')!;
+          
+          sCtx.fillStyle = color;
+          sCtx.fillRect(0, 0, w, h);
+          
+          sCtx.fillStyle = '#FFFFFF';
+          sCtx.font = 'bold 24px sans-serif';
+          sCtx.textAlign = 'center';
+          sCtx.textBaseline = 'middle';
+          sCtx.fillText(text, w / 2, h / 2);
+
+          sampleCanvas.toBlob((blob) => {
+            const file = new File([blob!], `${text.toLowerCase().replace(/\s+/g, '-')}.png`, { type: 'image/png' });
+            resolve(file);
+          }, 'image/png');
+        });
+      };
+
+      Promise.all([
+        createSampleBlob('Sample 1', '#FF5722', 400, 300),
+        createSampleBlob('Sample 2', '#3B82F6', 400, 400),
+        createSampleBlob('Sample 3', '#22C55E', 300, 250)
+      ]).then((files) => {
+        processFiles(files);
+      });
+    });
+
+    function updateUIState() {
+      if (imgCountVal) imgCountVal.textContent = loadedImages.length.toString();
+
+      if (loadedImages.length === 0) {
+        dropzone?.classList.remove('hidden');
+        workspace?.classList.add('hidden');
+        btnResetAll?.classList.add('hidden');
+        hideError();
+        hideWarn();
+        return;
+      }
+
+      dropzone?.classList.add('hidden');
+      workspace?.classList.remove('hidden');
+      btnResetAll?.classList.remove('hidden');
+
+      if (loadedImages.length < 2) {
+        showError('Please upload at least 1 more image (minimum 2 images required to combine).');
+        if (btnDownload) {
+          btnDownload.disabled = true;
+        }
+      } else {
+        hideError();
+        if (btnDownload) {
+          btnDownload.disabled = false;
+        }
+      }
+
+      renderThumbnails();
+      renderCombinedCanvas();
+    }
+
+    // Render Thumbnail List with Drag-and-Drop + Up/Down Controls
+    function renderThumbnails() {
+      if (!thumbnailList) return;
+      thumbnailList.innerHTML = '';
+
+      loadedImages.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs font-mono group hover:border-[#FFB800]/50 transition-all cursor-move select-none';
+        div.setAttribute('draggable', 'true');
+        div.setAttribute('data-index', idx.toString());
+
+        div.innerHTML = `
+          <div class="flex items-center gap-2.5 truncate min-w-0 pr-2">
+            <span class="drag-handle text-slate-600 group-hover:text-slate-300 cursor-grab shrink-0">
+              ⋮⋮
+            </span>
+            <img src="${item.img.src}" alt="Thumbnail for ${item.name}" class="w-9 h-9 object-cover rounded-lg border border-white/10 shrink-0 bg-slate-900" />
+            <div class="truncate">
+              <p class="text-white font-bold truncate max-w-[130px]" title="${item.name}">${item.name}</p>
+              <p class="text-slate-500 text-[10px]">${item.width} × ${item.height} px</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-action="up" data-index="${idx}" class="btn-thumb p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer ${idx === 0 ? 'opacity-30 cursor-not-allowed' : ''}" title="Move Up">↑</button>
+            <button type="button" data-action="down" data-index="${idx}" class="btn-thumb p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer ${idx === loadedImages.length - 1 ? 'opacity-30 cursor-not-allowed' : ''}" title="Move Down">↓</button>
+            <button type="button" data-action="remove" data-index="${idx}" class="btn-thumb p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 transition-colors cursor-pointer ml-1" title="Remove">✕</button>
+          </div>
+        `;
+
+        // HTML5 Drag Events
+        div.addEventListener('dragstart', (e) => {
+          draggedIndex = idx;
+          div.classList.add('opacity-40', 'border-[#FFB800]');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+          }
+        });
+
+        div.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          div.classList.add('bg-slate-900', 'border-[#FFB800]');
+        });
+
+        div.addEventListener('dragleave', () => {
+          div.classList.remove('bg-slate-900', 'border-[#FFB800]');
+        });
+
+        div.addEventListener('drop', (e) => {
+          e.preventDefault();
+          div.classList.remove('bg-slate-900', 'border-[#FFB800]');
+          if (draggedIndex !== null && draggedIndex !== idx) {
+            const movedItem = loadedImages.splice(draggedIndex, 1)[0];
+            loadedImages.splice(idx, 0, movedItem);
+            draggedIndex = null;
+            updateUIState();
+          }
+        });
+
+        div.addEventListener('dragend', () => {
+          div.classList.remove('opacity-40', 'border-[#FFB800]');
+          draggedIndex = null;
+        });
+
+        thumbnailList.appendChild(div);
+      });
+    }
+
+    thumbnailList?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('.btn-thumb') as HTMLButtonElement | null;
+      if (!btn) return;
+
+      const action = btn.dataset.action;
+      const idx = parseInt(btn.dataset.index || '-1', 10);
+      if (idx === -1) return;
+
+      if (action === 'up' && idx > 0) {
+        const temp = loadedImages[idx];
+        loadedImages[idx] = loadedImages[idx - 1];
+        loadedImages[idx - 1] = temp;
+      } else if (action === 'down' && idx < loadedImages.length - 1) {
+        const temp = loadedImages[idx];
+        loadedImages[idx] = loadedImages[idx + 1];
+        loadedImages[idx + 1] = temp;
+      } else if (action === 'remove') {
+        loadedImages.splice(idx, 1);
+      }
+
+      updateUIState();
+    });
+
+    // Core Canvas Rendering Engine
+    function renderCombinedCanvas() {
+      if (!canvas || !ctx) return;
+      if (loadedImages.length === 0) {
+        canvas.width = 0;
+        canvas.height = 0;
+        if (combinedDimsVal) combinedDimsVal.textContent = '0 × 0 px';
+        return;
+      }
+
+      hideWarn();
+
+      let totalWidth = 0;
+      let totalHeight = 0;
+
+      if (currentLayout === 'horizontal') {
+        totalWidth = loadedImages.reduce((sum, item) => sum + item.width, 0) + (loadedImages.length - 1) * currentGap;
+        totalHeight = Math.max(...loadedImages.map(item => item.height));
+      } else {
+        totalWidth = Math.max(...loadedImages.map(item => item.width));
+        totalHeight = loadedImages.reduce((sum, item) => sum + item.height, 0) + (loadedImages.length - 1) * currentGap;
+      }
+
+      // Check oversized dimension edge case (> 10000px)
+      if (totalWidth > 10000 || totalHeight > 10000) {
+        showWarn(`Warning: Combined output dimension (${totalWidth} × ${totalHeight} px) exceeds 10,000px. Browsers may silently fail or slow down.`);
+      }
+
+      canvas.width = totalWidth;
+      canvas.height = totalHeight;
+
+      if (combinedDimsVal) {
+        combinedDimsVal.textContent = `${totalWidth} × ${totalHeight} px`;
+      }
+
+      // Clear canvas first
+      ctx.clearRect(0, 0, totalWidth, totalHeight);
+
+      // Render background gaps & alignment padding rects if not transparent
+      const isSolidBg = currentBgColor !== 'transparent';
+      if (isSolidBg) {
+        ctx.fillStyle = currentBgColor;
+      }
+
+      let currentX = 0;
+      let currentY = 0;
+
+      loadedImages.forEach((item, idx) => {
+        let drawX = currentX;
+        let drawY = currentY;
+
+        if (currentLayout === 'horizontal') {
+          if (currentAlign === 'center') {
+            drawY = Math.round((totalHeight - item.height) / 2);
+          } else if (currentAlign === 'end') {
+            drawY = totalHeight - item.height;
+          }
+
+          // If solid background color selected, fill alignment padding rects above/below image & gap rect
+          if (isSolidBg) {
+            // Top padding rect
+            if (drawY > 0) {
+              ctx.fillRect(currentX, 0, item.width, drawY);
+            }
+            // Bottom padding rect
+            if (totalHeight - (drawY + item.height) > 0) {
+              ctx.fillRect(currentX, drawY + item.height, item.width, totalHeight - (drawY + item.height));
+            }
+            // Gap rect after image
+            if (idx < loadedImages.length - 1 && currentGap > 0) {
+              ctx.fillRect(currentX + item.width, 0, currentGap, totalHeight);
+            }
+          }
+
+          ctx.drawImage(item.img, drawX, drawY, item.width, item.height);
+          currentX += item.width + currentGap;
+        } else {
+          if (currentAlign === 'center') {
+            drawX = Math.round((totalWidth - item.width) / 2);
+          } else if (currentAlign === 'end') {
+            drawX = totalWidth - item.width;
+          }
+
+          // If solid background color selected, fill alignment padding rects left/right of image & gap rect
+          if (isSolidBg) {
+            // Left padding rect
+            if (drawX > 0) {
+              ctx.fillRect(0, currentY, drawX, item.height);
+            }
+            // Right padding rect
+            if (totalWidth - (drawX + item.width) > 0) {
+              ctx.fillRect(drawX + item.width, currentY, totalWidth - (drawX + item.width), item.height);
+            }
+            // Gap rect below image
+            if (idx < loadedImages.length - 1 && currentGap > 0) {
+              ctx.fillRect(0, currentY + item.height, totalWidth, currentGap);
+            }
+          }
+
+          ctx.drawImage(item.img, drawX, drawY, item.width, item.height);
+          currentY += item.height + currentGap;
+        }
+      });
+    }
+
+    // Dropzone Event Listeners
+    if (dropzone) {
+      dropzone.addEventListener('click', () => fileInput?.click());
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('border-[#FFB800]');
+      });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-[#FFB800]'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('border-[#FFB800]');
+        if (e.dataTransfer?.files) processFiles(e.dataTransfer.files);
+      });
+    }
+
+    fileInput?.addEventListener('change', () => {
+      if (fileInput.files) processFiles(fileInput.files);
+      fileInput.value = '';
+    });
+
+    btnAddMore?.addEventListener('click', () => fileInput?.click());
+
+    // Download Button Action
+    btnDownload?.addEventListener('click', () => {
+      if (!canvas || loadedImages.length < 2) return;
+
+      const format = selectExportFormat?.value || 'image/png';
+      const quality = format === 'image/jpeg' ? (parseInt(inputQuality?.value || '90', 10) / 100) : 0.92;
+      const ext = format === 'image/jpeg' ? 'jpg' : 'png';
+
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          showError('Failed to generate image download blob.');
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `combined_image.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, format, quality);
+    });
+
+    // Initialize dropdown choices
+    updateAlignmentDropdown();
+  });
+</script>

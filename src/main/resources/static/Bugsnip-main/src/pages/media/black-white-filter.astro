@@ -1,0 +1,385 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BlackWhiteFilterTool from '../../components/tools/media/BlackWhiteFilterTool.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Moon, 
+  ChevronRight, 
+  ShieldCheck, 
+  Lock, 
+  Sliders, 
+  Sun, 
+  Download,
+  Image as ImageIcon,
+  ArrowLeftRight,
+  Scissors,
+  FlipHorizontal,
+  ArrowRight
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'black-white-filter' || t.id === 'black-white-filter') || {
+  id: 'black-white-filter',
+  slug: 'black-white-filter',
+  category: 'media' as const,
+  title: 'Black & White Filter',
+  shortDescription: 'Convert color photos to stunning high-contrast monochrome and vintage grayscale images.',
+  fullDescription: 'Transform color images into dramatic black and white or subtle grayscale with real-time contrast, brightness, and tone adjustments.',
+  keywords: [
+    'black and white filter',
+    'black and white photo filter',
+    'black and white image filter',
+    'black and white filter online',
+    'make image black and white',
+    'make photo black and white',
+    'turn image black and white',
+    'convert image to black and white',
+    'grayscale image filter',
+    'free black and white filter'
+  ],
+  icon: 'Moon',
+  faqs: [
+    {
+      question: 'What is a black and white image filter?',
+      answer: 'A black and white filter removes color information (saturation) from digital photos, converting color pixels into shades of gray ranging from pure black to bright white. It produces timeless monochrome, high-contrast, or vintage grayscale aesthetics.'
+    },
+    {
+      question: 'How do I make an image black and white online?',
+      answer: 'Drag and drop any PNG, JPG, JPEG, or WebP photo into the Black & White Filter tool dropzone, select your preferred filter algorithm (Classic Grayscale, High Contrast Monochrome, Warm Vintage Sepia, or Threshold B&W), adjust the intensity slider, and click "Download Filtered Image".'
+    },
+    {
+      question: 'What is the difference between black & white, grayscale, and monochrome?',
+      answer: 'Grayscale renders images using a smooth gradient of gray tones (from 0% black to 100% white). High-contrast monochrome emphasizes deep blacks and crisp whites. Sepia applies a warm reddish-brown monochrome tint to mimic vintage film photographs.'
+    },
+    {
+      question: 'Can I adjust the filter strength and intensity?',
+      answer: 'Yes! You can use the Filter Intensity slider (0% to 100%) to seamlessly blend the black and white effect with your original photo for subtle monochrome desaturation.'
+    },
+    {
+      question: 'Which image formats are supported for input and export?',
+      answer: 'You can upload PNG, JPG, JPEG, and WebP photos. Output files preserve your original file format (or export as high-quality PNGs or JPEGs) while maintaining alpha transparency.'
+    },
+    {
+      question: 'Are my photos uploaded to external servers when applying filters?',
+      answer: 'No, 100% private. Pixel luminance calculations and canvas filter rendering execute locally inside your web browser using client-side JavaScript. Your images are never sent to external servers or remote databases.'
+    }
+  ]
+};
+
+const title = "Black & White Filter Online — Free Grayscale Tool | Bugsnip";
+const description = "Apply a black and white filter to photos online with this free tool. Convert images into high-contrast monochrome or grayscale with 100% private processing.";
+const canonicalUrl = "https://bugsnip.com/media/black-white-filter";
+const ogImage = "/favicon.svg";
+
+// Structured Data (Schema.org JSON-LD @graph)
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Black & White Filter — Bugsnip",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Multiple grayscale algorithms (Classic Grayscale, High Contrast B&W, Sepia, Threshold)",
+        "Adjustable filter intensity slider (0% to 100% desaturation blending)",
+        "Real-time side-by-side original vs monochrome canvas preview",
+        "Alpha transparency preservation for PNG/WebP images",
+        "Export format choice between PNG and JPEG with quality controls",
+        "100% private client-side processing with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Media Utilities",
+          "item": "https://bugsnip.com/media"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Black & White Filter",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: 'Flip Image',
+    description: 'Mirror photos horizontally or vertically with instant browser rendering and format preservation.',
+    href: '/media/flip-image',
+    icon: FlipHorizontal,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Crop & Resize Image',
+    description: 'Crop photo regions, adjust pixel dimensions, and lock aspect ratios offline in your browser.',
+    href: '/media/crop-resize-image',
+    icon: Scissors,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Format Converter',
+    description: 'Convert images between PNG, JPG, WebP, and AVIF formats with live quality adjustments offline.',
+    href: '/media/image-format-converter',
+    icon: ArrowLeftRight,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Compressor',
+    description: 'Shrink PNG, JPG, and WebP image sizes up to 80% with live quality controls and batch ZIP download.',
+    href: '/media/image-compressor',
+    icon: ImageIcon,
+    badge: 'Media Suite'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-[#FFB900] transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/media" class="hover:text-[#FFB900] transition-colors">
+              <span>Media Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#FFB900] font-semibold" aria-current="page">Black &amp; White Filter</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB900]/10 border border-[#FFB900]/20 text-xs font-mono font-semibold text-[#FFB900] uppercase tracking-wider">
+          <ShieldCheck size={14} strokeWidth={2} />
+          <span>Media Utilities • HTML5 Canvas Engine</span>
+        </div>
+      </nav>
+
+      <!-- Main Interactive Tool Component -->
+      <BlackWhiteFilterTool hideSeoSection={true} />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip Black & White Filter?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and versatile browser-based photo editor for converting color photos into monochrome and grayscale styles.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              All luminance calculations and canvas pixel processing happen directly in your browser. Your images are never uploaded to remote servers.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900]">
+              <Moon size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Multiple Grayscale Modes</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Choose from preset filter algorithms including Classic Grayscale, High Contrast Monochrome, Warm Vintage Sepia, and Threshold B&W.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Sliders size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Intensity & Tone Control</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Fine-tune the Filter Intensity slider (0% to 100%) to blend monochrome desaturation seamlessly with your original image colors.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Sun size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Live Side-by-Side Preview</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Compare original color graphics and filtered monochrome renders side by side in real-time before exporting your file.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How to Make an Image Black and White
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Easily convert color photographs into high-contrast monochrome or grayscale in three simple steps.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Upload Photo</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Drag and drop any PNG, JPG, JPEG, or WebP photo into the upload dropzone or click "Try sample photo".
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Select Filter Mode & Intensity</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Select a filter style (Grayscale, High Contrast, Sepia, or Threshold) and adjust the intensity slider to control desaturation.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Preview & Download</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Inspect the live side-by-side preview and click "Download Filtered Image" to save your high-resolution monochrome photo instantly.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Media & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing. If you need to mirror your photo, try Bugsnip's Flip Image tool.
+            </p>
+          </div>
+          <a
+            href="/media"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] hover:underline"
+          >
+            <span>View all media tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FFB900]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#FFB900] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="Black & White Filter" 
+        renderJsonLd={false} 
+      />
+
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,38 @@
+---
+interface Props {
+  text?: string;
+}
+
+const { text = 'or continue with' } = Astro.props;
+---
+
+<div class="divider-wrapper" role="separator" aria-label={text}>
+  <div class="divider-line" aria-hidden="true"></div>
+  <span class="divider-text">{text}</span>
+  <div class="divider-line" aria-hidden="true"></div>
+</div>
+
+<style>
+  .divider-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 1.25rem 0;
+    gap: 0.875rem;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-divider, rgba(255, 255, 255, 0.1));
+  }
+
+  .divider-text {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-text-muted, #64748b);
+    text-transform: lowercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+</style>

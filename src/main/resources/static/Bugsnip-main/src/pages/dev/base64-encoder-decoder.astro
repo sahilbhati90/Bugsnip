@@ -1,0 +1,460 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Base64EncoderDecoderTool from '../../components/tools/dev/Base64EncoderDecoderTool.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Type, 
+  KeyRound, 
+  Code2, 
+  ArrowLeftRight, 
+  ShieldCheck, 
+  Zap, 
+  Download, 
+  HelpCircle, 
+  ChevronDown, 
+  ChevronRight, 
+  ArrowRight,
+  FileCode,
+  Sparkles,
+  Lock,
+  Image as ImageIcon,
+  Hash
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'base64-encoder-decoder' || t.id === 'base64') || {
+  id: 'base64',
+  slug: 'base64-encoder-decoder',
+  category: 'dev' as const,
+  title: 'Base64 Encoder & Decoder',
+  shortDescription: 'Encode plain text, images, and binary files to Base64 strings and decode back with 100% client-side privacy.',
+  fullDescription: 'Encode text or files to Base64 and decode Base64 strings instantly online. 100% client-side and free — your data never leaves your browser.',
+  keywords: [
+    'base64 encoder decoder',
+    'base64 encode online',
+    'base64 decode text',
+    'online base64 tool',
+    'Base64 Encoder',
+    'Base64 Decoder',
+    'base64 encode',
+    'base64 decode',
+    'image to base64',
+    'base64 to image',
+    'url safe base64',
+    'base64 converter online',
+    'utf8 base64',
+    'client side base64'
+  ],
+  icon: 'Type',
+  faqs: [
+    {
+      question: 'What is Base64 encoding and what is it used for?',
+      answer: 'Base64 is a binary-to-text encoding scheme that represents binary data in an ASCII string format using a radix-64 representation. It is widely used across web applications to embed image assets directly into HTML/CSS Data URLs, transfer binary attachments in email protocols (MIME), serialize complex data structures for REST APIs, and transmit cryptographic keys or authentication credentials safely over text-based networks.'
+    },
+    {
+      question: 'Is my text, file, or image data uploaded to any server?',
+      answer: 'No. Bugsnip processes all Base64 encoding and decoding 100% client-side inside your browser\'s local JavaScript runtime memory. Your text strings, confidential API keys, passwords, documents, and uploaded image files are never transmitted across the network or stored on any external server.'
+    },
+    {
+      question: 'What is the difference between standard Base64 and URL-Safe Base64?',
+      answer: 'Standard Base64 encoding uses the "+" and "/" characters with "=" padding, which have reserved syntactic meanings in URL query strings and URI components. URL-Safe Base64 (RFC 4648 §5) replaces "+" with "-" (minus) and "/" with "_" (underscore), and omits the trailing "=" padding characters so the resulting string can be safely embedded directly into URLs and JWT tokens without percent-encoding.'
+    },
+    {
+      question: 'How does Bugsnip handle UTF-8 multi-byte characters and emojis?',
+      answer: 'Standard JavaScript atob() and btoa() functions fail when encountering characters outside the Latin1 range (code point > 255). Bugsnip uses modern TextEncoder and TextDecoder Web APIs to convert UTF-8 strings into raw byte buffers before encoding, ensuring complete, error-free support for international languages, mathematical symbols, and emojis.'
+    },
+    {
+      question: 'Can I encode images or binary files and preview the decoded output?',
+      answer: 'Yes. You can drag and drop or upload any local image (PNG, JPG, WebP, SVG, GIF) or binary document (PDF, TXT) to generate standard Base64 strings or complete Data URLs (e.g. data:image/png;base64,...). When decoding a Base64 string representing an image, the tool automatically detects the binary signature and renders a live visual thumbnail preview.'
+    },
+    {
+      question: 'What is double Base64 encoding and how does Bugsnip detect it?',
+      answer: 'Double Base64 encoding occurs when a string that is already Base64-encoded is accidentally or intentionally passed through an encoder a second time. Bugsnip automatically inspects the first decoded output; if it detects another valid Base64 payload, an alert banner appears offering a one-click "Decode Inner Layer" button to extract the original underlying content immediately.'
+    }
+  ]
+};
+
+const title = "Base64 Encoder & Decoder Online (100% Secure) | Bugsnip";
+const description = "Encode text or files to Base64 and decode Base64 strings instantly online. 100% client-side and free — your data never leaves your browser.";
+const canonicalUrl = "https://bugsnip.com/dev/base64-encoder-decoder";
+const ogImage = "/favicon.svg";
+
+// Single unified JSON-LD schema graph passed to Layout
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Base64 Encoder & Decoder",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free online tool to encode and decode Base64 data securely in your browser.",
+      "featureList": [
+        "Instant two-way Base64 encoding and decoding for plain text, JSON, and source code",
+        "URL-safe Base64 conversion replacing + and / with - and _ without padding",
+        "Full UTF-8 multi-byte and Unicode encoding support for emojis and international symbols",
+        "Client-side image and binary document file encoding with Data URL generation",
+        "Automatic media signature detection with live thumbnail previews for decoded images",
+        "Double Base64 encoding detection with one-click nested layer extraction",
+        "Integrated interactive hex dump inspector for raw binary and non-printable payloads",
+        "100% private in-browser client-side execution with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Developer Tools",
+          "item": "https://bugsnip.com/dev"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Base64 Encoder & Decoder",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related developer utilities for internal linking
+const relatedTools = [
+  {
+    title: "JWT Token Decoder",
+    description: "Safely decode and inspect JSON Web Token authentication headers, payload claims, and expiration timestamps.",
+    href: "/dev/jwt-decoder-encoder",
+    icon: KeyRound,
+    badge: "Security"
+  },
+  {
+    title: "JSON Formatter & Validator",
+    description: "Beautify, inspect tree hierarchies, and generate TypeScript interfaces from JSON payloads.",
+    href: "/dev/json-formatter",
+    icon: Code2,
+    badge: "JSON Suite"
+  },
+  {
+    title: "Hash Generator (MD5, SHA-256)",
+    description: "Generate cryptographic hash digests (MD5, SHA-1, SHA-256, SHA-512) for strings, passwords, and API keys.",
+    href: "/dev/hash-generator",
+    icon: Hash,
+    badge: "Security"
+  },
+  {
+    title: "JSON to CSV / CSV to JSON",
+    description: "Convert structured JSON arrays into CSV spreadsheets and parse CSV data into JSON objects instantly.",
+    href: "/dev/json-to-csv",
+    icon: ArrowLeftRight,
+    badge: "JSON Suite"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+        <a href="/" class="hover:text-[#FF5722] transition-colors flex items-center gap-1">
+          <span>Home</span>
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <a href="/dev" class="hover:text-[#FF5722] transition-colors">
+          Developer Tools
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <span class="text-[#FF5722] font-semibold truncate" aria-current="page">
+          Base64 Encoder & Decoder
+        </span>
+      </nav>
+
+      <!-- Primary Heading & Detailed Tool Intro -->
+      <div class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[#FF5722]" />
+          <span>Data Encoding & Security • 100% Client-Side Engine</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+          Base64 Encoder & Decoder
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+          Encode text, JSON strings, images, and binary files to Base64 format or decode Base64 data back to plain text instantly. Features URL-safe conversion, UTF-8 emoji support, live image preview, and 100% client-side privacy with zero server uploads.
+        </p>
+      </div>
+
+      <!-- Main Interactive Base64 Encoder & Decoder Tool (hideSeoSection disables internal duplicated SEO block) -->
+      <Base64EncoderDecoderTool hideSeoSection={true} />
+
+      <!-- Below-the-Fold SEO Content Sections -->
+      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+        
+        <!-- How-To Guide Section -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              How to Use the Base64 Encoder &amp; Decoder
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Encode or decode text and binary data in four simple steps:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                1
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Select Mode &amp; Options</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Choose <strong class="text-slate-300">Encode to Base64</strong> or <strong class="text-slate-300">Decode from Base64</strong>. Toggle <strong class="text-slate-300">URL-Safe Base64</strong> if embedding output in URLs or tokens.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                2
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Paste Text or Upload File</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Enter plain text, Unicode strings, or JSON in the input editor, or switch to <strong class="text-slate-300">File / Image Upload</strong> to drop PNG, JPG, WebP, SVG, or PDF files.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                3
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Instant Local Processing</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                The client-side engine executes conversion in real time with UTF-8 byte accuracy, detects media types, and flags nested double encoding automatically.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                4
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Copy, Download, or Preview</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Click <strong class="text-slate-300">Copy</strong> to copy the output string to your clipboard, click <strong class="text-slate-300">Download</strong> to save the file, or inspect live image thumbnail previews.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Features & Privacy Architecture Grid -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Key Features of Bugsnip's Base64 Encoder &amp; Decoder
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Engineered for developer productivity, zero-latency feedback, and guaranteed confidential data privacy.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <ShieldCheck size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">100% Client-Side Privacy</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                All encoding and decoding calculations run locally within your browser's JavaScript memory. Confidential API keys, authorization tokens, passwords, and private media files are never transmitted across the network.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+                <Type size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">UTF-8 &amp; Unicode Safe Engine</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Standard browser <code class="text-[#FF5722] text-xs">btoa</code> fails on multi-byte characters. Bugsnip utilizes native <code class="text-[#FF5722] text-xs">TextEncoder</code> and <code class="text-[#FF5722] text-xs">TextDecoder</code> buffers to ensure seamless support for international scripts, math symbols, and emojis.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                <ImageIcon size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Image &amp; File Data URL Support</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Convert PNG, JPG, WebP, SVG, and binary documents directly into Base64 Data URLs (<code class="text-blue-300 text-xs">data:image/...;base64,...</code>) with live image thumbnail rendering and binary file export capabilities.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Educational / Informational Section: Base64 Mechanics & URL Safety -->
+        <div class="space-y-6 bg-slate-900/40 border border-slate-800/80 rounded-3xl p-8 sm:p-10">
+          <div class="space-y-3 max-w-3xl">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Understanding Base64 Encoding &amp; Data Privacy
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Base64 is a binary-to-text translation mechanism designed to transmit data across systems that only reliably support ASCII characters:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] bg-[#FF5722]/10 px-3 py-1 rounded-md border border-[#FF5722]/20">
+                <FileCode size={14} />
+                <span>Format Standard</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Standard vs. URL-Safe Base64</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Standard Base64 contains <code class="text-slate-200 text-xs">+</code>, <code class="text-slate-200 text-xs">/</code>, and <code class="text-slate-200 text-xs">=</code> characters that interfere with URL parameters and path segments. URL-Safe Base64 (RFC 4648 §5) replaces <code class="text-[#FF5722] text-xs">+</code> with <code class="text-[#FF5722] text-xs">-</code> and <code class="text-[#FF5722] text-xs">/</code> with <code class="text-[#FF5722] text-xs">_</code>, trimming padding characters so tokens can safely pass in query strings without URL percent-encoding.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-sky-400 bg-sky-500/10 px-3 py-1 rounded-md border border-sky-500/20">
+                <Lock size={14} />
+                <span>Security Architecture</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Why Client-Side Conversion Matters</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Base64 is an encoding format, not encryption. Anyone can decode a Base64 string instantly. When working with sensitive payloads like basic authentication credentials (<code class="text-sky-300 text-xs">Authorization: Basic ...</code>), bearer tokens, or webhook secrets, server-based tools expose your secrets to external logging. Bugsnip executes 100% in your local browser memory for total privacy.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Internal Linking: Related Tools -->
+        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-white tracking-tight">
+                Related Developer Utilities
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Explore complementary encoding, formatting, and security tools like our <a href="/dev/jwt-decoder-encoder" class="text-[#FF5722] hover:underline">JWT Token Decoder</a> and <a href="/dev/json-formatter" class="text-[#FF5722] hover:underline">JSON Formatter</a>.
+              </p>
+            </div>
+            <a
+              href="/dev"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] hover:text-[#ff6c3b] transition-colors shrink-0"
+            >
+              <span>View all developer tools</span>
+              <ChevronRight size={14} />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {relatedTools.map((relTool) => {
+              const IconComponent = relTool.icon;
+              return (
+                <a
+                  href={relTool.href}
+                  class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FF5722]/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                >
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="w-9 h-9 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] group-hover:scale-105 transition-transform">
+                        <IconComponent size={18} />
+                      </div>
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                        {relTool.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-white group-hover:text-[#FF5722] transition-colors">
+                        {relTool.title}
+                      </h3>
+                      <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        {relTool.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] group-hover:translate-x-1 transition-transform">
+                    <span>Open tool</span>
+                    <ArrowRight size={12} />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- FAQ Accordion Section -->
+        <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
+              <HelpCircle size={28} className="text-[#FF5722]" />
+              <span>Frequently Asked Questions</span>
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Find answers to common questions about Base64 encoding, URL safety, UTF-8 Unicode decoding, Data URLs, and security.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            {tool.faqs?.map((faq, index) => (
+              <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+                  <span class="flex items-center gap-3 pr-4 text-left">
+                    <span class="text-xs font-mono text-[#FF5722] font-bold bg-[#FF5722]/10 px-2.5 py-1 rounded-md border border-[#FF5722]/20 shrink-0">
+                      Q{index + 1}
+                    </span>
+                    <span>{faq.question}</span>
+                  </span>
+                  <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                </summary>
+                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</Layout>
+
+

@@ -1,0 +1,498 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DiffCheckerTool from '../../components/tools/dev/DiffCheckerTool.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  GitCompare, 
+  Split, 
+  Eye, 
+  Code2, 
+  Minimize2, 
+  ArrowLeftRight, 
+  ShieldCheck, 
+  Zap, 
+  Download, 
+  HelpCircle, 
+  ChevronDown, 
+  ChevronRight, 
+  ArrowRight,
+  FileCode,
+  Sparkles,
+  Layers,
+  FileText,
+  Type,
+  Sliders
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'diff-checker' || t.id === 'diff-checker') || {
+  id: 'diff-checker',
+  slug: 'diff-checker',
+  category: 'dev' as const,
+  title: 'Text & Code Diff Checker',
+  shortDescription: 'Compare text and code side-by-side online to highlight additions, deletions, and line changes.',
+  fullDescription: 'Visual side-by-side and unified inline difference checker for source code and plain text. Spot line and character-level additions and deletions with synchronized scrolling, whitespace filtering, and 100% client-side privacy.',
+  keywords: [
+    'Text Diff Checker',
+    'Code Diff Checker',
+    'Text Compare',
+    'Diff Checker',
+    'Compare Text',
+    'Compare Code',
+    'Text Comparison Tool',
+    'Code Comparison Tool',
+    'Online Diff Checker',
+    'Text Diff Tool',
+    'Code Diff Tool',
+    'Text Compare Online',
+    'Code Compare Online',
+    'Compare Two Texts',
+    'Compare Two Files',
+    'Online Text Comparison',
+    'Online Code Comparison',
+    'git diff checker',
+    'side by side diff',
+    'inline diff viewer'
+  ],
+  icon: 'GitCompare',
+  faqs: [
+    {
+      question: 'What is a Diff Checker and how does it work?',
+      answer: 'A Diff Checker is a comparison tool that analyzes two pieces of text or source code (Original vs. Modified) and identifies exact additions, deletions, and modifications. It uses a Longest Common Subsequence (LCS) algorithm to compute the minimal set of line and character edits required to transform the original text into the modified version.'
+    },
+    {
+      question: 'Can I compare both plain text and programming source code?',
+      answer: 'Yes. Bugsnip\'s Diff Checker supports any plain text or programming language, including JavaScript, TypeScript, Python, HTML, CSS, JSON, YAML, SQL, C++, Java, Go, Rust, and Markdown. It accurately highlights structural changes across both prose documents and code snippets.'
+    },
+    {
+      question: 'What is the difference between Side-by-Side (Split) and Unified (Inline) diff views?',
+      answer: 'Side-by-Side (Split) view displays the Original and Modified texts in two parallel, synchronized columns, making it easy to compare corresponding lines side by side. Unified (Inline) view merges both texts into a single sequential git-style stream with + (green) and - (red) line indicators, ideal for mobile screens or compact reviews.'
+    },
+    {
+      question: 'How does character-level difference highlighting work?',
+      answer: 'When a line is modified rather than completely deleted and replaced, the Diff Checker performs a secondary character-level comparison on that specific line. It highlights the exact words, characters, or punctuation marks that were added or removed within the line.'
+    },
+    {
+      question: 'Is my text or source code uploaded to any external server?',
+      answer: 'No. All diff computations, character-level analyses, and view renderings execute 100% locally inside your web browser memory using client-side JavaScript. Your confidential source code, configuration files, API tokens, and private notes never leave your device.'
+    },
+    {
+      question: 'What does the "Ignore Whitespace" option do?',
+      answer: 'Enabling "Ignore Whitespace" normalizes tabs, multiple consecutive spaces, and trailing whitespace across lines before running the comparison. This allows you to focus purely on meaningful logic, syntax, or content changes without being distracted by indentation differences.'
+    },
+    {
+      question: 'How is the similarity percentage score calculated?',
+      answer: 'The similarity score measures the proportion of unchanged lines relative to the total number of lines across both documents using the formula: (2 * unchangedLines) / (linesOriginal + linesModified) * 100. A 100% score indicates identical content, while lower percentages reflect greater variation.'
+    },
+    {
+      question: 'Can I upload files and export a Git-formatted diff patch?',
+      answer: 'Yes. You can upload local files using the Upload buttons in either panel. After reviewing the differences, click "Copy Diff Summary" to copy a complete overview report along with a standard Git-formatted unified diff patch directly to your clipboard.'
+    }
+  ]
+};
+
+const title = "Text & Code Diff Checker Online | Bugsnip";
+const description = "Compare text and code with this free online Diff Checker. Find added, removed, and changed content directly in your browser with no server uploads.";
+const canonicalUrl = "https://bugsnip.com/dev/diff-checker";
+const ogImage = "/favicon.svg";
+
+// Single unified JSON-LD schema graph passed to Layout
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Text & Code Diff Checker Online — Bugsnip",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Side-by-side split view and unified inline diff comparison modes",
+        "Character-level and line-by-line difference highlighting for additions and deletions",
+        "Synchronized side-by-side scrolling between original and modified text panels",
+        "Ignore whitespace option to filter cosmetic formatting changes",
+        "Live diff metrics: additions count, deletions count, unchanged lines, and similarity score",
+        "One-click copy of unified Git-formatted diff patch and summary report",
+        "Local drag-and-drop file upload for source code and text files",
+        "100% private in-browser client-side execution with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Developer Tools",
+          "item": "https://bugsnip.com/dev"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Text & Code Diff Checker",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related developer utilities for internal linking
+const relatedTools = [
+  {
+    title: "JSON Formatter & Validator",
+    description: "Format, validate, inspect tree structures, and convert JSON payloads to TypeScript interfaces.",
+    href: "/dev/json-formatter",
+    icon: Code2,
+    badge: "JSON Suite"
+  },
+  {
+    title: "JSON Minifier",
+    description: "Compress JSON payloads by stripping redundant whitespace and line breaks to minimize API transmission latency.",
+    href: "/dev/json-minifier",
+    icon: Minimize2,
+    badge: "JSON Suite"
+  },
+  {
+    title: "JSON to CSV / CSV to JSON",
+    description: "Convert structured JSON arrays into CSV spreadsheets and parse CSV data into JSON objects instantly.",
+    href: "/dev/json-to-csv",
+    icon: ArrowLeftRight,
+    badge: "JSON Suite"
+  },
+  {
+    title: "Base64 Encoder & Decoder",
+    description: "Encode text, binary files, and image data to Base64 strings or decode Base64 strings back to plain text.",
+    href: "/dev/base64-encoder-decoder",
+    icon: Type,
+    badge: "Data Encoding"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+        <a href="/" class="hover:text-[#FF5722] transition-colors flex items-center gap-1">
+          <span>Home</span>
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <a href="/dev" class="hover:text-[#FF5722] transition-colors">
+          Developer Tools
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <span class="text-[#FF5722] font-semibold truncate" aria-current="page">
+          Text &amp; Code Diff Checker
+        </span>
+      </nav>
+
+      <!-- Primary Heading & Detailed Tool Intro -->
+      <div class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[#FF5722]" />
+          <span>Code Comparison • 100% Client-Side Engine</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+          Text &amp; Code Diff Checker
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+          Compare two pieces of text or source code online and instantly highlight additions, deletions, and character-level changes. Toggle between side-by-side split view and unified inline view with synchronized scrolling and 100% client-side privacy.
+        </p>
+      </div>
+
+      <!-- Main Interactive Dual-Pane Diff Checker Tool -->
+      <DiffCheckerTool hideSeoSection={true} />
+
+      <!-- Below-the-Fold SEO Content Sections -->
+      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+        
+        <!-- How-To Guide Section -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              How to Compare Text &amp; Code Online
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Compare source code, documents, or configuration snippets in four simple steps:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                1
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Paste or Upload Inputs</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Paste the original version into the <strong class="text-slate-300">Original (Left)</strong> panel and the modified version into the <strong class="text-slate-300">Modified (Right)</strong> panel, or click <strong class="text-slate-300">Upload</strong> to load local files.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                2
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Choose Diff View Mode</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Select <strong class="text-slate-300">Side-by-Side</strong> for synchronized dual-column comparison, or select <strong class="text-slate-300">Unified (Inline)</strong> for a single sequential Git-style stream.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                3
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Inspect Differences</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Review highlighted lines: green indicates <strong class="text-emerald-400">added content (+)</strong>, red indicates <strong class="text-rose-400">removed content (-)</strong>, and inline highlights pinpoint exact character edits.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                4
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Review Metrics &amp; Copy</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Check total additions, deletions, and similarity score in the metrics bar. Click <strong class="text-slate-300">Copy Diff Summary</strong> to copy the Git patch report to your clipboard.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Features & Privacy Architecture Grid -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Key Features of Bugsnip's Diff Checker
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Engineered for software developers, system administrators, and content reviewers who require precise, instant, and private text comparison.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <ShieldCheck size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">100% Client-Side Privacy</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                All comparison algorithms execute locally inside your browser's JavaScript engine. Proprietary source code, configuration files, API secrets, and sensitive documents never touch external servers.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+                <GitCompare size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Character &amp; Line Precision</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Combines line-level Longest Common Subsequence (LCS) mapping with sub-line character diffing to pinpoint individual word modifications, variable renaming, and punctuation edits.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                <Split size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Split &amp; Unified Modes</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Switch effortlessly between dual-pane split views with synchronized scroll lock and compact unified inline streams formatted like standard Git commits and pull requests.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Educational / Deep-Dive Section: Understanding Diff Algorithms -->
+        <div class="space-y-6 bg-slate-900/40 border border-slate-800/80 rounded-3xl p-8 sm:p-10">
+          <div class="space-y-3 max-w-3xl">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Understanding Diff Algorithms &amp; Comparison Modes
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Text and code comparison tools rely on algorithmic computation to determine how two versions of a document relate to one another:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] bg-[#FF5722]/10 px-3 py-1 rounded-md border border-[#FF5722]/20">
+                <FileCode size={14} />
+                <span>Algorithmic Foundation</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Longest Common Subsequence (LCS)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                The diff engine calculates the Longest Common Subsequence between the original and modified texts. This mathematical model identifies which lines remained unchanged and computes the smallest set of insertions and deletions necessary to transform the old version into the new one.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-blue-400 bg-blue-500/10 px-3 py-1 rounded-md border border-blue-500/20">
+                <Sliders size={14} />
+                <span>Whitespace Normalization</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Whitespace &amp; Indentation Handling</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Differences in tabs vs. spaces or trailing spaces can obscure critical code modifications. Checking <strong class="text-slate-200">Ignore Whitespace</strong> collapses cosmetic indentation differences so you can focus entirely on meaningful algorithmic or syntactic logic changes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Comparison View Breakdown -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <div class="p-6 bg-slate-950/60 border border-slate-800/80 rounded-2xl space-y-2">
+              <h4 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                <Split size={16} className="text-[#FF5722]" />
+                <span>Side-by-Side (Split) View</span>
+              </h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Best for wide desktop displays. Renders two aligned columns side-by-side with synchronized scrolling, allowing developers to visually compare function signatures, configuration blocks, and paragraph edits in parallel.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-950/60 border border-slate-800/80 rounded-2xl space-y-2">
+              <h4 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                <Eye size={16} className="text-emerald-400" />
+                <span>Unified (Inline) View</span>
+              </h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Best for compact screens and code review workflows. Interleaves added and removed lines sequentially into a single column with standard <code class="text-emerald-400 text-xs">+</code> and <code class="text-rose-400 text-xs">-</code> Git diff patch markers.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Internal Linking: Related Tools -->
+        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-white tracking-tight">
+                Related Developer Utilities
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                If you are inspecting or cleaning data before running a comparison, explore our <a href="/dev/json-formatter" class="text-[#FF5722] hover:underline">JSON Formatter</a> and <a href="/dev/json-minifier" class="text-[#FF5722] hover:underline">JSON Minifier</a> in the Developer Suite.
+              </p>
+            </div>
+            <a
+              href="/dev"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] hover:text-[#ff6c3b] transition-colors shrink-0"
+            >
+              <span>View all developer tools</span>
+              <ChevronRight size={14} />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {relatedTools.map((relTool) => {
+              const IconComponent = relTool.icon;
+              return (
+                <a
+                  href={relTool.href}
+                  class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FF5722]/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                >
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="w-9 h-9 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] group-hover:scale-105 transition-transform">
+                        <IconComponent size={18} />
+                      </div>
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                        {relTool.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-white group-hover:text-[#FF5722] transition-colors">
+                        {relTool.title}
+                      </h3>
+                      <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        {relTool.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] group-hover:translate-x-1 transition-transform">
+                    <span>Open tool</span>
+                    <ArrowRight size={12} />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- FAQ Accordion Section -->
+        <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
+              <HelpCircle size={28} className="text-[#FF5722]" />
+              <span>Frequently Asked Questions</span>
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Find answers to common questions about text and code comparison, split and unified diff modes, character highlighting, and privacy.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            {tool.faqs?.map((faq, index) => (
+              <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+                  <span class="flex items-center gap-3 pr-4 text-left">
+                    <span class="text-xs font-mono text-[#FF5722] font-bold bg-[#FF5722]/10 px-2.5 py-1 rounded-md border border-[#FF5722]/20 shrink-0">
+                      Q{index + 1}
+                    </span>
+                    <span>{faq.question}</span>
+                  </span>
+                  <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                </summary>
+                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</Layout>

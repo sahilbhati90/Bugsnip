@@ -1,0 +1,604 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface ProblemSummary {
+  id: number;
+  slug: string;
+  title: string;
+  difficulty: string;
+  tags: string[];
+}
+
+const apiUrl =
+  import.meta.env.PUBLIC_API_URL ||
+  import.meta.env.PUBLIC_API_BASE_URL ||
+  'http://localhost:8080';
+
+let initialProblems: ProblemSummary[] = [];
+let fetchError = false;
+
+try {
+  const res = await fetch(`${apiUrl.replace(/\/+$/, '')}/api/problems`, {
+    headers: {
+      Accept: 'application/json',
+    },
+  });
+  if (res.ok) {
+    initialProblems = await res.json();
+  } else {
+    fetchError = true;
+  }
+} catch {
+  fetchError = true;
+}
+
+const totalCount = initialProblems.length;
+const easyCount = initialProblems.filter((p) => p.difficulty?.toUpperCase() === 'EASY').length;
+const mediumCount = initialProblems.filter((p) => p.difficulty?.toUpperCase() === 'MEDIUM').length;
+const hardCount = initialProblems.filter((p) => p.difficulty?.toUpperCase() === 'HARD').length;
+---
+
+<BaseLayout
+  title="Problems — Bugsnip"
+  description="Explore algorithmic coding challenges and practice data structures on Bugsnip."
+>
+  <div class="problems-page">
+    <!-- Header banner -->
+    <div class="problems-header">
+      <div>
+        <div class="user-greeting" id="user-greeting-banner" style="display: none;">
+          Welcome, <span id="user-welcome-name" class="highlight-name">Developer</span>! 👋
+        </div>
+        <h1 class="page-title">Coding Problems</h1>
+        <p class="page-description">Practice algorithm problems, hone data structures, and execute your code securely with Judge0.</p>
+      </div>
+
+      <div class="header-stats">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-total">{totalCount}</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value text-emerald-400" id="stat-easy">{easyCount}</span>
+          <span class="stat-label">Easy</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value text-amber-400" id="stat-medium">{mediumCount}</span>
+          <span class="stat-label">Medium</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value text-rose-400" id="stat-hard">{hardCount}</span>
+          <span class="stat-label">Hard</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problems Table Container -->
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="text"
+            id="problem-search-input"
+            placeholder="Search problems by name or tag..."
+            class="search-input"
+          />
+        </div>
+
+        <div class="filter-pills" id="difficulty-filters">
+          <button type="button" class="filter-pill active" data-difficulty="ALL">All</button>
+          <button type="button" class="filter-pill" data-difficulty="EASY">Easy</button>
+          <button type="button" class="filter-pill" data-difficulty="MEDIUM">Medium</button>
+          <button type="button" class="filter-pill" data-difficulty="HARD">Hard</button>
+        </div>
+      </div>
+
+      {fetchError && (
+        <div class="error-banner">
+          <p>Failed to connect to backend server. Please make sure the Spring Boot service is running.</p>
+          <button type="button" onclick="window.location.reload()" class="retry-btn">Retry</button>
+        </div>
+      )}
+
+      <table class="problems-table" id="problems-table">
+        <thead>
+          <tr>
+            <th class="col-id">#</th>
+            <th class="col-title">Title</th>
+            <th class="col-tags">Tags</th>
+            <th class="col-difficulty">Difficulty</th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
+        <tbody id="problems-tbody">
+          {initialProblems.map((prob) => (
+            <tr
+              class="problem-row"
+              data-id={prob.id}
+              data-title={prob.title.toLowerCase()}
+              data-difficulty={prob.difficulty.toUpperCase()}
+              data-tags={(prob.tags || []).join(',').toLowerCase()}
+            >
+              <td class="col-id">{prob.id}</td>
+              <td class="col-title">
+                <a href={`/problems/${prob.slug}`} class="problem-title-link">
+                  {prob.title}
+                </a>
+              </td>
+              <td class="col-tags">
+                <div class="tags-container">
+                  {prob.tags && prob.tags.map((tag) => (
+                    <span class="category-tag">{tag}</span>
+                  ))}
+                </div>
+              </td>
+              <td class="col-difficulty">
+                <span class={`difficulty-badge difficulty-${prob.difficulty.toLowerCase()}`}>
+                  {prob.difficulty}
+                </span>
+              </td>
+              <td class="col-action">
+                <a href={`/problems/${prob.slug}`} class="solve-btn">
+                  Solve
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <!-- Empty Filter State -->
+      <div id="no-problems-state" class="empty-state" style="display: none;">
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <p class="empty-title">No problems found</p>
+        <p class="empty-desc">No problems matched your search criteria or difficulty filter.</p>
+        <button type="button" id="clear-filters-btn" class="clear-filters-btn">Clear Filters</button>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .problems-page {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .problems-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .user-greeting {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary, #94a3b8);
+    margin-bottom: 0.5rem;
+  }
+
+  .highlight-name {
+    color: var(--color-brand-primary, #ff5722);
+    font-weight: 600;
+  }
+
+  .page-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--color-text-primary, #f8fafc);
+    letter-spacing: -0.025em;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .page-description {
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary, #94a3b8);
+    margin: 0;
+    max-width: 580px;
+  }
+
+  .header-stats {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    background-color: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md, 10px);
+    padding: 0.65rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 65px;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-primary, #f8fafc);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--color-text-muted, #64748b);
+  }
+
+  .table-container {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-lg, 16px);
+    overflow: hidden;
+  }
+
+  .table-toolbar {
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(10, 16, 30, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md, 10px);
+    padding: 0 0.75rem;
+    height: 2.25rem;
+    color: var(--color-text-muted, #64748b);
+    width: 290px;
+  }
+
+  .search-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-text-primary, #f8fafc);
+    font-size: 0.8125rem;
+    width: 100%;
+  }
+
+  .search-input::placeholder {
+    color: var(--color-text-muted, #64748b);
+  }
+
+  .filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .filter-pill {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-text-secondary, #94a3b8);
+    padding: 0.3125rem 0.85rem;
+    border-radius: var(--radius-sm, 6px);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-pill:hover,
+  .filter-pill.active {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-text-primary, #f8fafc);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .filter-pill.active {
+    background: rgba(255, 87, 34, 0.15);
+    color: #ff5722;
+    border-color: rgba(255, 87, 34, 0.4);
+  }
+
+  .problems-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+
+  .problems-table th {
+    padding: 0.875rem 1.25rem;
+    font-weight: 600;
+    color: var(--color-text-muted, #64748b);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: rgba(8, 12, 20, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .problems-table td {
+    padding: 1.1rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    color: var(--color-text-secondary, #94a3b8);
+  }
+
+  .problem-row:hover {
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .col-id {
+    width: 50px;
+    color: var(--color-text-muted, #64748b);
+    font-size: 0.8125rem;
+  }
+
+  .col-title {
+    font-weight: 500;
+  }
+
+  .problem-title-link {
+    color: var(--color-text-primary, #f8fafc);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+
+  .problem-title-link:hover {
+    color: var(--color-brand-primary, #ff5722);
+  }
+
+  .tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .category-tag {
+    font-size: 0.7rem;
+    color: var(--color-text-secondary, #94a3b8);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+  }
+
+  .difficulty-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-xs, 4px);
+    display: inline-block;
+  }
+
+  .difficulty-easy {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+  }
+
+  .difficulty-medium {
+    background: rgba(245, 158, 11, 0.12);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+  }
+
+  .difficulty-hard {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+  }
+
+  .col-action {
+    width: 90px;
+    text-align: right;
+  }
+
+  .solve-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm, 6px);
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+
+  .solve-btn:hover {
+    background: var(--color-brand-primary, #ff5722);
+    border-color: var(--color-brand-primary, #ff5722);
+    color: #ffffff;
+  }
+
+  .empty-state {
+    padding: 3.5rem 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .empty-icon {
+    color: var(--color-text-muted, #64748b);
+    margin-bottom: 0.5rem;
+    opacity: 0.5;
+  }
+
+  .empty-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text-primary, #f8fafc);
+    margin: 0;
+  }
+
+  .empty-desc {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted, #64748b);
+    margin: 0 0 1rem 0;
+  }
+
+  .clear-filters-btn {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-brand-primary, #ff5722);
+    background: rgba(255, 87, 34, 0.1);
+    border: 1px solid rgba(255, 87, 34, 0.25);
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-sm, 6px);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .clear-filters-btn:hover {
+    background: rgba(255, 87, 34, 0.2);
+  }
+
+  .error-banner {
+    padding: 1rem 1.25rem;
+    background: rgba(239, 68, 68, 0.12);
+    border-bottom: 1px solid rgba(239, 68, 68, 0.25);
+    color: #fca5a5;
+    font-size: 0.8125rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .retry-btn {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    .col-tags {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { getCurrentUser } from '../../lib/auth';
+
+  async function checkUserSession() {
+    try {
+      const user = await getCurrentUser();
+      if (user) {
+        const banner = document.getElementById('user-greeting-banner');
+        const nameEl = document.getElementById('user-welcome-name');
+        if (banner && nameEl) {
+          nameEl.textContent = user.name || user.email?.split('@')[0] || 'Developer';
+          banner.style.display = 'block';
+        }
+      }
+    } catch {
+      // Ignore
+    }
+  }
+
+  function setupFilters() {
+    const searchInput = document.getElementById('problem-search-input') as HTMLInputElement | null;
+    const filterPills = document.querySelectorAll('#difficulty-filters .filter-pill');
+    const rows = document.querySelectorAll<HTMLTableRowElement>('#problems-tbody .problem-row');
+    const noProblemsState = document.getElementById('no-problems-state');
+    const tableEl = document.getElementById('problems-table');
+    const clearBtn = document.getElementById('clear-filters-btn');
+
+    let currentDifficulty = 'ALL';
+    let searchQuery = '';
+
+    function filterRows() {
+      let visibleCount = 0;
+
+      rows.forEach((row) => {
+        const title = row.getAttribute('data-title') || '';
+        const tags = row.getAttribute('data-tags') || '';
+        const diff = row.getAttribute('data-difficulty') || '';
+
+        const matchesDiff = currentDifficulty === 'ALL' || diff === currentDifficulty;
+        const matchesSearch =
+          searchQuery === '' ||
+          title.includes(searchQuery) ||
+          tags.includes(searchQuery);
+
+        if (matchesDiff && matchesSearch) {
+          row.style.display = '';
+          visibleCount++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      if (noProblemsState && tableEl) {
+        if (visibleCount === 0) {
+          noProblemsState.style.display = 'flex';
+          tableEl.style.display = 'none';
+        } else {
+          noProblemsState.style.display = 'none';
+          tableEl.style.display = 'table';
+        }
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = ((e.target as HTMLInputElement).value || '').trim().toLowerCase();
+        filterRows();
+      });
+    }
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        filterPills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentDifficulty = pill.getAttribute('data-difficulty') || 'ALL';
+        filterRows();
+      });
+    });
+
+    if (clearBtn && searchInput) {
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        filterPills.forEach((p) => p.classList.remove('active'));
+        const allPill = document.querySelector('#difficulty-filters .filter-pill[data-difficulty="ALL"]');
+        if (allPill) allPill.classList.add('active');
+        currentDifficulty = 'ALL';
+        filterRows();
+      });
+    }
+  }
+
+  checkUserSession();
+  setupFilters();
+  document.addEventListener('astro:page-load', () => {
+    checkUserSession();
+    setupFilters();
+  });
+</script>

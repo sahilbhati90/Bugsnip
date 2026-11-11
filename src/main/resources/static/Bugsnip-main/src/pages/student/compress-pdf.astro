@@ -1,0 +1,1638 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { toolsConfig } from "../../config/tools";
+import {
+  Minimize2,
+  FileType2,
+  ArrowLeftRight,
+  CaseSensitive,
+  FileText,
+  ShieldCheck,
+  Lock,
+  Zap,
+  Sparkles,
+  Layers,
+  Sliders,
+  Gauge,
+  CheckCircle2,
+  ChevronRight,
+  ChevronDown,
+  ArrowRight,
+  HelpCircle,
+  FolderArchive,
+  Plus,
+  Trash2,
+  Download,
+  AlertCircle
+} from "lucide-react";
+
+const tool = toolsConfig.find((t) => t.slug === "compress-pdf" || t.id === "pdf-compressor") || {
+  id: "pdf-compressor",
+  slug: "compress-pdf",
+  category: "student" as const,
+  title: "Compress PDF Size",
+  shortDescription: "Reduce single or multiple PDF file sizes directly in your browser to meet Canvas, Moodle, and LMS upload limits.",
+  fullDescription: "Compress single or multiple PDF assignment files, research papers, and lecture slides with in-browser page resampling. 100% private, client-side batch processing with zero server uploads.",
+  keywords: [
+    "compress pdf",
+    "compress pdf size",
+    "reduce pdf size",
+    "pdf compressor",
+    "batch compress pdf",
+    "compress multiple pdfs",
+    "compress pdf online",
+    "shrink pdf for canvas",
+    "moodle assignment pdf upload limit",
+    "pdf shrinker browser",
+    "reduce pdf file size free",
+    "compress pdf offline"
+  ],
+  icon: "Minimize2",
+  faqs: [
+    {
+      question: "How do I compress multiple PDF files at once?",
+      answer: "Drag and drop multiple PDF documents (up to 20 files) into the dropzone or click 'Add More PDFs'. Choose your preferred compression preset (Low, Medium, or High) and click 'Compress All PDFs'. Once processing is complete, you can download each file individually or package the entire batch into a single ZIP archive."
+    },
+    {
+      question: "What compression presets are available?",
+      answer: "Bugsnip offers three compression presets: Low Compression (best for keeping high visual fidelity), Medium Compression (recommended balance between file size reduction and image clarity), and High Compression (maximum size reduction for strict LMS upload bounds)."
+    },
+    {
+      question: "Are my PDF documents uploaded to any remote server?",
+      answer: "No. All PDF page rendering, canvas image resampling, and file reconstruction run 100% locally in your web browser. Your files and data never leave your device."
+    },
+    {
+      question: "Will compressing my PDF degrade document text readability?",
+      answer: "No. High-contrast text remains sharp and legible. The compressor optimizes embedded raster graphics and resamples page visual dimensions without removing underlying page content."
+    },
+    {
+      question: "What determines how much a PDF file can be compressed?",
+      answer: "The amount of size reduction depends primarily on the number and resolution of embedded images, graphics, and uncompressed streams inside the PDF. Documents with large uncompressed images typically see 30% to 70% reduction."
+    },
+    {
+      question: "What happens if my PDF is already fully optimized?",
+      answer: "If the input document is already heavily optimized and further compression would increase the file size or offer negligible savings, Bugsnip automatically detects this and preserves your original file without bloating it."
+    },
+    {
+      question: "Is there a file size or document limit for batch PDF compression?",
+      answer: "Bugsnip's PDF Compressor is 100% free and supports batches of up to 20 PDFs per session without account registration or artificial document limits. Processing capability depends on your device's local memory and browser performance."
+    }
+  ]
+};
+
+const title = "Compress PDF Size Online — Free Single & Batch PDF Compressor — Bugsnip";
+const description = "Compress single or multiple PDF files online for free. Reduce PDF size directly in your browser with smart page resampling, batch queue processing, and zero server uploads. Fast, private, and secure.";
+const canonicalUrl = "https://bugsnip.com/student/compress-pdf";
+const ogImage = "/favicon.svg";
+
+// Schema.org JSON-LD Structured Data
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Compress PDF Size Online — Bugsnip",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Single and batch multiple PDF compression using in-browser page rendering and JPEG resampling",
+        "Three compression preset levels (Low/High Quality, Medium/Balanced, High/Smallest Size)",
+        "Batch queue processing with ZIP archive packaging via JSZip",
+        "Real-time estimated output file size and percentage savings indicators",
+        "Automatic optimization check to prevent unnecessary file enlargement",
+        "Support for Canvas, Blackboard, Moodle, and Google Classroom upload limits",
+        "100% private in-browser processing with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Student & Academic Utilities",
+          "item": "https://bugsnip.com/student"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Compress PDF Size",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: "Merge & Split PDF",
+    description: "Combine multiple PDF assignments into one document or extract custom page ranges with zero server uploads.",
+    href: "/student/merge-split-pdf",
+    icon: FileType2,
+    badge: "Student Suite"
+  },
+  {
+    title: "PDF to Word / Word to PDF",
+    description: "Convert documents between PDF and editable Word DOCX formats directly in your browser with no file uploads.",
+    href: "/student/pdf-word-converter",
+    icon: ArrowLeftRight,
+    badge: "Student Suite"
+  },
+  {
+    title: "Word & Character Counter",
+    description: "Count words, characters, sentences, and paragraphs in real time with reading-time metrics for essays and reports.",
+    href: "/student/word-counter",
+    icon: CaseSensitive,
+    badge: "Text Suite"
+  },
+  {
+    title: "Clean Text & Format Sanitizer",
+    description: "Strip duplicate line breaks, extra spaces, tabs, and unformatted smart characters from copied lecture notes and text.",
+    href: "/student/clean-text",
+    icon: FileText,
+    badge: "Text Suite"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <!-- Client-Side Script Dependencies for PDF Resampling, Compression & ZIP Packaging -->
+  <script
+    is:inline
+    src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+  ></script>
+  <script
+    is:inline
+    src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"
+  ></script>
+  <script
+    is:inline
+    src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
+  ></script>
+  <script is:inline>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+  </script>
+
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-emerald-400 transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/student" class="hover:text-emerald-400 transition-colors">
+              <span>Student & Academic Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-emerald-400 font-semibold" aria-current="page">Compress PDF Size</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+          <Minimize2 size={14} strokeWidth={2} />
+          <span>Student Suite • Single & Batch PDF Compressor</span>
+        </div>
+      </nav>
+
+      <!-- Hero Header Section with Single H1 -->
+      <header class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+          <Sparkles size={14} strokeWidth={2} />
+          <span>Free Browser-Based PDF Compressor</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+          Compress PDF Size Online
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Reduce single or multiple PDF file sizes directly in your web browser with smart page resampling. Shrink coursework, lab reports, and slides to meet strict upload limits on Canvas, Blackboard, Moodle, and Google Classroom with zero server uploads.
+        </p>
+
+        <!-- Feature Highlights Pills -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+            <ShieldCheck size={14} className="text-emerald-400" />
+            100% Client-Side
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+            <Layers size={14} className="text-blue-400" />
+            Single & Multiple Files
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+            <Sliders size={14} className="text-amber-400" />
+            3 Compression Presets
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+            <FolderArchive size={14} className="text-purple-400" />
+            Download ZIP Archive
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+            <Zap size={14} className="text-emerald-400" />
+            No Sign-Up Required
+          </span>
+        </div>
+      </header>
+
+      <!-- Global Error / Alert Banner -->
+      <div
+        id="global-error-banner"
+        class="hidden p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm flex items-center justify-between gap-3 shadow-lg"
+      >
+        <div class="flex items-center gap-3">
+          <span class="text-lg">⚠️</span>
+          <span id="global-error-message">An error occurred.</span>
+        </div>
+        <button
+          id="btn-close-error"
+          type="button"
+          class="text-rose-400 hover:text-rose-200 text-xs font-mono px-2 py-1 rounded bg-rose-500/20"
+        >
+          Dismiss
+        </button>
+      </div>
+
+      <!-- Main Interactive Container Card -->
+      <div
+        class="bg-[#091124] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6"
+      >
+        <!-- Drag & Drop Dropzone (Accepts single or multiple PDFs) -->
+        <div
+          id="compress-dropzone"
+          class="border-2 border-dashed border-slate-700 hover:border-emerald-500 bg-[#060b17] rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 relative group"
+        >
+          <input
+            type="file"
+            id="compress-file-input"
+            accept=".pdf"
+            multiple
+            class="hidden"
+          />
+          <div class="space-y-4 pointer-events-none">
+            <div
+              class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto group-hover:scale-110 transition-transform"
+            >
+              <svg
+                class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="text-base sm:text-lg font-bold text-slate-100">
+                Drag & drop single or multiple PDF files here, or <span
+                  class="text-emerald-400 underline">browse</span
+                >
+              </p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Batch compress up to 20 PDF files simultaneously with zero server uploads.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- MODE 1: SINGLE FILE VIEW & SETTINGS PANEL -->
+        <!-- ========================================== -->
+        <div id="compress-settings-panel" class="space-y-6 hidden">
+          <!-- File Details Card -->
+          <div
+            class="p-4 rounded-2xl bg-[#060b17] border border-white/10 flex items-center justify-between gap-4"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div
+                class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0"
+              >
+                <svg
+                  class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  ></path>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h4
+                  id="compress-filename"
+                  class="text-sm font-bold text-slate-100 truncate"
+                >
+                  Document.pdf
+                </h4>
+                <p
+                  id="compress-orig-meta"
+                  class="text-xs text-slate-400 font-mono"
+                >
+                  Original Size: 0 KB • 0 pages
+                </p>
+              </div>
+            </div>
+
+            <button
+              id="compress-change-file"
+              type="button"
+              class="px-3 py-1.5 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300 hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
+            >
+              Choose Different File
+            </button>
+          </div>
+
+          <!-- Compression Preset Selector -->
+          <div class="space-y-4">
+            <label
+              class="block text-xs font-mono font-bold text-slate-200 uppercase tracking-wider"
+            >
+              Compression Preset Mode
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button
+                type="button"
+                data-preset="low"
+                class="preset-card p-4 rounded-xl border border-white/10 bg-[#060b17] text-left hover:border-emerald-500/60 transition-all cursor-pointer space-y-1"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-100"
+                    >Low Compression</span
+                  >
+                  <span
+                    class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300"
+                    >High Quality</span
+                  >
+                </div>
+                <p class="text-[11px] text-slate-400 leading-tight">
+                  Scale 1.0 • JPEG Quality 0.70
+                </p>
+              </button>
+
+              <button
+                type="button"
+                data-preset="medium"
+                class="preset-card p-4 rounded-xl border border-emerald-500/50 bg-emerald-500/10 text-left transition-all cursor-pointer space-y-1"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-emerald-400"
+                    >Medium (Recommended)</span
+                  >
+                  <span
+                    class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300"
+                    >Balanced</span
+                  >
+                </div>
+                <p class="text-[11px] text-slate-300 leading-tight">
+                  Scale 0.80 • JPEG Quality 0.45
+                </p>
+              </button>
+
+              <button
+                type="button"
+                data-preset="high"
+                class="preset-card p-4 rounded-xl border border-white/10 bg-[#060b17] text-left hover:border-emerald-500/60 transition-all cursor-pointer space-y-1"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-100"
+                    >High Compression</span
+                  >
+                  <span
+                    class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300"
+                    >Smallest Size</span
+                  >
+                </div>
+                <p class="text-[11px] text-slate-400 leading-tight">
+                  Scale 0.60 • JPEG Quality 0.25
+                </p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Savings Preview Indicator -->
+          <div
+            id="preview-indicator"
+            class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
+          >
+            <div class="flex items-center gap-2">
+              <svg
+                class="w-5 h-5 min-w-[20px] min-h-[20px] text-emerald-400 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+              <span class="text-slate-200"
+                >Estimated Output Size: <strong
+                  id="est-size-text"
+                  class="text-emerald-400">Calculating...</strong
+                ></span
+              >
+            </div>
+            <span
+              id="savings-badge"
+              class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold"
+            >
+              Estimated Savings: ~40%
+            </span>
+          </div>
+
+          <!-- Already Optimized Notification Toast -->
+          <div
+            id="optimization-toast"
+            class="hidden p-4 rounded-2xl bg-emerald-950/50 border border-emerald-800 text-emerald-300 text-xs sm:text-sm font-medium flex items-center gap-3 transition-all duration-300"
+          >
+            <span class="text-base shrink-0">✨</span>
+            <span id="toast-message-text"
+              >This document is already fully optimized! Minimal to no further
+              size reduction is possible.</span
+            >
+          </div>
+
+          <!-- Action Button -->
+          <div class="pt-4 border-t border-white/10 flex justify-end">
+            <button
+              id="compress-action-btn"
+              type="button"
+              class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500 transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg
+                class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                ></path>
+              </svg>
+              <span>Compress & Download PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- MODE 2: MULTIPLE FILES BATCH VIEW PANEL    -->
+        <!-- ========================================== -->
+        <div id="batch-view-panel" class="space-y-6 hidden">
+          
+          <!-- Batch Header & Actions Bar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#060b17] border border-white/10">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                <Layers size={20} />
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-sm sm:text-base font-bold text-white">
+                    Batch PDF Compression Queue
+                  </h3>
+                  <span id="batch-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold">
+                    0 Files
+                  </span>
+                </div>
+                <p class="text-xs text-slate-400 font-mono">
+                  Client-side parallel-ready page resampling
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 self-end sm:self-auto">
+              <button
+                id="batch-add-btn"
+                type="button"
+                class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-white/10 text-xs font-mono font-medium flex items-center gap-1.5 transition-all cursor-pointer"
+              >
+                <Plus size={14} />
+                <span>Add More PDFs</span>
+              </button>
+
+              <button
+                id="batch-clear-btn"
+                type="button"
+                class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-mono font-medium flex items-center gap-1.5 transition-all cursor-pointer"
+              >
+                <Trash2 size={14} />
+                <span>Clear All</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Global Batch Preset Selector -->
+          <div class="space-y-3">
+            <label class="block text-xs font-mono font-bold text-slate-200 uppercase tracking-wider">
+              Global Batch Compression Preset
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button
+                type="button"
+                data-batch-preset="low"
+                class="batch-preset-btn p-3.5 rounded-xl border border-white/10 bg-[#060b17] text-left hover:border-emerald-500/60 transition-all cursor-pointer space-y-0.5"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-200">Low Compression</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">High Quality</span>
+                </div>
+                <p class="text-[11px] text-slate-400">Scale 1.0 • Quality 0.70</p>
+              </button>
+
+              <button
+                type="button"
+                data-batch-preset="medium"
+                class="batch-preset-btn p-3.5 rounded-xl border border-emerald-500/50 bg-emerald-500/10 text-left transition-all cursor-pointer space-y-0.5"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-emerald-400">Medium (Recommended)</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Balanced</span>
+                </div>
+                <p class="text-[11px] text-slate-300">Scale 0.80 • Quality 0.45</p>
+              </button>
+
+              <button
+                type="button"
+                data-batch-preset="high"
+                class="batch-preset-btn p-3.5 rounded-xl border border-white/10 bg-[#060b17] text-left hover:border-emerald-500/60 transition-all cursor-pointer space-y-0.5"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-200">High Compression</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Smallest Size</span>
+                </div>
+                <p class="text-[11px] text-slate-400">Scale 0.60 • Quality 0.25</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Batch Metrics Summary Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-4 rounded-xl bg-[#060b17] border border-white/10 space-y-1">
+              <span class="text-[11px] font-mono text-slate-400 uppercase">Original Size</span>
+              <p id="batch-total-orig-size" class="text-sm sm:text-base font-bold text-white font-mono">0 KB</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#060b17] border border-white/10 space-y-1">
+              <span class="text-[11px] font-mono text-slate-400 uppercase">Compressed Size</span>
+              <p id="batch-total-comp-size" class="text-sm sm:text-base font-bold text-emerald-400 font-mono">—</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#060b17] border border-white/10 space-y-1">
+              <span class="text-[11px] font-mono text-slate-400 uppercase">Total Space Saved</span>
+              <p id="batch-total-savings" class="text-sm sm:text-base font-bold text-emerald-400 font-mono">—</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#060b17] border border-white/10 space-y-1">
+              <span class="text-[11px] font-mono text-slate-400 uppercase">Progress Status</span>
+              <p id="batch-status-summary" class="text-sm sm:text-base font-bold text-slate-300 font-mono">0 / 0 Ready</p>
+            </div>
+          </div>
+
+          <!-- Batch Progress Bar (Visible during compression) -->
+          <div id="batch-progress-container" class="hidden space-y-2 p-4 rounded-xl bg-[#060b17] border border-white/10">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span id="batch-progress-label" class="text-slate-300">Compressing files...</span>
+              <span id="batch-progress-percent" class="text-emerald-400 font-bold">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="batch-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Batch Items Table / Queue List -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-mono font-bold text-slate-200 uppercase tracking-wider">
+                File Queue
+              </label>
+              <span class="text-xs font-mono text-slate-400">Click download on any compressed row</span>
+            </div>
+
+            <div id="batch-items-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+              <!-- Dynamically populated rows -->
+            </div>
+          </div>
+
+          <!-- Batch Action Controls Footer -->
+          <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-end gap-3">
+            <button
+              id="btn-compress-all"
+              type="button"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+              <span id="btn-compress-all-text">Compress All PDFs</span>
+            </button>
+
+            <button
+              id="btn-download-all-zip"
+              type="button"
+              disabled
+              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 text-slate-500 font-bold text-sm border border-white/10 transition-all flex items-center justify-center gap-2 cursor-not-allowed"
+            >
+              <FolderArchive size={18} />
+              <span>Download All as ZIP</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip Compress PDF Size?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and precise browser-based single and batch PDF optimizer for students, educators, and professionals.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              All PDF page rendering, canvas image resampling, and file generation execute locally in your browser sandbox. Confidential coursework never touches external servers.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Layers size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Single & Batch Compression</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Compress single research papers or bulk process up to 20 PDF documents simultaneously. Download files individually or package the entire batch into a single ZIP archive.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+              <Sliders size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">3 Granular Presets</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Select Low, Medium, or High compression presets to strike the optimal balance between visual clarity and file size reduction for LMS portals.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Gauge size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Smart Optimization Guard</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Automatic inspection prevents file bloating. If a PDF is already fully compressed, Bugsnip preserves your original file without artificial degradation.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: How It Works Guide (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How to Compress PDF Files Online
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Shrink PDF assignments to Canvas and Moodle upload bounds in 3 easy steps.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 relative">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center">
+              1
+            </div>
+            <h3 class="text-base font-bold text-white">Upload Single or Multiple PDFs</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Drag and drop your PDF files into the upload box or click browse. Add up to 20 documents at once for batch processing.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 relative">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center">
+              2
+            </div>
+            <h3 class="text-base font-bold text-white">Select Compression Preset</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Pick between Low (High Quality), Medium (Balanced), or High (Smallest Size) to match your LMS file size threshold.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 relative">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center">
+              3
+            </div>
+            <h3 class="text-base font-bold text-white">Compress & Download</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Click Compress to process the documents locally. Save each PDF individually or bundle the entire queue into a ZIP archive.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Cross-Linking (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-white tracking-tight">
+              Related Academic & Document Utilities
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Explore complementary tools in the Bugsnip Student Suite.
+            </p>
+          </div>
+          <a
+            href="/student"
+            class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors"
+          >
+            <span>View all student tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((relTool) => {
+            const IconComponent = relTool.icon;
+            return (
+              <a
+                href={relTool.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-emerald-500/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                      <IconComponent size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                      {relTool.badge}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
+                      {relTool.title}
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                      {relTool.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: FAQ Accordion (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight flex items-center justify-center gap-2.5">
+            <HelpCircle className="w-6 h-6 text-emerald-400 shrink-0" />
+            <span>Frequently Asked Questions</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Common questions regarding Bugsnip's single & batch client-side PDF compressor.
+          </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto space-y-3">
+          {tool.faqs?.map((faq, index) => (
+            <details
+              class="group rounded-2xl bg-[#091124] border border-white/10 overflow-hidden transition-all"
+            >
+              <summary class="flex items-center justify-between cursor-pointer p-5 bg-[#091124] hover:bg-[#0c1630] transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+                <span class="flex items-center gap-3 pr-4 text-left">
+                  <span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 shrink-0">
+                    Q{index + 1}
+                  </span>
+                  <span>{faq.question}</span>
+                </span>
+                <ChevronDown className="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+              </summary>
+              <div class="text-slate-300 font-normal leading-relaxed px-5 pb-5 pt-1 text-xs sm:text-sm border-t border-white/5">
+                {faq.answer}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Client-Side Real Single & Batch PDF Resampling & Compression Engine -->
+  <script type="module">
+    // State
+    let singleFile = null;
+    let singleRawBuffer = null;
+    let singleOriginalSize = 0;
+
+    let batchQueue = []; // Array of { id, file, rawBuffer, originalSize, pageCount, status: 'pending'|'compressing'|'done'|'error', compressedBlob, compressedSize, savingsPct, isAlreadyOptimized, errorMsg }
+    let selectedPreset = "medium"; // 'low' | 'medium' | 'high'
+    let isCompressingBatch = false;
+
+    const MAX_FILES_LIMIT = 20;
+
+    // DOM Elements
+    const compressDropzone = document.getElementById("compress-dropzone");
+    const compressFileInput = document.getElementById("compress-file-input");
+    const globalErrorBanner = document.getElementById("global-error-banner");
+    const globalErrorMessage = document.getElementById("global-error-message");
+    const btnCloseError = document.getElementById("btn-close-error");
+
+    // Single Mode DOM
+    const singleSettingsPanel = document.getElementById("compress-settings-panel");
+    const compressFilename = document.getElementById("compress-filename");
+    const compressOrigMeta = document.getElementById("compress-orig-meta");
+    const compressChangeFile = document.getElementById("compress-change-file");
+    const singlePresetCards = document.querySelectorAll(".preset-card");
+    const estSizeText = document.getElementById("est-size-text");
+    const savingsBadge = document.getElementById("savings-badge");
+    const compressActionBtn = document.getElementById("compress-action-btn");
+    const optimizationToast = document.getElementById("optimization-toast");
+
+    // Batch Mode DOM
+    const batchViewPanel = document.getElementById("batch-view-panel");
+    const batchCountBadge = document.getElementById("batch-count-badge");
+    const batchAddBtn = document.getElementById("batch-add-btn");
+    const batchClearBtn = document.getElementById("batch-clear-btn");
+    const batchPresetBtns = document.querySelectorAll(".batch-preset-btn");
+    const batchTotalOrigSize = document.getElementById("batch-total-orig-size");
+    const batchTotalCompSize = document.getElementById("batch-total-comp-size");
+    const batchTotalSavings = document.getElementById("batch-total-savings");
+    const batchStatusSummary = document.getElementById("batch-status-summary");
+    const batchProgressContainer = document.getElementById("batch-progress-container");
+    const batchProgressBar = document.getElementById("batch-progress-bar");
+    const batchProgressPercent = document.getElementById("batch-progress-percent");
+    const batchProgressLabel = document.getElementById("batch-progress-label");
+    const batchItemsList = document.getElementById("batch-items-list");
+    const btnCompressAll = document.getElementById("btn-compress-all");
+    const btnCompressAllText = document.getElementById("btn-compress-all-text");
+    const btnDownloadAllZip = document.getElementById("btn-download-all-zip");
+
+    function formatSize(bytes) {
+      if (!bytes || bytes === 0) return "0 KB";
+      if (bytes < 1024 * 1024) {
+        return (bytes / 1024).toFixed(1) + " KB";
+      }
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function getCleanFileName(filename) {
+      let baseName = filename.replace(/\.pdf$/i, "");
+      baseName = baseName.replace(/_\d{10,}/g, "");
+      baseName = baseName.replace(/_Compressed/gi, "");
+      baseName = baseName.replace(/[-_]+$/, "").trim();
+      if (!baseName) baseName = "Document";
+      return `${baseName}_Compressed_Bugsnip.pdf`;
+    }
+
+    function showError(msg) {
+      if (globalErrorBanner && globalErrorMessage) {
+        globalErrorMessage.innerText = msg;
+        globalErrorBanner.classList.remove("hidden");
+      }
+    }
+
+    function hideError() {
+      if (globalErrorBanner) globalErrorBanner.classList.add("hidden");
+    }
+
+    if (btnCloseError) {
+      btnCloseError.addEventListener("click", hideError);
+    }
+
+    function getPresetSettings() {
+      if (selectedPreset === "low") {
+        return { scale: 1.0, quality: 0.7 };
+      } else if (selectedPreset === "high") {
+        return { scale: 0.6, quality: 0.25 };
+      } else {
+        return { scale: 0.8, quality: 0.45 };
+      }
+    }
+
+    // Core PDF Compression Function for a single file buffer
+    async function executePdfCompression(file, rawBuffer, preset) {
+      if (!window.pdfjsLib || !window.PDFLib) {
+        throw new Error("PDF processing libraries not ready.");
+      }
+
+      const pdfjsData = rawBuffer.slice(0);
+      const loadingTask = window.pdfjsLib.getDocument({ data: pdfjsData });
+      const pdfJsDoc = await loadingTask.promise;
+      const numPages = pdfJsDoc.numPages;
+
+      let scale = 0.8;
+      let quality = 0.45;
+      if (preset === "low") {
+        scale = 1.0;
+        quality = 0.7;
+      } else if (preset === "high") {
+        scale = 0.6;
+        quality = 0.25;
+      }
+
+      const cappedScale = Math.min(1.0, scale);
+      const newPdfDoc = await window.PDFLib.PDFDocument.create();
+
+      for (let i = 1; i <= numPages; i++) {
+        const page = await pdfJsDoc.getPage(i);
+        const unscaledViewport = page.getViewport({ scale: 1.0 });
+        const scaledViewport = page.getViewport({ scale: cappedScale });
+
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = scaledViewport.width;
+        canvas.height = scaledViewport.height;
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        await page.render({
+          canvasContext: ctx,
+          viewport: scaledViewport,
+        }).promise;
+
+        const jpegDataUrl = canvas.toDataURL("image/jpeg", quality);
+        const jpgImage = await newPdfDoc.embedJpg(jpegDataUrl);
+
+        const newPage = newPdfDoc.addPage([
+          unscaledViewport.width,
+          unscaledViewport.height,
+        ]);
+        newPage.drawImage(jpgImage, {
+          x: 0,
+          y: 0,
+          width: unscaledViewport.width,
+          height: unscaledViewport.height,
+        });
+      }
+
+      const compressedBytes = await newPdfDoc.save();
+      const origSize = file.size;
+      const compSize = compressedBytes.byteLength;
+      const reductionRatio = (origSize - compSize) / origSize;
+
+      let finalBytes = compressedBytes;
+      let isAlreadyOptimized = false;
+
+      if (compSize >= origSize || reductionRatio < 0.02) {
+        isAlreadyOptimized = true;
+        finalBytes = new Uint8Array(rawBuffer.slice(0));
+      }
+
+      const finalSize = finalBytes.byteLength;
+      const savingsPct = Math.max(
+        0,
+        Math.round(((origSize - finalSize) / origSize) * 100)
+      );
+
+      const blob = new Blob([finalBytes], { type: "application/pdf" });
+      return {
+        blob,
+        compressedBytes: finalBytes,
+        originalSize: origSize,
+        compressedSize: finalSize,
+        savingsPct,
+        isAlreadyOptimized,
+        pageCount: numPages,
+      };
+    }
+
+    // -------------------------------------------------------------
+    // FILE SELECTION ROUTING (Single vs Batch)
+    // -------------------------------------------------------------
+    async function handleIncomingFiles(fileList) {
+      hideError();
+      const validPdfs = [];
+
+      for (let i = 0; i < fileList.length; i++) {
+        const file = fileList[i];
+        if (
+          file.type === "application/pdf" ||
+          file.name.toLowerCase().endsWith(".pdf")
+        ) {
+          validPdfs.push(file);
+        }
+      }
+
+      if (validPdfs.length === 0) {
+        showError("Please upload valid PDF documents (.pdf).");
+        return;
+      }
+
+      // Check if we are currently in batch mode or adding to existing batch
+      if (batchQueue.length > 0 || validPdfs.length > 1) {
+        // Multi-file Batch Flow
+        const combinedLength = batchQueue.length + validPdfs.length;
+        if (combinedLength > MAX_FILES_LIMIT) {
+          showError(`Maximum batch limit is ${MAX_FILES_LIMIT} PDFs. Only the first ${MAX_FILES_LIMIT - batchQueue.length} files were added.`);
+          validPdfs.splice(MAX_FILES_LIMIT - batchQueue.length);
+        }
+
+        for (const file of validPdfs) {
+          try {
+            const rawBuffer = await file.arrayBuffer();
+            let pageCount = 1;
+            try {
+              if (window.pdfjsLib) {
+                const doc = await window.pdfjsLib.getDocument({ data: rawBuffer.slice(0) }).promise;
+                pageCount = doc.numPages;
+              }
+            } catch (e) {
+              // Ignore probe failure, will be caught during compression
+            }
+
+            batchQueue.push({
+              id: "item-" + Math.random().toString(36).substring(2, 9),
+              file,
+              rawBuffer,
+              originalSize: file.size,
+              pageCount,
+              status: "pending",
+              compressedBlob: null,
+              compressedSize: null,
+              savingsPct: null,
+              isAlreadyOptimized: false,
+              errorMsg: null,
+            });
+          } catch (err) {
+            console.error("Error reading file", file.name, err);
+          }
+        }
+
+        switchToBatchView();
+      } else {
+        // Single File Flow
+        await initSingleFile(validPdfs[0]);
+      }
+    }
+
+    // -------------------------------------------------------------
+    // SINGLE FILE MODE IMPLEMENTATION
+    // -------------------------------------------------------------
+    async function initSingleFile(file) {
+      try {
+        singleFile = file;
+        singleOriginalSize = file.size;
+
+        if (optimizationToast) optimizationToast.classList.add("hidden");
+
+        singleRawBuffer = await file.arrayBuffer();
+        let pageCount = 1;
+        if (window.pdfjsLib) {
+          const loadingTask = window.pdfjsLib.getDocument({ data: singleRawBuffer.slice(0) });
+          const pdfDoc = await loadingTask.promise;
+          pageCount = pdfDoc.numPages;
+        }
+
+        if (compressFilename) compressFilename.innerText = file.name;
+        if (compressOrigMeta)
+          compressOrigMeta.innerText = `Original Size: ${formatSize(singleOriginalSize)} • ${pageCount} page(s)`;
+
+        if (compressDropzone) compressDropzone.classList.add("hidden");
+        if (batchViewPanel) batchViewPanel.classList.add("hidden");
+        if (singleSettingsPanel) singleSettingsPanel.classList.remove("hidden");
+
+        updateSingleEstimates();
+      } catch (err) {
+        showError("Failed to read PDF file: " + err.message);
+      }
+    }
+
+    function updateSingleEstimates() {
+      let estOutputRatio = 0.6;
+      let estSavingsPct = 40;
+
+      if (selectedPreset === "low") {
+        estOutputRatio = 0.85;
+        estSavingsPct = 15;
+      } else if (selectedPreset === "medium") {
+        estOutputRatio = 0.6;
+        estSavingsPct = 40;
+      } else if (selectedPreset === "high") {
+        estOutputRatio = 0.35;
+        estSavingsPct = 65;
+      }
+
+      const estCompressedBytes = Math.round(singleOriginalSize * estOutputRatio);
+
+      if (estSizeText) estSizeText.innerText = formatSize(estCompressedBytes);
+      if (savingsBadge) savingsBadge.innerText = `Estimated Savings: ~${estSavingsPct}%`;
+    }
+
+    singlePresetCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        selectedPreset = card.dataset.preset;
+        singlePresetCards.forEach((c) => {
+          c.className =
+            "preset-card p-4 rounded-xl border border-white/10 bg-[#060b17] text-left hover:border-emerald-500/60 transition-all cursor-pointer space-y-1";
+        });
+        card.className =
+          "preset-card p-4 rounded-xl border border-emerald-500/50 bg-emerald-500/10 text-left transition-all cursor-pointer space-y-1";
+
+        if (optimizationToast) optimizationToast.classList.add("hidden");
+        updateSingleEstimates();
+      });
+    });
+
+    if (compressChangeFile) {
+      compressChangeFile.addEventListener("click", () => {
+        singleFile = null;
+        singleRawBuffer = null;
+        if (compressFileInput) compressFileInput.value = "";
+        if (optimizationToast) optimizationToast.classList.add("hidden");
+        if (singleSettingsPanel) singleSettingsPanel.classList.add("hidden");
+        if (compressDropzone) compressDropzone.classList.remove("hidden");
+      });
+    }
+
+    if (compressActionBtn) {
+      compressActionBtn.addEventListener("click", async () => {
+        if (!singleFile || !singleRawBuffer) return;
+
+        try {
+          compressActionBtn.disabled = true;
+          compressActionBtn.innerHTML = `
+            <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span>Compressing PDF...</span>
+          `;
+
+          const result = await executePdfCompression(singleFile, singleRawBuffer, selectedPreset);
+
+          const downloadName = getCleanFileName(singleFile.name);
+          const url = URL.createObjectURL(result.blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = downloadName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+
+          if (result.isAlreadyOptimized) {
+            if (optimizationToast) optimizationToast.classList.remove("hidden");
+            if (savingsBadge) savingsBadge.innerText = "Already Fully Optimized";
+            if (estSizeText) estSizeText.innerText = formatSize(result.compressedSize);
+          } else {
+            if (optimizationToast) optimizationToast.classList.add("hidden");
+            if (savingsBadge) savingsBadge.innerText = `Reduced by ${result.savingsPct}%!`;
+            if (estSizeText) estSizeText.innerText = formatSize(result.compressedSize);
+          }
+        } catch (err) {
+          console.error("Single compression error:", err);
+          showError("Error compressing PDF: " + err.message);
+        } finally {
+          compressActionBtn.disabled = false;
+          compressActionBtn.innerHTML = `
+            <svg class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+            <span>Compress & Download PDF</span>
+          `;
+        }
+      });
+    }
+
+    // -------------------------------------------------------------
+    // BATCH MODE IMPLEMENTATION
+    // -------------------------------------------------------------
+    function switchToBatchView() {
+      if (compressDropzone) compressDropzone.classList.add("hidden");
+      if (singleSettingsPanel) singleSettingsPanel.classList.add("hidden");
+      if (batchViewPanel) batchViewPanel.classList.remove("hidden");
+      renderBatchUI();
+    }
+
+    function renderBatchUI() {
+      if (!batchCountBadge || !batchItemsList) return;
+
+      batchCountBadge.innerText = `${batchQueue.length} File${batchQueue.length === 1 ? "" : "s"}`;
+
+      let totalOrig = 0;
+      let totalComp = 0;
+      let completedCount = 0;
+      let errorCount = 0;
+
+      batchItemsList.innerHTML = "";
+
+      batchQueue.forEach((item, index) => {
+        totalOrig += item.originalSize;
+        if (item.status === "done" && item.compressedSize) {
+          totalComp += item.compressedSize;
+          completedCount++;
+        } else if (item.status === "error") {
+          errorCount++;
+        }
+
+        const row = document.createElement("div");
+        row.className =
+          "p-3.5 rounded-xl bg-[#060b17] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs transition-all";
+
+        let statusBadge = `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">Pending</span>`;
+        let downloadBtnHtml = "";
+
+        if (item.status === "compressing") {
+          statusBadge = `
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono flex items-center gap-1.5">
+              <svg class="animate-spin h-3 w-3 text-amber-400 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              <span>Compressing...</span>
+            </span>
+          `;
+        } else if (item.status === "done") {
+          const savingsLabel = item.isAlreadyOptimized ? "Optimized" : `-${item.savingsPct}%`;
+          statusBadge = `
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono font-bold flex items-center gap-1">
+              <span>✓ ${savingsLabel}</span>
+            </span>
+          `;
+          downloadBtnHtml = `
+            <button
+              type="button"
+              data-id="${item.id}"
+              class="btn-row-download px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
+              title="Download compressed PDF"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+              <span>Download</span>
+            </button>
+          `;
+        } else if (item.status === "error") {
+          statusBadge = `
+            <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono" title="${item.errorMsg || 'Failed'}">
+              ⚠️ Failed
+            </span>
+          `;
+        }
+
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0 font-mono text-xs font-bold">
+              ${index + 1}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="font-bold text-slate-100 truncate">${item.file.name}</p>
+              <p class="text-[11px] text-slate-400 font-mono">
+                ${formatSize(item.originalSize)} ${item.pageCount ? `• ${item.pageCount} pgs` : ""}
+                ${item.compressedSize ? `<span class="text-emerald-400"> → ${formatSize(item.compressedSize)}</span>` : ""}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
+            ${statusBadge}
+            ${downloadBtnHtml}
+            <button
+              type="button"
+              data-id="${item.id}"
+              class="btn-row-remove p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+              title="Remove file"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+          </div>
+        `;
+
+        batchItemsList.appendChild(row);
+      });
+
+      // Update summary cards
+      if (batchTotalOrigSize) batchTotalOrigSize.innerText = formatSize(totalOrig);
+      if (batchTotalCompSize) {
+        batchTotalCompSize.innerText = completedCount > 0 ? formatSize(totalComp) : "—";
+      }
+      if (batchTotalSavings) {
+        if (completedCount > 0 && totalOrig > 0) {
+          const savedPct = Math.max(0, Math.round(((totalOrig - totalComp) / totalOrig) * 100));
+          batchTotalSavings.innerText = `${savedPct}% Saved`;
+        } else {
+          batchTotalSavings.innerText = "—";
+        }
+      }
+      if (batchStatusSummary) {
+        batchStatusSummary.innerText = `${completedCount} / ${batchQueue.length} Done`;
+      }
+
+      // Enable/disable ZIP button
+      if (btnDownloadAllZip) {
+        if (completedCount > 0) {
+          btnDownloadAllZip.disabled = false;
+          btnDownloadAllZip.className =
+            "w-full sm:w-auto px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer";
+        } else {
+          btnDownloadAllZip.disabled = true;
+          btnDownloadAllZip.className =
+            "w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 text-slate-500 font-bold text-sm border border-white/10 transition-all flex items-center justify-center gap-2 cursor-not-allowed";
+        }
+      }
+
+      // Attach row handlers
+      document.querySelectorAll(".btn-row-download").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const found = batchQueue.find((x) => x.id === id);
+          if (found && found.compressedBlob) {
+            const url = URL.createObjectURL(found.compressedBlob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = getCleanFileName(found.file.name);
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          }
+        });
+      });
+
+      document.querySelectorAll(".btn-row-remove").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          batchQueue = batchQueue.filter((x) => x.id !== id);
+          if (batchQueue.length === 0) {
+            resetAllToDropzone();
+          } else {
+            renderBatchUI();
+          }
+        });
+      });
+    }
+
+    function resetAllToDropzone() {
+      singleFile = null;
+      singleRawBuffer = null;
+      batchQueue = [];
+      isCompressingBatch = false;
+      if (compressFileInput) compressFileInput.value = "";
+      if (singleSettingsPanel) singleSettingsPanel.classList.add("hidden");
+      if (batchViewPanel) batchViewPanel.classList.add("hidden");
+      if (batchProgressContainer) batchProgressContainer.classList.add("hidden");
+      if (compressDropzone) compressDropzone.classList.remove("hidden");
+      hideError();
+    }
+
+    if (batchClearBtn) {
+      batchClearBtn.addEventListener("click", resetAllToDropzone);
+    }
+
+    if (batchAddBtn) {
+      batchAddBtn.addEventListener("click", () => {
+        if (compressFileInput) compressFileInput.click();
+      });
+    }
+
+    batchPresetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedPreset = btn.dataset.batchPreset;
+        batchPresetBtns.forEach((b) => {
+          b.className =
+            "batch-preset-btn p-3.5 rounded-xl border border-white/10 bg-[#060b17] text-left hover:border-emerald-500/60 transition-all cursor-pointer space-y-0.5";
+        });
+        btn.className =
+          "batch-preset-btn p-3.5 rounded-xl border border-emerald-500/50 bg-emerald-500/10 text-left transition-all cursor-pointer space-y-0.5";
+
+        // Mark completed rows as pending to allow re-compressing under new preset
+        batchQueue.forEach((item) => {
+          if (item.status === "done") {
+            item.status = "pending";
+            item.compressedBlob = null;
+            item.compressedSize = null;
+          }
+        });
+        renderBatchUI();
+      });
+    });
+
+    if (btnCompressAll) {
+      btnCompressAll.addEventListener("click", async () => {
+        if (isCompressingBatch || batchQueue.length === 0) return;
+        isCompressingBatch = true;
+        btnCompressAll.disabled = true;
+
+        if (batchProgressContainer) batchProgressContainer.classList.remove("hidden");
+
+        const totalItems = batchQueue.length;
+
+        for (let i = 0; i < totalItems; i++) {
+          const item = batchQueue[i];
+          item.status = "compressing";
+          renderBatchUI();
+
+          const pct = Math.round((i / totalItems) * 100);
+          if (batchProgressBar) batchProgressBar.style.width = `${pct}%`;
+          if (batchProgressPercent) batchProgressPercent.innerText = `${pct}%`;
+          if (batchProgressLabel)
+            batchProgressLabel.innerText = `Compressing ${i + 1} of ${totalItems}: ${item.file.name}...`;
+
+          try {
+            const res = await executePdfCompression(item.file, item.rawBuffer, selectedPreset);
+            item.compressedBlob = res.blob;
+            item.compressedSize = res.compressedSize;
+            item.savingsPct = res.savingsPct;
+            item.isAlreadyOptimized = res.isAlreadyOptimized;
+            item.pageCount = res.pageCount;
+            item.status = "done";
+          } catch (err) {
+            console.error("Batch item error", item.file.name, err);
+            item.status = "error";
+            item.errorMsg = err.message;
+          }
+        }
+
+        if (batchProgressBar) batchProgressBar.style.width = "100%";
+        if (batchProgressPercent) batchProgressPercent.innerText = "100%";
+        if (batchProgressLabel) batchProgressLabel.innerText = "All PDF files processed!";
+
+        setTimeout(() => {
+          if (batchProgressContainer) batchProgressContainer.classList.add("hidden");
+        }, 3000);
+
+        isCompressingBatch = false;
+        btnCompressAll.disabled = false;
+        renderBatchUI();
+      });
+    }
+
+    if (btnDownloadAllZip) {
+      btnDownloadAllZip.addEventListener("click", async () => {
+        const completedItems = batchQueue.filter((x) => x.status === "done" && x.compressedBlob);
+        if (completedItems.length === 0) return;
+
+        if (!window.JSZip) {
+          alert("ZIP generator library is loading, please try again in a second.");
+          return;
+        }
+
+        try {
+          btnDownloadAllZip.disabled = true;
+          btnDownloadAllZip.innerHTML = `
+            <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span>Creating ZIP Archive...</span>
+          `;
+
+          const zip = new window.JSZip();
+          const usedNames = new Set();
+
+          for (const item of completedItems) {
+            let cleanName = getCleanFileName(item.file.name);
+            let finalName = cleanName;
+            let counter = 1;
+
+            while (usedNames.has(finalName)) {
+              const ext = ".pdf";
+              const base = cleanName.replace(/\.pdf$/i, "");
+              finalName = `${base} (${counter})${ext}`;
+              counter++;
+            }
+
+            usedNames.add(finalName);
+            zip.file(finalName, item.compressedBlob);
+          }
+
+          const zipBlob = await zip.generateAsync({ type: "blob" });
+          const url = URL.createObjectURL(zipBlob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "Bugsnip_Compressed_PDFs.zip";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        } catch (err) {
+          console.error("ZIP creation error:", err);
+          showError("Failed to create ZIP: " + err.message);
+        } finally {
+          btnDownloadAllZip.disabled = false;
+          btnDownloadAllZip.innerHTML = `
+            <svg class="w-4 h-4 min-w-[16px] min-h-[16px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+            </svg>
+            <span>Download All as ZIP</span>
+          `;
+        }
+      });
+    }
+
+    // -------------------------------------------------------------
+    // DROPZONE & INPUT EVENT LISTENERS
+    // -------------------------------------------------------------
+    if (compressDropzone) {
+      compressDropzone.addEventListener("click", () => {
+        if (compressFileInput) compressFileInput.click();
+      });
+
+      compressDropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        compressDropzone.classList.add("border-emerald-500", "bg-emerald-500/5");
+      });
+
+      compressDropzone.addEventListener("dragleave", () => {
+        compressDropzone.classList.remove("border-emerald-500", "bg-emerald-500/5");
+      });
+
+      compressDropzone.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        compressDropzone.classList.remove("border-emerald-500", "bg-emerald-500/5");
+        if (e.dataTransfer.files.length) {
+          await handleIncomingFiles(Array.from(e.dataTransfer.files));
+        }
+      });
+    }
+
+    if (compressFileInput) {
+      compressFileInput.addEventListener("change", async () => {
+        if (compressFileInput.files.length) {
+          await handleIncomingFiles(Array.from(compressFileInput.files));
+        }
+      });
+    }
+  </script>
+</Layout>

@@ -1,0 +1,611 @@
+---
+import { 
+  Scissors, 
+  Upload, 
+  Download, 
+  Trash2, 
+  Sparkles, 
+  ShieldCheck, 
+  AlertTriangle,
+  FileCode,
+  Info,
+  Archive,
+  Loader2,
+  Check
+} from 'lucide-react';
+
+export interface Props {
+  hideSeoSection?: boolean;
+}
+
+const { hideSeoSection = false } = Astro.props;
+
+const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
+1,Jeanette,Pendred,jpendred0@census.gov,Female,26.58.193.2,Washington
+2,Gwendolyn,Calderon,gcalderon1@google.com.hk,Female,136.206.128.21,Beijing
+3,Tiffi,Leger,tleger2@comcast.net,Female,210.21.229.248,Shanghai
+4,Flo,Sharpe,fsharpe3@spotify.com,Female,154.204.223.18,Tokyo
+5,Delores,Gillard,dgillard4@ibm.com,Female,84.184.218.15,Paris
+6,Tracey,Starr,tstarr5@cpanel.net,Male,123.109.112.5,Berlin
+7,Ray,Hanson,rhanson6@github.com,Male,198.10.15.22,London
+8,Sara,Conner,sconner7@bing.com,Female,20.15.99.1,Toronto
+9,Michael,Scott,mscott8@dundermifflin.com,Male,12.44.88.9,Scranton
+10,Pam,Beesly,pbeesly9@dundermifflin.com,Female,12.44.88.10,Scranton`;
+---
+
+<div class="space-y-8 min-h-[500px]">
+  <!-- Main Tool Container -->
+  <div class="rounded-2xl bg-[#091124] border border-white/10 p-4 sm:p-6 shadow-2xl space-y-6">
+    
+    <!-- Top Action & Controls Header -->
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+      
+      <!-- Tool Title -->
+      <div class="flex items-center gap-2 text-white font-bold text-sm shrink-0">
+        <Scissors className="text-[#FF5722]" size={20} />
+        <span>Split CSV File Online</span>
+      </div>
+
+      <!-- Settings & Controls Toolbar -->
+      <div class="flex flex-wrap items-center gap-3 text-xs font-mono w-full lg:w-auto justify-start lg:justify-end">
+        
+        <!-- Sample CSV Button -->
+        <button
+          type="button"
+          id="btn-sample-splitcsv"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 transition-colors cursor-pointer"
+        >
+          <Sparkles size={13} className="text-amber-400" />
+          <span>Sample CSV</span>
+        </button>
+
+        <!-- Upload File Button -->
+        <button
+          type="button"
+          id="btn-upload-splitcsv"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 transition-colors cursor-pointer"
+        >
+          <Upload size={13} className="text-blue-400" />
+          <span>Upload CSV</span>
+        </button>
+        <input type="file" id="file-input-splitcsv" accept=".csv,.tsv,.txt" class="hidden" />
+
+        <!-- Clear Button -->
+        <button
+          type="button"
+          id="btn-clear-splitcsv"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-red-400 hover:border-red-500/30 transition-colors cursor-pointer"
+        >
+          <Trash2 size={13} />
+          <span>Clear</span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Split Mode & Options Controls Bar -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#060b17] border border-white/10 p-4 rounded-xl text-xs font-mono">
+      
+      <!-- Split Mode Toggle -->
+      <div class="space-y-1.5">
+        <label class="text-slate-400 font-bold block">Split Strategy:</label>
+        <div class="inline-flex p-1 rounded-lg bg-slate-900 border border-slate-800 w-full">
+          <button
+            type="button"
+            id="btn-mode-rows-splitcsv"
+            class="split-mode-btn flex-1 py-1.5 px-2 rounded-md font-bold text-center transition-all bg-[#FF5722] text-white shadow cursor-pointer"
+            data-mode="by-rows"
+          >
+            By Rows per File
+          </button>
+          <button
+            type="button"
+            id="btn-mode-files-splitcsv"
+            class="split-mode-btn flex-1 py-1.5 px-2 rounded-md font-medium text-slate-400 hover:text-white transition-all cursor-pointer"
+            data-mode="by-files"
+          >
+            By File Count
+          </button>
+        </div>
+      </div>
+
+      <!-- Split Target Value Input -->
+      <div class="space-y-1.5">
+        <label id="lbl-target-splitcsv" for="input-target-splitcsv" class="text-slate-400 font-bold block">Number of Rows per File:</label>
+        <input
+          type="number"
+          id="input-target-splitcsv"
+          min="1"
+          value="3"
+          class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-slate-100 focus:outline-none focus:border-[#FF5722]/50 font-bold"
+        />
+      </div>
+
+      <!-- Preserve Header Checkbox -->
+      <div class="flex items-center justify-start md:justify-end pt-4 md:pt-0">
+        <label class="flex items-center gap-2.5 bg-slate-900 border border-slate-800 px-3.5 py-2 rounded-lg text-slate-300 cursor-pointer hover:border-slate-700 w-full md:w-auto select-none">
+          <input
+            type="checkbox"
+            id="chk-header-splitcsv"
+            checked
+            class="rounded border-slate-700 bg-slate-800 text-[#FF5722] focus:ring-0 cursor-pointer"
+          />
+          <span class="font-semibold">Include Header Row in Every File</span>
+        </label>
+      </div>
+
+    </div>
+
+    <!-- Error Alert Banner -->
+    <div id="alert-error-splitcsv" class="hidden p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-xs font-mono flex items-start gap-3">
+      <AlertTriangle size={18} className="shrink-0 mt-0.5 text-red-400" />
+      <div id="alert-error-msg-splitcsv" class="leading-relaxed"></div>
+    </div>
+
+    <!-- Soft Warning Banner for Large Datasets -->
+    <div id="alert-warn-splitcsv" class="hidden p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-300 text-xs font-mono flex items-start gap-3">
+      <Info size={18} className="shrink-0 mt-0.5 text-amber-400" />
+      <div id="alert-warn-msg-splitcsv" class="leading-relaxed"></div>
+    </div>
+
+    <!-- Split Preview Summary Banner -->
+    <div id="preview-banner-splitcsv" class="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-300 text-xs font-mono flex items-start gap-3">
+      <Archive size={18} className="shrink-0 mt-0.5 text-emerald-400" />
+      <div id="preview-msg-splitcsv" class="leading-relaxed">
+        Load or paste CSV data to configure split settings and preview output files.
+      </div>
+    </div>
+
+    <!-- CSV Input Textarea & Drag-and-Drop Dropzone -->
+    <div class="flex flex-col space-y-3">
+      <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+        <span class="flex items-center gap-1.5 font-bold text-slate-200">
+          <FileCode size={14} className="text-[#FF5722]" />
+          Source CSV Input Data
+        </span>
+        <span id="char-count-splitcsv">0 chars • 0 lines</span>
+      </div>
+
+      <div id="dropzone-splitcsv" class="relative group min-h-[300px] flex flex-col rounded-xl border border-white/10 bg-[#060b17] overflow-hidden focus-within:border-[#FF5722]/60 transition-all">
+        <textarea
+          id="csv-input-splitcsv"
+          class="w-full h-80 p-4 bg-transparent text-slate-200 font-mono text-xs leading-relaxed focus:outline-none resize-none overflow-y-auto"
+          placeholder="Paste your CSV payload here, or drag & drop a .csv file..."
+          spellcheck="false"
+        ></textarea>
+
+        <!-- Drag & Drop Overlay -->
+        <div id="drop-overlay-splitcsv" class="absolute inset-0 bg-[#FF5722]/20 backdrop-blur-sm border-2 border-dashed border-[#FF5722] rounded-xl flex items-center justify-center pointer-events-none opacity-0 transition-opacity">
+          <div class="text-center space-y-2">
+            <Upload size={32} className="text-white mx-auto animate-bounce" />
+            <p class="text-sm font-mono font-bold text-white">Drop CSV File to Split</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Action Bar: ZIP Download Button -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-5">
+      <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+        <ShieldCheck size={16} className="text-emerald-400" />
+        <span>100% Client-Side JSZip Packaging • Zero Server Uploads</span>
+      </div>
+
+      <button
+        type="button"
+        id="btn-download-zip-splitcsv"
+        disabled
+        class="w-full sm:w-auto px-7 py-2.5 rounded-xl bg-[#FF5722] hover:bg-[#ff6c3b] text-white font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-lg hover:shadow-orange-500/20 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        <Archive size={15} id="icon-zip-splitcsv" />
+        <Loader2 size={15} id="icon-loading-splitcsv" class="hidden animate-spin" />
+        <span id="text-download-splitcsv">Download All as ZIP</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  import Papa from 'papaparse';
+  import JSZip from 'jszip';
+
+  const defaultSampleCsv = `id,first_name,last_name,email,gender,ip_address,city
+1,Jeanette,Pendred,jpendred0@census.gov,Female,26.58.193.2,Washington
+2,Gwendolyn,Calderon,gcalderon1@google.com.hk,Female,136.206.128.21,Beijing
+3,Tiffi,Leger,tleger2@comcast.net,Female,210.21.229.248,Shanghai
+4,Flo,Sharpe,fsharpe3@spotify.com,Female,154.204.223.18,Tokyo
+5,Delores,Gillard,dgillard4@ibm.com,Female,84.184.218.15,Paris
+6,Tracey,Starr,tstarr5@cpanel.net,Male,123.109.112.5,Berlin
+7,Ray,Hanson,rhanson6@github.com,Male,198.10.15.22,London
+8,Sara,Conner,sconner7@bing.com,Female,20.15.99.1,Toronto
+9,Michael,Scott,mscott8@dundermifflin.com,Male,12.44.88.9,Scranton
+10,Pam,Beesly,pbeesly9@dundermifflin.com,Female,12.44.88.10,Scranton`;
+
+  function initSplitCsvTool() {
+    const csvInput = document.getElementById('csv-input-splitcsv') as HTMLTextAreaElement | null;
+    const dropzone = document.getElementById('dropzone-splitcsv');
+    const dropOverlay = document.getElementById('drop-overlay-splitcsv');
+
+    const btnSample = document.getElementById('btn-sample-splitcsv');
+    const btnUpload = document.getElementById('btn-upload-splitcsv');
+    const fileInput = document.getElementById('file-input-splitcsv') as HTMLInputElement | null;
+    const btnClear = document.getElementById('btn-clear-splitcsv');
+
+    const btnModeRows = document.getElementById('btn-mode-rows-splitcsv');
+    const btnModeFiles = document.getElementById('btn-mode-files-splitcsv');
+    const lblTarget = document.getElementById('lbl-target-splitcsv');
+    const inputTarget = document.getElementById('input-target-splitcsv') as HTMLInputElement | null;
+    const chkHeader = document.getElementById('chk-header-splitcsv') as HTMLInputElement | null;
+
+    const alertError = document.getElementById('alert-error-splitcsv');
+    const alertErrorMsg = document.getElementById('alert-error-msg-splitcsv');
+    const alertWarn = document.getElementById('alert-warn-splitcsv');
+    const alertWarnMsg = document.getElementById('alert-warn-msg-splitcsv');
+    const previewMsg = document.getElementById('preview-msg-splitcsv');
+    const charCountEl = document.getElementById('char-count-splitcsv');
+
+    const btnDownload = document.getElementById('btn-download-zip-splitcsv') as HTMLButtonElement | null;
+    const iconZip = document.getElementById('icon-zip-splitcsv');
+    const iconLoading = document.getElementById('icon-loading-splitcsv');
+    const textDownload = document.getElementById('text-download-splitcsv');
+
+    let currentMode: 'by-rows' | 'by-files' = 'by-rows';
+    let parsedRows: string[][] = [];
+    let currentUploadedFileName: string | null = null;
+
+    function showError(msg: string) {
+      if (alertError && alertErrorMsg) {
+        alertErrorMsg.textContent = msg;
+        alertError.classList.remove('hidden');
+      }
+    }
+
+    function clearError() {
+      if (alertError) alertError.classList.add('hidden');
+    }
+
+    function showWarn(msg: string) {
+      if (alertWarn && alertWarnMsg) {
+        alertWarnMsg.textContent = msg;
+        alertWarn.classList.remove('hidden');
+      }
+    }
+
+    function clearWarn() {
+      if (alertWarn) alertWarn.classList.add('hidden');
+    }
+
+    function setButtonsEnabled(enabled: boolean) {
+      if (btnDownload) btnDownload.disabled = !enabled;
+    }
+
+    function updateModeUI(mode: 'by-rows' | 'by-files') {
+      currentMode = mode;
+      if (btnModeRows && btnModeFiles && lblTarget && inputTarget) {
+        if (mode === 'by-rows') {
+          btnModeRows.className = 'split-mode-btn flex-1 py-1.5 px-2 rounded-md font-bold text-center transition-all bg-[#FF5722] text-white shadow cursor-pointer';
+          btnModeFiles.className = 'split-mode-btn flex-1 py-1.5 px-2 rounded-md font-medium text-slate-400 hover:text-white transition-all cursor-pointer';
+          lblTarget.textContent = 'Number of Rows per File:';
+          if (inputTarget.value === '' || parseInt(inputTarget.value, 10) <= 0) {
+            inputTarget.value = '3';
+          }
+        } else {
+          btnModeFiles.className = 'split-mode-btn flex-1 py-1.5 px-2 rounded-md font-bold text-center transition-all bg-[#FF5722] text-white shadow cursor-pointer';
+          btnModeRows.className = 'split-mode-btn flex-1 py-1.5 px-2 rounded-md font-medium text-slate-400 hover:text-white transition-all cursor-pointer';
+          lblTarget.textContent = 'Target Number of Files:';
+          if (inputTarget.value === '' || parseInt(inputTarget.value, 10) <= 0) {
+            inputTarget.value = '3';
+          }
+        }
+      }
+      recalculateSplitPreview();
+    }
+
+    function recalculateSplitPreview() {
+      clearError();
+      clearWarn();
+
+      if (!csvInput) return;
+
+      const rawText = csvInput.value;
+      const lines = rawText ? rawText.split('\n').length : 0;
+      if (charCountEl) {
+        charCountEl.textContent = `${rawText.length.toLocaleString()} chars • ${lines.toLocaleString()} lines`;
+      }
+
+      if (!rawText.trim()) {
+        parsedRows = [];
+        if (previewMsg) previewMsg.innerHTML = 'Load or paste CSV data to configure split settings and preview output files.';
+        setButtonsEnabled(false);
+        return;
+      }
+
+      // Check soft warning for large files (> 2MB or > 10,000 lines)
+      const byteSize = new Blob([rawText]).size;
+      const sizeMB = byteSize / (1024 * 1024);
+      if (lines > 10000 || sizeMB > 2) {
+        showWarn(`Large CSV dataset detected (${lines.toLocaleString()} lines, ${sizeMB.toFixed(2)} MB). Processing in local browser memory.`);
+      }
+
+      // Parse CSV using PapaParse
+      const results = Papa.parse<string[]>(rawText, { skipEmptyLines: 'greedy', header: false });
+      parsedRows = results.data || [];
+
+      if (parsedRows.length === 0) {
+        showError('CSV input contains no valid data rows.');
+        if (previewMsg) previewMsg.innerHTML = 'No data available to split.';
+        setButtonsEnabled(false);
+        return;
+      }
+
+      const hasHeader = chkHeader?.checked ?? true;
+      const headerRow = hasHeader && parsedRows.length > 0 ? parsedRows[0] : null;
+      const dataRows = hasHeader ? parsedRows.slice(1) : parsedRows;
+      const totalDataRows = dataRows.length;
+
+      if (totalDataRows === 0) {
+        showError('CSV payload contains only a header row and 0 data rows. Please add data rows to perform a split.');
+        if (previewMsg) previewMsg.innerHTML = 'Only header row found (0 data rows available for splitting).';
+        setButtonsEnabled(false);
+        return;
+      }
+
+      // Validate split settings input
+      const rawTargetVal = inputTarget?.value || '1';
+      const targetVal = parseInt(rawTargetVal, 10);
+      if (isNaN(targetVal) || targetVal <= 0) {
+        showError('Invalid split target: Please enter a positive number (at least 1).');
+        if (previewMsg) previewMsg.innerHTML = '<span class="text-red-400">Invalid split configuration. Target must be at least 1.</span>';
+        setButtonsEnabled(false);
+        return;
+      }
+
+      let expectedFiles = 1;
+      let approxRowsPerFile = totalDataRows;
+      let noteText = '';
+
+      if (currentMode === 'by-rows') {
+        const rowsPerFile = targetVal;
+        if (totalDataRows <= rowsPerFile) {
+          expectedFiles = 1;
+          approxRowsPerFile = totalDataRows;
+          noteText = `CSV has ${totalDataRows} data rows, which is smaller than requested split target (${rowsPerFile.toLocaleString()} rows). 1 output file will contain all data.`;
+        } else {
+          expectedFiles = Math.ceil(totalDataRows / rowsPerFile);
+          approxRowsPerFile = rowsPerFile;
+          noteText = `Will generate <strong>${expectedFiles} output files</strong> with ${rowsPerFile.toLocaleString()} data rows per file (last file: ${(totalDataRows % rowsPerFile || rowsPerFile).toLocaleString()} rows).`;
+        }
+      } else {
+        // By number of files
+        if (targetVal >= totalDataRows) {
+          expectedFiles = totalDataRows;
+          approxRowsPerFile = 1;
+          noteText = `Target files (${targetVal}) exceeds data row count (${totalDataRows}). Will generate <strong>${totalDataRows} files</strong> with 1 data row per file.`;
+        } else {
+          expectedFiles = targetVal;
+          const baseRows = Math.floor(totalDataRows / targetVal);
+          const rem = totalDataRows % targetVal;
+          approxRowsPerFile = baseRows;
+          if (rem > 0) {
+            noteText = `Will generate <strong>${expectedFiles} output files</strong> (~${baseRows} to ${baseRows + 1} data rows each, divided evenly).`;
+          } else {
+            noteText = `Will generate <strong>${expectedFiles} output files</strong> (${baseRows} data rows per file, divided evenly).`;
+          }
+        }
+      }
+
+      const headerSuffix = hasHeader ? ' (with preserved header row in every file)' : ' (without header row)';
+      if (previewMsg) {
+        previewMsg.innerHTML = `<strong class="text-emerald-200 block mb-0.5">Split Preview Summary:</strong> Total ${totalDataRows.toLocaleString()} data rows. ${noteText}${headerSuffix}`;
+      }
+
+      if (textDownload) {
+        textDownload.textContent = `Download All as ZIP (${expectedFiles} ${expectedFiles === 1 ? 'file' : 'files'})`;
+      }
+
+      setButtonsEnabled(true);
+    }
+
+    // Process Split & Package into ZIP Archive
+    async function processAndZip() {
+      clearError();
+      if (parsedRows.length === 0 || !csvInput?.value.trim()) {
+        showError('Please load CSV data before splitting.');
+        return;
+      }
+
+      const hasHeader = chkHeader?.checked ?? true;
+      const headerRow = hasHeader && parsedRows.length > 0 ? parsedRows[0] : null;
+      const dataRows = hasHeader ? parsedRows.slice(1) : parsedRows;
+      const totalDataRows = dataRows.length;
+
+      if (totalDataRows === 0) {
+        showError('CSV has 0 data rows to split.');
+        return;
+      }
+
+      const rawTargetVal = inputTarget?.value || '1';
+      const targetVal = parseInt(rawTargetVal, 10);
+      if (isNaN(targetVal) || targetVal <= 0) {
+        showError('Invalid split setting: Target value must be at least 1.');
+        return;
+      }
+
+      if (btnDownload && iconZip && iconLoading && textDownload) {
+        btnDownload.disabled = true;
+        iconZip.classList.add('hidden');
+        iconLoading.classList.remove('hidden');
+        textDownload.textContent = 'Packaging ZIP Archive...';
+      }
+
+      // Execute packaging asynchronously to allow UI to render spinner
+      setTimeout(async () => {
+        try {
+          const zip = new JSZip();
+          const baseName = currentUploadedFileName 
+            ? currentUploadedFileName.replace(/\.[^/.]+$/, '').trim() 
+            : 'split-data';
+
+          let chunks: string[][][] = [];
+
+          if (currentMode === 'by-rows') {
+            const rowsPerFile = targetVal;
+            for (let i = 0; i < totalDataRows; i += rowsPerFile) {
+              chunks.push(dataRows.slice(i, i + rowsPerFile));
+            }
+          } else {
+            // By file count
+            const numFiles = Math.min(targetVal, totalDataRows);
+            const baseRows = Math.floor(totalDataRows / numFiles);
+            const remainder = totalDataRows % numFiles;
+
+            let startIndex = 0;
+            for (let i = 0; i < numFiles; i++) {
+              const chunkSize = baseRows + (i < remainder ? 1 : 0);
+              chunks.push(dataRows.slice(startIndex, startIndex + chunkSize));
+              startIndex += chunkSize;
+            }
+          }
+
+          chunks.forEach((chunk, index) => {
+            const partIndex = index + 1;
+            const chunkRows = headerRow ? [headerRow, ...chunk] : chunk;
+            const csvText = Papa.unparse(chunkRows);
+            const fileName = `${baseName}-part${partIndex}.csv`;
+            zip.file(fileName, csvText);
+          });
+
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          const url = URL.createObjectURL(zipBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${baseName}-archive.zip`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        } catch (err: any) {
+          showError(`Failed to generate ZIP archive: ${err?.message || err}`);
+        } finally {
+          if (btnDownload && iconZip && iconLoading && textDownload) {
+            btnDownload.disabled = false;
+            iconZip.classList.remove('hidden');
+            iconLoading.classList.add('hidden');
+            recalculateSplitPreview();
+          }
+        }
+      }, 20);
+    }
+
+    // Drag & Drop File Handling
+    if (dropzone && csvInput && dropOverlay) {
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropOverlay.classList.remove('opacity-0');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropOverlay.classList.add('opacity-0');
+        });
+      });
+
+      dropzone.addEventListener('drop', (e: DragEvent) => {
+        const file = e.dataTransfer?.files?.[0];
+        if (!file) return;
+
+        currentUploadedFileName = file.name;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          csvInput.value = evt.target?.result as string || '';
+          recalculateSplitPreview();
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    // Event Listeners
+    if (btnModeRows) btnModeRows.addEventListener('click', () => updateModeUI('by-rows'));
+    if (btnModeFiles) btnModeFiles.addEventListener('click', () => updateModeUI('by-files'));
+    
+    if (inputTarget) {
+      inputTarget.addEventListener('input', recalculateSplitPreview);
+      inputTarget.addEventListener('change', () => {
+        const val = parseInt(inputTarget.value, 10);
+        if (isNaN(val) || val <= 0) {
+          inputTarget.value = '1';
+          recalculateSplitPreview();
+        }
+      });
+    }
+    if (chkHeader) chkHeader.addEventListener('change', recalculateSplitPreview);
+    if (csvInput) {
+      csvInput.addEventListener('input', () => {
+        currentUploadedFileName = null; // reset filename on direct edit
+        recalculateSplitPreview();
+      });
+    }
+
+    if (btnSample && csvInput) {
+      btnSample.addEventListener('click', () => {
+        currentUploadedFileName = null;
+        csvInput.value = defaultSampleCsv;
+        recalculateSplitPreview();
+      });
+    }
+
+    if (btnUpload && fileInput) {
+      btnUpload.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e: Event) => {
+        const target = e.target as HTMLInputElement;
+        const file = target.files?.[0];
+        if (!file || !csvInput) return;
+
+        currentUploadedFileName = file.name;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          csvInput.value = evt.target?.result as string || '';
+          recalculateSplitPreview();
+        };
+        reader.readAsText(file);
+        target.value = '';
+      });
+    }
+
+    if (btnClear && csvInput) {
+      btnClear.addEventListener('click', () => {
+        csvInput.value = '';
+        currentUploadedFileName = null;
+        parsedRows = [];
+        clearError();
+        clearWarn();
+        recalculateSplitPreview();
+      });
+    }
+
+    if (btnDownload) {
+      btnDownload.addEventListener('click', processAndZip);
+    }
+
+    // Pre-fill initial sample CSV if input is empty
+    if (csvInput && !csvInput.value.trim()) {
+      csvInput.value = defaultSampleCsv;
+      recalculateSplitPreview();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSplitCsvTool);
+  } else {
+    initSplitCsvTool();
+  }
+  document.addEventListener('astro:page-load', initSplitCsvTool);
+</script>
+

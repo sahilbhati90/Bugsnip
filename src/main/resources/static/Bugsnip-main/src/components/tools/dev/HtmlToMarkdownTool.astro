@@ -1,0 +1,454 @@
+---
+import {
+  Code,
+  FileText,
+  Copy,
+  Download,
+  Trash2,
+  Sliders,
+  RefreshCw,
+} from "lucide-react";
+---
+
+<div class="rounded-2xl bg-[#091124] border border-slate-800 p-4 sm:p-6 shadow-2xl space-y-6 min-h-[500px]">
+
+  <!-- Control & Configuration Toolbar -->
+  <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+    <div class="flex flex-wrap items-center gap-4">
+      <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+        <Sliders size={14} class="text-purple-400" />
+        <span>Parser Options:</span>
+      </div>
+
+      <!-- Strip Tags Toggle -->
+      <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-mono text-slate-300">
+        <input id="htm-strip-tags-cb" type="checkbox" checked
+          class="w-4 h-4 rounded bg-slate-900 border-slate-800 text-purple-600 focus:ring-0 focus:ring-offset-0 cursor-pointer" />
+        <span>Strip &lt;script&gt; &amp; &lt;style&gt;</span>
+      </label>
+
+      <!-- List Marker Selector -->
+      <div class="flex items-center gap-2 text-xs font-mono">
+        <span class="text-slate-400">List Style:</span>
+        <select id="htm-bullet-select"
+          class="bg-slate-900 text-slate-100 border border-slate-800 rounded-lg px-2.5 py-1 focus:outline-none focus:border-purple-500">
+          <option value="-">- Dash (-)</option>
+          <option value="*">* Asterisk (*)</option>
+          <option value="+">+ Plus (+)</option>
+        </select>
+      </div>
+
+      <!-- Heading Style Selector -->
+      <div class="flex items-center gap-2 text-xs font-mono">
+        <span class="text-slate-400">Heading Style:</span>
+        <select id="htm-heading-select"
+          class="bg-slate-900 text-slate-100 border border-slate-800 rounded-lg px-2.5 py-1 focus:outline-none focus:border-purple-500">
+          <option value="atx">ATX (# Heading)</option>
+          <option value="setext">Setext (Underline)</option>
+        </select>
+      </div>
+
+      <!-- Code Block Style -->
+      <div class="flex items-center gap-2 text-xs font-mono">
+        <span class="text-slate-400">Code Blocks:</span>
+        <select id="htm-code-select"
+          class="bg-slate-900 text-slate-100 border border-slate-800 rounded-lg px-2.5 py-1 focus:outline-none focus:border-purple-500">
+          <option value="fenced">Fenced (```)</option>
+          <option value="indented">Indented (4 spaces)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="htm-load-sample-btn"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors text-xs font-mono border border-slate-700">
+        <RefreshCw size={13} />
+        <span>Load Sample HTML</span>
+      </button>
+      <button id="htm-clear-btn"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-950/40 text-slate-300 hover:text-rose-400 transition-colors text-xs font-mono border border-slate-700">
+        <Trash2 size={13} />
+        <span>Clear</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Dual Pane Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- Left Pane: HTML Input -->
+    <div class="space-y-3">
+      <div class="flex items-center justify-between">
+        <label class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+          <Code size={14} class="text-purple-400" />
+          <span>Raw HTML Input</span>
+        </label>
+        <div class="flex items-center gap-2">
+          <span id="htm-detected-badge" class="hidden text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300">Markdown Detected</span>
+          <span id="htm-char-count" class="text-xs font-mono text-slate-400">0 characters</span>
+        </div>
+      </div>
+      <textarea
+        id="htm-html-input"
+        placeholder="Paste raw HTML markup, formatted code blocks, or web snippets here..."
+        rows={18}
+        class="w-full bg-slate-900 text-slate-100 border border-slate-800 rounded-xl p-4 font-mono text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-purple-500 resize-y"
+      ></textarea>
+    </div>
+
+    <!-- Right Pane: Markdown Output -->
+    <div class="space-y-3">
+      <div class="flex items-center justify-between">
+        <label class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+          <FileText size={14} class="text-emerald-400" />
+          <span>Converted Markdown Output</span>
+        </label>
+
+        <div class="flex items-center gap-2">
+          <button id="htm-copy-btn"
+            disabled
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:text-white hover:border-purple-500/50 transition-colors text-xs font-mono disabled:opacity-50 disabled:cursor-not-allowed">
+            <svg xmlns="http://www.w3.org/2000/svg" id="htm-copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span id="htm-copy-label">Copy</span>
+          </button>
+
+          <button id="htm-download-btn"
+            disabled
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition-colors text-xs font-mono font-medium shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+            <Download size={13} />
+            <span>Download .md</span>
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="htm-md-output"
+        readonly
+        placeholder="Clean Markdown output will automatically appear here..."
+        rows={18}
+        class="w-full bg-slate-900 text-slate-100 border border-slate-800 rounded-xl p-4 font-mono text-xs sm:text-sm leading-relaxed focus:outline-none resize-y"
+      ></textarea>
+    </div>
+
+  </div>
+
+</div>
+
+<style>
+  select, input, textarea {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #1e293b !important;
+  }
+  option {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+  }
+</style>
+
+<!-- Load Turndown from CDN as a UMD global to avoid Vite/CJS bundler issues -->
+<script is:inline src="https://unpkg.com/turndown@7.2.0/dist/turndown.js"></script>
+
+<script is:inline>
+  var SAMPLE_HTML = `<header>
+  <h1>Welcome to Bugsnip HTML to Markdown Converter</h1>
+  <p class="subtitle">Convert rich HTML markup into clean, GitHub-flavored Markdown syntax instantly.</p>
+</header>
+
+<main>
+  <section>
+    <h2>Key Product Features</h2>
+    <ul>
+      <li><strong>100% Client-side:</strong> Zero server uploads or network latency.</li>
+      <li><strong>Custom rules:</strong> Choose list markers, heading styles, and fence types.</li>
+      <li><strong>Code highlighting:</strong> Automatically preserves code blocks and language tags.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sample Code Block</h2>
+    <pre><code class="language-typescript">function greet(name: string): string {
+  return \`Hello, \${name}! Welcome to Bugsnip.\`;
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>Data Comparison Table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Bugsnip Client-Side</th>
+          <th>Server Converters</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Privacy</td>
+          <td>100% Private (In-Browser)</td>
+          <td>Uploaded to Cloud</td>
+        </tr>
+        <tr>
+          <td>Speed</td>
+          <td>Instant Zero-Latency</td>
+          <td>Network Latency</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Interactive Links &amp; Quotes</h2>
+    <p>Check out our developer utilities on <a href="https://bugsnip.com/dev">Bugsnip Dev Suite</a>.</p>
+    <blockquote>
+      "Writing good documentation is as important as writing clean code."
+    </blockquote>
+  </section>
+</main>
+<script>console.log("Unwanted script tag");<\/script>
+<style>body { background: #000; }<\/style>`;
+
+  function isLikelyMarkdown(text) {
+    var trimmed = text.trim();
+    if (!trimmed) return false;
+
+    var hasHtmlTags = /<\/?(?:html|head|body|div|p|h[1-6]|span|a|ul|ol|li|pre|code|table|tr|td|th|section|header|footer|main|article|style|script|blockquote|img|br|hr|b|i|strong|em|form|input|button|label)\b[^>]*>/i.test(trimmed);
+    if (hasHtmlTags) return false;
+
+    var markdownSignatures = [
+      /^#{1,6}\s+/m,
+      /^[\*\-\+]\s+/m,
+      /^\d+\.\s+/m,
+      /^>\s+/m,
+      /```[\s\S]*?```/,
+      /\[.+\]\([^\)]+\)/,
+      /\*\*.+\*\*/,
+      /__[^_]+__/,
+      /`[^`]+`/,
+      /^[\*\-\_]{3,}$/m
+    ];
+
+    return markdownSignatures.some(function(sig) { return sig.test(trimmed); });
+  }
+
+  function initHtmlToMarkdownTool() {
+    // Guard against double-init using a document-level flag
+    if (document.__htmToolInitialized) return;
+    document.__htmToolInitialized = true;
+
+    var htmlInput = document.getElementById('htm-html-input');
+    var mdOutput = document.getElementById('htm-md-output');
+
+    if (!htmlInput || !mdOutput) {
+      document.__htmToolInitialized = false;
+      return;
+    }
+
+    if (typeof TurndownService === 'undefined') {
+      console.error('TurndownService not loaded');
+      return;
+    }
+
+    var charCount = document.getElementById('htm-char-count');
+    var detectedBadge = document.getElementById('htm-detected-badge');
+    var stripTagsCb = document.getElementById('htm-strip-tags-cb');
+    var bulletSelect = document.getElementById('htm-bullet-select');
+    var headingSelect = document.getElementById('htm-heading-select');
+    var codeSelect = document.getElementById('htm-code-select');
+    var loadSampleBtn = document.getElementById('htm-load-sample-btn');
+    var clearBtn = document.getElementById('htm-clear-btn');
+    var copyBtn = document.getElementById('htm-copy-btn');
+    var copyLabel = document.getElementById('htm-copy-label');
+    var downloadBtn = document.getElementById('htm-download-btn');
+
+    function updateButtonStates(hasOutput) {
+      if (copyBtn) copyBtn.disabled = !hasOutput;
+      if (downloadBtn) downloadBtn.disabled = !hasOutput;
+    }
+
+    function convert(rawInput) {
+      if (!rawInput.trim()) {
+        mdOutput.value = '';
+        if (detectedBadge) detectedBadge.classList.add('hidden');
+        updateButtonStates(false);
+        return;
+      }
+
+      if (isLikelyMarkdown(rawInput)) {
+        if (detectedBadge) {
+          detectedBadge.textContent = 'Markdown Detected';
+          detectedBadge.classList.remove('hidden');
+        }
+        mdOutput.value = rawInput.trim();
+        updateButtonStates(true);
+        return;
+      }
+
+      if (detectedBadge) detectedBadge.classList.add('hidden');
+
+      try {
+        var cleaned = rawInput;
+        if (stripTagsCb && stripTagsCb.checked) {
+          cleaned = cleaned
+            .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+            .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
+            .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, '')
+            .replace(/<!--[\s\S]*?-->/g, '');
+        }
+
+        var td = new TurndownService({
+          headingStyle: (headingSelect && headingSelect.value) || 'atx',
+          bulletListMarker: (bulletSelect && bulletSelect.value) || '-',
+          codeBlockStyle: (codeSelect && codeSelect.value) || 'fenced',
+          emDelimiter: '_',
+          strongDelimiter: '**'
+        });
+
+        td.addRule('fencedCodeBlock', {
+          filter: function(node) {
+            return node.nodeName === 'PRE' && node.firstChild && node.firstChild.nodeName === 'CODE';
+          },
+          replacement: function(_content, node) {
+            var fc = node.firstChild;
+            var cls = fc ? (fc.getAttribute('class') || '') : '';
+            var langMatch = cls.match(/language-(\S+)/);
+            var lang = langMatch ? langMatch[1] : '';
+            return '\n\n```' + lang + '\n' + (fc && fc.textContent ? fc.textContent.trim() : '') + '\n```\n\n';
+          }
+        });
+
+        // GFM Table parsing support
+        td.addRule('tableCell', {
+          filter: ['th', 'td'],
+          replacement: function (content) {
+            return ' ' + content.trim().replace(/\n+/g, ' ') + ' |';
+          }
+        });
+
+        td.addRule('tableRow', {
+          filter: 'tr',
+          replacement: function (content, node) {
+            var border = '';
+            var isHeaderRow = (node.parentNode && node.parentNode.nodeName === 'THEAD') || 
+              (node.parentNode && node.parentNode.firstChild === node && node.querySelector('th'));
+            if (isHeaderRow) {
+              var cells = node.querySelectorAll('th, td');
+              var headerUnderline = '|';
+              for (var i = 0; i < cells.length; i++) {
+                headerUnderline += ' --- |';
+              }
+              border = '\n' + headerUnderline;
+            }
+            return '|' + content + border + '\n';
+          }
+        });
+
+        td.addRule('table', {
+          filter: 'table',
+          replacement: function (content) {
+            return '\n\n' + content.trim() + '\n\n';
+          }
+        });
+
+        var outputMarkdown = td.turndown(cleaned);
+        mdOutput.value = outputMarkdown;
+        updateButtonStates(!!outputMarkdown.trim());
+      } catch (err) {
+        console.error('HTML to Markdown conversion error:', err);
+        mdOutput.value = '/* Conversion error: Invalid HTML string */';
+        updateButtonStates(false);
+      }
+    }
+
+    function onHtmlChange() {
+      var val = htmlInput.value || '';
+      if (charCount) charCount.textContent = val.length + ' character' + (val.length === 1 ? '' : 's');
+      convert(val);
+    }
+
+    htmlInput.addEventListener('input', onHtmlChange);
+    htmlInput.addEventListener('keyup', onHtmlChange);
+    htmlInput.addEventListener('paste', function() { setTimeout(onHtmlChange, 10); });
+
+    if (stripTagsCb) stripTagsCb.addEventListener('change', onHtmlChange);
+    if (bulletSelect) bulletSelect.addEventListener('change', onHtmlChange);
+    if (headingSelect) headingSelect.addEventListener('change', onHtmlChange);
+    if (codeSelect) codeSelect.addEventListener('change', onHtmlChange);
+
+    if (loadSampleBtn) {
+      loadSampleBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        htmlInput.value = SAMPLE_HTML;
+        onHtmlChange();
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        htmlInput.value = '';
+        mdOutput.value = '';
+        onHtmlChange();
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        var val = mdOutput.value;
+        if (!val) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function() {
+            if (copyLabel) copyLabel.textContent = 'Copied!';
+            setTimeout(function() {
+              if (copyLabel) copyLabel.textContent = 'Copy';
+            }, 2000);
+          }).catch(function(err) {
+            console.error('Failed to copy:', err);
+          });
+        } else {
+          mdOutput.select();
+          document.execCommand('copy');
+          if (copyLabel) copyLabel.textContent = 'Copied!';
+          setTimeout(function() {
+            if (copyLabel) copyLabel.textContent = 'Copy';
+          }, 2000);
+        }
+      });
+    }
+
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        var val = mdOutput.value;
+        if (!val) return;
+        var blob = new Blob([val], { type: 'text/markdown;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'converted.md';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    if (!htmlInput.value) {
+      htmlInput.value = SAMPLE_HTML;
+    }
+    onHtmlChange();
+  }
+
+  // Reset init flag on Astro page transitions so the tool re-initializes on each visit
+  document.addEventListener('astro:before-swap', function() {
+    document.__htmToolInitialized = false;
+  });
+
+  document.addEventListener('DOMContentLoaded', initHtmlToMarkdownTool);
+  document.addEventListener('astro:page-load', initHtmlToMarkdownTool);
+
+  if (document.readyState !== 'loading') {
+    initHtmlToMarkdownTool();
+  }
+</script>

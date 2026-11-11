@@ -1,0 +1,752 @@
+---
+import {
+  FileText,
+  Database,
+  RefreshCw,
+  Copy,
+  Check,
+  Download,
+  Sliders,
+  Sparkles,
+  AlertTriangle,
+  Key,
+  Calendar,
+  Hash,
+  ToggleLeft,
+  Briefcase,
+  Building2,
+  MapPin,
+  Phone,
+  Mail,
+  User,
+  CheckSquare,
+  HelpCircle,
+  Shuffle
+} from 'lucide-react';
+---
+
+<div id="lorem-dummy-tool-container" class="space-y-6 text-slate-100 font-sans">
+  <!-- Header Bar with Tab Navigation & Theme Toggle -->
+  <div class="p-4 sm:p-5 bg-slate-900/90 border border-slate-800 rounded-2xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 shadow-xl backdrop-blur-sm">
+    
+    <!-- Tab Switcher -->
+    <div class="flex items-center p-1 bg-slate-950/80 border border-slate-800 rounded-xl">
+      <button
+        id="tab-btn-lorem"
+        type="button"
+        class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 bg-[#FF5722]/20 border border-[#FF5722]/30 text-[#FF5722] shadow-sm"
+      >
+        <FileText class="w-4 h-4 text-[#FF5722] shrink-0" width="16" height="16" />
+        <span>Lorem Ipsum Generator</span>
+      </button>
+      <button
+        id="tab-btn-dummy"
+        type="button"
+        class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50"
+      >
+        <Database class="w-4 h-4 text-slate-400 shrink-0" width="16" height="16" />
+        <span>Dummy Data Generator</span>
+      </button>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="flex items-center justify-between sm:justify-end gap-3">
+      <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400 bg-slate-950/50 px-3 py-1.5 rounded-lg border border-slate-800/80">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>100% Client-Side JS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main 2-Column Grid Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Left Controls Panel (Cols 1-5) -->
+    <div class="lg:col-span-5 space-y-6">
+
+      <!-- ========================================== -->
+      <!-- TAB 1: LOREM IPSUM CONTROLS -->
+      <!-- ========================================== -->
+      <div id="section-lorem-controls" class="p-5 sm:p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-5 shadow-lg">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div class="text-sm font-mono font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+            <Sliders class="w-4 h-4 text-[#FF5722]" width="16" height="16" />
+            <span>Lorem Ipsum Settings</span>
+          </div>
+          <span class="text-[11px] font-mono text-[#FF5722]/90 bg-[#FF5722]/10 px-2.5 py-0.5 rounded border border-[#FF5722]/20">Classic / Random</span>
+        </div>
+
+        <!-- Mode Toggle: Paragraphs / Sentences / Words -->
+        <div class="space-y-2">
+          <label class="text-xs font-medium text-slate-300">Generate By</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="relative flex items-center justify-center p-2.5 rounded-xl border border-slate-800 bg-slate-950 hover:border-slate-700 cursor-pointer text-xs font-mono text-slate-300 has-[:checked]:border-[#FF5722]/50 has-[:checked]:bg-[#FF5722]/10 has-[:checked]:text-[#FF5722] transition-all">
+              <input type="radio" name="lorem-unit" value="paragraphs" checked class="sr-only" />
+              <span>Paragraphs</span>
+            </label>
+            <label class="relative flex items-center justify-center p-2.5 rounded-xl border border-slate-800 bg-slate-950 hover:border-slate-700 cursor-pointer text-xs font-mono text-slate-300 has-[:checked]:border-[#FF5722]/50 has-[:checked]:bg-[#FF5722]/10 has-[:checked]:text-[#FF5722] transition-all">
+              <input type="radio" name="lorem-unit" value="sentences" class="sr-only" />
+              <span>Sentences</span>
+            </label>
+            <label class="relative flex items-center justify-center p-2.5 rounded-xl border border-slate-800 bg-slate-950 hover:border-slate-700 cursor-pointer text-xs font-mono text-slate-300 has-[:checked]:border-[#FF5722]/50 has-[:checked]:bg-[#FF5722]/10 has-[:checked]:text-[#FF5722] transition-all">
+              <input type="radio" name="lorem-unit" value="words" class="sr-only" />
+              <span>Words</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Quantity Count Input -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-xs">
+            <label for="lorem-count-input" class="font-medium text-slate-300">Quantity Count</label>
+            <span class="text-slate-400 font-mono text-[11px]">Max: 1,000</span>
+          </div>
+          <input
+            id="lorem-count-input"
+            type="number"
+            min="1"
+            max="1000"
+            value="5"
+            class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm font-mono text-slate-100 focus:outline-none focus:border-[#FF5722]/50 focus:ring-1 focus:ring-[#FF5722]/50 transition-colors"
+          />
+        </div>
+
+        <!-- Checkbox Options -->
+        <div class="space-y-3 pt-1 border-t border-slate-800/80">
+          <label class="flex items-center gap-3 cursor-pointer text-xs text-slate-300 hover:text-slate-100 transition-colors">
+            <input
+              id="lorem-start-classic"
+              type="checkbox"
+              checked
+              class="w-4 h-4 rounded border-slate-700 bg-slate-950 text-[#FF5722] focus:ring-[#FF5722]/30 accent-[#FF5722] cursor-pointer"
+            />
+            <span>Start with "Lorem ipsum dolor sit amet..."</span>
+          </label>
+
+          <label id="lorem-html-tags-container" class="flex items-center gap-3 cursor-pointer text-xs text-slate-300 hover:text-slate-100 transition-colors">
+            <input
+              id="lorem-html-tags"
+              type="checkbox"
+              class="w-4 h-4 rounded border-slate-700 bg-slate-950 text-[#FF5722] focus:ring-[#FF5722]/30 accent-[#FF5722] cursor-pointer"
+            />
+            <span>Wrap in HTML <code class="px-1 py-0.5 bg-slate-950 rounded text-[#FF5722] font-mono text-[11px]">&lt;p&gt;</code> tags</span>
+          </label>
+        </div>
+
+        <!-- Optional Seed Input -->
+        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+          <div class="flex justify-between items-center text-xs">
+            <label for="lorem-seed-input" class="font-medium text-slate-400 flex items-center gap-1.5">
+              <Shuffle class="w-3.5 h-3.5 text-slate-400" width="14" height="14" />
+              <span>Random Seed (Optional)</span>
+            </label>
+            <span class="text-[11px] font-mono text-slate-500">Reproducible</span>
+          </div>
+          <input
+            id="lorem-seed-input"
+            type="number"
+            placeholder="e.g. 12345 (Leave empty for random)"
+            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-800/90 rounded-xl text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-[#FF5722]/50"
+          />
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: DUMMY DATA CONTROLS (Hidden by default) -->
+      <!-- ========================================== -->
+      <div id="section-dummy-controls" class="p-5 sm:p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-5 shadow-lg hidden">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div class="text-sm font-mono font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+            <Database class="w-4 h-4 text-[#FF5722]" width="16" height="16" />
+            <span>Dummy Data Fields</span>
+          </div>
+          <span class="text-[11px] font-mono text-[#FF5722]/90 bg-[#FF5722]/10 px-2.5 py-0.5 rounded border border-[#FF5722]/20">Select Types</span>
+        </div>
+
+        <!-- Field Selection Checkbox Chips Grid -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-xs">
+            <label class="font-medium text-slate-300">Data Fields to Include</label>
+            <button id="btn-select-all-fields" type="button" class="text-[11px] font-mono text-[#FF5722] hover:underline">Select All</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center gap-2.5 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition-colors">
+              <input type="checkbox" data-dummy-field="name" checked class="w-4 h-4 accent-[#FF5722] rounded border-slate-700" />
+              <User class="w-3.5 h-3.5 text-[#FF5722] shrink-0" width="14" height="14" />
+              <span class="text-slate-200">Full Name</span>
+            </label>
+
+            <label class="flex items-center gap-2.5 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition-colors">
+              <input type="checkbox" data-dummy-field="email" checked class="w-4 h-4 accent-[#FF5722] rounded border-slate-700" />
+              <Mail class="w-3.5 h-3.5 text-[#FF5722] shrink-0" width="14" height="14" />
+              <span class="text-slate-200">Email Address</span>
+            </label>
+
+            <label class="flex items-center gap-2.5 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition-colors">
+              <input type="checkbox" data-dummy-field="phone" checked class="w-4 h-4 accent-[#FF5722] rounded border-slate-700" />
+              <Phone class="w-3.5 h-3.5 text-[#FF5722] shrink-0" width="14" height="14" />
+              <span class="text-slate-200">Phone Number</span>
+            </label>
+
+            <label class="flex items-center gap-2.5 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition-colors">
+              <input type="checkbox" data-dummy-field="address" class="w-4 h-4 accent-[#FF5722] rounded border-slate-700" />
+              <MapPin class="w-3.5 h-3.5 text-[#FF5722] shrink-0" width="14" height="14" />
+              <span class="text-slate-200">Street Address</span>
+            </label>
+
+            <label class="flex items-center gap-2.5 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition-colors">
+              <input type="checkbox" data-dummy-field="company" class="w-4 h-4 accent-[#FF5722] rounded border-slate-700" />
+              <Building2 class="w-3.5 h-3.5 text-[#FF5722] shrink-0" width="14" height="14" />
+              <span class="text-slate-200">Company Name</span>
+            </label>
+
+            <label class="flex items-center gap-2.5 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition-colors">
+              <input type="checkbox" data-dummy-field="jobTitle" class="w-4 h-4 accent-[#FF5722] rounded border-slate-700" />
+              <Briefcase class="w-3.5 h-3.5 text-[#FF5722] shrink-0" width="14" height="14" />
+              <span class="text-slate-200">Job Title</span>
+            </label>
+
+            <label class="flex items-center gap-2.5 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition-colors">
+              <input type="checkbox" data-dummy-field="date" class="w-4 h-4 accent-[#FF5722] rounded border-slate-700" />
+              <Calendar class="w-3.5 h-3.5 text-[#FF5722] shrink-0" width="14" height="14" />
+              <span class="text-slate-200">Random Date</span>
+            </label>
+
+            <label class="flex items-center gap-2.5 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition-colors">
+              <input type="checkbox" data-dummy-field="uuid" class="w-4 h-4 accent-[#FF5722] rounded border-slate-700" />
+              <Key class="w-3.5 h-3.5 text-[#FF5722] shrink-0" width="14" height="14" />
+              <span class="text-slate-200">UUID (v4)</span>
+            </label>
+
+            <label class="flex items-center gap-2.5 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition-colors">
+              <input type="checkbox" data-dummy-field="randomNumber" class="w-4 h-4 accent-[#FF5722] rounded border-slate-700" />
+              <Hash class="w-3.5 h-3.5 text-[#FF5722] shrink-0" width="14" height="14" />
+              <span class="text-slate-200">Random Number</span>
+            </label>
+
+            <label class="flex items-center gap-2.5 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-slate-700 transition-colors">
+              <input type="checkbox" data-dummy-field="booleanValue" class="w-4 h-4 accent-[#FF5722] rounded border-slate-700" />
+              <ToggleLeft class="w-3.5 h-3.5 text-[#FF5722] shrink-0" width="14" height="14" />
+              <span class="text-slate-200">Boolean (True/False)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Conditional Option Panels (Date format / Number Range) -->
+        <div id="dummy-extra-options" class="space-y-3 pt-2 border-t border-slate-800">
+          
+          <!-- Date Format Selector -->
+          <div id="dummy-date-opts" class="grid grid-cols-2 gap-2 text-xs">
+            <div class="space-y-1">
+              <label class="text-[11px] font-mono text-slate-400">Date Format</label>
+              <select id="dummy-date-format" class="w-full p-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-slate-200 focus:outline-none focus:border-[#FF5722]/50">
+                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-mono text-slate-400">Date Range</label>
+              <div class="grid grid-cols-2 gap-1">
+                <input id="dummy-date-start" type="text" value="2020-01-01" placeholder="Start" class="w-full p-1.5 bg-slate-950 border border-slate-800 rounded text-[11px] font-mono text-slate-200" />
+                <input id="dummy-date-end" type="text" value="2026-12-31" placeholder="End" class="w-full p-1.5 bg-slate-950 border border-slate-800 rounded text-[11px] font-mono text-slate-200" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Random Number Range -->
+          <div id="dummy-num-opts" class="grid grid-cols-2 gap-2 text-xs">
+            <div class="space-y-1">
+              <label class="text-[11px] font-mono text-slate-400">Number Min</label>
+              <input id="dummy-num-min" type="number" value="1" class="w-full p-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-slate-200" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] font-mono text-slate-400">Number Max</label>
+              <input id="dummy-num-max" type="number" value="100" class="w-full p-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-slate-200" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Row Count & Output Format Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-800">
+          <div class="space-y-1.5">
+            <label for="dummy-count-input" class="text-xs font-medium text-slate-300">Number of Rows</label>
+            <input
+              id="dummy-count-input"
+              type="number"
+              min="1"
+              max="1000"
+              value="10"
+              class="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-mono text-slate-100 focus:outline-none focus:border-[#FF5722]/50"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="dummy-output-format" class="text-xs font-medium text-slate-300">Output Format</label>
+            <select
+              id="dummy-output-format"
+              class="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-mono text-[#FF5722] focus:outline-none focus:border-[#FF5722]/50 cursor-pointer"
+            >
+              <option value="json">JSON (Array of Objects)</option>
+              <option value="csv">CSV (Comma-Separated)</option>
+              <option value="plain">Plain List / Text</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Optional Seed Input for Dummy Data -->
+        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+          <div class="flex justify-between items-center text-xs">
+            <label for="dummy-seed-input" class="font-medium text-slate-400 flex items-center gap-1.5">
+              <Shuffle class="w-3.5 h-3.5 text-slate-400" width="14" height="14" />
+              <span>Random Seed (Optional)</span>
+            </label>
+            <span class="text-[11px] font-mono text-slate-500">Reproducible</span>
+          </div>
+          <input
+            id="dummy-seed-input"
+            type="number"
+            placeholder="e.g. 9999 (Leave empty for random)"
+            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-800/90 rounded-xl text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-[#FF5722]/50"
+          />
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Output Workspace Panel (Cols 6-12) -->
+    <div class="lg:col-span-7 space-y-6">
+      <div class="p-5 sm:p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4 shadow-xl flex flex-col justify-between min-h-[560px]">
+        
+        <!-- Workspace Header & Action Buttons -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="p-2 rounded-lg bg-[#FF5722]/10 border border-[#FF5722]/20 text-[#FF5722]">
+              <Sparkles class="w-4 h-4" width="16" height="16" />
+            </div>
+            <div>
+              <h3 class="text-sm font-mono font-semibold text-slate-200 uppercase tracking-wider">Generated Output</h3>
+              <p id="output-meta-summary" class="text-[11px] font-mono text-slate-400">5 Paragraphs • ~350 Words</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons Group -->
+          <div class="flex items-center gap-2">
+            <button
+              id="btn-regenerate"
+              type="button"
+              class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-mono font-medium transition-all border border-slate-700"
+              title="Generate new variation"
+            >
+              <RefreshCw class="w-3.5 h-3.5 text-[#FF5722]" width="14" height="14" />
+              <span>Regenerate</span>
+            </button>
+
+            <button
+              id="btn-copy"
+              type="button"
+              class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FF5722] hover:bg-[#ff6c3b] text-white font-mono font-semibold text-xs shadow-md transition-all active:scale-95"
+              title="Copy to clipboard"
+            >
+              <Copy id="copy-icon" class="w-3.5 h-3.5" width="14" height="14" />
+              <Check id="check-icon" class="w-3.5 h-3.5 hidden text-white" width="14" height="14" />
+              <span id="copy-btn-text">Copy</span>
+            </button>
+
+            <button
+              id="btn-export"
+              type="button"
+              class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-mono font-medium transition-all border border-slate-700"
+              title="Download file"
+            >
+              <Download class="w-3.5 h-3.5 text-[#FF5722]" width="14" height="14" />
+              <span id="export-btn-label">Export .txt</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Validation Warning Box (Hidden unless invalid input or count capped) -->
+        <div id="validation-warning" class="hidden p-3 bg-[#FF5722]/10 border border-[#FF5722]/30 rounded-xl flex items-center gap-3 text-xs text-[#FF5722] font-mono">
+          <AlertTriangle class="w-4 h-4 text-[#FF5722] shrink-0" width="16" height="16" />
+          <span id="validation-warning-text">Count capped at 1,000 items to protect browser performance.</span>
+        </div>
+
+        <!-- Main Read-only Monospace Text Area -->
+        <div class="relative flex-1 min-h-[360px] flex flex-col">
+          <textarea
+            id="output-textarea"
+            readonly
+            spellcheck="false"
+            placeholder="Generated text will appear here..."
+            class="w-full flex-1 p-4 bg-slate-950 border border-slate-800 rounded-xl font-mono text-xs text-slate-200 focus:outline-none focus:border-[#FF5722]/40 resize-none leading-relaxed selection:bg-[#FF5722]/30 selection:text-white"
+          ></textarea>
+        </div>
+
+        <!-- Footer Bar with Shortcut Hint & Branding -->
+        <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-500">
+          <span>Press <kbd class="px-1.5 py-0.5 bg-slate-950 border border-slate-800 rounded text-slate-400">Ctrl+A</kbd> to select all text</span>
+          <span class="text-slate-400">100% Synthetic • Bugsnip Tools</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bundled Client-Side Logic Script -->
+<script>
+  import {
+    generateLoremParagraphs,
+    generateLoremSentences,
+    generateLoremWords,
+    generateDummyData,
+    type DummyFieldsSelected
+  } from '../../../utils/dataGenerators';
+
+  (() => {
+    // Current Active Tab: 'lorem' | 'dummy'
+    let activeTab: 'lorem' | 'dummy' = 'lorem';
+
+    // DOM Elements
+    const container = document.getElementById('lorem-dummy-tool-container');
+    if (!container) return;
+
+    const tabBtnLorem = document.getElementById('tab-btn-lorem') as HTMLButtonElement;
+    const tabBtnDummy = document.getElementById('tab-btn-dummy') as HTMLButtonElement;
+
+    const sectionLoremControls = document.getElementById('section-lorem-controls') as HTMLDivElement;
+    const sectionDummyControls = document.getElementById('section-dummy-controls') as HTMLDivElement;
+
+    // Lorem Controls
+    const loremCountInput = document.getElementById('lorem-count-input') as HTMLInputElement;
+    const loremStartClassic = document.getElementById('lorem-start-classic') as HTMLInputElement;
+    const loremHtmlTags = document.getElementById('lorem-html-tags') as HTMLInputElement;
+    const loremSeedInput = document.getElementById('lorem-seed-input') as HTMLInputElement;
+    const loremHtmlContainer = document.getElementById('lorem-html-tags-container') as HTMLLabelElement;
+
+    // Dummy Controls
+    const dummyCountInput = document.getElementById('dummy-count-input') as HTMLInputElement;
+    const dummyOutputFormat = document.getElementById('dummy-output-format') as HTMLSelectElement;
+    const dummySeedInput = document.getElementById('dummy-seed-input') as HTMLInputElement;
+    const btnSelectAllFields = document.getElementById('btn-select-all-fields') as HTMLButtonElement;
+    
+    // Extra options
+    const dummyDateFormat = document.getElementById('dummy-date-format') as HTMLSelectElement;
+    const dummyDateStart = document.getElementById('dummy-date-start') as HTMLInputElement;
+    const dummyDateEnd = document.getElementById('dummy-date-end') as HTMLInputElement;
+    const dummyNumMin = document.getElementById('dummy-num-min') as HTMLInputElement;
+    const dummyNumMax = document.getElementById('dummy-num-max') as HTMLInputElement;
+
+    // Output & Actions
+    const outputTextarea = document.getElementById('output-textarea') as HTMLTextAreaElement;
+    const outputMetaSummary = document.getElementById('output-meta-summary') as HTMLParagraphElement;
+    const validationWarning = document.getElementById('validation-warning') as HTMLDivElement;
+    const validationWarningText = document.getElementById('validation-warning-text') as HTMLSpanElement;
+
+    const btnRegenerate = document.getElementById('btn-regenerate') as HTMLButtonElement;
+    const btnCopy = document.getElementById('btn-copy') as HTMLButtonElement;
+    const copyIcon = document.getElementById('copy-icon') as HTMLElement;
+    const checkIcon = document.getElementById('check-icon') as HTMLElement;
+    const copyBtnText = document.getElementById('copy-btn-text') as HTMLSpanElement;
+
+    const btnExport = document.getElementById('btn-export') as HTMLButtonElement;
+    const exportBtnLabel = document.getElementById('export-btn-label') as HTMLSpanElement;
+
+    // --- Tab Switching Logic ---
+    function setTab(tab: 'lorem' | 'dummy') {
+      activeTab = tab;
+      if (tab === 'lorem') {
+        tabBtnLorem.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 bg-[#FF5722]/20 border border-[#FF5722]/30 text-[#FF5722] shadow-sm";
+        tabBtnDummy.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50";
+        
+        sectionLoremControls.classList.remove('hidden');
+        sectionDummyControls.classList.add('hidden');
+      } else {
+        tabBtnDummy.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 bg-[#FF5722]/20 border border-[#FF5722]/30 text-[#FF5722] shadow-sm";
+        tabBtnLorem.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50";
+
+        sectionDummyControls.classList.remove('hidden');
+        sectionLoremControls.classList.add('hidden');
+      }
+      updateExportLabel();
+      generate();
+    }
+
+    tabBtnLorem.addEventListener('click', () => setTab('lorem'));
+    tabBtnDummy.addEventListener('click', () => setTab('dummy'));
+
+    // --- Get Selected Lorem Unit ---
+    function getLoremUnit(): 'paragraphs' | 'sentences' | 'words' {
+      const checked = document.querySelector('input[name="lorem-unit"]:checked') as HTMLInputElement;
+      return (checked?.value as any) || 'paragraphs';
+    }
+
+    // --- Update Export Button Label ---
+    function updateExportLabel() {
+      if (activeTab === 'lorem') {
+        exportBtnLabel.textContent = 'Export .txt';
+      } else {
+        const fmt = dummyOutputFormat.value;
+        if (fmt === 'json') exportBtnLabel.textContent = 'Export .json';
+        else if (fmt === 'csv') exportBtnLabel.textContent = 'Export .csv';
+        else exportBtnLabel.textContent = 'Export .txt';
+      }
+    }
+
+    // --- Primary Generation Logic ---
+    function generate() {
+      validationWarning.classList.add('hidden');
+
+      if (activeTab === 'lorem') {
+        generateLorem();
+      } else {
+        generateDummy();
+      }
+    }
+
+    function generateLorem() {
+      const unit = getLoremUnit();
+      let rawCount = parseInt(loremCountInput.value, 10);
+      
+      // Hide/Show HTML tag toggle based on unit
+      if (unit === 'paragraphs') {
+        loremHtmlContainer.classList.remove('opacity-40', 'pointer-events-none');
+      } else {
+        loremHtmlContainer.classList.add('opacity-40', 'pointer-events-none');
+        loremHtmlTags.checked = false;
+      }
+
+      // Input Validation
+      if (isNaN(rawCount) || rawCount <= 0) {
+        validationWarningText.textContent = 'Please enter a valid positive number for count.';
+        validationWarning.classList.remove('hidden');
+        outputTextarea.value = '';
+        outputMetaSummary.textContent = '0 items';
+        return;
+      }
+
+      if (rawCount > 1000) {
+        rawCount = 1000;
+        loremCountInput.value = '1000';
+        validationWarningText.textContent = 'Count capped at 1,000 items to protect browser performance.';
+        validationWarning.classList.remove('hidden');
+      }
+
+      const startClassic = loremStartClassic.checked;
+      const includeHtml = loremHtmlTags.checked && unit === 'paragraphs';
+      const seedVal = loremSeedInput.value ? parseInt(loremSeedInput.value, 10) : undefined;
+
+      // PRNG generator function
+      let seedState = seedVal;
+      const rand = seedState !== undefined && !isNaN(seedState) ? (() => {
+        let s = Math.floor(Math.abs(seedState)) >>> 0;
+        return () => {
+          s = (s + 0x6D2B79F5) | 0;
+          let t = Math.imul(s ^ (s >>> 15), 1 | s);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      })() : Math.random;
+
+      let result = '';
+      if (unit === 'paragraphs') {
+        result = generateLoremParagraphs(rawCount, startClassic, includeHtml, rand);
+      } else if (unit === 'sentences') {
+        result = generateLoremSentences(rawCount, startClassic, rand);
+      } else {
+        result = generateLoremWords(rawCount, startClassic, rand);
+      }
+
+      outputTextarea.value = result;
+
+      // Compute statistics summary
+      const wordCount = result ? result.trim().split(/\s+/).length : 0;
+      const charCount = result ? result.length : 0;
+      outputMetaSummary.textContent = `${rawCount} ${unit.charAt(0).toUpperCase() + unit.slice(1)} • ${wordCount.toLocaleString()} Words • ${charCount.toLocaleString()} Chars`;
+    }
+
+    function generateDummy() {
+      let rawCount = parseInt(dummyCountInput.value, 10);
+
+      // Input Validation
+      if (isNaN(rawCount) || rawCount <= 0) {
+        validationWarningText.textContent = 'Please enter a valid row count greater than 0.';
+        validationWarning.classList.remove('hidden');
+        outputTextarea.value = '';
+        outputMetaSummary.textContent = '0 rows';
+        return;
+      }
+
+      if (rawCount > 1000) {
+        rawCount = 1000;
+        dummyCountInput.value = '1000';
+        validationWarningText.textContent = 'Row count capped at 1,000 to protect browser performance.';
+        validationWarning.classList.remove('hidden');
+      }
+
+      // Collect checked fields
+      const fieldCheckboxes = document.querySelectorAll('input[data-dummy-field]') as NodeListOf<HTMLInputElement>;
+      const selectedFields: DummyFieldsSelected = {};
+      let selectedCount = 0;
+
+      fieldCheckboxes.forEach((cb) => {
+        if (cb.checked) {
+          const fieldKey = cb.getAttribute('data-dummy-field') as keyof DummyFieldsSelected;
+          if (fieldKey) {
+            selectedFields[fieldKey] = true;
+            selectedCount++;
+          }
+        }
+      });
+
+      if (selectedCount === 0) {
+        validationWarningText.textContent = 'Please select at least one data field type to generate.';
+        validationWarning.classList.remove('hidden');
+        outputTextarea.value = '';
+        outputMetaSummary.textContent = '0 fields selected';
+        return;
+      }
+
+      const seedVal = dummySeedInput.value ? parseInt(dummySeedInput.value, 10) : undefined;
+      const fmt = dummyOutputFormat.value as 'plain' | 'csv' | 'json';
+
+      const result = generateDummyData({
+        fields: selectedFields,
+        rowCount: rawCount,
+        outputFormat: fmt,
+        dateFormat: dummyDateFormat.value as any,
+        dateStart: dummyDateStart.value || '2020-01-01',
+        dateEnd: dummyDateEnd.value || '2026-12-31',
+        numberMin: parseInt(dummyNumMin.value, 10) || 1,
+        numberMax: parseInt(dummyNumMax.value, 10) || 100,
+        seed: seedVal
+      });
+
+      outputTextarea.value = result;
+
+      const charCount = result ? result.length : 0;
+      outputMetaSummary.textContent = `${rawCount} Rows • ${selectedCount} Fields • Format: ${fmt.toUpperCase()} (${charCount.toLocaleString()} bytes)`;
+    }
+
+    // --- Field Selection Handlers ---
+    btnSelectAllFields.addEventListener('click', () => {
+      const fieldCheckboxes = document.querySelectorAll('input[data-dummy-field]') as NodeListOf<HTMLInputElement>;
+      const allChecked = Array.from(fieldCheckboxes).every((cb) => cb.checked);
+      fieldCheckboxes.forEach((cb) => (cb.checked = !allChecked));
+      btnSelectAllFields.textContent = allChecked ? 'Select All' : 'Deselect All';
+      generate();
+    });
+
+    // Event Listeners for inputs
+    document.querySelectorAll('input[name="lorem-unit"]').forEach((r) => {
+      r.addEventListener('change', generate);
+    });
+
+    loremCountInput.addEventListener('input', generate);
+    loremStartClassic.addEventListener('change', generate);
+    loremHtmlTags.addEventListener('change', generate);
+    loremSeedInput.addEventListener('input', generate);
+
+    dummyCountInput.addEventListener('input', generate);
+    dummyOutputFormat.addEventListener('change', () => {
+      updateExportLabel();
+      generate();
+    });
+    dummySeedInput.addEventListener('input', generate);
+    dummyDateFormat.addEventListener('change', generate);
+    dummyDateStart.addEventListener('input', generate);
+    dummyDateEnd.addEventListener('input', generate);
+    dummyNumMin.addEventListener('input', generate);
+    dummyNumMax.addEventListener('input', generate);
+
+    document.querySelectorAll('input[data-dummy-field]').forEach((cb) => {
+      cb.addEventListener('change', generate);
+    });
+
+    btnRegenerate.addEventListener('click', () => {
+      // Clear seed if user clicks regenerate for fresh randomness
+      if (activeTab === 'lorem' && !loremSeedInput.value) {
+        // Keeps fresh randomness
+      }
+      generate();
+    });
+
+    // --- Copy to Clipboard ---
+    btnCopy.addEventListener('click', async () => {
+      const text = outputTextarea.value;
+      if (!text) return;
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } else {
+          outputTextarea.select();
+          copied = document.execCommand('copy');
+        }
+      } catch {
+        try {
+          outputTextarea.select();
+          copied = document.execCommand('copy');
+        } catch (e) {
+          console.error('Failed to copy text', e);
+        }
+      }
+
+      if (copied) {
+        copyIcon.classList.add('hidden');
+        checkIcon.classList.remove('hidden');
+        copyBtnText.textContent = 'Copied!';
+
+        setTimeout(() => {
+          copyIcon.classList.remove('hidden');
+          checkIcon.classList.add('hidden');
+          copyBtnText.textContent = 'Copy';
+        }, 2000);
+      }
+    });
+
+    // --- Export File Download ---
+    btnExport.addEventListener('click', () => {
+      const text = outputTextarea.value;
+      if (!text) return;
+
+      let extension = 'txt';
+      let mimeType = 'text/plain;charset=utf-8';
+
+      if (activeTab === 'dummy') {
+        const fmt = dummyOutputFormat.value;
+        if (fmt === 'json') {
+          extension = 'json';
+          mimeType = 'application/json;charset=utf-8';
+        } else if (fmt === 'csv') {
+          extension = 'csv';
+          mimeType = 'text/csv;charset=utf-8';
+        }
+      }
+
+      const filename = `${activeTab === 'lorem' ? 'lorem-ipsum' : 'dummy-data'}-${Date.now()}.${extension}`;
+      const blob = new Blob([text], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
+
+    // --- Select All Text Shortcut on Focus ---
+    outputTextarea.addEventListener('focus', () => {
+      outputTextarea.select();
+    });
+
+    // Initial setup
+    generate();
+  })();
+</script>

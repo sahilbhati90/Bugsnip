@@ -1,0 +1,229 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { toolsConfig, type Tool } from '../../config/tools';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import JsonFormatterTool from '../../components/tools/dev/JsonFormatterTool.astro';
+import LoremDummyGeneratorTool from '../../components/tools/dev/LoremDummyGeneratorTool.astro';
+import { 
+  Code2, 
+  KeyRound, 
+  Type, 
+  Regex, 
+  Zap, 
+  FileType2, 
+  Minimize2,
+  ArrowLeftRight,
+  CaseSensitive, 
+  BookOpen, 
+  Image, 
+  Scissors, 
+  ChevronRight,
+  ArrowLeft
+} from 'lucide-react';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  const standaloneSlugs = ['merge-split-pdf', 'compress-pdf', 'pdf-word-converter', 'word-counter', 'text-case-converter', 'clean-text', 'lorem-ipsum-generator', 'citation-builder', 'image-compressor', 'image-format-converter', 'image-converter', 'crop-resize-image', 'color-picker-gradient-generator', 'color-picker-gradient', 'audio-trimmer', 'video-to-gif', 'svg-png-converter'];
+
+  return toolsConfig
+    .filter((tool) => tool.category !== 'dev' && !standaloneSlugs.includes(tool.slug))
+    .map((tool) => ({
+      params: {
+        category: tool.category,
+        slug: tool.slug,
+      },
+      props: { tool },
+    }));
+}
+
+interface Props {
+  tool?: Tool;
+}
+
+const { category, slug } = Astro.params;
+const tool = Astro.props.tool || toolsConfig.find((t) => t.category === category && (t.slug === slug || t.id === slug));
+
+if (!tool) {
+  return Astro.redirect(`/${category || 'dev'}`, 302);
+}
+
+const isJsonFormatter = tool.id === 'json-formatter';
+const isJsonMinifier = tool.id === 'json-minifier';
+const isLoremGenerator = tool.id === 'lorem-ipsum-generator';
+
+const pageTitle = isJsonFormatter 
+  ? "JSON Formatter & Validator | Free Online Client-Side Tool — Bugsnip" 
+  : isJsonMinifier
+  ? "JSON Minifier Online | Compress JSON Data Free — Bugsnip"
+  : `${tool.title} — Free Online Developer Tools | Bugsnip`;
+
+const pageDescription = isJsonFormatter
+  ? "Format, validate, beautify, and convert JSON to TypeScript types instantly in your browser. 100% private, client-side, zero-server upload, and offline-capable."
+  : isJsonMinifier
+  ? "Compress JSON payloads online by removing whitespace, indentations, and newlines instantly in your browser. 100% private, client-side execution, zero server upload."
+  : `${tool.fullDescription} 100% free, private, and browser-based with zero server uploads.`;
+
+const pageKeywords = isJsonFormatter
+  ? ["json formatter online", "beautify json", "json validator client side", "format json offline", "json to typescript", "json tree view"]
+  : isJsonMinifier
+  ? ["json minifier online", "compress json", "minify json string", "json size reducer", "format json offline"]
+  : [...tool.keywords, 'free online developer tools', 'client side web utilities', 'browser based dev tools', 'privacy focused online tools'];
+
+const jsonLdSchema = isJsonFormatter ? {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Bugsnip JSON Formatter & Validator",
+  "operatingSystem": "All",
+  "applicationCategory": "DeveloperApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Fast, privacy-first, client-side JSON Formatter, Validator, and TypeScript interface generator."
+} : isJsonMinifier ? {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Bugsnip JSON Minifier",
+  "operatingSystem": "All",
+  "applicationCategory": "DeveloperApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Compress JSON payloads online by removing whitespace, indentations, and newlines instantly in your browser. 100% private, client-side execution, zero server upload."
+} : undefined;
+
+const toolIcons: Record<string, any> = {
+  'json-formatter': Code2,
+  'json-minifier': Code2,
+  'json-to-csv': ArrowLeftRight,
+  'diff-checker': Code2,
+  'jwt-decoder': KeyRound,
+  'base64': Type,
+  'hash-generator': KeyRound,
+  'pdf-to-markdown': FileType2,
+  'html-to-markdown': Code2,
+  'readme-generator': BookOpen,
+  'regex-tester': Regex,
+  'uuid-generator': KeyRound,
+  'color-converter': Zap,
+  'pdf-merger': FileType2,
+  'pdf-compressor': Minimize2,
+  'pdf-word-converter': ArrowLeftRight,
+  'word-counter': CaseSensitive,
+  'text-case-converter': Type,
+  'clean-text': Code2,
+  'lorem-ipsum-generator': BookOpen,
+  'citation-builder': BookOpen,
+  'image-compressor': Image,
+  'image-format-converter': ArrowLeftRight,
+  'crop-resize-image': Scissors,
+  'audio-trimmer': Scissors,
+  'video-to-gif': Scissors,
+  'color-picker-gradient': Zap,
+  'svg-png-converter': FileType2
+};
+
+const IconComponent = toolIcons[tool.id] || Code2;
+---
+
+<Layout 
+  title={pageTitle} 
+  description={pageDescription}
+  keywords={pageKeywords}
+  canonicalUrl={Astro.url.href}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  {(isJsonFormatter || isJsonMinifier) && (
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdSchema)} />
+  )}
+
+  <section class="py-12 bg-[#060b17] min-h-[70vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Back Navigation -->
+      <a href="/" class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-[#FF5722] mb-6 transition-colors">
+        <ArrowLeft size={14} strokeWidth={2} />
+        <span>Back to Directory</span>
+      </a>
+
+      {isJsonFormatter ? (
+        <JsonFormatterTool />
+      ) : isJsonMinifier ? (
+        <JsonFormatterTool
+          defaultAction="minify"
+          defaultRightTab="editor"
+          headingTitle="Fast Client-Side JSON Minifier & Payload Compressor"
+          seoParagraph1="Minifying JSON payloads is an essential optimization for modern API endpoints, web applications, and cloud microservices. By removing unnecessary whitespace, tabs, and line breaks, minification significantly decreases payload file size. This reduction minimizes network latency, speeds up data transmission over HTTP, and optimizes overall API bandwidth usage."
+          seoParagraph2="Bugsnip’s online JSON Minifier operates 100% client-side inside your browser runtime. Your raw JSON strings, private configuration files, and payload data are compressed locally without ever being transmitted to external servers. Experience instant, zero-latency payload minification with total privacy."
+          faqs={[
+            {
+              question: "Why should I minify JSON payloads?",
+              answer: "Minifying removes unnecessary spaces and line breaks, reducing overall file size and network payload latency."
+            },
+            {
+              question: "Does minifying affect JSON data integrity?",
+              answer: "No, it only trims cosmetic formatting without altering any keys, values, or structure."
+            }
+          ]}
+        />
+      ) : isLoremGenerator ? (
+        <LoremDummyGeneratorTool />
+      ) : (
+        <>
+          <!-- Tool Header Banner -->
+          <div class="p-8 rounded-3xl bg-[#091124] border border-white/10 mb-8 shadow-2xl">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#FF5722]/20 border border-[#FF5722]/40 flex items-center justify-center text-[#FF5722] shrink-0">
+                <IconComponent size={24} strokeWidth={1.75} />
+              </div>
+              <div>
+                <span class="text-xs font-mono font-semibold uppercase tracking-widest text-[#FF5722]">
+                  {tool.category} Suite
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                  {tool.title}
+                </h1>
+              </div>
+            </div>
+
+            <p class="text-slate-300 text-base leading-relaxed max-w-3xl">
+              {tool.fullDescription}
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+              {tool.keywords.map((kw) => (
+                <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-400 font-mono">
+                  #{kw}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Interactive Tool Trigger CTA -->
+          <div class="p-10 rounded-3xl bg-[#0b142b] border border-white/10 text-center space-y-4">
+            <h2 class="text-2xl font-bold text-white">Launch Tool Instance</h2>
+            <p class="text-sm text-slate-400 max-w-md mx-auto">
+              Execute this utility 100% offline inside your browser sandbox.
+            </p>
+            <button 
+              data-open-tool={tool.id}
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5722] text-white font-bold text-sm hover:bg-[#ff6c3b] transition-all cursor-pointer shadow-lg shadow-[#FF5722]/20"
+            >
+              <span>Open {tool.title}</span>
+              <ChevronRight size={16} strokeWidth={2} />
+            </button>
+          </div>
+
+          <!-- Tool-Specific Programmatic FAQ Section with JSON-LD -->
+          <ToolFaqSection faqs={tool.faqs} toolTitle={tool.title} />
+        </>
+      )}
+
+    </div>
+  </section>
+</Layout>

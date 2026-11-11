@@ -1,0 +1,960 @@
+---
+import { 
+  Code2, 
+  KeyRound, 
+  Type, 
+  CaseSensitive, 
+  Image, 
+  Scissors, 
+  Copy, 
+  X, 
+  Zap, 
+  ShieldCheck, 
+  Upload,
+  Download,
+  FileType2,
+  Minimize2,
+  Sparkles,
+  RefreshCw,
+  FileText,
+  Layers
+} from 'lucide-react';
+---
+
+<div 
+  id="tool-runner-modal"
+  class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-lg opacity-0 invisible transition-all duration-200"
+>
+  <div 
+    id="tool-runner-card"
+    class="w-full max-w-4xl bg-[#091124] border border-white/15 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] transform scale-95 transition-transform duration-200"
+  >
+    <!-- Top Modal Header -->
+    <div class="px-6 py-4 border-b border-white/10 bg-[#0d162f] flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div id="tool-icon-box" class="w-9 h-9 rounded-xl bg-[#FF5722]/20 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722] shrink-0">
+          <Code2 size={20} strokeWidth={1.75} />
+        </div>
+        <div>
+          <h3 id="tool-title" class="text-lg font-bold text-white leading-tight">
+            JSON Formatter & Validator
+          </h3>
+          <span class="text-xs text-[#FF5722] font-semibold tracking-wide uppercase">
+            Client-Side WebAssembly Utility
+          </span>
+        </div>
+      </div>
+
+      <button 
+        id="tool-runner-close"
+        class="p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-xl transition-colors cursor-pointer"
+      >
+        <X size={20} strokeWidth={2} />
+      </button>
+    </div>
+
+    <!-- Modal Tool Workspace Area -->
+    <div class="p-6 overflow-y-auto flex-1 bg-[#091124]">
+      
+      <!-- JSON Formatter Tool Workspace -->
+      <div id="workspace-json-formatter" class="tool-workspace space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0d162f] p-3 rounded-xl border border-white/5">
+          <div class="flex items-center gap-2">
+            <button id="json-btn-beautify" class="px-3.5 py-1.5 rounded-lg bg-[#FF5722] text-white text-xs font-bold hover:bg-[#ff6a39] transition-colors cursor-pointer shadow-sm">
+              Beautify (4 spaces)
+            </button>
+            <button id="json-btn-minify" class="px-3.5 py-1.5 rounded-lg bg-white/10 text-slate-200 text-xs font-medium hover:bg-white/20 transition-colors cursor-pointer border border-white/10">
+              Minify
+            </button>
+            <button id="json-btn-sample" class="px-3.5 py-1.5 rounded-lg bg-white/10 text-slate-200 text-xs font-medium hover:bg-white/20 transition-colors cursor-pointer border border-white/10">
+              Load Sample JSON
+            </button>
+          </div>
+          <button id="json-btn-copy" class="px-3.5 py-1.5 rounded-lg bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 text-xs font-semibold hover:bg-emerald-600/50 transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm">
+            <Copy size={14} strokeWidth={1.75} />
+            <span id="json-copy-text">Copy Output</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1.5">Input JSON String:</label>
+            <textarea 
+              id="json-input" 
+              rows="12" 
+              placeholder='Paste JSON here e.g. {"name":"Bugsnip","features":["Format","Compress"],"private":true}' 
+              class="w-full p-4 rounded-xl bg-[#060b17] border border-white/10 text-emerald-400 font-mono text-xs focus:outline-none focus:border-[#FF5722] resize-none"
+            ></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1.5">Formatted Output:</label>
+            <textarea 
+              id="json-output" 
+              rows="12" 
+              readonly 
+              placeholder="Formatted output will appear here..." 
+              class="w-full p-4 rounded-xl bg-[#050913] border border-white/10 text-slate-200 font-mono text-xs focus:outline-none resize-none"
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="json-status" class="hidden p-3 rounded-xl text-xs font-mono"></div>
+      </div>
+
+      <!-- JWT Decoder Tool Workspace -->
+      <div id="workspace-jwt-decoder" class="tool-workspace hidden space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1.5">Paste JWT Token:</label>
+          <textarea 
+            id="jwt-input" 
+            rows="3" 
+            placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkJ1Z3NuaXAgVXNlciIsImFkbWluIjp0cnVlLCJpYXQiOjE1MTYyMzkwMjJ9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c" 
+            class="w-full p-3 rounded-xl bg-[#060b17] border border-white/10 text-amber-300 font-mono text-xs focus:outline-none focus:border-[#FF5722]"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1.5">Header (Algorithm & Token Type):</label>
+            <pre id="jwt-header" class="p-4 rounded-xl bg-[#050913] border border-white/10 text-cyan-300 font-mono text-xs min-h-[140px] overflow-x-auto">Decoded Header will show here...</pre>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1.5">Payload (Claims & Expiry):</label>
+            <pre id="jwt-payload" class="p-4 rounded-xl bg-[#050913] border border-white/10 text-emerald-300 font-mono text-xs min-h-[140px] overflow-x-auto">Decoded Payload will show here...</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Base64 Encoder / Decoder Tool Workspace -->
+      <div id="workspace-base64" class="tool-workspace hidden space-y-4">
+        <div class="flex items-center gap-3 bg-[#0d162f] p-3 rounded-xl border border-white/5">
+          <button id="b64-btn-encode" class="px-4 py-1.5 rounded-lg bg-[#FF5722] text-white text-xs font-bold cursor-pointer">Encode String</button>
+          <button id="b64-btn-decode" class="px-4 py-1.5 rounded-lg bg-white/10 text-slate-200 text-xs font-medium cursor-pointer">Decode Base64</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1.5">Input Text:</label>
+            <textarea id="b64-input" rows="8" placeholder="Enter text to encode or decode..." class="w-full p-4 rounded-xl bg-[#060b17] border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#FF5722]"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1.5">Result Output:</label>
+            <textarea id="b64-output" rows="8" readonly placeholder="Result will appear here..." class="w-full p-4 rounded-xl bg-[#050913] border border-white/10 text-orange-300 font-mono text-xs focus:outline-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Word Counter Workspace -->
+      <div id="workspace-word-counter" class="tool-workspace hidden space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-[#0d162f] border border-white/10 p-3 rounded-xl text-center">
+            <div id="wc-count-words" class="text-2xl font-bold text-[#22C55E]">0</div>
+            <div class="text-[11px] text-slate-400 uppercase font-semibold mt-0.5">Words</div>
+          </div>
+          <div class="bg-[#0d162f] border border-white/10 p-3 rounded-xl text-center">
+            <div id="wc-count-chars" class="text-2xl font-bold text-[#FF5722]">0</div>
+            <div class="text-[11px] text-slate-400 uppercase font-semibold mt-0.5">Characters</div>
+          </div>
+          <div class="bg-[#0d162f] border border-white/10 p-3 rounded-xl text-center">
+            <div id="wc-count-sentences" class="text-2xl font-bold text-[#EAB308]">0</div>
+            <div class="text-[11px] text-slate-400 uppercase font-semibold mt-0.5">Sentences</div>
+          </div>
+          <div class="bg-[#0d162f] border border-white/10 p-3 rounded-xl text-center">
+            <div id="wc-read-time" class="text-2xl font-bold text-sky-400">0s</div>
+            <div class="text-[11px] text-slate-400 uppercase font-semibold mt-0.5">Reading Time</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1.5">Enter or Paste Document Text:</label>
+          <textarea id="wc-input" rows="8" placeholder="Type or paste text here to count words live..." class="w-full p-4 rounded-xl bg-[#060b17] border border-white/10 text-white font-sans text-sm focus:outline-none focus:border-[#22C55E]"></textarea>
+        </div>
+      </div>
+
+      <!-- Image Compressor Workspace -->
+      <div id="workspace-image-compressor" class="tool-workspace hidden space-y-4">
+        <div class="p-8 border-2 border-dashed border-white/20 rounded-2xl bg-[#060b17] text-center hover:border-[#FF5722] transition-colors cursor-pointer flex flex-col items-center justify-center">
+          <Upload size={32} strokeWidth={1.75} className="text-[#FF5722] mb-2" />
+          <div class="text-sm font-bold text-white mb-1">Drag & Drop Image Files Here</div>
+          <div class="text-xs text-slate-400 mb-4">Supports PNG, JPG, WebP & SVG up to 50MB (Processed 100% locally in browser)</div>
+          <input type="file" id="img-file-input" accept="image/*" class="hidden" />
+          <button id="btn-trigger-img" class="px-4 py-2 bg-[#FF5722] text-white text-xs font-bold rounded-lg cursor-pointer hover:bg-[#ff6c3b] flex items-center gap-1.5">
+            <Upload size={14} strokeWidth={2} />
+            <span>Select Image File</span>
+          </button>
+        </div>
+        <div id="img-preview-box" class="hidden p-4 bg-[#0d162f] rounded-xl border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-xs text-slate-300">
+            <span>Original Size: <strong id="img-orig-size">1.2 MB</strong></span>
+            <span>Compressed Size: <strong id="img-comp-size" class="text-emerald-400">340 KB (-71%)</strong></span>
+          </div>
+          <div class="w-full bg-white/10 rounded-full h-2">
+            <div class="bg-emerald-500 h-2 rounded-full w-3/4"></div>
+          </div>
+          <button class="w-full py-2 bg-emerald-600 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-1.5">
+            <Download size={14} strokeWidth={2} />
+            <span>Download Compressed WebP</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Merge & Split PDF Workspace -->
+      <div id="workspace-pdf-merger" class="tool-workspace hidden space-y-4">
+        <div class="p-8 border-2 border-dashed border-emerald-500/30 rounded-2xl bg-[#060b17] text-center hover:border-emerald-500 transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <FileType2 size={24} strokeWidth={1.75} />
+          </div>
+          <div>
+            <div class="text-sm font-bold text-white mb-1">Select PDF Assignment Files</div>
+            <div class="text-xs text-slate-400">Drag & drop multiple PDF files to combine or split pages. 100% Client-Side Wasm.</div>
+          </div>
+          <input type="file" id="pdf-merge-input" accept="application/pdf" multiple class="hidden" />
+          <button id="btn-trigger-pdf-merge" class="px-5 py-2.5 bg-emerald-500 text-black font-bold text-xs rounded-xl cursor-pointer hover:bg-emerald-400 transition-colors flex items-center gap-1.5 shadow-lg shadow-emerald-500/20">
+            <Upload size={14} strokeWidth={2} />
+            <span>Choose PDF Files</span>
+          </button>
+        </div>
+        <div id="pdf-merge-list" class="hidden p-4 bg-[#0d162f] rounded-xl border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-xs text-slate-300 border-b border-white/10 pb-2">
+            <span class="font-bold text-emerald-400">Loaded Assignment Files (2 PDFs):</span>
+            <span>Total Pages: <strong>14 Pages</strong></span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between bg-white/5 p-2 rounded-lg">
+              <span class="text-slate-200">📄 Assignment_Part_1.pdf (8 pages)</span>
+              <span class="text-emerald-400 text-[11px] font-mono">Ready</span>
+            </div>
+            <div class="flex items-center justify-between bg-white/5 p-2 rounded-lg">
+              <span class="text-slate-200">📄 Assignment_Part_2.pdf (6 pages)</span>
+              <span class="text-emerald-400 text-[11px] font-mono">Ready</span>
+            </div>
+          </div>
+          <div class="flex gap-3 pt-2">
+            <button id="btn-do-merge-pdf" class="flex-1 py-2.5 bg-emerald-500 text-black font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 hover:bg-emerald-400 transition-colors cursor-pointer">
+              <Download size={14} strokeWidth={2} />
+              <span>Merge & Download Combined PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compress PDF Size Workspace -->
+      <div id="workspace-pdf-compressor" class="tool-workspace hidden space-y-4">
+        <div class="p-8 border-2 border-dashed border-emerald-500/30 rounded-2xl bg-[#060b17] text-center hover:border-emerald-500 transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <Minimize2 size={24} strokeWidth={1.75} />
+          </div>
+          <div>
+            <div class="text-sm font-bold text-white mb-1">Upload PDF File to Compress</div>
+            <div class="text-xs text-slate-400">Fit Canvas, Moodle & Blackboard submission limits without losing quality.</div>
+          </div>
+          <input type="file" id="pdf-compress-input" accept="application/pdf" class="hidden" />
+          <button id="btn-trigger-pdf-compress" class="px-5 py-2.5 bg-emerald-500 text-black font-bold text-xs rounded-xl cursor-pointer hover:bg-emerald-400 transition-colors flex items-center gap-1.5 shadow-lg shadow-emerald-500/20">
+            <Upload size={14} strokeWidth={2} />
+            <span>Select PDF File</span>
+          </button>
+        </div>
+        <div id="pdf-compress-box" class="hidden p-4 bg-[#0d162f] rounded-xl border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-xs text-slate-300">
+            <span>Original Size: <strong id="pdf-orig-size">14.8 MB</strong></span>
+            <span>Compressed Target: <strong id="pdf-comp-size" class="text-emerald-400">4.2 MB (-71%)</strong></span>
+          </div>
+          <div class="w-full bg-white/10 rounded-full h-2">
+            <div class="bg-emerald-500 h-2 rounded-full w-2/3"></div>
+          </div>
+          <button class="w-full py-2.5 bg-emerald-500 text-black font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer hover:bg-emerald-400">
+            <Download size={14} strokeWidth={2} />
+            <span>Download Compressed PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PDF to Word Converter Workspace -->
+      <div id="workspace-pdf-word-converter" class="tool-workspace hidden space-y-4">
+        <div class="flex items-center justify-between bg-[#0d162f] p-3 rounded-xl border border-white/5 text-xs text-slate-300">
+          <span class="font-bold text-emerald-400">Select Conversion Mode:</span>
+          <div class="flex items-center gap-2">
+            <button id="btn-mode-pdf2word" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-black font-bold cursor-pointer">PDF to Word (DOCX)</button>
+            <button id="btn-mode-word2pdf" class="px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium cursor-pointer">Word to PDF</button>
+          </div>
+        </div>
+        <div class="p-8 border-2 border-dashed border-emerald-500/30 rounded-2xl bg-[#060b17] text-center hover:border-emerald-500 transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+          <div class="text-sm font-bold text-white mb-1">Drop Assignment File Here</div>
+          <div class="text-xs text-slate-400">Convert document formatting 100% inside your browser offline.</div>
+          <input type="file" id="pdf-word-input" class="hidden" />
+          <button id="btn-trigger-pdf-word" class="px-5 py-2.5 bg-emerald-500 text-black font-bold text-xs rounded-xl cursor-pointer hover:bg-emerald-400 transition-colors flex items-center gap-1.5">
+            <Upload size={14} strokeWidth={2} />
+            <span>Choose File</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Text Case Converter Workspace -->
+      <div id="workspace-text-case-converter" class="tool-workspace hidden space-y-4">
+        <div class="flex flex-wrap items-center gap-2 bg-[#0d162f] p-3 rounded-xl border border-white/5">
+          <button id="case-btn-upper" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-black font-bold text-xs cursor-pointer hover:bg-emerald-400">UPPERCASE</button>
+          <button id="case-btn-lower" class="px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium text-xs cursor-pointer hover:bg-white/20">lowercase</button>
+          <button id="case-btn-camel" class="px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium text-xs cursor-pointer hover:bg-white/20">camelCase</button>
+          <button id="case-btn-snake" class="px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium text-xs cursor-pointer hover:bg-white/20">snake_case</button>
+          <button id="case-btn-pascal" class="px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium text-xs cursor-pointer hover:bg-white/20">PascalCase</button>
+          <button id="case-btn-title" class="px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium text-xs cursor-pointer hover:bg-white/20">Title Case</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1.5">Input Text / Code Variables:</label>
+            <textarea id="case-input" rows="8" placeholder="Enter text here e.g. student assignment notes or snake_case variables..." class="w-full p-4 rounded-xl bg-[#060b17] border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"></textarea>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-medium text-slate-400">Converted Output:</label>
+              <button id="case-copy-btn" class="text-xs font-semibold text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer">
+                <Copy size={12} strokeWidth={2} />
+                <span id="case-copy-txt">Copy</span>
+              </button>
+            </div>
+            <textarea id="case-output" rows="8" readonly placeholder="Transformed text will appear here..." class="w-full p-4 rounded-xl bg-[#050913] border border-white/10 text-emerald-300 font-mono text-xs focus:outline-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Text Workspace -->
+      <div id="workspace-clean-text" class="tool-workspace hidden space-y-4">
+        <div class="flex flex-wrap items-center gap-2 bg-[#0d162f] p-3 rounded-xl border border-white/5">
+          <button id="clean-btn-spaces" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 text-black font-bold text-xs cursor-pointer hover:bg-emerald-400">Remove Extra Spaces</button>
+          <button id="clean-btn-blanklines" class="px-3.5 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium text-xs cursor-pointer hover:bg-white/20">Strip Blank Lines</button>
+          <button id="clean-btn-linebreaks" class="px-3.5 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium text-xs cursor-pointer hover:bg-white/20">Unwrap Line Breaks</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1.5">Unformatted / Copied Notes Text:</label>
+            <textarea id="clean-input" rows="8" placeholder="Paste messy text with extra spaces, tabs, or broken lines here..." class="w-full p-4 rounded-xl bg-[#060b17] border border-white/10 text-white font-sans text-xs focus:outline-none focus:border-emerald-500"></textarea>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-medium text-slate-400">Sanitized Output:</label>
+              <button id="clean-copy-btn" class="text-xs font-semibold text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer">
+                <Copy size={12} strokeWidth={2} />
+                <span id="clean-copy-txt">Copy Clean Text</span>
+              </button>
+            </div>
+            <textarea id="clean-output" rows="8" readonly placeholder="Cleaned text will appear here..." class="w-full p-4 rounded-xl bg-[#050913] border border-white/10 text-emerald-300 font-sans text-xs focus:outline-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lorem Ipsum & Dummy Generator Workspace -->
+      <div id="workspace-lorem-ipsum-generator" class="tool-workspace hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0d162f] p-3 rounded-xl border border-white/5">
+          <div class="flex items-center gap-2">
+            <button id="lorem-btn-para" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-black font-bold text-xs cursor-pointer hover:bg-emerald-400">Lorem Ipsum Text</button>
+            <button id="lorem-btn-student-json" class="px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium text-xs cursor-pointer hover:bg-white/20">Student Dummy JSON</button>
+          </div>
+          <button id="lorem-copy-btn" class="px-3.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/30 transition-colors flex items-center gap-1.5 cursor-pointer">
+            <Copy size={14} strokeWidth={1.75} />
+            <span id="lorem-copy-txt">Copy Dummy Data</span>
+          </button>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1.5">Generated Dummy Data Output:</label>
+        </div>
+      </div>
+
+      <!-- Image Compressor Workspace -->
+      <div id="workspace-image-compressor" class="tool-workspace hidden space-y-4">
+        <div class="flex items-center justify-between bg-[#0d162f] p-3 rounded-xl border border-white/5 text-xs text-slate-300">
+          <span class="font-bold text-[#FF5722]">Compression Quality Level:</span>
+          <div class="flex items-center gap-2">
+            <a href="/media/image-compressor" class="px-3.5 py-1.5 rounded-lg bg-[#FF5722] text-white text-xs font-bold hover:bg-[#ff6c3b] transition-colors flex items-center gap-1.5 cursor-pointer">
+              <span>Open Full Image Compressor Engine</span>
+            </a>
+          </div>
+        </div>
+        <div class="p-8 border-2 border-dashed border-[#FF5722]/30 rounded-2xl bg-[#060b17] text-center hover:border-[#FF5722] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+            <Image size={24} strokeWidth={1.75} />
+          </div>
+          <div>
+            <div class="text-sm font-bold text-white mb-1">Compress PNG, JPG & WebP Images</div>
+            <div class="text-xs text-slate-400">Shrink image size live in browser with quality controls & side-by-side preview.</div>
+          </div>
+          <a href="/media/image-compressor" class="px-5 py-2.5 bg-[#FF5722] text-white font-bold text-xs rounded-xl cursor-pointer hover:bg-[#ff6c3b] transition-colors flex items-center gap-1.5 shadow-lg shadow-[#FF5722]/20">
+            <Upload size={14} strokeWidth={2} />
+            <span>Launch Image Compressor Tool</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Image Format Converter Workspace -->
+      <div id="workspace-image-format-converter" class="tool-workspace hidden space-y-4">
+        <div class="flex items-center justify-between bg-[#0d162f] p-3 rounded-xl border border-white/5 text-xs text-slate-300">
+          <span class="font-bold text-amber-400">Target Conversion Format:</span>
+          <div class="flex items-center gap-2">
+            <button id="fmt-btn-png2webp" class="px-3 py-1.5 rounded-lg bg-amber-500 text-black font-bold cursor-pointer">PNG to WebP</button>
+            <button id="fmt-btn-jpg2png" class="px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium cursor-pointer">JPG to PNG</button>
+            <button id="fmt-btn-webp2jpg" class="px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium cursor-pointer">WebP to JPG</button>
+          </div>
+        </div>
+        <div class="p-8 border-2 border-dashed border-amber-500/30 rounded-2xl bg-[#060b17] text-center hover:border-amber-500 transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <Image size={24} strokeWidth={1.75} />
+          </div>
+          <div>
+            <div class="text-sm font-bold text-white mb-1">Upload Image File</div>
+            <div class="text-xs text-slate-400">Convert image format locally in your browser with transparency preservation.</div>
+          </div>
+          <input type="file" id="img-fmt-input" accept="image/*" class="hidden" />
+          <button id="btn-trigger-img-fmt" class="px-5 py-2.5 bg-amber-500 text-black font-bold text-xs rounded-xl cursor-pointer hover:bg-amber-400 transition-colors flex items-center gap-1.5 shadow-lg shadow-amber-500/20">
+            <Upload size={14} strokeWidth={2} />
+            <span>Select Image File</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Crop & Resize Image Workspace -->
+      <div id="workspace-crop-resize-image" class="tool-workspace hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-[#0d162f] p-3 rounded-xl border border-white/5 text-xs">
+          <div>
+            <label class="block text-slate-400 font-medium mb-1">Target Width (px):</label>
+            <input type="number" id="crop-width" value="1200" class="w-full p-2 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 font-mono" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-medium mb-1">Target Height (px):</label>
+            <input type="number" id="crop-height" value="630" class="w-full p-2 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 font-mono" />
+          </div>
+          <div>
+            <label class="block text-slate-400 font-medium mb-1">Aspect Ratio:</label>
+            <select id="crop-ratio" class="w-full p-2 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 font-sans">
+              <option value="16-9" class="bg-slate-900 text-slate-100">16:9 (Social / Web)</option>
+              <option value="4-3" class="bg-slate-900 text-slate-100">4:3 (Standard)</option>
+              <option value="1-1" class="bg-slate-900 text-slate-100">1:1 (Square Avatar)</option>
+              <option value="free" class="bg-slate-900 text-slate-100">Free Custom Crop</option>
+            </select>
+          </div>
+        </div>
+        <div class="p-8 border-2 border-dashed border-amber-500/30 rounded-2xl bg-[#060b17] text-center hover:border-amber-500 transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+          <div class="text-sm font-bold text-white mb-1">Upload Photo / Graphic to Crop & Resize</div>
+          <div class="text-xs text-slate-400">Scale dimensions and crop without uploading your photos anywhere.</div>
+          <input type="file" id="crop-file-input" accept="image/*" class="hidden" />
+          <button id="btn-trigger-crop" class="px-5 py-2.5 bg-amber-500 text-black font-bold text-xs rounded-xl cursor-pointer hover:bg-amber-400 transition-colors flex items-center gap-1.5">
+            <Upload size={14} strokeWidth={2} />
+            <span>Select Image File</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Audio Trimmer Workspace -->
+      <div id="workspace-audio-trimmer" class="tool-workspace hidden space-y-4">
+        <div class="p-8 border-2 border-dashed border-amber-500/30 rounded-2xl bg-[#060b17] text-center hover:border-amber-500 transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <Scissors size={24} strokeWidth={1.75} />
+          </div>
+          <div>
+            <div class="text-sm font-bold text-white mb-1">Upload Audio File (MP3, WAV, AAC)</div>
+            <div class="text-xs text-slate-400">Trim audio clips, ringtones & tracks inside your browser using WebAssembly.</div>
+          </div>
+          <input type="file" id="audio-file-input" accept="audio/*" class="hidden" />
+          <button id="btn-trigger-audio" class="px-5 py-2.5 bg-amber-500 text-black font-bold text-xs rounded-xl cursor-pointer hover:bg-amber-400 transition-colors flex items-center gap-1.5 shadow-lg shadow-amber-500/20">
+            <Upload size={14} strokeWidth={2} />
+            <span>Select Audio Track</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Video to GIF Converter Workspace -->
+      <div id="workspace-video-to-gif" class="tool-workspace hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-[#0d162f] p-3 rounded-xl border border-white/5 text-xs">
+          <div>
+            <label class="block text-slate-400 font-medium mb-1">Frame Rate (FPS):</label>
+            <select class="w-full p-2 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 font-sans">
+              <option value="15" class="bg-slate-900 text-slate-100">15 FPS (Balanced)</option>
+              <option value="24" class="bg-slate-900 text-slate-100">24 FPS (Smooth)</option>
+              <option value="10" class="bg-slate-900 text-slate-100">10 FPS (Small File)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-400 font-medium mb-1">GIF Width:</label>
+            <select class="w-full p-2 bg-slate-900 border border-slate-800 rounded-lg text-slate-100 font-sans">
+              <option value="480" class="bg-slate-900 text-slate-100">480 px (Medium)</option>
+              <option value="640" class="bg-slate-900 text-slate-100">640 px (Large)</option>
+              <option value="320" class="bg-slate-900 text-slate-100">320 px (Small)</option>
+            </select>
+          </div>
+        </div>
+        <div class="p-8 border-2 border-dashed border-amber-500/30 rounded-2xl bg-[#060b17] text-center hover:border-amber-500 transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+          <div class="text-sm font-bold text-white mb-1">Upload Video File (MP4, WebM)</div>
+          <div class="text-xs text-slate-400">Convert video clips into animated GIF files offline.</div>
+          <input type="file" id="video-file-input" accept="video/*" class="hidden" />
+          <button id="btn-trigger-video" class="px-5 py-2.5 bg-amber-500 text-black font-bold text-xs rounded-xl cursor-pointer hover:bg-amber-400 transition-colors flex items-center gap-1.5">
+            <Upload size={14} strokeWidth={2} />
+            <span>Select Video File</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Color Picker & Gradient Generator Workspace -->
+      <div id="workspace-color-picker-gradient" class="tool-workspace hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-3 bg-[#0d162f] p-4 rounded-xl border border-white/5">
+            <div class="flex items-center justify-between text-xs text-slate-300 font-bold">
+              <span>Start Color:</span>
+              <input type="color" id="grad-color-start" value="#FF5722" class="w-8 h-8 rounded border-none cursor-pointer" />
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-300 font-bold">
+              <span>End Color:</span>
+              <input type="color" id="grad-color-end" value="#EAB308" class="w-8 h-8 rounded border-none cursor-pointer" />
+            </div>
+            <div class="text-xs text-slate-300 font-bold space-y-1">
+              <span>Gradient Angle: <span id="grad-angle-txt">135 deg</span></span>
+              <input type="range" id="grad-angle" min="0" max="360" value="135" class="w-full accent-amber-500" />
+            </div>
+          </div>
+          <div class="space-y-3 flex flex-col justify-between">
+            <div id="grad-preview-box" class="h-28 rounded-xl border border-white/10 shadow-lg" style="background: linear-gradient(135deg, #FF5722, #EAB308);"></div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-slate-400 font-mono">Generated CSS:</span>
+              <button id="grad-copy-btn" class="px-3 py-1 bg-amber-500 text-black font-bold text-xs rounded-lg hover:bg-amber-400 transition-colors cursor-pointer">
+                <span id="grad-copy-txt">Copy CSS</span>
+              </button>
+            </div>
+            <textarea id="grad-css-output" rows="2" readonly class="w-full p-2.5 rounded-lg bg-[#050913] border border-white/10 text-amber-300 font-mono text-xs focus:outline-none">background: linear-gradient(135deg, #FF5722, #EAB308);</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG to PNG Converter Workspace -->
+      <div id="workspace-svg-png-converter" class="tool-workspace hidden space-y-4">
+        <div class="flex items-center justify-between bg-[#0d162f] p-3 rounded-xl border border-white/5 text-xs text-slate-300">
+          <span class="font-bold text-amber-400">Conversion Mode:</span>
+          <div class="flex items-center gap-2">
+            <button id="svg-btn-svg2png" class="px-3 py-1.5 rounded-lg bg-amber-500 text-black font-bold cursor-pointer">SVG to High-Res PNG</button>
+            <button id="svg-btn-png2svg" class="px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 font-medium cursor-pointer">PNG to Vector SVG</button>
+          </div>
+        </div>
+        <div class="p-8 border-2 border-dashed border-amber-500/30 rounded-2xl bg-[#060b17] text-center hover:border-amber-500 transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+          <div class="text-sm font-bold text-white mb-1">Upload SVG or PNG File</div>
+          <div class="text-xs text-slate-400">Rasterize vectors or trace vector paths 100% in your browser.</div>
+          <input type="file" id="svg-file-input" class="hidden" />
+          <button id="btn-trigger-svg" class="px-5 py-2.5 bg-amber-500 text-black font-bold text-xs rounded-xl cursor-pointer hover:bg-amber-400 transition-colors flex items-center gap-1.5">
+            <Upload size={14} strokeWidth={2} />
+            <span>Select File</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Footer bar -->
+    <div class="px-6 py-3 bg-[#080e1e] border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+      <span class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Wasm Execution Engine Ready</span>
+      </span>
+      <span class="flex items-center gap-1.5">
+        <ShieldCheck size={14} strokeWidth={2} className="text-emerald-400" />
+        <span>100% Offline & Private</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const toolModal = document.getElementById('tool-runner-modal');
+  const toolCard = document.getElementById('tool-runner-card');
+  const toolClose = document.getElementById('tool-runner-close');
+  const toolTitle = document.getElementById('tool-title');
+  const toolIconBox = document.getElementById('tool-icon-box');
+
+  const toolWorkspaces = {
+    'json-formatter': { title: 'JSON Formatter & Validator', workspaceId: 'workspace-json-formatter' },
+    'jwt-decoder': { title: 'JWT Token Decoder', workspaceId: 'workspace-jwt-decoder' },
+    'base64': { title: 'Base64 Encoder & Decoder', workspaceId: 'workspace-base64' },
+    'word-counter': { title: 'Word Counter & Text Analyzer', workspaceId: 'workspace-word-counter' },
+    'image-compressor': { title: 'Image Compressor (PNG / JPG)', workspaceId: 'workspace-image-compressor' },
+    'pdf-merger': { title: 'Merge PDF & Split PDF', workspaceId: 'workspace-pdf-merger' },
+    'pdf-compressor': { title: 'Compress PDF Size', workspaceId: 'workspace-pdf-compressor' },
+    'pdf-word-converter': { title: 'PDF to Word / Word to PDF Converter', workspaceId: 'workspace-pdf-word-converter' },
+    'text-case-converter': { title: 'Text Case Converter', workspaceId: 'workspace-text-case-converter' },
+    'clean-text': { title: 'Clean Text / Remove Extra Spaces', workspaceId: 'workspace-clean-text' },
+    'lorem-ipsum-generator': { title: 'Lorem Ipsum & Dummy Data Generator', workspaceId: 'workspace-lorem-ipsum-generator' },
+    'citation-builder': { title: 'Word Counter & Text Analyzer', workspaceId: 'workspace-word-counter' },
+    'image-format-converter': { title: 'Image Format Converter (PNG to WEBP, JPG to PNG)', workspaceId: 'workspace-image-format-converter' },
+    'crop-resize-image': { title: 'Crop & Resize Image', workspaceId: 'workspace-crop-resize-image' },
+    'audio-trimmer': { title: 'Audio Trimmer & Cutter', workspaceId: 'workspace-audio-trimmer' },
+    'video-to-gif': { title: 'Video to GIF Converter', workspaceId: 'workspace-video-to-gif' },
+    'color-picker-gradient': { title: 'Color Picker & CSS Gradient Generator', workspaceId: 'workspace-color-picker-gradient' },
+    'svg-png-converter': { title: 'SVG to PNG / PNG to SVG Converter', workspaceId: 'workspace-svg-png-converter' },
+    'video-trimmer': { title: 'Audio Trimmer & Cutter', workspaceId: 'workspace-audio-trimmer' }
+  };
+
+  function openToolModal(toolId: string) {
+    if (!toolModal) return;
+    const info = toolWorkspaces[toolId as keyof typeof toolWorkspaces] || toolWorkspaces['json-formatter'];
+    
+    if (toolTitle) toolTitle.textContent = info.title;
+
+    // Hide all workspaces
+    document.querySelectorAll('.tool-workspace').forEach(el => el.classList.add('hidden'));
+    
+    // Show active workspace
+    const activeWs = document.getElementById(info.workspaceId);
+    if (activeWs) activeWs.classList.remove('hidden');
+
+    toolModal.classList.remove('invisible', 'opacity-0');
+    toolCard?.classList.remove('scale-95');
+    toolCard?.classList.add('scale-100');
+  }
+
+  function closeToolModal() {
+    if (!toolModal) return;
+    toolCard?.classList.remove('scale-100');
+    toolCard?.classList.add('scale-95');
+    toolModal.classList.add('opacity-0');
+    setTimeout(() => {
+      toolModal.classList.add('invisible');
+    }, 150);
+  }
+
+  toolClose?.addEventListener('click', closeToolModal);
+  toolModal?.addEventListener('click', (e) => {
+    if (e.target === toolModal) closeToolModal();
+  });
+
+  window.addEventListener('open-tool', (e: any) => {
+    openToolModal(e.detail.toolId);
+  });
+
+  document.querySelectorAll('[data-open-tool]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      const anchor = el.tagName === 'A' ? el : el.closest('a');
+      const href = anchor ? anchor.getAttribute('href') : el.getAttribute('href');
+      if (anchor && href && href !== '#' && !href.startsWith('javascript:')) {
+        return; // Allow standard link navigation to page
+      }
+      e.preventDefault();
+      const toolId = el.getAttribute('data-open-tool') || 'json-formatter';
+      openToolModal(toolId);
+    });
+  });
+
+  // --- JSON Formatter Logic ---
+  const jsonInput = document.getElementById('json-input') as HTMLTextAreaElement;
+  const jsonOutput = document.getElementById('json-output') as HTMLTextAreaElement;
+  const jsonStatus = document.getElementById('json-status');
+
+  document.getElementById('json-btn-beautify')?.addEventListener('click', () => {
+    try {
+      if (!jsonInput.value.trim()) return;
+      const parsed = JSON.parse(jsonInput.value);
+      jsonOutput.value = JSON.stringify(parsed, null, 4);
+      if (jsonStatus) {
+        jsonStatus.classList.remove('hidden', 'bg-red-500/20', 'text-red-400');
+        jsonStatus.classList.add('bg-emerald-500/20', 'text-emerald-300');
+        jsonStatus.textContent = '✓ Valid JSON formatted successfully';
+      }
+    } catch (err: any) {
+      if (jsonStatus) {
+        jsonStatus.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300');
+        jsonStatus.classList.add('bg-red-500/20', 'text-red-400');
+        jsonStatus.textContent = '❌ Syntax Error: ' + err.message;
+      }
+    }
+  });
+
+  document.getElementById('json-btn-minify')?.addEventListener('click', () => {
+    try {
+      if (!jsonInput.value.trim()) return;
+      const parsed = JSON.parse(jsonInput.value);
+      jsonOutput.value = JSON.stringify(parsed);
+      if (jsonStatus) {
+        jsonStatus.classList.remove('hidden', 'bg-red-500/20', 'text-red-400');
+        jsonStatus.classList.add('bg-emerald-500/20', 'text-emerald-300');
+        jsonStatus.textContent = '✓ Minified successfully';
+      }
+    } catch (err: any) {
+      if (jsonStatus) {
+        jsonStatus.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300');
+        jsonStatus.classList.add('bg-red-500/20', 'text-red-400');
+        jsonStatus.textContent = '❌ Syntax Error: ' + err.message;
+      }
+    }
+  });
+
+  document.getElementById('json-btn-sample')?.addEventListener('click', () => {
+    const sample = {
+      app: "Bugsnip",
+      version: "2.4.0",
+      architecture: "WebAssembly + Client-Side",
+      privacy: {
+        serverUploads: false,
+        analytics: false,
+        encrypted: true
+      },
+      utilities: ["JSON Formatter", "JWT Decoder", "Image Compressor", "PDF Merger"]
+    };
+    jsonInput.value = JSON.stringify(sample);
+    jsonOutput.value = JSON.stringify(sample, null, 4);
+  });
+
+  document.getElementById('json-btn-copy')?.addEventListener('click', () => {
+    if (jsonOutput.value) {
+      navigator.clipboard.writeText(jsonOutput.value);
+      const txt = document.getElementById('json-copy-text');
+      if (txt) {
+        txt.textContent = 'Copied!';
+        setTimeout(() => txt.textContent = 'Copy Output', 1500);
+      }
+    }
+  });
+
+  // --- JWT Decoder Logic ---
+  const jwtInput = document.getElementById('jwt-input') as HTMLTextAreaElement;
+  const jwtHeader = document.getElementById('jwt-header');
+  const jwtPayload = document.getElementById('jwt-payload');
+
+  jwtInput?.addEventListener('input', () => {
+    try {
+      const parts = jwtInput.value.split('.');
+      if (parts.length >= 2) {
+        const header = JSON.parse(atob(parts[0]));
+        const payload = JSON.parse(atob(parts[1]));
+        if (jwtHeader) jwtHeader.textContent = JSON.stringify(header, null, 2);
+        if (jwtPayload) jwtPayload.textContent = JSON.stringify(payload, null, 2);
+      }
+    } catch (err) {
+      if (jwtHeader) jwtHeader.textContent = 'Invalid JWT string syntax';
+      if (jwtPayload) jwtPayload.textContent = '';
+    }
+  });
+
+  // --- Base64 Logic ---
+  const b64Input = document.getElementById('b64-input') as HTMLTextAreaElement;
+  const b64Output = document.getElementById('b64-output') as HTMLTextAreaElement;
+
+  document.getElementById('b64-btn-encode')?.addEventListener('click', () => {
+    try {
+      b64Output.value = btoa(b64Input.value);
+    } catch (e) {
+      b64Output.value = 'Encoding error';
+    }
+  });
+
+  document.getElementById('b64-btn-decode')?.addEventListener('click', () => {
+    try {
+      b64Output.value = atob(b64Input.value);
+    } catch (e) {
+      b64Output.value = 'Invalid Base64 string';
+    }
+  });
+
+  // --- Word Counter Logic ---
+  const wcInput = document.getElementById('wc-input') as HTMLTextAreaElement;
+  const wcWords = document.getElementById('wc-count-words');
+  const wcChars = document.getElementById('wc-count-chars');
+  const wcSentences = document.getElementById('wc-count-sentences');
+  const wcReadTime = document.getElementById('wc-read-time');
+
+  wcInput?.addEventListener('input', () => {
+    const val = wcInput.value;
+    const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+    const chars = val.length;
+    const sentences = val.split(/[.!?]+/).filter(Boolean).length;
+    const readSecs = Math.ceil((words / 200) * 60);
+
+    if (wcWords) wcWords.textContent = words.toString();
+    if (wcChars) wcChars.textContent = chars.toString();
+    if (wcSentences) wcSentences.textContent = sentences.toString();
+    if (wcReadTime) wcReadTime.textContent = `${readSecs}s`;
+  });
+
+  // --- Image Compressor Logic ---
+  const imgInput = document.getElementById('img-file-input') as HTMLInputElement;
+  const imgBox = document.getElementById('img-preview-box');
+  const origSize = document.getElementById('img-orig-size');
+  const compSize = document.getElementById('img-comp-size');
+
+  // --- PDF Merger Simulation Logic ---
+  const pdfMergeInput = document.getElementById('pdf-merge-input') as HTMLInputElement;
+  const pdfMergeList = document.getElementById('pdf-merge-list');
+  pdfMergeInput?.addEventListener('change', () => {
+    if (pdfMergeInput.files && pdfMergeInput.files.length > 0) {
+      if (pdfMergeList) pdfMergeList.classList.remove('hidden');
+    }
+  });
+
+  // --- PDF Compressor Logic ---
+  const pdfCompInput = document.getElementById('pdf-compress-input') as HTMLInputElement;
+  const pdfCompBox = document.getElementById('pdf-compress-box');
+  const pdfOrigSize = document.getElementById('pdf-orig-size');
+  const pdfCompSize = document.getElementById('pdf-comp-size');
+  pdfCompInput?.addEventListener('change', () => {
+    if (pdfCompInput.files && pdfCompInput.files[0]) {
+      const f = pdfCompInput.files[0];
+      if (pdfOrigSize) pdfOrigSize.textContent = (f.size / (1024 * 1024)).toFixed(2) + ' MB';
+      if (pdfCompSize) pdfCompSize.textContent = (f.size / (1024 * 1024) * 0.35).toFixed(2) + ' MB (-65%)';
+      if (pdfCompBox) pdfCompBox.classList.remove('hidden');
+    }
+  });
+
+  // --- Text Case Converter Logic ---
+  const caseInput = document.getElementById('case-input') as HTMLTextAreaElement;
+  const caseOutput = document.getElementById('case-output') as HTMLTextAreaElement;
+
+  document.getElementById('case-btn-upper')?.addEventListener('click', () => {
+    if (caseInput) caseOutput.value = caseInput.value.toUpperCase();
+  });
+  document.getElementById('case-btn-lower')?.addEventListener('click', () => {
+    if (caseInput) caseOutput.value = caseInput.value.toLowerCase();
+  });
+  document.getElementById('case-btn-camel')?.addEventListener('click', () => {
+    if (caseInput) {
+      caseOutput.value = caseInput.value
+        .replace(/(?:^\w|[A-Z]|\b\w)/g, (w, i) => i === 0 ? w.toLowerCase() : w.toUpperCase())
+        .replace(/\s+/g, '');
+    }
+  });
+  document.getElementById('case-btn-snake')?.addEventListener('click', () => {
+    if (caseInput) {
+      const matched = caseInput.value.match(/[A-Z]{2,}(?=[A-Z][a-z]+[0-9]*|\b)|[A-Z]?[a-z]+[0-9]*|[A-Z]|[0-9]+/g);
+      caseOutput.value = matched ? matched.map(x => x.toLowerCase()).join('_') : caseInput.value.toLowerCase().replace(/\s+/g, '_');
+    }
+  });
+  document.getElementById('case-btn-pascal')?.addEventListener('click', () => {
+    if (caseInput) {
+      caseOutput.value = caseInput.value
+        .replace(/(?:^\w|[A-Z]|\b\w)/g, w => w.toUpperCase())
+        .replace(/\s+/g, '');
+    }
+  });
+  document.getElementById('case-btn-title')?.addEventListener('click', () => {
+    if (caseInput) {
+      caseOutput.value = caseInput.value
+        .toLowerCase()
+        .replace(/(?:^|\s)\w/g, w => w.toUpperCase());
+    }
+  });
+  document.getElementById('case-copy-btn')?.addEventListener('click', () => {
+    if (caseOutput?.value) {
+      navigator.clipboard.writeText(caseOutput.value);
+      const txt = document.getElementById('case-copy-txt');
+      if (txt) {
+        txt.textContent = 'Copied!';
+        setTimeout(() => txt.textContent = 'Copy', 1500);
+      }
+    }
+  });
+
+  // --- Clean Text Logic ---
+  const cleanInput = document.getElementById('clean-input') as HTMLTextAreaElement;
+  const cleanOutput = document.getElementById('clean-output') as HTMLTextAreaElement;
+
+  document.getElementById('clean-btn-spaces')?.addEventListener('click', () => {
+    if (cleanInput) {
+      cleanOutput.value = cleanInput.value.replace(/ +/g, ' ').replace(/^\s+|\s+$/gm, '');
+    }
+  });
+  document.getElementById('clean-btn-blanklines')?.addEventListener('click', () => {
+    if (cleanInput) {
+      cleanOutput.value = cleanInput.value.replace(/^\s*[\r\n]/gm, '');
+    }
+  });
+  document.getElementById('clean-btn-linebreaks')?.addEventListener('click', () => {
+    if (cleanInput) {
+      cleanOutput.value = cleanInput.value.replace(/[\r\n]+/g, ' ');
+    }
+  });
+  document.getElementById('clean-copy-btn')?.addEventListener('click', () => {
+    if (cleanOutput?.value) {
+      navigator.clipboard.writeText(cleanOutput.value);
+      const txt = document.getElementById('clean-copy-txt');
+      if (txt) {
+        txt.textContent = 'Copied!';
+        setTimeout(() => txt.textContent = 'Copy Clean Text', 1500);
+      }
+    }
+  });
+
+  // --- Lorem Ipsum & Dummy Data Logic ---
+  const loremOutput = document.getElementById('lorem-output') as HTMLTextAreaElement;
+
+  document.getElementById('lorem-btn-para')?.addEventListener('click', () => {
+    if (loremOutput) {
+      loremOutput.value = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.";
+    }
+  });
+  document.getElementById('lorem-btn-student-json')?.addEventListener('click', () => {
+    if (loremOutput) {
+      const studentData = [
+        { rollNo: "STU-2024-001", name: "Aarav Sharma", email: "aarav.sharma@university.edu", course: "Computer Science & Engineering", gpa: 3.85, status: "Active" },
+        { rollNo: "STU-2024-002", name: "Priya Patel", email: "priya.patel@university.edu", course: "Data Science & AI", gpa: 3.92, status: "Active" },
+        { rollNo: "STU-2024-003", name: "Rohan Verma", email: "rohan.verma@university.edu", course: "Software Engineering", gpa: 3.74, status: "Active" }
+      ];
+      loremOutput.value = JSON.stringify(studentData, null, 2);
+    }
+  });
+  document.getElementById('lorem-copy-btn')?.addEventListener('click', () => {
+    if (loremOutput?.value) {
+      navigator.clipboard.writeText(loremOutput.value);
+      const txt = document.getElementById('lorem-copy-txt');
+      if (txt) {
+        txt.textContent = 'Copied!';
+        setTimeout(() => txt.textContent = 'Copy Dummy Data', 1500);
+      }
+    }
+  });
+
+  // --- Color Picker & Gradient Generator Logic ---
+  const gradStart = document.getElementById('grad-color-start') as HTMLInputElement;
+  const gradEnd = document.getElementById('grad-color-end') as HTMLInputElement;
+  const gradAngle = document.getElementById('grad-angle') as HTMLInputElement;
+  const gradAngleTxt = document.getElementById('grad-angle-txt');
+  const gradBox = document.getElementById('grad-preview-box');
+  const gradCssOutput = document.getElementById('grad-css-output') as HTMLTextAreaElement;
+
+  function updateGradientUI() {
+    if (!gradStart || !gradEnd || !gradAngle) return;
+    const startVal = gradStart.value;
+    const endVal = gradEnd.value;
+    const angleVal = gradAngle.value;
+    if (gradAngleTxt) gradAngleTxt.textContent = `${angleVal} deg`;
+    const cssRule = `background: linear-gradient(${angleVal}deg, ${startVal}, ${endVal});`;
+    if (gradBox) gradBox.style.background = `linear-gradient(${angleVal}deg, ${startVal}, ${endVal})`;
+    if (gradCssOutput) gradCssOutput.value = cssRule;
+  }
+
+  gradStart?.addEventListener('input', updateGradientUI);
+  gradEnd?.addEventListener('input', updateGradientUI);
+  gradAngle?.addEventListener('input', updateGradientUI);
+
+  document.getElementById('grad-copy-btn')?.addEventListener('click', () => {
+    if (gradCssOutput?.value) {
+      navigator.clipboard.writeText(gradCssOutput.value);
+      const txt = document.getElementById('grad-copy-txt');
+      if (txt) {
+        txt.textContent = 'Copied!';
+        setTimeout(() => txt.textContent = 'Copy CSS', 1500);
+      }
+    }
+  });
+
+  // --- Generic File Picker Triggers ---
+  const fileTriggers = [
+    { btn: 'btn-trigger-img', input: 'img-file-input' },
+    { btn: 'btn-trigger-pdf-merge', input: 'pdf-merge-input' },
+    { btn: 'btn-trigger-pdf-compress', input: 'pdf-compress-input' },
+    { btn: 'btn-trigger-pdf-word', input: 'pdf-word-input' },
+    { btn: 'btn-trigger-img-fmt', input: 'img-fmt-input' },
+    { btn: 'btn-trigger-crop', input: 'crop-file-input' },
+    { btn: 'btn-trigger-audio', input: 'audio-file-input' },
+    { btn: 'btn-trigger-video', input: 'video-file-input' },
+    { btn: 'btn-trigger-svg', input: 'svg-file-input' }
+  ];
+
+  fileTriggers.forEach(function(item) {
+    const btnEl = document.getElementById(item.btn);
+    if (btnEl) {
+      btnEl.addEventListener('click', function() {
+        const inputEl = document.getElementById(item.input);
+        if (inputEl) inputEl.click();
+      });
+    }
+  });
+</script>

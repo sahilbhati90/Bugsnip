@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { toolsConfig } from '../config/tools';
+import { Bug, Code2, FileType2, Image, KeyRound, Scissors, ChevronRight } from 'lucide-react';
+
+const pageTitle = "500 Internal Server Error — Bugsnip | Free Online Developer Tools";
+const pageDescription = "An unexpected error occurred while processing your request on Bugsnip. Bugsnip operates 100% client-side inside your browser sandbox.";
+
+const featuredTools = toolsConfig.filter(t => t.featured).slice(0, 3);
+
+const toolIcons: Record<string, any> = {
+  'json-formatter': Code2,
+  'pdf-merger': FileType2,
+  'image-compressor': Image,
+  'video-trimmer': Scissors,
+  'jwt-decoder': KeyRound
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+>
+  <!-- Hero / Error Section -->
+  <section class="py-16 sm:py-24 bg-[#060b17] border-b border-white/5 relative overflow-hidden">
+    <!-- Ambient Error Glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-red-500/15 blur-[150px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
+      
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-mono font-semibold text-red-400 uppercase tracking-wider">
+        <Bug size={14} strokeWidth={2} className="text-red-400" />
+        <span>500 ERROR • UNEXPECTED FAILURE</span>
+      </div>
+
+      <!-- Large Numeric Graphic -->
+      <h1 class="text-7xl sm:text-9xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-200 to-red-400/50 tracking-tighter leading-none select-none drop-shadow-sm">
+        500
+      </h1>
+
+      <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+        Unexpected Client Execution Error
+      </h2>
+
+      <p class="text-slate-400 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+        Bugsnip processes all tools 100% offline inside your browser sandbox. An unexpected runtime error or memory limit was encountered while loading this page.
+      </p>
+
+      <!-- Terminal Json Payload -->
+      <div class="max-w-lg mx-auto text-left rounded-2xl bg-[#091124] border border-red-500/20 p-4 font-mono text-xs text-slate-300 shadow-2xl overflow-x-auto">
+        <div class="flex items-center justify-between text-slate-500 pb-2 mb-2 border-b border-white/5 text-[11px]">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80 inline-block"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-green-500/80 inline-block"></span>
+            <span class="ml-2 text-slate-400">bugsnip://kernel</span>
+          </div>
+          <span class="text-red-400">HTTP/2 500</span>
+        </div>
+        <pre class="text-slate-300 leading-relaxed"><code><span class="text-red-400">{"{"}</span>
+  <span class="text-emerald-400">"status"</span>: <span class="text-red-400">500</span>,
+  <span class="text-emerald-400">"error"</span>: <span class="text-amber-300">"INTERNAL_SERVER_ERROR"</span>,
+  <span class="text-emerald-400">"message"</span>: <span class="text-amber-300">"An unexpected runtime exception was encountered."</span>,
+  <span class="text-emerald-400">"suggestion"</span>: <span class="text-blue-400">"Reload page or clear browser local cache."</span>
+<span class="text-red-400">{"}"}</span></code></pre>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <button 
+          id="reload-page-btn"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#FF5722] text-white font-medium hover:bg-[#F4511E] transition-all transform hover:-translate-y-0.5 shadow-lg shadow-[#FF5722]/20 flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <Bug size={18} strokeWidth={2} />
+          <span>Reload Page</span>
+        </button>
+
+        <a 
+          href="/" 
+          class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white font-medium border border-white/10 transition-all flex items-center justify-center gap-2"
+        >
+          <span>Return Home</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Popular Developer Tools Section -->
+  <section class="py-16 bg-[#060b17] min-h-[300px]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-center">
+      <div class="space-y-2">
+        <h3 class="text-xl font-bold text-white tracking-tight">Need a quick utility?</h3>
+        <p class="text-slate-400 text-sm">Access popular tools directly:</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {featuredTools.map((tool) => {
+          const IconComp = toolIcons[tool.id] || Code2;
+          return (
+            <a
+              href={`/${tool.category}/${tool.slug}`}
+              class="group p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FF5722]/50 hover:bg-[#0c162e] transition-all shadow-md flex items-start gap-4 text-left"
+            >
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 text-[#FF5722] font-mono font-bold flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <IconComp size={20} strokeWidth={1.75} />
+              </div>
+              <div class="space-y-1">
+                <div class="text-sm font-bold text-white group-hover:text-[#FF5722] transition-colors flex items-center gap-1.5">
+                  <span>{tool.title}</span>
+                  <ChevronRight size={14} strokeWidth={2} className="opacity-0 group-hover:opacity-100 transition-opacity text-[#FF5722]" />
+                </div>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  {tool.shortDescription}
+                </p>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  document.getElementById('reload-page-btn')?.addEventListener('click', () => {
+    window.location.reload();
+  });
+</script>

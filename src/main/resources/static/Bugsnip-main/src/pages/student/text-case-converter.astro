@@ -1,0 +1,539 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import TextCaseConverterTool from "../../components/tools/student/TextCaseConverterTool.astro";
+import { toolsConfig } from "../../config/tools";
+import {
+  Type,
+  CaseSensitive,
+  FileText,
+  FileType2,
+  ArrowLeftRight,
+  ShieldCheck,
+  Lock,
+  Zap,
+  Sparkles,
+  CheckCircle2,
+  ChevronRight,
+  ChevronDown,
+  ArrowRight,
+  HelpCircle,
+  Code,
+  AlignLeft,
+  RefreshCw,
+  Terminal,
+  Layers
+} from "lucide-react";
+
+const tool = toolsConfig.find((t) => t.slug === "text-case-converter" || t.id === "text-case-converter") || {
+  id: "text-case-converter",
+  slug: "text-case-converter",
+  category: "student" as const,
+  title: "Text Case Converter",
+  shortDescription: "Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case & more in real-time.",
+  fullDescription: "Instantly convert your text, code variables, or essays between 12 distinct case formats: UPPERCASE, lowercase, Sentence case, Title Case, Capitalized Case, camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, Alternating Case, and Inverse Case. 100% private in-browser text transformation.",
+  keywords: [
+    "text case converter",
+    "case converter",
+    "text converter",
+    "uppercase lowercase converter",
+    "convert text to uppercase",
+    "convert text to lowercase",
+    "title case converter",
+    "sentence case converter",
+    "camelcase converter",
+    "pascalcase converter",
+    "snake case converter",
+    "kebab case converter",
+    "screaming snake case",
+    "alternating case generator",
+    "change text case",
+    "online case converter",
+    "free text case converter"
+  ],
+  icon: "Type",
+  faqs: [
+    {
+      question: "What is the difference between Title Case and Capitalized Case?",
+      answer: "Title Case capitalizes major words while keeping minor English words (such as 'a', 'an', 'the', 'of', 'in', 'and') in lowercase unless they start or end a line. Capitalized Case (Start Case) capitalizes the first letter of every single word unconditionally."
+    },
+    {
+      question: "Which text case formats are supported by this converter?",
+      answer: "Bugsnip supports 12 distinct case formats: UPPERCASE, lowercase, Sentence case, Title Case, Capitalized Case, camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, Alternating cAsE, and Inverse Case."
+    },
+    {
+      question: "Can I convert code identifiers (like camelCase or snake_case) into plain text or other formats?",
+      answer: "Yes! Our intelligent tokenizer recognizes word boundaries from camelCase, PascalCase, snake_case, kebab-case, acronyms (such as HTMLParser), and underscores, enabling seamless conversions between coding and prose formats."
+    },
+    {
+      question: "How does Sentence case handle punctuation and multiple lines?",
+      answer: "Sentence case capitalizes the initial letter of every sentence following period (.), exclamation point (!), or question mark (?) boundaries, as well as the first word of every new paragraph and line."
+    },
+    {
+      question: "How does the tool handle emojis, numbers, and international characters?",
+      answer: "The conversion engine uses Unicode-aware regex matching (\\p{L} and \\p{N}). International alphabets with accents (like é, ü, ñ), numerical digits, math symbols, and multi-byte emojis pass through safely without corruption."
+    },
+    {
+      question: "What does the 'Swap' button do?",
+      answer: "The Swap button moves your converted output back into the input editor instantly. This allows you to perform chained transformations or secondary case modifications without retyping or manually cutting and pasting."
+    },
+    {
+      question: "Can I copy the results or export them to a file?",
+      answer: "Yes! Click 'Copy Result' to copy converted text directly to your clipboard, or click 'Export .txt' to download your transformed text as a plain text file."
+    },
+    {
+      question: "Is my text uploaded to a server or stored anywhere?",
+      answer: "No. 100% of text tokenization and case transformation processes run entirely in your web browser memory using client-side JavaScript. Your notes, sensitive code, and documents never leave your device."
+    }
+  ]
+};
+
+const title = "Text Case Converter Online Free | Bugsnip";
+const description = "Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more with this free Text Case Converter. 100% private in-browser.";
+const canonicalUrl = "https://bugsnip.com/student/text-case-converter";
+const ogImage = "/favicon.svg";
+
+// Schema.org JSON-LD Structured Data
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Text Case Converter Online — Bugsnip",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Instant client-side conversion across 12 text case formats",
+        "Standard writing cases: UPPERCASE, lowercase, Sentence case, Title Case, and Capitalized Case",
+        "Programming identifier formats: camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, and kebab-case",
+        "Stylistic transformations: Alternating cAsE and Inverse Case",
+        "Intelligent boundary tokenizer handling acronyms, hyphens, and underscores",
+        "Unicode & emoji safe text parsing using ES6 code point iterators",
+        "Dual-panel interactive workspace with live word and character counters",
+        "One-click copy, swap input/output, and formatted .txt export",
+        "100% client-side execution in browser memory with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Student & Academic Utilities",
+          "item": "https://bugsnip.com/student"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Text Case Converter",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: "Merge & Split PDF",
+    description: "Combine multiple PDF assignments into one document or extract custom page ranges...",
+    href: "/student/merge-split-pdf",
+    icon: FileType2,
+    badge: "Student Suite"
+  },
+  {
+    title: "PDF to Word / Word to PDF",
+    description: "Convert documents between PDF and editable Word DOCX formats directly in your browser with zero file uploads.",
+    href: "/student/pdf-word-converter",
+    icon: ArrowLeftRight,
+    badge: "Student Suite"
+  },
+  {
+    title: "Word & Character Counter",
+    description: "Count words, characters, sentences, and paragraphs in real time with reading-time metrics for essays and reports.",
+    href: "/student/word-counter",
+    icon: CaseSensitive,
+    badge: "Text Suite"
+  },
+  {
+    title: "Clean Text & Format Sanitizer",
+    description: "Strip duplicate line breaks, extra spaces, tabs, and unformatted smart characters from copied notes and text.",
+    href: "/student/clean-text",
+    icon: FileText,
+    badge: "Text Suite"
+  }
+];
+
+// Supported Case Formats Reference
+const caseFormats = [
+  {
+    name: "UPPERCASE",
+    category: "Prose & Writing",
+    description: "Converts every alphabetic letter to capital letters.",
+    example: "hello world → HELLO WORLD"
+  },
+  {
+    name: "lowercase",
+    category: "Prose & Writing",
+    description: "Converts all letters in the text to small lowercase letters.",
+    example: "HELLO WORLD → hello world"
+  },
+  {
+    name: "Sentence case",
+    category: "Prose & Writing",
+    description: "Capitalizes the first letter of each sentence and paragraph while preserving punctuation.",
+    example: "hello world. welcome to bugsnip. → Hello world. Welcome to bugsnip."
+  },
+  {
+    name: "Title Case",
+    category: "Prose & Writing",
+    description: "Capitalizes major words while keeping minor articles and prepositions (a, an, the, of, in) lowercase.",
+    example: "the lord of the rings → The Lord of the Rings"
+  },
+  {
+    name: "Capitalized Case",
+    category: "Prose & Writing",
+    description: "Capitalizes the initial letter of every single word without exception (Start Case).",
+    example: "the quick brown fox → The Quick Brown Fox"
+  },
+  {
+    name: "camelCase",
+    category: "Coding & Dev",
+    description: "Joins words with the first word lowercase and all subsequent words capitalized.",
+    example: "user profile status → userProfileStatus"
+  },
+  {
+    name: "PascalCase",
+    category: "Coding & Dev",
+    description: "Joins words with the first letter of every word capitalized without spaces.",
+    example: "user profile status → UserProfileStatus"
+  },
+  {
+    name: "snake_case",
+    category: "Coding & Dev",
+    description: "Converts text to lowercase with words separated by underscores.",
+    example: "user profile status → user_profile_status"
+  },
+  {
+    name: "SCREAMING_SNAKE_CASE",
+    category: "Coding & Dev",
+    description: "Converts all letters to uppercase separated by underscores for constant variables.",
+    example: "api key secret → API_KEY_SECRET"
+  },
+  {
+    name: "kebab-case",
+    category: "Coding & Dev",
+    description: "Converts text to lowercase with words joined by hyphens for URLs and CSS classes.",
+    example: "user profile status → user-profile-status"
+  },
+  {
+    name: "Alternating cAsE",
+    category: "Stylistic & Fun",
+    description: "Alternates between lowercase and uppercase letters sequentially across the text.",
+    example: "hello world → hElLo WoRlD"
+  },
+  {
+    name: "Inverse Case",
+    category: "Stylistic & Fun",
+    description: "Inverts letter casing, turning uppercase letters into lowercase and vice versa.",
+    example: "Hello World → hELLO wORLD"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-10 bg-[#080c14] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+        <a href="/" class="hover:text-emerald-400 transition-colors flex items-center gap-1">
+          <span>Home</span>
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <a href="/student" class="hover:text-emerald-400 transition-colors">
+          Student & Academic Utilities
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <span class="text-emerald-400 font-semibold truncate" aria-current="page">
+          Text Case Converter
+        </span>
+      </nav>
+
+      <!-- Primary Heading & Detailed Tool Intro -->
+      <div class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-emerald-400" />
+          <span>Real-Time Case Transformer • 100% Client-Side</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+          Text Case Converter Online
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          Bugsnip’s free online <strong>Text Case Converter</strong> allows writers, students, copywriters, and software developers to transform text capitalization instantly. Convert between 12 distinct case formats including UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, and kebab-case directly in your browser with zero server uploads.
+        </p>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          Need to clean up whitespace or count words in your converted text? You can sanitize duplicated spaces using our <a href="/student/clean-text" class="text-emerald-400 hover:underline">Clean Text Sanitizer</a>, check word and character counts with the <a href="/student/word-counter" class="text-emerald-400 hover:underline">Word Counter</a>, or export notes into Word using the <a href="/student/pdf-word-converter" class="text-emerald-400 hover:underline">PDF to Word Converter</a>.
+        </p>
+      </div>
+
+      <!-- Main Interactive Text Case Converter Workspace -->
+      <TextCaseConverterTool />
+
+      <!-- SEO Content Section: Guides, Supported Cases, Value Props, Related Tools & FAQs -->
+      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+        
+        <!-- How-To Guide Section -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              How to Use the Free Text Case Converter
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Transform text capitalization and code identifier casing in three simple steps:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+                1
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Enter or Paste Text</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Type or paste your text, paragraphs, or code variables into the Input Text editor, or click "Sample Text" to load a demonstration passage.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+                2
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Choose Desired Case Format</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Click any of the 12 case buttons (such as UPPERCASE, Title Case, camelCase, or snake_case). The converted text updates instantly in real time.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+                3
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Copy or Export Result</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Click "Copy Result" to send the output to your clipboard, click "Swap" to chain another conversion, or click "Export .txt" to download a file.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12 Supported Case Formats Breakdown -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Supported Text Case Formats & Styles
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Explore the 12 text case transformations supported by Bugsnip for academic writing, content formatting, and software programming:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {caseFormats.map((c) => (
+              <div class="p-5 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-2.5 flex flex-col justify-between">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-emerald-400 font-mono">{c.name}</h3>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700/60">
+                      {c.category}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    {c.description}
+                  </p>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 text-[11px] font-mono text-slate-400 truncate">
+                  {c.example}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Key Features & Value Proposition Grid -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Why Use Bugsnip's Client-Side Case Converter?
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Engineered for lightning speed, data privacy, and accurate Unicode character preservation.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <Zap size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Debounced Real-Time Engine</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Transformations execute instantly on keystroke with zero UI stutter. Efficient debouncing processes 20,000+ words of text and multi-line code smoothly.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <Lock size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">100% Client-Side Privacy</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                All tokenization and case conversion happen locally in your web browser memory. Confidential documents, passwords, and source code never leave your machine.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <Code size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Intelligent Word Tokenizer</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Recognizes acronyms (e.g. HTMLParser), camelCase boundaries, underscores, and hyphens without corrupting numbers, punctuation, or multi-byte emojis.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Internal Linking: Related Tools -->
+        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-white tracking-tight">
+                Related Academic & Document Utilities
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Explore complementary tools in the Bugsnip Student Suite.
+              </p>
+            </div>
+            <a
+              href="/student"
+              class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors shrink-0"
+            >
+              <span>View all student tools</span>
+              <ChevronRight size={14} />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {relatedTools.map((relTool) => {
+              const IconComponent = relTool.icon;
+              return (
+                <a
+                  href={relTool.href}
+                  class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-emerald-500/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                >
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                        <IconComponent size={18} />
+                      </div>
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                        {relTool.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
+                        {relTool.title}
+                      </h3>
+                      <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        {relTool.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 group-hover:translate-x-1 transition-transform">
+                    <span>Open tool</span>
+                    <ArrowRight size={12} />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- FAQ Accordion (Positioned last before footer) -->
+        <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
+              <HelpCircle size={28} className="text-emerald-400" />
+              <span>Frequently Asked Questions</span>
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Find answers to common questions about text case conversions, supported formats, and client-side privacy.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            {tool.faqs?.map((faq, index) => (
+              <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+                  <span class="flex items-center gap-3 pr-4 text-left">
+                    <span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 shrink-0">
+                      Q{index + 1}
+                    </span>
+                    <span>{faq.question}</span>
+                  </span>
+                  <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                </summary>
+                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</Layout>

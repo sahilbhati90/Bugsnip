@@ -1,0 +1,294 @@
+---
+import { 
+  FileType2, 
+  Upload, 
+  FileText, 
+  Copy, 
+  Download, 
+  AlertCircle, 
+  Sparkles, 
+  ShieldCheck 
+} from 'lucide-react';
+
+interface Props {
+  hideHeader?: boolean;
+}
+
+const { hideHeader = false } = Astro.props;
+---
+
+<div class="w-full max-w-5xl mx-auto space-y-8">
+  {!hideHeader && (
+    <div class="p-8 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl relative overflow-hidden">
+      <div class="absolute -top-16 -right-16 w-44 h-44 bg-[#FF5722]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="flex items-start gap-4 mb-4 relative z-10">
+        <div class="w-12 h-12 rounded-2xl bg-[#FF5722]/20 border border-[#FF5722]/40 flex items-center justify-center text-[#FF5722] shrink-0" aria-label="PDF to Markdown Icon">
+          <FileType2 size={26} strokeWidth={1.75} />
+        </div>
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-mono font-semibold uppercase tracking-widest text-[#FF5722]">
+              Markdown & Docs Helpers
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono text-emerald-400 font-semibold flex items-center gap-1">
+              <ShieldCheck size={12} />
+              <span>100% Client-Side</span>
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            PDF to Markdown Converter
+          </h2>
+        </div>
+      </div>
+
+      <p class="text-slate-300 text-sm leading-relaxed max-w-3xl relative z-10">
+        Upload any PDF document to extract text, headings, lists, and paragraphs into formatted Markdown directly in your browser with zero server uploads.
+      </p>
+    </div>
+  )}
+
+  <!-- Main Workspace Container -->
+  <div class="bg-[#091124] border border-white/10 rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 space-y-6">
+    
+    <!-- Drag and Drop File Upload Area -->
+    <div 
+      id="pdf-drop-zone"
+      role="region"
+      aria-label="PDF to Markdown Converter Drag and Drop Interface"
+      class="border-2 border-dashed border-white/20 hover:border-[#FF5722]/60 bg-[#060b17]/60 hover:bg-[#060b17]/90 rounded-2xl p-8 sm:p-12 text-center transition-all cursor-pointer group relative"
+    >
+      <input 
+        type="file" 
+        id="pdf-file-input" 
+        accept="application/pdf,.pdf" 
+        aria-label="Upload PDF Document"
+        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
+      />
+
+      <div class="flex flex-col items-center justify-center space-y-4 relative z-10">
+        <div class="w-16 h-16 rounded-2xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722] group-hover:scale-110 transition-transform">
+          <Upload size={32} strokeWidth={1.75} />
+        </div>
+
+        <div class="space-y-1">
+          <p class="text-base font-bold text-white group-hover:text-[#FF5722] transition-colors">
+            Drop your PDF file here, or <span class="text-[#FF5722] underline underline-offset-4">browse</span>
+          </p>
+          <p class="text-xs text-slate-400 font-mono">
+            Supports PDF files up to 20MB
+          </p>
+        </div>
+
+        <!-- Selected File Indicator -->
+        <div id="selected-file-info" class="hidden items-center gap-3 px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-slate-200">
+          <FileText size={16} className="text-[#FF5722]" />
+          <span id="selected-file-name" class="font-semibold truncate max-w-xs"></span>
+          <span id="selected-file-size" class="font-mono text-slate-400"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div id="error-banner" class="hidden flex-1 items-center gap-2.5 px-4 py-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-medium">
+        <AlertCircle size={16} className="text-red-400 shrink-0" />
+        <span id="error-message"></span>
+      </div>
+
+      <div class="flex items-center gap-3 ml-auto">
+        <button
+          id="convert-btn"
+          disabled
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5722] text-white font-bold text-sm hover:bg-[#ff6c3b] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shadow-lg shadow-[#FF5722]/20"
+        >
+          <span id="convert-btn-icon"><Sparkles size={16} /></span>
+          <span id="convert-btn-text">Convert to Markdown</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Section (Hidden until conversion completes) -->
+    <div id="results-container" class="hidden space-y-4 pt-4 border-t border-white/10">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-2 text-xs font-mono font-bold text-white uppercase tracking-wider">
+          <FileText size={16} className="text-[#FF5722]" />
+          <span>Generated Markdown Preview</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="copy-btn"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+          >
+            <Copy size={14} />
+            <span id="copy-btn-text">Copy</span>
+          </button>
+
+          <button
+            id="download-btn"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF5722]/20 border border-[#FF5722]/40 text-xs font-semibold text-[#FF5722] hover:bg-[#FF5722]/30 transition-colors cursor-pointer"
+          >
+            <Download size={14} />
+            <span>Download .md</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Markdown Output Display Area -->
+      <div class="relative rounded-xl bg-[#060b17] border border-white/10 p-4 font-mono text-xs text-slate-200 overflow-x-auto max-h-[500px] leading-relaxed whitespace-pre-wrap selection:bg-[#FF5722]/30">
+        <pre id="markdown-output" class="whitespace-pre-wrap break-words font-mono"></pre>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  import { convertPdfToMarkdownClient } from '../lib/pdfToMarkdown.js';
+
+  let selectedFile: File | null = null;
+
+  const fileInput = document.getElementById('pdf-file-input') as HTMLInputElement | null;
+  const dropZone = document.getElementById('pdf-drop-zone');
+  const selectedFileInfo = document.getElementById('selected-file-info');
+  const selectedFileName = document.getElementById('selected-file-name');
+  const selectedFileSize = document.getElementById('selected-file-size');
+  const convertBtn = document.getElementById('convert-btn') as HTMLButtonElement | null;
+  const convertBtnText = document.getElementById('convert-btn-text');
+  const convertBtnIcon = document.getElementById('convert-btn-icon');
+  const errorBanner = document.getElementById('error-banner');
+  const errorMessage = document.getElementById('error-message');
+  const resultsContainer = document.getElementById('results-container');
+  const markdownOutput = document.getElementById('markdown-output');
+  const copyBtn = document.getElementById('copy-btn');
+  const copyBtnText = document.getElementById('copy-btn-text');
+  const downloadBtn = document.getElementById('download-btn');
+
+  function showError(msg: string) {
+    if (errorMessage && errorBanner) {
+      errorMessage.textContent = msg;
+      errorBanner.classList.remove('hidden');
+      errorBanner.classList.add('flex');
+    }
+  }
+
+  function hideError() {
+    if (errorBanner) {
+      errorBanner.classList.add('hidden');
+      errorBanner.classList.remove('flex');
+    }
+  }
+
+  function formatBytes(bytes: number) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  function handleFileSelect(file: File | undefined) {
+    hideError();
+    if (!file) return;
+
+    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+      showError('Please select a valid PDF file (.pdf).');
+      selectedFile = null;
+      if (convertBtn) convertBtn.disabled = true;
+      if (selectedFileInfo) {
+        selectedFileInfo.classList.add('hidden');
+        selectedFileInfo.classList.remove('flex');
+      }
+      return;
+    }
+
+    selectedFile = file;
+    if (selectedFileName) selectedFileName.textContent = file.name;
+    if (selectedFileSize) selectedFileSize.textContent = `(${formatBytes(file.size)})`;
+    if (selectedFileInfo) {
+      selectedFileInfo.classList.remove('hidden');
+      selectedFileInfo.classList.add('flex');
+    }
+    if (convertBtn) convertBtn.disabled = false;
+  }
+
+  fileInput?.addEventListener('change', (e: Event) => {
+    const target = e.target as HTMLInputElement;
+    const file = target.files?.[0];
+    handleFileSelect(file);
+  });
+
+  dropZone?.addEventListener('dragover', (e: DragEvent) => {
+    e.preventDefault();
+    dropZone.classList.add('border-[#FF5722]', 'bg-[#060b17]');
+  });
+
+  dropZone?.addEventListener('dragleave', () => {
+    dropZone.classList.remove('border-[#FF5722]', 'bg-[#060b17]');
+  });
+
+  dropZone?.addEventListener('drop', (e: DragEvent) => {
+    e.preventDefault();
+    dropZone.classList.remove('border-[#FF5722]', 'bg-[#060b17]');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) {
+      handleFileSelect(file);
+    }
+  });
+
+  convertBtn?.addEventListener('click', async () => {
+    if (!selectedFile) return;
+
+    hideError();
+    convertBtn.disabled = true;
+    if (convertBtnText) convertBtnText.textContent = 'Converting PDF...';
+    if (convertBtnIcon) {
+      convertBtnIcon.innerHTML = `<svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+    }
+
+    try {
+      const markdown = await convertPdfToMarkdownClient(selectedFile);
+      if (markdownOutput) markdownOutput.textContent = markdown;
+      if (resultsContainer) {
+        resultsContainer.classList.remove('hidden');
+        resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    } catch (err: any) {
+      showError(err.message || 'Conversion failed. Please try another PDF file.');
+      if (resultsContainer) resultsContainer.classList.add('hidden');
+    } finally {
+      if (convertBtn) convertBtn.disabled = false;
+      if (convertBtnText) convertBtnText.textContent = 'Convert to Markdown';
+      if (convertBtnIcon) {
+        convertBtnIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`;
+      }
+    }
+  });
+
+  copyBtn?.addEventListener('click', () => {
+    const text = markdownOutput?.textContent;
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => {
+      if (copyBtnText) copyBtnText.textContent = 'Copied!';
+      setTimeout(() => {
+        if (copyBtnText) copyBtnText.textContent = 'Copy';
+      }, 2000);
+    });
+  });
+
+  downloadBtn?.addEventListener('click', () => {
+    const text = markdownOutput?.textContent;
+    if (!text) return;
+    const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const baseName = selectedFile?.name?.replace(/\.[^/.]+$/, '') || 'converted';
+    a.download = `${baseName}.md`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+</script>

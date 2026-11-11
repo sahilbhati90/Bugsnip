@@ -1,0 +1,415 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AudioTrimmerComponent from '../../../server-tools/components/AudioTrimmer.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Scissors, 
+  Clock, 
+  ShieldCheck, 
+  Zap, 
+  Volume2, 
+  Download, 
+  Film, 
+  Image as ImageIcon, 
+  ArrowLeftRight, 
+  Crop,
+  ArrowRight,
+  ChevronRight,
+  HelpCircle,
+  ChevronDown,
+  Sliders,
+  Sparkles
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.id === 'audio-trimmer') || {
+  id: 'audio-trimmer',
+  slug: 'audio-trimmer',
+  category: 'media' as const,
+  title: 'Audio Trimmer & Cutter',
+  shortDescription: 'Cut, trim, and split MP3, WAV, and AAC audio tracks for quick editing.',
+  fullDescription: 'Free online audio trimmer and cutter. Trim, cut, and split MP3, WAV, and AAC audio files with millisecond precision in your browser. Fast, free, and easy.',
+  keywords: [
+    'audio trimmer',
+    'audio cutter',
+    'trim audio online',
+    'cut audio online',
+    'trim mp3 online',
+    'audio clip cutter',
+    'mp3 trimmer',
+    'wav cutter',
+    'free audio trimmer',
+    'audio splitter online'
+  ],
+  icon: 'Scissors',
+  faqs: []
+};
+
+const title = "Audio Trimmer & Cutter Online — Bugsnip";
+const description = "Free online audio trimmer and cutter. Trim, cut, and split MP3, WAV, and AAC audio files with millisecond precision in your browser. Fast, free, and easy.";
+const canonicalUrl = "https://bugsnip.com/media/audio-trimmer";
+const ogImage = "/favicon.svg";
+
+const faqs = tool.faqs && tool.faqs.length > 0 ? tool.faqs : [
+  {
+    question: "How do I trim or cut an audio file on Bugsnip?",
+    answer: "Simply drag and drop or browse your audio file (MP3, WAV, AAC, M4A, OGG, or FLAC up to 50MB). Once loaded, drag the dual-handle timeline slider or type exact start and end timestamps in seconds. Click 'Play Selected Clip' to preview your selection, choose your preferred output format (MP3, WAV, or AAC), and click 'Trim Audio' to generate and download your trimmed track."
+  },
+  {
+    question: "Is this online audio trimmer free to use?",
+    answer: "Yes, Bugsnip's Audio Trimmer & Cutter is 100% free with no registration, subscriptions, or hidden watermarks. You can trim and export as many audio clips as you need."
+  },
+  {
+    question: "Which audio formats are supported for trimming and export?",
+    answer: "You can upload audio files in MP3, WAV, AAC, M4A, OGG, and FLAC formats up to 50MB. The trimmed clip can be exported in MP3, WAV, or AAC format with high fidelity."
+  },
+  {
+    question: "Can I preview the selected audio segment before trimming?",
+    answer: "Yes! The tool includes an integrated preview player with a 'Play Selected Clip' feature that automatically starts playback at your chosen start point and stops when it reaches your designated end point."
+  },
+  {
+    question: "How does stream cutting preserve audio quality?",
+    answer: "When exporting to the same audio format as your source file, Bugsnip leverages FFmpeg stream copy mode to extract your selected range without re-encoding, ensuring lossless audio fidelity. When converting across formats, it applies high-bitrate codecs (such as libmp3lame or 192kbps AAC) for pristine sound quality."
+  },
+  {
+    question: "Are there any file size or duration restrictions?",
+    answer: "You can upload audio tracks up to 50MB in size. Files are processed securely through temporary isolated processing buffers and removed immediately after trimming."
+  }
+];
+
+// Structured Data (Schema.org JSON-LD @graph)
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Audio Trimmer & Cutter — Bugsnip",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and modern HTML5 Audio support",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Millisecond-precise audio trimming and stream cutting",
+        "Interactive dual-handle timeline range slider",
+        "Accurate start and end timestamp numeric inputs",
+        "Live in-browser source audio player and seek preview",
+        "Dedicated selected clip playback preview with auto-stop",
+        "High-fidelity FFmpeg stream cutting and re-encoding",
+        "Multi-format export to MP3, WAV, and AAC formats",
+        "Supports MP3, WAV, AAC, M4A, OGG, and FLAC audio files up to 50MB"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Media Utilities",
+          "item": "https://bugsnip.com/media"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Audio Trimmer & Cutter",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      "mainEntity": faqs.map((faq) => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.answer
+        }
+      }))
+    }
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: 'Video to GIF Converter',
+    description: 'Convert MP4 and WebM video clips into smooth animated GIFs with custom FPS and resolution settings.',
+    href: '/media/video-to-gif',
+    icon: Film,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Compressor',
+    description: 'Compress PNG, JPG, and WebP artwork, thumbnails, and podcast covers with zero loss in visual quality.',
+    href: '/media/image-compressor',
+    icon: ImageIcon,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Format Converter',
+    description: 'Convert album graphics between PNG, JPG, WebP, and AVIF formats with live quality adjustments.',
+    href: '/media/image-format-converter',
+    icon: ArrowLeftRight,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Crop & Resize Image',
+    description: 'Crop photo regions and resize pixel dimensions with locked aspect ratios for social media and avatar covers.',
+    href: '/media/crop-resize-image',
+    icon: Crop,
+    badge: 'Media Suite'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-[#EAB308] transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/media" class="hover:text-[#EAB308] transition-colors">
+              <span>Media Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#EAB308] font-semibold" aria-current="page">Audio Trimmer & Cutter</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAB308]/10 border border-[#EAB308]/20 text-xs font-mono font-semibold text-[#EAB308] uppercase tracking-wider">
+          <Scissors size={14} strokeWidth={2} aria-hidden="true" />
+          <span>Audio Utilities • FFmpeg Stream Engine</span>
+        </div>
+      </nav>
+
+      <!-- Main Interactive Tool Workspace Component (Contains single h1 for Audio Trimmer & Cutter Online) -->
+      <AudioTrimmerComponent />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip Audio Trimmer & Cutter?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            A fast, precise, and free browser-based audio editor designed to trim audio online, create custom ringtones, cut podcast segments, and extract clean sound bites without complex software.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#EAB308]/10 border border-[#EAB308]/20 flex items-center justify-center text-[#EAB308]">
+              <Sliders size={20} aria-hidden="true" />
+            </div>
+            <h3 class="text-base font-bold text-white">Millisecond Precision</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Pinpoint exact start and end timestamps using dual interactive slider handles or enter precise numeric seconds for seamless audio cuts.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <ShieldCheck size={20} aria-hidden="true" />
+            </div>
+            <h3 class="text-base font-bold text-white">Lossless Stream Cutting</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Powered by high-performance FFmpeg stream copying to trim MP3, WAV, and AAC files directly without lossy re-compression or acoustic degradation.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Volume2 size={20} aria-hidden="true" />
+            </div>
+            <h3 class="text-base font-bold text-white">Real-Time Segment Preview</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Audition your selected audio clip segment in real time before processing with automated loop boundaries to guarantee the perfect cut.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Download size={20} aria-hidden="true" />
+            </div>
+            <h3 class="text-base font-bold text-white">Multi-Format Export</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Export trimmed clips into MP3, WAV, or AAC audio formats ready for podcasts, ringtones, music productions, and video background tracks.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How to Trim and Cut Audio Files Online
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Follow this simple three-step process to cut audio online, remove unwanted silence, extract sound clips, and download high-fidelity audio tracks.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Upload Your Audio Track</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Drag and drop any audio file into the dropzone or click to browse. We support MP3, WAV, AAC, M4A, OGG, and FLAC files up to 50MB.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Set Start & End Timestamps</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Drag the dual timeline slider handles or enter exact numeric timestamps in seconds. Click &quot;Play Selected Clip&quot; to test your cut in the browser.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Preview & Download Clip</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Select your preferred output format (MP3, WAV, or AAC), click &quot;Trim Audio&quot;, listen to the finished clip, and download it instantly.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Media & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-3xl leading-relaxed">
+              Explore more media and content utilities on Bugsnip. If you need to convert video clips into animations, try our <a href="/media/video-to-gif" class="text-[#EAB308] hover:underline font-medium">Video to GIF Converter</a>. To optimize cover artwork for your audio tracks, use Bugsnip&apos;s <a href="/media/image-compressor" class="text-[#EAB308] hover:underline font-medium">Image Compressor</a> or <a href="/media/image-format-converter" class="text-[#EAB308] hover:underline font-medium">Image Format Converter</a>, and adjust dimensions with <a href="/media/crop-resize-image" class="text-[#EAB308] hover:underline font-medium">Crop &amp; Resize Image</a>.
+            </p>
+          </div>
+          <a
+            href="/media"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#EAB308] hover:underline shrink-0"
+          >
+            <span>View all media tools</span>
+            <ChevronRight size={14} aria-hidden="true" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#EAB308]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#EAB308]/10 border border-[#EAB308]/20 flex items-center justify-center text-[#EAB308] group-hover:scale-105 transition-transform">
+                      <Icon size={18} aria-hidden="true" />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#EAB308] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#EAB308] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} aria-hidden="true" />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Frequently Asked Questions (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
+            <HelpCircle class="w-6 h-6 text-[#EAB308] shrink-0" aria-hidden="true" />
+            <span>Frequently Asked Questions about Audio Trimmer</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Find answers to common questions about trimming MP3s, supported audio formats, audio fidelity, and file size limits.
+          </p>
+        </div>
+
+        <div class="space-y-3 max-w-4xl pt-2">
+          {faqs.map((faq, index) => (
+            <details class="group rounded-2xl border border-white/10 bg-[#091124] overflow-hidden transition-all">
+              <summary class="flex items-center justify-between cursor-pointer p-5 bg-[#091124] hover:bg-[#0c1630] transition-colors font-semibold text-white text-sm select-none">
+                <span class="flex items-center gap-3 pr-4 text-left">
+                  <span class="text-xs font-mono text-[#EAB308] font-bold bg-[#EAB308]/10 px-2.5 py-1 rounded-md border border-[#EAB308]/20 shrink-0">
+                    Q{index + 1}
+                  </span>
+                  <span>{faq.question}</span>
+                </span>
+                <ChevronDown class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" aria-hidden="true" />
+              </summary>
+              <div class="text-slate-300 font-normal leading-relaxed px-5 pb-5 pt-1 text-xs sm:text-sm border-t border-white/5">
+                {faq.answer}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </section>
+</Layout>

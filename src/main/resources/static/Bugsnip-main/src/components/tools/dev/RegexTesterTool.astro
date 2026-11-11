@@ -1,0 +1,439 @@
+---
+import {
+  Regex,
+  Copy,
+  Check,
+  Trash2,
+  AlertCircle,
+  Sparkles,
+  Layers,
+  FileText,
+  HelpCircle,
+  ChevronDown,
+} from "lucide-react";
+
+const PRESETS = [
+  { name: 'Email Address', pattern: '([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})', flags: { g: true, i: true, m: false, s: false, u: false }, sample: 'Contact support@bugsnip.com or sales.dept@example.co.uk for inquiries. Invalid: john@com.', description: 'Matches standard email addresses and captures username & domain.' },
+  { name: 'URL / Web Link', pattern: 'https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&\\/=]*)', flags: { g: true, i: true, m: false, s: false, u: false }, sample: 'Visit https://bugsnip.com/dev or check http://localhost:3000/api?user=123 for local testing.', description: 'Extracts HTTP/HTTPS URLs with optional path and query string parameters.' },
+  { name: 'IPv4 Address', pattern: '\\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\b', flags: { g: true, i: false, m: false, s: false, u: false }, sample: 'Server IP: 192.168.1.1, Gateway: 10.0.0.254, Public: 172.217.16.206. Invalid: 999.999.999.999.', description: 'Validates 4-byte IPv4 addresses with values from 0 to 255.' },
+  { name: 'URL Slug', pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$', flags: { g: false, i: true, m: false, s: false, u: false }, sample: 'regex-tester-online', description: 'Validates kebab-case URL slugs containing lowercase letters, numbers, and hyphens.' },
+  { name: 'ISO Date (YYYY-MM-DD)', pattern: '\\b(\\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])\\b', flags: { g: true, i: false, m: false, s: false, u: false }, sample: 'Project created on 2026-07-30 and release target is 2026-12-31. Invalid: 2026-13-45.', description: 'Matches standard ISO 8601 YYYY-MM-DD date strings.' },
+  { name: 'Phone Number', pattern: '\\+?\\d{1,4}?[-.\\s]?\\(?\\d{1,3}?\\)?[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,9}', flags: { g: true, i: false, m: false, s: false, u: false }, sample: 'Call +1 (555) 234-5678 or +44 20 7946 0912 for assistance.', description: 'Extracts formatted international and domestic telephone numbers.' }
+];
+
+const CHEAT_SHEET = [
+  { token: '.', desc: 'Any character except newline' },
+  { token: '\\d', desc: 'Any digit (0-9)' },
+  { token: '\\w', desc: 'Word character (a-z, A-Z, 0-9, _)' },
+  { token: '\\s', desc: 'Whitespace (space, tab, newline)' },
+  { token: '^', desc: 'Start of string or line' },
+  { token: '$', desc: 'End of string or line' },
+  { token: '[abc]', desc: 'Any character in brackets' },
+  { token: '[^abc]', desc: 'Any character NOT in brackets' },
+  { token: '*', desc: '0 or more occurrences' },
+  { token: '+', desc: '1 or more occurrences' },
+  { token: '?', desc: '0 or 1 occurrence (optional)' },
+  { token: '(...)', desc: 'Capture group' },
+  { token: '(?:...)', desc: 'Non-capturing group' },
+  { token: 'a|b', desc: 'Matches either a or b' }
+];
+---
+
+<div class="space-y-6 min-h-[500px]">
+
+  <!-- Top Presets Quick Bar -->
+  <div class="p-4 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+    <div class="flex items-center justify-between">
+      <label class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
+        <Sparkles class="w-4 h-4 min-w-[16px] min-h-[16px] text-orange-400 shrink-0" width="16" height="16" />
+        <span>Preset Quick Loaders</span>
+      </label>
+    </div>
+    <div id="regex-presets-bar" class="flex flex-wrap gap-2">
+      {PRESETS.map((preset) => (
+        <button
+          data-preset-name={preset.name}
+          class="regex-preset-btn px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-xs font-medium hover:border-orange-500/50 hover:text-orange-300 hover:bg-slate-900 transition-all cursor-pointer">
+          {preset.name}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Regex Pattern & Flags Input Bar -->
+  <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <label class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
+        <Regex class="w-4 h-4 min-w-[16px] min-h-[16px] text-orange-400 shrink-0" width="16" height="16" />
+        <span>Regular Expression Pattern</span>
+      </label>
+      <!-- Status Badge -->
+      <span id="regex-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400">
+        <Check class="w-4 h-4 min-w-[16px] min-h-[16px] text-emerald-400 shrink-0" width="16" height="16" />
+        <span id="regex-status-text">0 Matches Found</span>
+      </span>
+    </div>
+
+    <!-- Pattern Input Row -->
+    <div class="flex items-center bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 focus-within:border-orange-500 transition-colors">
+      <span class="text-slate-500 font-mono text-lg font-bold select-none px-1">/</span>
+      <input
+        id="regex-pattern-input"
+        type="text"
+        placeholder="Enter regex pattern e.g. ([a-z]+)@([a-z]+)"
+        class="w-full bg-transparent text-slate-100 font-mono text-sm sm:text-base focus:outline-none px-2 py-1 placeholder-slate-600"
+      />
+      <span class="text-slate-500 font-mono text-lg font-bold select-none px-1">/</span>
+      <span id="regex-flag-display" class="text-orange-400 font-mono text-sm font-bold select-none px-1">gi</span>
+    </div>
+
+    <!-- Error Message -->
+    <div id="regex-error-box" class="hidden p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-300 font-mono text-xs leading-relaxed"></div>
+
+    <!-- Flags Checkboxes -->
+    <div class="flex flex-wrap items-center gap-4 pt-1 border-t border-slate-800/80">
+      <span class="text-xs text-slate-400 font-medium">Flags:</span>
+      {(['g', 'i', 'm', 's', 'u', 'y'] as const).map((flag) => {
+        const labels: Record<string, string> = { g: 'g (Global)', i: 'i (Case-insensitive)', m: 'm (Multiline)', s: 's (Single-line)', u: 'u (Unicode)', y: 'y (Sticky)' };
+        return (
+          <label class="flex items-center gap-2 text-xs font-mono text-slate-300 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              data-flag={flag}
+              checked={flag === 'g' || flag === 'i'}
+              class="regex-flag-cb rounded border-slate-800 bg-slate-900 text-orange-500 focus:ring-0 focus:ring-offset-0 w-4 h-4"
+            />
+            <span>{labels[flag]}</span>
+          </label>
+        );
+      })}
+    </div>
+  </div>
+
+  <!-- Main Workspace Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- Left: Input Textarea -->
+    <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3 flex flex-col justify-between">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
+            <FileText class="w-4 h-4 min-w-[16px] min-h-[16px] text-slate-400 shrink-0" width="16" height="16" />
+            <span>Test String Input</span>
+          </label>
+          <button id="regex-clear-text-btn"
+            class="text-xs font-mono text-slate-400 hover:text-red-400 transition-colors flex items-center gap-1 cursor-pointer">
+            <Trash2 class="w-3.5 h-3.5 min-w-[14px] min-h-[14px] shrink-0" width="14" height="14" />
+            <span>Clear Text</span>
+          </button>
+        </div>
+        <textarea
+          id="regex-test-input"
+          rows={10}
+          placeholder="Paste or type test text string here..."
+          class="w-full p-4 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 font-mono text-xs focus:outline-none focus:border-orange-500 resize-none leading-relaxed"
+        ></textarea>
+      </div>
+      <div class="pt-2 flex items-center justify-between text-xs text-slate-500 font-mono">
+        <span id="regex-length-info">Length: 0 characters</span>
+        <span id="regex-lines-info">Lines: 1</span>
+      </div>
+    </div>
+
+    <!-- Right: Live Highlighted Preview -->
+    <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3 flex flex-col justify-between">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
+            <Layers class="w-4 h-4 min-w-[16px] min-h-[16px] text-orange-400 shrink-0" width="16" height="16" />
+            <span>Live Highlighted Output</span>
+          </label>
+          <div class="flex items-center gap-2">
+            <button id="regex-copy-pattern-btn"
+              class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 text-xs font-medium hover:text-white hover:bg-slate-800 transition-all flex items-center gap-1.5 cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span id="regex-copy-pattern-label">Copy Regex</span>
+            </button>
+            <button id="regex-copy-matches-btn"
+              class="px-2.5 py-1 rounded-lg bg-orange-500/20 border border-orange-500/30 text-orange-300 text-xs font-semibold hover:bg-orange-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span id="regex-copy-matches-label">Copy Matches</span>
+            </button>
+          </div>
+        </div>
+        <div id="regex-highlight-preview"
+          class="w-full h-[220px] p-4 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs overflow-y-auto leading-relaxed whitespace-pre-wrap break-all">
+        </div>
+      </div>
+      <div class="pt-2 flex items-center justify-between text-xs text-slate-400 font-mono">
+        <span id="regex-match-count-info">Matches Highlighted: 0</span>
+        <span class="text-orange-400">Orange Badges = Matches</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Match Breakdown & Capture Groups Table -->
+  <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
+    <div class="flex items-center justify-between">
+      <h3 class="text-sm font-mono font-bold text-slate-100 flex items-center gap-2">
+        <Layers class="w-4 h-4 min-w-[16px] min-h-[16px] text-orange-400 shrink-0" width="16" height="16" />
+        <span>Match Breakdown & Capture Groups</span>
+      </h3>
+      <span id="regex-total-matches" class="text-xs font-mono text-slate-400">Total Matches: 0</span>
+    </div>
+    <div id="regex-match-table-wrapper">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- Regex Quick Cheat Sheet Accordion -->
+  <details class="group rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden transition-all">
+    <summary class="flex items-center justify-between cursor-pointer p-5 bg-slate-900 hover:bg-slate-800/60 transition-all font-mono font-bold text-slate-100 text-xs select-none">
+      <div class="flex items-center gap-2">
+        <HelpCircle class="w-5 h-5 min-w-[20px] min-h-[20px] text-orange-400 shrink-0" width="20" height="20" />
+        <span>Common Regex Tokens Quick Reference</span>
+      </div>
+      <ChevronDown class="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" width="20" height="20" />
+    </summary>
+    <div class="p-5 pt-0 border-t border-slate-800/80">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-4 font-mono text-xs">
+        {CHEAT_SHEET.map((item) => (
+          <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800/80 flex items-center justify-between">
+            <code class="px-2 py-0.5 rounded bg-slate-900 text-orange-400 border border-slate-800 font-bold">{item.token}</code>
+            <span class="text-slate-400 text-right">{item.desc}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </details>
+
+</div>
+
+<style>
+  select, input, textarea {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #1e293b !important;
+  }
+  mark {
+    background: transparent;
+  }
+</style>
+
+<script>
+  // Presets data embedded for client-side use
+  const REGEX_PRESETS = [
+    { name: 'Email Address', pattern: '([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})', flags: { g: true, i: true, m: false, s: false, u: false, y: false }, sample: 'Contact support@bugsnip.com or sales.dept@example.co.uk for inquiries. Invalid: john@com.' },
+    { name: 'URL / Web Link', pattern: 'https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&\\/=]*)', flags: { g: true, i: true, m: false, s: false, u: false, y: false }, sample: 'Visit https://bugsnip.com/dev or check http://localhost:3000/api?user=123 for local testing.' },
+    { name: 'IPv4 Address', pattern: '\\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\b', flags: { g: true, i: false, m: false, s: false, u: false, y: false }, sample: 'Server IP: 192.168.1.1, Gateway: 10.0.0.254, Public: 172.217.16.206. Invalid: 999.999.999.999.' },
+    { name: 'URL Slug', pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$', flags: { g: false, i: true, m: false, s: false, u: false, y: false }, sample: 'regex-tester-online' },
+    { name: 'ISO Date (YYYY-MM-DD)', pattern: '\\b(\\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])\\b', flags: { g: true, i: false, m: false, s: false, u: false, y: false }, sample: 'Project created on 2026-07-30 and release target is 2026-12-31. Invalid: 2026-13-45.' },
+    { name: 'Phone Number', pattern: '\\+?\\d{1,4}?[-.\\s]?\\(?\\d{1,3}?\\)?[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,9}', flags: { g: true, i: false, m: false, s: false, u: false, y: false }, sample: 'Call +1 (555) 234-5678 or +44 20 7946 0912 for assistance.' }
+  ];
+
+  function initRegexTesterTool() {
+    const patternInput = document.getElementById('regex-pattern-input') as HTMLInputElement | null;
+    if (!patternInput) return;
+    let pattern = REGEX_PRESETS[0].pattern;
+    let flags = { g: true, i: true, m: false, s: false, u: false, y: false };
+    let testText = REGEX_PRESETS[0].sample;
+
+    const testInputEl = document.getElementById('regex-test-input') as HTMLTextAreaElement | null;
+    const flagDisplay = document.getElementById('regex-flag-display');
+    const statusBadge = document.getElementById('regex-status-badge');
+    const statusText = document.getElementById('regex-status-text');
+    const errorBox = document.getElementById('regex-error-box');
+    const highlightPreview = document.getElementById('regex-highlight-preview');
+    const matchTableWrapper = document.getElementById('regex-match-table-wrapper');
+    const totalMatchesLabel = document.getElementById('regex-total-matches');
+    const matchCountInfo = document.getElementById('regex-match-count-info');
+    const lengthInfo = document.getElementById('regex-length-info');
+    const linesInfo = document.getElementById('regex-lines-info');
+    const copyPatternBtn = document.getElementById('regex-copy-pattern-btn');
+    const copyPatternLabel = document.getElementById('regex-copy-pattern-label');
+    const copyMatchesBtn = document.getElementById('regex-copy-matches-btn');
+    const copyMatchesLabel = document.getElementById('regex-copy-matches-label');
+    const clearTextBtn = document.getElementById('regex-clear-text-btn');
+
+    if (patternInput) patternInput.value = pattern;
+    if (testInputEl) testInputEl.value = testText;
+
+    function getFlagString(): string {
+      return Object.entries(flags).filter(([, v]) => v).map(([k]) => k).join('');
+    }
+
+    function escapeHtml(str: string): string {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    interface MatchResult { index: number; match: string; start: number; end: number; groups: string[]; }
+
+    function computeMatches(): { regexError: string | null; matches: MatchResult[] } {
+      if (!pattern) return { regexError: null, matches: [] };
+      try {
+        const fs = getFlagString();
+        const rx = new RegExp(pattern, fs);
+        const matchResults: MatchResult[] = [];
+
+        if (flags.g) {
+          let m: RegExpExecArray | null;
+          let c = 0;
+          while ((m = rx.exec(testText)) !== null) {
+            c++;
+            matchResults.push({ index: c, match: m[0], start: m.index, end: m.index + m[0].length, groups: Array.from(m).slice(1) });
+            if (m.index === rx.lastIndex) rx.lastIndex++;
+            if (c >= 1000) break;
+          }
+        } else {
+          const m = rx.exec(testText);
+          if (m) matchResults.push({ index: 1, match: m[0], start: m.index, end: m.index + m[0].length, groups: Array.from(m).slice(1) });
+        }
+        return { regexError: null, matches: matchResults };
+      } catch (err: any) {
+        return { regexError: err.message || 'Invalid Regular Expression', matches: [] };
+      }
+    }
+
+    function renderHighlight(matches: MatchResult[]) {
+      if (!highlightPreview) return;
+      if (matches.length === 0 || !testText) {
+        highlightPreview.innerHTML = escapeHtml(testText);
+        return;
+      }
+      let html = '';
+      let lastIdx = 0;
+      matches.forEach(m => {
+        if (m.start > lastIdx) html += escapeHtml(testText.slice(lastIdx, m.start));
+        html += `<mark class="bg-orange-500/25 text-orange-300 border border-orange-500/40 rounded px-1 py-0.5 font-mono text-xs font-semibold inline-block mx-0.5 shadow-sm" title="Match #${m.index}: &quot;${escapeHtml(m.match)}&quot; [${m.start}-${m.end}]">${escapeHtml(m.match)}</mark>`;
+        lastIdx = m.end;
+      });
+      if (lastIdx < testText.length) html += escapeHtml(testText.slice(lastIdx));
+      highlightPreview.innerHTML = html;
+    }
+
+    function renderMatchTable(matches: MatchResult[]) {
+      if (!matchTableWrapper) return;
+      if (totalMatchesLabel) totalMatchesLabel.textContent = `Total Matches: ${matches.length}`;
+      if (matchCountInfo) matchCountInfo.textContent = `Matches Highlighted: ${matches.length}`;
+
+      if (matches.length === 0) {
+        matchTableWrapper.innerHTML = `
+          <div class="p-8 text-center bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-600 mx-auto"><path d="M3 3l18 18"/><path d="M10.29 10.29A3 3 0 0 0 13 13"/><path d="M7.11 7.11A7 7 0 0 0 19.07 8M6 6A7 7 0 0 0 5 12a7 7 0 0 0 14 0"/></svg>
+            <p class="text-xs text-slate-400 font-mono">No pattern matches found in test string.</p>
+          </div>`;
+        return;
+      }
+
+      matchTableWrapper.innerHTML = `
+        <div class="overflow-x-auto border border-slate-800 rounded-xl">
+          <table class="w-full text-left font-mono text-xs">
+            <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-3 px-4 w-16">#</th>
+                <th class="py-3 px-4">Full Match</th>
+                <th class="py-3 px-4 w-28">Index Range</th>
+                <th class="py-3 px-4">Extracted Groups</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80 bg-slate-900/60">
+              ${matches.map(m => `
+                <tr class="hover:bg-slate-800/40 transition-colors">
+                  <td class="py-3 px-4 font-bold text-orange-400">#${m.index}</td>
+                  <td class="py-3 px-4 text-slate-100 font-medium break-all">
+                    <code class="bg-slate-950 px-2 py-1 rounded border border-slate-800 text-orange-300">${escapeHtml(m.match)}</code>
+                  </td>
+                  <td class="py-3 px-4 text-slate-400">[${m.start}, ${m.end}]</td>
+                  <td class="py-3 px-4">
+                    ${m.groups.length === 0
+                      ? '<span class="text-slate-500 italic">None</span>'
+                      : `<div class="flex flex-wrap gap-1.5">${m.groups.map((g, i) => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300 text-[11px]"><span class="text-slate-500">Group ${i + 1}:</span><span class="text-emerald-400 font-semibold">${escapeHtml(g || '""')}</span></span>`).join('')}</div>`
+                    }
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    function update() {
+      const fs = getFlagString();
+      if (flagDisplay) flagDisplay.textContent = fs;
+      if (lengthInfo) lengthInfo.textContent = `Length: ${testText.length} characters`;
+      if (linesInfo) linesInfo.textContent = `Lines: ${testText.split('\n').length}`;
+
+      const { regexError, matches } = computeMatches();
+
+      if (regexError) {
+        if (errorBox) { errorBox.classList.remove('hidden'); errorBox.textContent = regexError; }
+        if (statusBadge) statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-mono text-red-400';
+        if (statusText) statusText.textContent = 'Syntax Error';
+        renderHighlight([]);
+        renderMatchTable([]);
+      } else {
+        if (errorBox) errorBox.classList.add('hidden');
+        if (statusBadge) statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400';
+        if (statusText) statusText.textContent = `${matches.length} Match${matches.length === 1 ? '' : 'es'} Found`;
+        renderHighlight(matches);
+        renderMatchTable(matches);
+      }
+    }
+
+    // Event listeners
+    patternInput?.addEventListener('input', () => { pattern = patternInput.value; update(); });
+    testInputEl?.addEventListener('input', () => { testText = testInputEl.value; update(); });
+
+    document.querySelectorAll('.regex-flag-cb').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const flagKey = (cb as HTMLElement).dataset.flag as keyof typeof flags;
+        flags[flagKey] = (cb as HTMLInputElement).checked;
+        update();
+      });
+    });
+
+    document.querySelectorAll('.regex-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = (btn as HTMLElement).dataset.presetName;
+        const preset = REGEX_PRESETS.find(p => p.name === name);
+        if (!preset) return;
+        pattern = preset.pattern;
+        flags = { ...preset.flags };
+        testText = preset.sample;
+        if (patternInput) patternInput.value = pattern;
+        if (testInputEl) testInputEl.value = testText;
+        // Sync flag checkboxes
+        document.querySelectorAll('.regex-flag-cb').forEach(cb => {
+          const flagKey = (cb as HTMLElement).dataset.flag as keyof typeof flags;
+          (cb as HTMLInputElement).checked = flags[flagKey];
+        });
+        update();
+      });
+    });
+
+    clearTextBtn?.addEventListener('click', () => { testText = ''; if (testInputEl) testInputEl.value = ''; update(); });
+
+    copyPatternBtn?.addEventListener('click', () => {
+      const fs = getFlagString();
+      navigator.clipboard.writeText(`/${pattern}/${fs}`);
+      if (copyPatternLabel) { copyPatternLabel.textContent = 'Copied Pattern'; setTimeout(() => { copyPatternLabel.textContent = 'Copy Regex'; }, 2000); }
+    });
+
+    copyMatchesBtn?.addEventListener('click', () => {
+      const { matches } = computeMatches();
+      if (matches.length === 0) return;
+      navigator.clipboard.writeText(matches.map(m => m.match).join('\n'));
+      if (copyMatchesLabel) { copyMatchesLabel.textContent = 'Copied Matches'; setTimeout(() => { copyMatchesLabel.textContent = 'Copy Matches'; }, 2000); }
+    });
+
+    update();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initRegexTesterTool);
+  } else {
+    initRegexTesterTool();
+  }
+  document.addEventListener('astro:page-load', initRegexTesterTool);
+</script>

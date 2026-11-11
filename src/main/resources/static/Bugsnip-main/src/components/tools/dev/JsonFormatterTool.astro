@@ -1,0 +1,893 @@
+---
+import { 
+  Code2, 
+  Table as TableIcon, 
+  Network, 
+  FileCode, 
+  Wrench, 
+  Upload, 
+  Download, 
+  Copy, 
+  Trash2, 
+  Sparkles, 
+  Check, 
+  ShieldCheck, 
+  ChevronDown, 
+  ChevronRight,
+  Info,
+  CornerDownLeft,
+  Settings
+} from 'lucide-react';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  defaultAction?: 'format' | 'minify';
+  defaultRightTab?: 'editor' | 'table' | 'tree' | 'type';
+  headingTitle?: string;
+  seoParagraph1?: string;
+  seoParagraph2?: string;
+  faqs?: FaqItem[];
+  hideSeoSection?: boolean;
+}
+
+const {
+  defaultAction = 'format',
+  defaultRightTab = defaultAction === 'minify' ? 'editor' : 'type',
+  hideSeoSection = false,
+  headingTitle = defaultAction === 'minify'
+    ? 'Fast Client-Side JSON Minifier & Payload Compressor'
+    : 'Online JSON Formatter, Validator & TS Converter',
+  seoParagraph1 = defaultAction === 'minify'
+    ? 'Minifying JSON payloads is an essential optimization for modern API endpoints, web applications, and cloud microservices. By removing unnecessary whitespace, tabs, and line breaks, minification significantly decreases payload file size. This reduction minimizes network latency, speeds up data transmission over HTTP, and optimizes overall API bandwidth usage.'
+    : 'Bugsnip’s Online JSON Formatter & Validator is engineered for developers who require absolute privacy and zero-latency performance. Unlike cloud-based converters that transmit your raw API responses or database records over external servers, our tool processes, validates, formats, and converts your JSON payload 100% client-side directly inside your browser’s JavaScript V8 engine. Your sensitive authentication tokens, customer data, and API payloads never leave your local device memory.',
+  seoParagraph2 = defaultAction === 'minify'
+    ? 'Bugsnip’s online JSON Minifier operates 100% client-side inside your browser runtime. Your raw JSON strings, private configuration files, and payload data are compressed locally without ever being transmitted to external servers. Experience instant, zero-latency payload minification with total privacy.'
+    : 'Beyond simple whitespace formatting, Bugsnip automatically detects syntax errors with exact line numbers, renders nested data structures into interactive collapsible tree views, formats objects into tabular grids, and generates clean TypeScript interfaces in real time. Whether you are debugging complex REST endpoints, optimizing production payload sizes via minification, or building TypeScript interfaces for frontend apps, Bugsnip provides an offline-capable, ultra-fast workspace designed for daily software engineering workflows.',
+  faqs = defaultAction === 'minify'
+    ? [
+        {
+          question: 'Why should I minify JSON payloads?',
+          answer: 'Minifying removes unnecessary spaces and line breaks, reducing overall file size and network payload latency.'
+        },
+        {
+          question: 'Does minifying affect JSON data integrity?',
+          answer: 'No, it only trims cosmetic formatting without altering any keys, values, or structure.'
+        }
+      ]
+    : [
+        {
+          question: 'Is my JSON data secure on Bugsnip?',
+          answer: 'Yes, all formatting and conversion happens 100% client-side in your browser JavaScript thread. Your data is never sent to any server.'
+        },
+        {
+          question: 'How do I convert JSON to TypeScript interfaces?',
+          answer: 'Switch to the \'Type\' tab in the right pane to automatically generate TypeScript interfaces from your valid JSON payload.'
+        },
+        {
+          question: 'Can I use this tool offline?',
+          answer: 'Yes, once loaded, Bugsnip runs completely offline inside your browser runtime.'
+        }
+      ]
+} = Astro.props;
+---
+
+<div class="w-full space-y-8">
+  <!-- Dual-Pane JSON Editor Main Workspace Container -->
+  <div 
+    id="json-formatter-workspace" 
+    data-default-action={defaultAction}
+    data-default-right-tab={defaultRightTab}
+    class="w-full bg-[#12141c] border border-white/10 rounded-2xl shadow-2xl overflow-hidden font-sans transition-colors duration-200"
+  >
+    
+    <!-- Workspace Grid Layout: Left & Right Panes -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-white/10 min-h-[580px]">
+      
+      <!-- ========================================== -->
+      <!-- LEFT PANE: SOURCE INPUT & CONTROLS         -->
+      <!-- ========================================== -->
+      <div class="flex flex-col bg-[#141622] pane-bg">
+        
+        <!-- Left Toolbar Header -->
+        <div class="toolbar-header px-4 py-2.5 bg-[#181a29] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+          
+          <!-- Mode Tabs -->
+          <div class="tab-container flex items-center gap-1 bg-[#0d0e17] p-1 rounded-lg border border-white/5">
+            <button 
+              data-left-tab="editor" 
+              class="left-tab-btn active px-3 py-1 text-xs font-semibold rounded-md text-white bg-[#FF5722]/90 shadow transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <Code2 size={13} strokeWidth={2} />
+              <span>Editor</span>
+            </button>
+            <button 
+              data-left-tab="table" 
+              class="left-tab-btn px-3 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <TableIcon size={13} strokeWidth={2} />
+              <span>Table</span>
+            </button>
+            <button 
+              data-left-tab="tree" 
+              class="left-tab-btn px-3 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <Network size={13} strokeWidth={2} />
+              <span>Tree</span>
+            </button>
+            <button 
+              data-left-tab="type" 
+              class="left-tab-btn px-3 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <FileCode size={13} strokeWidth={2} />
+              <span>Type</span>
+            </button>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex items-center gap-1 text-slate-400 text-xs action-buttons">
+            <button 
+              id="btn-beautify-left" 
+              title="Beautify JSON" 
+              class="p-1.5 rounded-lg hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <Wrench size={14} strokeWidth={2} />
+            </button>
+            <button 
+              id="btn-upload-left" 
+              title="Upload File" 
+              class="p-1.5 rounded-lg hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <Upload size={14} strokeWidth={2} />
+              <input type="file" id="left-file-input" accept=".json,.txt" class="hidden" />
+            </button>
+            <button 
+              id="btn-sample-left" 
+              title="Load Sample JSON" 
+              class="p-1.5 rounded-lg hover:text-amber-300 hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <Sparkles size={14} strokeWidth={2} />
+            </button>
+            <button 
+              id="btn-clear-left" 
+              title="Clear Input" 
+              class="p-1.5 rounded-lg hover:text-red-400 hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <Trash2 size={14} strokeWidth={2} />
+            </button>
+            <button 
+              id="btn-copy-left" 
+              title="Copy Input" 
+              class="p-1.5 rounded-lg hover:text-emerald-400 hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <Copy size={14} strokeWidth={2} />
+            </button>
+
+            <span class="w-px h-4 bg-white/10 mx-1 divider-line"></span>
+
+            <button 
+              id="btn-format-trigger" 
+              class="px-2.5 py-1 rounded-md bg-[#FF5722] text-white text-[11px] font-bold hover:bg-[#ff6c3b] transition-colors cursor-pointer flex items-center gap-1 shadow-sm"
+            >
+              <span>Format</span>
+              <CornerDownLeft size={11} strokeWidth={2.5} />
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Left Workspace Views -->
+        <div class="relative flex-1 bg-[#10121d] flex overflow-hidden min-h-[460px] editor-canvas">
+          
+          <!-- Editor Mode (Textarea with line numbers) -->
+          <div id="left-view-editor" class="left-view w-full h-full flex font-mono text-xs text-slate-200">
+            <!-- Line Numbers -->
+            <div id="left-line-numbers" class="line-numbers-gutter w-10 py-4 bg-[#0a0c14] border-r border-white/5 text-slate-600 text-right pr-3 select-none space-y-1">
+              <div>1</div>
+              <div>2</div>
+              <div>3</div>
+              <div>4</div>
+              <div>5</div>
+              <div>6</div>
+              <div>7</div>
+              <div>8</div>
+              <div>9</div>
+            </div>
+            <!-- Input Area -->
+            <textarea 
+              id="json-src-input" 
+              spellcheck="false" 
+              placeholder='Paste JSON here e.g. {"name":"Alice","age":25}' 
+              class="w-full h-full p-4 bg-transparent text-emerald-400 focus:outline-none resize-none leading-6 tracking-wide font-mono"
+            >&#123;
+  "name": "Alice",
+  "age": 25,
+  "city": "New York",
+  "skills": [
+    "Python",
+    "JavaScript"
+  ]
+&#125;</textarea>
+          </div>
+
+          <!-- Table View Left -->
+          <div id="left-view-table" class="left-view hidden w-full h-full p-4 overflow-auto bg-[#0e101a] text-xs">
+            <div id="left-table-container" class="w-full text-slate-300"></div>
+          </div>
+
+          <!-- Tree View Left -->
+          <div id="left-view-tree" class="left-view hidden w-full h-full p-4 overflow-auto bg-[#0e101a] text-xs font-mono">
+            <div id="left-tree-container" class="w-full text-slate-300 space-y-1"></div>
+          </div>
+
+          <!-- Type View Left -->
+          <div id="left-view-type" class="left-view hidden w-full h-full flex font-mono text-xs text-slate-200">
+            <div id="left-type-line-numbers" class="line-numbers-gutter w-10 py-4 bg-[#0a0c14] border-r border-white/5 text-slate-600 text-right pr-3 select-none space-y-1">
+              <div>1</div>
+              <div>2</div>
+              <div>3</div>
+              <div>4</div>
+            </div>
+            <textarea 
+              id="left-type-out-editor" 
+              readonly 
+              spellcheck="false" 
+              class="w-full h-full p-4 bg-transparent text-amber-300 focus:outline-none resize-none leading-6 tracking-wide font-mono"
+            ></textarea>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- RIGHT PANE: TRANSFORMED OUTPUT & TYPES     -->
+      <!-- ========================================== -->
+      <div class="flex flex-col bg-[#141622] pane-bg">
+        
+        <!-- Right Toolbar Header -->
+        <div class="toolbar-header px-4 py-2.5 bg-[#181a29] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+          
+          <!-- Mode Tabs -->
+          <div class="tab-container flex items-center gap-1 bg-[#0d0e17] p-1 rounded-lg border border-white/5">
+            <button 
+              data-right-tab="editor" 
+              class={`right-tab-btn ${defaultRightTab === 'editor' ? 'active text-white bg-[#FF5722]/90 shadow font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5 font-medium'} px-3 py-1 text-xs rounded-md transition-colors flex items-center gap-1.5 cursor-pointer`}
+            >
+              <Code2 size={13} strokeWidth={2} />
+              <span>Editor</span>
+            </button>
+            <button 
+              data-right-tab="table" 
+              class={`right-tab-btn ${defaultRightTab === 'table' ? 'active text-white bg-[#FF5722]/90 shadow font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5 font-medium'} px-3 py-1 text-xs rounded-md transition-colors flex items-center gap-1.5 cursor-pointer`}
+            >
+              <TableIcon size={13} strokeWidth={2} />
+              <span>Table</span>
+            </button>
+            <button 
+              data-right-tab="tree" 
+              class={`right-tab-btn ${defaultRightTab === 'tree' ? 'active text-white bg-[#FF5722]/90 shadow font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5 font-medium'} px-3 py-1 text-xs rounded-md transition-colors flex items-center gap-1.5 cursor-pointer`}
+            >
+              <Network size={13} strokeWidth={2} />
+              <span>Tree</span>
+            </button>
+            <button 
+              data-right-tab="type" 
+              class={`right-tab-btn ${defaultRightTab === 'type' ? 'active text-white bg-[#FF5722]/90 shadow font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5 font-medium'} px-3 py-1 text-xs rounded-md transition-colors flex items-center gap-1.5 cursor-pointer`}
+            >
+              <FileCode size={13} strokeWidth={2} />
+              <span>Type</span>
+            </button>
+          </div>
+
+          <!-- Actions & Language Selector -->
+          <div class="flex items-center gap-2 text-slate-400 text-xs action-buttons">
+            
+            <div class="lang-badge hidden sm:flex items-center gap-1 text-[11px] font-mono bg-white/5 px-2.5 py-1 rounded-md border border-white/10 text-slate-300">
+              <span id="lang-indicator-label" class="text-[#FF5722] font-semibold">
+                {defaultRightTab === 'editor' ? (defaultAction === 'minify' ? 'JSON (Minified)' : 'JSON') : defaultRightTab === 'table' ? 'Tabular' : defaultRightTab === 'tree' ? 'Tree Node' : 'TypeScript'}
+              </span>
+            </div>
+
+            <button 
+              id="btn-copy-right" 
+              title="Copy Output" 
+              class="p-1.5 rounded-lg hover:text-emerald-400 hover:bg-white/10 transition-colors cursor-pointer flex items-center gap-1 text-xs"
+            >
+              <Copy size={14} strokeWidth={2} />
+              <span id="txt-copy-right" class="hidden sm:inline">Copy</span>
+            </button>
+            
+            <button 
+              id="btn-download-right" 
+              title="Download Output" 
+              class="p-1.5 rounded-lg hover:text-sky-400 hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <Download size={14} strokeWidth={2} />
+            </button>
+
+            <span class="w-px h-4 bg-white/10 mx-0.5 divider-line"></span>
+
+            <button 
+              id="btn-minify-right" 
+              class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-semibold transition-colors cursor-pointer minify-btn"
+            >
+              Minify
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Right Workspace Views -->
+        <div class="relative flex-1 bg-[#0d0f19] flex overflow-hidden min-h-[460px] editor-canvas">
+          
+          <!-- Editor Mode Right (Formatted JSON Output) -->
+          <div id="right-view-editor" class={`right-view ${defaultRightTab === 'editor' ? '' : 'hidden'} w-full h-full flex font-mono text-xs text-slate-200`}>
+            <div id="right-line-numbers" class="line-numbers-gutter w-10 py-4 bg-[#080912] border-r border-white/5 text-slate-600 text-right pr-3 select-none space-y-1">
+              <div>1</div>
+              <div>2</div>
+              <div>3</div>
+              <div>4</div>
+              <div>5</div>
+              <div>6</div>
+              <div>7</div>
+              <div>8</div>
+              <div>9</div>
+            </div>
+            <textarea 
+              id="json-out-editor" 
+              readonly 
+              spellcheck="false" 
+              placeholder="Formatted output will appear here..." 
+              class="w-full h-full p-4 bg-transparent text-slate-200 focus:outline-none resize-none leading-6 tracking-wide font-mono"
+            ></textarea>
+          </div>
+
+          <!-- Table View Right -->
+          <div id="right-view-table" class={`right-view ${defaultRightTab === 'table' ? '' : 'hidden'} w-full h-full p-4 overflow-auto bg-[#0d0f19] text-xs`}>
+            <div id="right-table-container" class="w-full text-slate-300"></div>
+          </div>
+
+          <!-- Tree View Right -->
+          <div id="right-view-tree" class={`right-view ${defaultRightTab === 'tree' ? '' : 'hidden'} w-full h-full p-4 overflow-auto bg-[#0d0f19] text-xs font-mono`}>
+            <div id="right-tree-container" class="w-full text-slate-300 space-y-1"></div>
+          </div>
+
+          <!-- Type View Right (TypeScript Interfaces Generator) -->
+          <div id="right-view-type" class={`right-view ${defaultRightTab === 'type' ? '' : 'hidden'} w-full h-full flex font-mono text-xs text-slate-200`}>
+            <div id="type-line-numbers" class="line-numbers-gutter w-10 py-4 bg-[#080912] border-r border-white/5 text-slate-600 text-right pr-3 select-none space-y-1">
+              <div>1</div>
+              <div>2</div>
+              <div>3</div>
+              <div>4</div>
+              <div>5</div>
+              <div>6</div>
+              <div>7</div>
+            </div>
+            <textarea 
+              id="type-out-editor" 
+              readonly 
+              spellcheck="false" 
+              class="w-full h-full p-4 bg-transparent text-amber-300 focus:outline-none resize-none leading-6 tracking-wide font-mono"
+            >export interface Response &#123;
+  name: string;
+  age: number;
+  city: string;
+  skills: string[];
+&#125;</textarea>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- BOTTOM STATUS BAR                          -->
+    <!-- ========================================== -->
+    <div 
+      id="json-status-bar" 
+      class="px-4 py-2.5 bg-[#0e1019] border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400 font-mono transition-colors"
+    >
+      
+      <!-- Left: Status Banner -->
+      <div id="json-status-banner" class="flex items-center gap-2 text-emerald-400 font-semibold">
+        <Check size={14} strokeWidth={2.5} />
+        <span id="json-status-text">✓ Valid JSON</span>
+      </div>
+
+      <!-- Center / Stats -->
+      <div class="flex items-center gap-4 text-[11px] text-slate-400 stat-labels">
+        <span>Lines: <strong id="stat-lines" class="text-slate-200 stat-val">9</strong></span>
+        <span>Size: <strong id="stat-size" class="text-slate-200 stat-val">114 B</strong></span>
+        <span class="hidden sm:inline">Indent: <strong class="text-slate-200 stat-val">2 Space</strong></span>
+      </div>
+
+      <!-- Right: Privacy & Tool Info -->
+      <div class="flex items-center gap-3 text-[11px]">
+        <span class="hidden md:inline-flex items-center gap-1 text-slate-400 meta-info">
+          <span>English</span> • <span>15 px</span>
+        </span>
+        <span class="privacy-badge flex items-center gap-1 text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+          <ShieldCheck size={12} strokeWidth={2} />
+          <span>100% Client-Side</span>
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- BELOW-THE-FOLD UNBOXED SEO & FAQ SECTION -->
+  {!hideSeoSection && (
+    <div id="seo-content-container" class="max-w-6xl mx-auto px-4 py-12 space-y-12 font-sans transition-colors">
+      
+      <!-- SEO Heading & Article -->
+      <div class="space-y-4 max-w-4xl">
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-100 tracking-tight">
+          {headingTitle}
+        </h1>
+
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          {seoParagraph1}
+        </p>
+
+        {seoParagraph2 && (
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            {seoParagraph2}
+          </p>
+        )}
+      </div>
+
+      <!-- Feature Highlights Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-3">
+            <ShieldCheck className="w-5 h-5 min-w-[20px] min-h-[20px] text-emerald-400 shrink-0" width="20" height="20" />
+          </div>
+          <h3 class="text-base font-bold text-slate-100">100% Client-Side Privacy</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            JSON formatting, tree rendering, and TypeScript interface generation run strictly inside your local browser memory.
+          </p>
+        </div>
+
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722] mb-3">
+            <Code2 className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+          </div>
+          <h3 class="text-base font-bold text-slate-100">Interactive Tree & Type Generation</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Inspect nested JSON data nodes visually in collapsible tree structures or convert raw objects into TypeScript interfaces instantly.
+          </p>
+        </div>
+
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-3">
+            <TableIcon className="w-5 h-5 min-w-[20px] min-h-[20px] text-blue-400 shrink-0" width="20" height="20" />
+          </div>
+          <h3 class="text-base font-bold text-slate-100">Tabular Grid & Minifier</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            View JSON object arrays in spreadsheet tables or compress payloads by stripping whitespace to optimize API performance.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion Section -->
+      <div class="space-y-4 max-w-4xl mx-auto">
+        <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2 mb-6">
+          <Info className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+          <span>Frequently Asked Questions</span>
+        </h2>
+
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden transition-all">
+            <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 rounded-xl transition-all font-semibold text-slate-100 text-sm select-none">
+              <span>{faq.question}</span>
+              <ChevronDown className="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" width="20" height="20" />
+            </summary>
+            <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+
+    </div>
+  )}
+
+</div>
+
+
+
+<!-- Client-side Interactive Logic Script -->
+<script>
+  // Workspace Element & Default Config Attributes
+  const workspaceEl = document.getElementById('json-formatter-workspace');
+  const defaultAction = workspaceEl?.getAttribute('data-default-action') || 'format';
+  const defaultRightTab = workspaceEl?.getAttribute('data-default-right-tab') || (defaultAction === 'minify' ? 'editor' : 'type');
+
+  // DOM Elements
+  const srcInput = document.getElementById('json-src-input') as HTMLTextAreaElement;
+  const outEditor = document.getElementById('json-out-editor') as HTMLTextAreaElement;
+  const typeEditor = document.getElementById('type-out-editor') as HTMLTextAreaElement;
+  const leftTypeEditor = document.getElementById('left-type-out-editor') as HTMLTextAreaElement;
+
+  const statusBanner = document.getElementById('json-status-banner');
+  const statusText = document.getElementById('json-status-text');
+  const statLines = document.getElementById('stat-lines');
+  const statSize = document.getElementById('stat-size');
+  const langLabel = document.getElementById('lang-indicator-label');
+
+  const leftLineNumbers = document.getElementById('left-line-numbers');
+  const rightLineNumbers = document.getElementById('right-line-numbers');
+  const typeLineNumbers = document.getElementById('type-line-numbers');
+  const leftTypeLineNumbers = document.getElementById('left-type-line-numbers');
+
+  const leftTableContainer = document.getElementById('left-table-container');
+  const rightTableContainer = document.getElementById('right-table-container');
+  const leftTreeContainer = document.getElementById('left-tree-container');
+  const rightTreeContainer = document.getElementById('right-tree-container');
+
+  let activeLeftTab = 'editor';
+  let activeRightTab = defaultRightTab;
+  let currentOutputMode = defaultAction; // 'format' | 'minify'
+  let parsedJson: any = null;
+
+  // --- Line Numbers Sync Helper ---
+  function updateLineNumbers(text: string, elementContainer: HTMLElement | null) {
+    if (!elementContainer) return;
+    const lines = text.split('\n').length;
+    let html = '';
+    for (let i = 1; i <= Math.max(lines, 1); i++) {
+      html += `<div>${i}</div>`;
+    }
+    elementContainer.innerHTML = html;
+  }
+
+  // --- JSON Parser & TypeScript Interface Generator Engine ---
+  function capitalize(str: string): string {
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  }
+
+  function jsonToTypeScript(obj: any, rootName: string = 'Response'): string {
+    if (obj === null || obj === undefined) return `export type ${rootName} = any;`;
+    
+    let interfaces: string[] = [];
+    
+    function generateType(val: any, keyName: string): string {
+      if (val === null) return 'any';
+      if (Array.isArray(val)) {
+        if (val.length === 0) return 'any[]';
+        const firstType = generateType(val[0], keyName + 'Item');
+        return `${firstType}[]`;
+      }
+      if (typeof val === 'object') {
+        const typeName = capitalize(keyName);
+        buildInterface(val, typeName);
+        return typeName;
+      }
+      return typeof val;
+    }
+
+    function buildInterface(data: Record<string, any>, name: string) {
+      if (typeof data !== 'object' || data === null || Array.isArray(data)) return;
+      let fields: string[] = [];
+      for (const [k, v] of Object.entries(data)) {
+        const propType = generateType(v, k);
+        fields.push(`  ${k}: ${propType};`);
+      }
+      const code = `export interface ${name} {\n${fields.join('\n')}\n}`;
+      interfaces.unshift(code);
+    }
+
+    if (Array.isArray(obj)) {
+      if (obj.length > 0 && typeof obj[0] === 'object' && obj[0] !== null) {
+        buildInterface(obj[0], 'ResponseItem');
+        return interfaces.join('\n\n') + `\n\nexport type ${rootName} = ResponseItem[];`;
+      }
+      return `export type ${rootName} = any[];`;
+    } else if (typeof obj === 'object') {
+      buildInterface(obj, rootName);
+      return interfaces.join('\n\n');
+    } else {
+      return `export type ${rootName} = ${typeof obj};`;
+    }
+  }
+
+  // --- HTML Table View Generator ---
+  function renderTable(data: any, container: HTMLElement | null) {
+    if (!container) return;
+    if (!data || (typeof data !== 'object')) {
+      container.innerHTML = '<div class="text-slate-500 italic p-4">Invalid payload for table display</div>';
+      return;
+    }
+
+    if (Array.isArray(data)) {
+      if (data.length === 0) {
+        container.innerHTML = '<div class="text-slate-500 italic p-4">Empty Array []</div>';
+        return;
+      }
+      const sample = data[0];
+      if (typeof sample === 'object' && sample !== null) {
+        const keys = Array.from(new Set(data.flatMap(item => typeof item === 'object' && item ? Object.keys(item) : [])));
+        let html = '<table class="w-full text-left border-collapse border border-white/10 rounded-lg overflow-hidden">';
+        html += '<thead class="bg-[#181a29] text-[#FF5722] font-mono"><tr>';
+        keys.forEach(k => { html += `<th class="p-2 border border-white/10">${k}</th>`; });
+        html += '</tr></thead><tbody>';
+        data.forEach(row => {
+          html += '<tr class="border-b border-white/5 hover:bg-white/5">';
+          keys.forEach(k => {
+            const v = row && row[k] !== undefined ? JSON.stringify(row[k]) : '';
+            html += `<td class="p-2 border border-white/10 font-mono text-[11px]">${v}</td>`;
+          });
+          html += '</tr>';
+        });
+        html += '</tbody></table>';
+        container.innerHTML = html;
+        return;
+      }
+    }
+
+    // Key-Value Object Table
+    let html = '<table class="w-full text-left border-collapse border border-white/10 rounded-lg overflow-hidden">';
+    html += '<thead class="bg-[#181a29] text-[#FF5722] font-mono"><tr><th class="p-2 border border-white/10">Key</th><th class="p-2 border border-white/10">Value</th></tr></thead><tbody>';
+    for (const [k, v] of Object.entries(data)) {
+      const valStr = typeof v === 'object' ? JSON.stringify(v) : String(v);
+      html += `<tr class="border-b border-white/5 hover:bg-white/5"><td class="p-2 border border-white/10 font-mono text-[#FF5722]">${k}</td><td class="p-2 border border-white/10 font-mono text-[11px]">${valStr}</td></tr>`;
+    }
+    html += '</tbody></table>';
+    container.innerHTML = html;
+  }
+
+  // --- Collapsible Tree View Generator ---
+  function renderTree(data: any, container: HTMLElement | null) {
+    if (!container) return;
+    
+    function createTreeNode(key: string | null, val: any): string {
+      if (val === null) return `<div><span class="text-[#FF5722] font-medium">${key ? key + ': ' : ''}</span><span class="text-rose-500 font-semibold">null</span></div>`;
+      if (typeof val === 'boolean') return `<div><span class="text-[#FF5722] font-medium">${key ? key + ': ' : ''}</span><span class="text-amber-600 font-semibold">${val}</span></div>`;
+      if (typeof val === 'number') return `<div><span class="text-[#FF5722] font-medium">${key ? key + ': ' : ''}</span><span class="text-sky-600 font-semibold">${val}</span></div>`;
+      if (typeof val === 'string') return `<div><span class="text-[#FF5722] font-medium">${key ? key + ': ' : ''}</span><span class="text-emerald-600 font-medium">"${val}"</span></div>`;
+
+      const isArr = Array.isArray(val);
+      const label = isArr ? `Array(${val.length})` : `Object`;
+      const keys = Object.keys(val);
+
+      let nodesHtml = '';
+      keys.forEach(k => {
+        nodesHtml += createTreeNode(k, val[k]);
+      });
+
+      return `
+        <details open class="ml-3 my-0.5 border-l border-white/10 pl-2">
+          <summary class="cursor-pointer text-slate-300 hover:text-white select-none">
+            <span class="text-[#FF5722] font-semibold">${key ? key + ': ' : ''}</span>
+            <span class="text-xs text-slate-500 font-mono">[${label}]</span>
+          </summary>
+          <div class="mt-1 space-y-1">${nodesHtml}</div>
+        </details>
+      `;
+    }
+
+    container.innerHTML = createTreeNode(null, data);
+  }
+
+  // --- Process & Transform Core ---
+  function processJSON() {
+    const raw = srcInput.value;
+    updateLineNumbers(raw, leftLineNumbers);
+
+    if (statLines) statLines.textContent = raw.split('\n').length.toString();
+    if (statSize) statSize.textContent = new Blob([raw]).size + ' B';
+
+    if (!raw.trim()) {
+      if (statusBanner && statusText) {
+        statusBanner.className = 'flex items-center gap-2 text-slate-400 font-semibold';
+        statusText.textContent = 'Ready';
+      }
+      outEditor.value = '';
+      typeEditor.value = '';
+      if (leftTypeEditor) leftTypeEditor.value = '';
+      return;
+    }
+
+    try {
+      parsedJson = JSON.parse(raw);
+      
+      // Update Valid status
+      if (statusBanner && statusText) {
+        statusBanner.className = 'flex items-center gap-2 text-emerald-400 font-semibold';
+        statusText.textContent = '✓ Valid JSON';
+      }
+
+      // 1. Formatted or Minified JSON Output
+      const formatted = JSON.stringify(parsedJson, null, 2);
+      const minified = JSON.stringify(parsedJson);
+
+      outEditor.value = currentOutputMode === 'minify' ? minified : formatted;
+      updateLineNumbers(outEditor.value, rightLineNumbers);
+
+      // 2. TypeScript Output (both right and left type editors)
+      const tsCode = jsonToTypeScript(parsedJson, 'Response');
+      typeEditor.value = tsCode;
+      updateLineNumbers(tsCode, typeLineNumbers);
+
+      if (leftTypeEditor) {
+        leftTypeEditor.value = tsCode;
+        updateLineNumbers(tsCode, leftTypeLineNumbers);
+      }
+
+      // 3. Render Table Views
+      renderTable(parsedJson, leftTableContainer);
+      renderTable(parsedJson, rightTableContainer);
+
+      // 4. Render Tree Views
+      renderTree(parsedJson, leftTreeContainer);
+      renderTree(parsedJson, rightTreeContainer);
+
+    } catch (err: any) {
+      parsedJson = null;
+      if (statusBanner && statusText) {
+        statusBanner.className = 'flex items-center gap-2 text-rose-400 font-semibold';
+        statusText.textContent = '❌ Syntax Error: ' + err.message;
+      }
+      outEditor.value = '// Error parsing JSON payload:\n// ' + err.message;
+      typeEditor.value = '// Invalid JSON input';
+      if (leftTypeEditor) leftTypeEditor.value = '// Invalid JSON input';
+    }
+  }
+
+  // --- Tab Switching Logic ---
+  function switchLeftTab(targetTab: string) {
+    activeLeftTab = targetTab;
+    document.querySelectorAll('.left-tab-btn').forEach(btn => {
+      if (btn.getAttribute('data-left-tab') === targetTab) {
+        btn.className = 'left-tab-btn active px-3 py-1 text-xs font-semibold rounded-md text-white bg-[#FF5722]/90 shadow transition-colors flex items-center gap-1.5 cursor-pointer';
+      } else {
+        btn.className = 'left-tab-btn px-3 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer';
+      }
+    });
+
+    document.querySelectorAll('.left-view').forEach(v => v.classList.add('hidden'));
+    const activeView = document.getElementById(`left-view-${targetTab}`);
+    if (activeView) activeView.classList.remove('hidden');
+  }
+
+  function switchRightTab(targetTab: string) {
+    activeRightTab = targetTab;
+    document.querySelectorAll('.right-tab-btn').forEach(btn => {
+      if (btn.getAttribute('data-right-tab') === targetTab) {
+        btn.className = 'right-tab-btn active px-3 py-1 text-xs font-semibold rounded-md text-white bg-[#FF5722]/90 shadow transition-colors flex items-center gap-1.5 cursor-pointer';
+      } else {
+        btn.className = 'right-tab-btn px-3 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer';
+      }
+    });
+
+    document.querySelectorAll('.right-view').forEach(v => v.classList.add('hidden'));
+    const activeView = document.getElementById(`right-view-${targetTab}`);
+    if (activeView) activeView.classList.remove('hidden');
+
+    if (langLabel) {
+      if (targetTab === 'type') langLabel.textContent = 'TypeScript';
+      else if (targetTab === 'table') langLabel.textContent = 'Tabular';
+      else if (targetTab === 'tree') langLabel.textContent = 'Tree Node';
+      else langLabel.textContent = currentOutputMode === 'minify' ? 'JSON (Minified)' : 'JSON';
+    }
+  }
+
+  // Event Listeners for Tabs
+  document.querySelectorAll('.left-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-left-tab');
+      if (tab) switchLeftTab(tab);
+    });
+  });
+
+  document.querySelectorAll('.right-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-right-tab');
+      if (tab) switchRightTab(tab);
+    });
+  });
+
+  // Action Button Handlers
+  srcInput?.addEventListener('input', processJSON);
+
+  document.getElementById('btn-format-trigger')?.addEventListener('click', () => {
+    currentOutputMode = 'format';
+    if (parsedJson) {
+      srcInput.value = JSON.stringify(parsedJson, null, 2);
+    }
+    processJSON();
+  });
+
+  document.getElementById('btn-beautify-left')?.addEventListener('click', () => {
+    currentOutputMode = 'format';
+    if (parsedJson) {
+      srcInput.value = JSON.stringify(parsedJson, null, 2);
+    }
+    processJSON();
+  });
+
+  document.getElementById('btn-minify-right')?.addEventListener('click', () => {
+    currentOutputMode = 'minify';
+    switchRightTab('editor');
+    processJSON();
+  });
+
+  document.getElementById('btn-sample-left')?.addEventListener('click', loadSample);
+
+  function loadSample() {
+    const sample = {
+      name: "Alice",
+      age: 25,
+      city: "New York",
+      skills: ["Python", "JavaScript"]
+    };
+    srcInput.value = JSON.stringify(sample, null, 2);
+    processJSON();
+  }
+
+  document.getElementById('btn-clear-left')?.addEventListener('click', () => {
+    srcInput.value = '';
+    processJSON();
+  });
+
+  document.getElementById('btn-copy-left')?.addEventListener('click', () => {
+    const targetVal = activeLeftTab === 'type' ? leftTypeEditor.value : srcInput.value;
+    if (targetVal) {
+      navigator.clipboard.writeText(targetVal);
+    }
+  });
+
+  document.getElementById('btn-copy-right')?.addEventListener('click', () => {
+    const targetVal = activeRightTab === 'type' ? typeEditor.value : outEditor.value;
+    if (targetVal) {
+      navigator.clipboard.writeText(targetVal);
+      const copyTxt = document.getElementById('txt-copy-right');
+      if (copyTxt) {
+        copyTxt.textContent = 'Copied!';
+        setTimeout(() => copyTxt.textContent = 'Copy', 1500);
+      }
+    }
+  });
+
+  document.getElementById('btn-download-right')?.addEventListener('click', () => {
+    const targetVal = activeRightTab === 'type' ? typeEditor.value : outEditor.value;
+    const ext = activeRightTab === 'type' ? 'ts' : 'json';
+    const prefix = activeRightTab === 'type' ? 'bugsnip-types' : currentOutputMode === 'minify' ? 'bugsnip-minified' : 'bugsnip-formatted';
+    if (!targetVal) return;
+    const blob = new Blob([targetVal], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${prefix}.${ext}`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // File Upload Handler
+  const uploadBtn = document.getElementById('btn-upload-left');
+  const fileInput = document.getElementById('left-file-input') as HTMLInputElement;
+
+  uploadBtn?.addEventListener('click', () => fileInput?.click());
+  fileInput?.addEventListener('change', (e: any) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+      if (evt.target?.result) {
+        srcInput.value = evt.target.result as string;
+        processJSON();
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // Initial Run
+  processJSON();
+</script>

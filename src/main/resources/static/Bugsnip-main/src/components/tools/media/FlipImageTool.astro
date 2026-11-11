@@ -1,0 +1,661 @@
+---
+/**
+ * Flip Image Component (Media Suite)
+ * 100% Client-Side Canvas-based image mirroring & flipping utility.
+ * Supports Horizontal Flip, Vertical Flip, combined 180° rotation effect,
+ * format preservation (JPG, PNG, WebP), alpha transparency preservation,
+ * and high-quality canvas export.
+ */
+import { 
+  FlipHorizontal, 
+  FlipVertical, 
+  ShieldCheck, 
+  Upload, 
+  Image as ImageIcon, 
+  RotateCcw, 
+  Download,
+  AlertCircle,
+  CheckCircle2,
+  Sparkles,
+  Layers,
+  Sliders,
+  Check,
+  RefreshCw,
+  FileImage,
+  Eye,
+  Maximize2
+} from 'lucide-react';
+---
+
+<div id="flip-image-app" class="space-y-8 select-none-children">
+  
+  <!-- Header Control Card -->
+  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- Title & Badges -->
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-[#FFB800]/15 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0 shadow-lg shadow-[#FFB800]/10">
+          <FlipHorizontal size={24} strokeWidth={1.75} />
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Flip Image Online
+            </h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/25 text-[10px] font-mono font-semibold text-[#FFB800] uppercase tracking-wider">
+              Horizontal • Vertical • Mirror
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Mirror and flip photos, graphics, or logos horizontally or vertically with instant browser rendering. Zero server uploads.
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Action / Info Badges -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+          <ShieldCheck size={14} className="text-emerald-400" />
+          <span>100% Client-Side</span>
+        </div>
+
+        <button
+          id="new-upload-btn"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+        >
+          <RotateCcw size={13} className="text-[#FFB800]" />
+          <span>Upload Another Image</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Inline Error / Alert Banner -->
+  <div 
+    id="error-banner" 
+    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+  >
+    <div class="flex items-center gap-3">
+      <AlertCircle size={18} className="shrink-0 text-red-400" />
+      <span id="error-message">Invalid file type. Please upload a valid PNG, JPG, JPEG, or WebP image.</span>
+    </div>
+    <button id="dismiss-error-btn" type="button" class="text-red-400 hover:text-white p-1 cursor-pointer">
+      ✕
+    </button>
+  </div>
+
+  <!-- Drag-and-Drop Upload Dropzone -->
+  <div 
+    id="dropzone" 
+    class="relative p-10 sm:p-14 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB800] transition-all cursor-pointer group text-center space-y-4 overflow-hidden shadow-2xl"
+  >
+    <input 
+      type="file" 
+      id="file-input" 
+      accept="image/png, image/jpeg, image/jpg, image/webp" 
+      class="hidden" 
+    />
+
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] group-hover:scale-110 transition-transform duration-300 shadow-xl shadow-[#FFB800]/10">
+      <Upload size={30} strokeWidth={1.75} />
+    </div>
+
+    <div class="space-y-1 relative z-10">
+      <h3 class="text-lg font-bold text-white tracking-tight">
+        Drag & Drop Image Here to Flip & Mirror
+      </h3>
+      <p class="text-xs text-slate-400 max-w-md mx-auto">
+        Flip PNG, JPG, or WEBP graphics horizontally or vertically. Transparency is preserved automatically.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-2 relative z-10">
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .PNG
+      </span>
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .JPG / .JPEG
+      </span>
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .WEBP
+      </span>
+    </div>
+
+    <!-- Sample / Demo Trigger -->
+    <div class="pt-3 relative z-10">
+      <button 
+        id="demo-photo-btn"
+        type="button" 
+        class="inline-flex items-center gap-1.5 text-xs text-[#FFB800] hover:text-amber-300 hover:underline font-mono cursor-pointer"
+      >
+        <Sparkles size={12} />
+        <span>Try with sample graphic</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div id="loading-indicator" class="hidden py-12 text-center space-y-3">
+    <div class="w-10 h-10 border-3 border-[#FFB800] border-t-transparent rounded-full animate-spin mx-auto"></div>
+    <p class="text-xs font-mono text-slate-400">Validating image data & initializing canvas...</p>
+  </div>
+
+  <!-- Main Flip Workspace (Hidden until image loaded) -->
+  <div id="flip-workspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- LEFT COLUMN: Live Flip Preview Box (7/8 Cols) -->
+    <div class="lg:col-span-7 xl:col-span-8 space-y-6">
+      
+      <!-- Interactive Flip Preview Box -->
+      <div class="p-5 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between px-1 py-1 border-b border-white/5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FFB800] animate-pulse"></span>
+            <span class="text-xs font-mono text-slate-300 font-semibold">Live Render Canvas</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="flip-status-badge" class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/15 border border-[#FFB800]/30 text-[10px] font-mono font-bold text-[#FFB800] uppercase">
+              Original Orientation
+            </span>
+            <span id="file-info-badge" class="text-[11px] font-mono text-slate-400 truncate max-w-[180px]">
+              image.png
+            </span>
+          </div>
+        </div>
+
+        <!-- Checkerboard Background Box for Alpha Transparency -->
+        <div class="relative w-full min-h-[350px] max-h-[550px] rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center p-4 bg-[radial-gradient(#ffffff0f_1px,transparent_1px)] [background-size:16px_16px] bg-[#030712]">
+          <canvas id="flip-canvas" class="max-w-full max-h-[500px] object-contain shadow-2xl rounded-lg"></canvas>
+        </div>
+
+        <!-- Dynamic Specs Footer -->
+        <div class="grid grid-cols-3 gap-3 text-xs font-mono pt-1">
+          <div class="p-3 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
+            <span class="text-[10px] text-slate-400 uppercase block">Dimensions</span>
+            <span id="spec-dimensions" class="font-semibold text-white text-xs block">-</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
+            <span class="text-[10px] text-slate-400 uppercase block">File Format</span>
+            <span id="spec-format" class="font-semibold text-white text-xs block">-</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
+            <span class="text-[10px] text-slate-400 uppercase block">File Size</span>
+            <span id="spec-size" class="font-semibold text-white text-xs block">-</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Flip Controls & Actions (5/4 Cols) -->
+    <div class="lg:col-span-5 xl:col-span-4 space-y-6">
+      
+      <!-- Primary Flip Controls Panel -->
+      <div class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-6">
+        
+        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <Sliders size={16} className="text-[#FFB800]" /> Flip Controls
+          </h3>
+          <span class="text-[11px] font-mono text-slate-400">Click to Toggle</span>
+        </div>
+
+        <!-- Flip Action Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          
+          <!-- Flip Horizontal Button -->
+          <button 
+            id="toggle-flip-h-btn"
+            type="button" 
+            class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition-all flex flex-col items-center justify-center gap-2 group cursor-pointer"
+          >
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:text-[#FFB800] group-hover:border-[#FFB800]/40 transition-all">
+              <FlipHorizontal size={20} />
+            </div>
+            <span class="text-xs font-bold text-white">Flip Horizontal</span>
+            <span id="label-flip-h-state" class="text-[10px] font-mono text-slate-400">Off</span>
+          </button>
+
+          <!-- Flip Vertical Button -->
+          <button 
+            id="toggle-flip-v-btn"
+            type="button" 
+            class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition-all flex flex-col items-center justify-center gap-2 group cursor-pointer"
+          >
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:text-[#FFB800] group-hover:border-[#FFB800]/40 transition-all">
+              <FlipVertical size={20} />
+            </div>
+            <span class="text-xs font-bold text-white">Flip Vertical</span>
+            <span id="label-flip-v-state" class="text-[10px] font-mono text-slate-400">Off</span>
+          </button>
+
+        </div>
+
+        <!-- Quick Combination Presets -->
+        <div class="space-y-2 pt-2 border-t border-white/5">
+          <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">Quick Presets</span>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+            <button 
+              id="preset-both-btn"
+              type="button" 
+              class="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all text-[11px] flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>Both (180° Flip)</span>
+            </button>
+            <button 
+              id="preset-reset-btn"
+              type="button" 
+              class="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all text-[11px] flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <RotateCcw size={12} className="text-[#FFB800]" />
+              <span>Reset Orientation</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Download Action Button -->
+        <div class="pt-4 border-t border-white/5 space-y-3">
+          <button 
+            id="download-btn"
+            type="button" 
+            class="w-full py-3.5 px-5 rounded-2xl bg-[#FFB800] hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-wide transition-all shadow-xl shadow-[#FFB800]/20 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Download size={16} />
+            <span>Download Flipped Image</span>
+          </button>
+          <p class="text-[11px] text-slate-400 text-center font-mono">
+            Output format & resolution match your original image.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Download Toast -->
+  <div 
+    id="download-toast"
+    class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-2xl bg-[#091124] border border-[#FFB800]/40 text-[#FFB800] text-xs font-mono shadow-2xl flex items-center gap-2.5 animate-fadeIn"
+  >
+    <CheckCircle2 size={16} className="text-[#FFB800]" />
+    <span>Flipped image saved to downloads!</span>
+  </div>
+
+</div>
+
+<!-- Client-side script handling canvas transform logic -->
+<script>
+  import { validateImageFile } from '../../../utils/imageValidation';
+
+  // Application State
+  let currentFile: File | null = null;
+  let sourceImage: HTMLImageElement | null = null;
+  let isFlipH = false;
+  let isFlipV = false;
+
+  // DOM Elements
+  const dropzone = document.getElementById('dropzone') as HTMLDivElement;
+  const fileInput = document.getElementById('file-input') as HTMLInputElement;
+  const loadingIndicator = document.getElementById('loading-indicator') as HTMLDivElement;
+  const flipWorkspace = document.getElementById('flip-workspace') as HTMLDivElement;
+  const flipCanvas = document.getElementById('flip-canvas') as HTMLCanvasElement;
+  const errorBanner = document.getElementById('error-banner') as HTMLDivElement;
+  const errorMessage = document.getElementById('error-message') as HTMLSpanElement;
+  const dismissErrorBtn = document.getElementById('dismiss-error-btn') as HTMLButtonElement;
+  const newUploadBtn = document.getElementById('new-upload-btn') as HTMLButtonElement;
+  const demoPhotoBtn = document.getElementById('demo-photo-btn') as HTMLButtonElement;
+
+  // Flip Toggle Buttons
+  const toggleFlipHBtn = document.getElementById('toggle-flip-h-btn') as HTMLButtonElement;
+  const toggleFlipVBtn = document.getElementById('toggle-flip-v-btn') as HTMLButtonElement;
+  const labelFlipHState = document.getElementById('label-flip-h-state') as HTMLSpanElement;
+  const labelFlipVState = document.getElementById('label-flip-v-state') as HTMLSpanElement;
+
+  // Presets & Download
+  const presetBothBtn = document.getElementById('preset-both-btn') as HTMLButtonElement;
+  const presetResetBtn = document.getElementById('preset-reset-btn') as HTMLButtonElement;
+  const downloadBtn = document.getElementById('download-btn') as HTMLButtonElement;
+  const downloadToast = document.getElementById('download-toast') as HTMLDivElement;
+
+  // Specs & Badges
+  const flipStatusBadge = document.getElementById('flip-status-badge') as HTMLSpanElement;
+  const fileInfoBadge = document.getElementById('file-info-badge') as HTMLSpanElement;
+  const specDimensions = document.getElementById('spec-dimensions') as HTMLSpanElement;
+  const specFormat = document.getElementById('spec-format') as HTMLSpanElement;
+  const specSize = document.getElementById('spec-size') as HTMLSpanElement;
+
+  // Initialize event listeners
+  function init() {
+    if (!dropzone || !fileInput) return;
+
+    // Dropzone interaction
+    dropzone.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('#demo-photo-btn')) return;
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const files = (e.target as HTMLInputElement).files;
+      if (files && files.length > 0) {
+        processFile(files[0]);
+      }
+    });
+
+    // Drag & Drop events
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-[#FFB800]', 'bg-white/5');
+    });
+
+    dropzone.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[#FFB800]', 'bg-white/5');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[#FFB800]', 'bg-white/5');
+      if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
+        processFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    // Toggle Buttons
+    toggleFlipHBtn?.addEventListener('click', () => {
+      isFlipH = !isFlipH;
+      updateFlipUI();
+      renderCanvas();
+    });
+
+    toggleFlipVBtn?.addEventListener('click', () => {
+      isFlipV = !isFlipV;
+      updateFlipUI();
+      renderCanvas();
+    });
+
+    // Presets
+    presetBothBtn?.addEventListener('click', () => {
+      isFlipH = true;
+      isFlipV = true;
+      updateFlipUI();
+      renderCanvas();
+    });
+
+    presetResetBtn?.addEventListener('click', () => {
+      isFlipH = false;
+      isFlipV = false;
+      updateFlipUI();
+      renderCanvas();
+    });
+
+    // Header buttons & Error dismiss
+    newUploadBtn?.addEventListener('click', resetAll);
+    dismissErrorBtn?.addEventListener('click', hideError);
+    demoPhotoBtn?.addEventListener('click', loadDemoGraphic);
+
+    // Download button
+    downloadBtn?.addEventListener('click', downloadFlippedImage);
+  }
+
+  // Process and validate uploaded file
+  async function processFile(file: File) {
+    hideError();
+
+    // 1. Run deterministic byte-level validation from imageValidation utility
+    const validation = await validateImageFile(file);
+    if (!validation.valid) {
+      showError(validation.error || 'Invalid or corrupted image file.');
+      return;
+    }
+
+    currentFile = file;
+    dropzone.classList.add('hidden');
+    loadingIndicator.classList.remove('hidden');
+    flipWorkspace.classList.add('hidden');
+
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+
+    img.onload = async () => {
+      try {
+        // Run img.decode() verification
+        if ('decode' in img) {
+          await img.decode();
+        }
+        sourceImage = img;
+        isFlipH = false;
+        isFlipV = false;
+
+        // Populate specs
+        const ext = file.name.split('.').pop()?.toUpperCase() || validation.format || 'PNG';
+        fileInfoBadge.textContent = file.name;
+        specDimensions.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+        specFormat.textContent = ext;
+        specSize.textContent = formatBytes(file.size);
+
+        updateFlipUI();
+        renderCanvas();
+
+        loadingIndicator.classList.add('hidden');
+        flipWorkspace.classList.remove('hidden');
+        newUploadBtn.classList.remove('hidden');
+      } catch (err: any) {
+        loadingIndicator.classList.add('hidden');
+        dropzone.classList.remove('hidden');
+        showError('Could not decode image pixels. File may be corrupted.');
+      }
+    };
+
+    img.onerror = () => {
+      loadingIndicator.classList.add('hidden');
+      dropzone.classList.remove('hidden');
+      showError('Failed to load image file.');
+    };
+
+    img.src = objectUrl;
+  }
+
+  // Render canvas with flip transforms
+  function renderCanvas() {
+    if (!sourceImage || !flipCanvas) return;
+
+    const w = sourceImage.naturalWidth;
+    const h = sourceImage.naturalHeight;
+
+    flipCanvas.width = w;
+    flipCanvas.height = h;
+
+    const ctx = flipCanvas.getContext('2d');
+    if (!ctx) return;
+
+    // Clear canvas cleanly to preserve alpha transparency in PNG/WebP
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.save();
+
+    // Apply Canvas Scale Transforms
+    if (isFlipH && isFlipV) {
+      // Both flips = 180° rotation / mirror both axes
+      ctx.translate(w, h);
+      ctx.scale(-1, -1);
+    } else if (isFlipH) {
+      // Horizontal flip (mirror left-to-right)
+      ctx.translate(w, 0);
+      ctx.scale(-1, 1);
+    } else if (isFlipV) {
+      // Vertical flip (mirror top-to-bottom)
+      ctx.translate(0, h);
+      ctx.scale(1, -1);
+    }
+
+    // Draw source image onto canvas
+    ctx.drawImage(sourceImage, 0, 0, w, h);
+    ctx.restore();
+  }
+
+  // Update UI toggles and badges
+  function updateFlipUI() {
+    // Horizontal Toggle UI
+    if (isFlipH) {
+      toggleFlipHBtn.classList.add('bg-[#FFB800]/15', 'border-[#FFB800]/50');
+      toggleFlipHBtn.classList.remove('bg-white/5', 'border-white/10');
+      labelFlipHState.textContent = 'Active (H)';
+      labelFlipHState.classList.add('text-[#FFB800]', 'font-bold');
+      labelFlipHState.classList.remove('text-slate-400');
+    } else {
+      toggleFlipHBtn.classList.remove('bg-[#FFB800]/15', 'border-[#FFB800]/50');
+      toggleFlipHBtn.classList.add('bg-white/5', 'border-white/10');
+      labelFlipHState.textContent = 'Off';
+      labelFlipHState.classList.remove('text-[#FFB800]', 'font-bold');
+      labelFlipHState.classList.add('text-slate-400');
+    }
+
+    // Vertical Toggle UI
+    if (isFlipV) {
+      toggleFlipVBtn.classList.add('bg-[#FFB800]/15', 'border-[#FFB800]/50');
+      toggleFlipVBtn.classList.remove('bg-white/5', 'border-white/10');
+      labelFlipVState.textContent = 'Active (V)';
+      labelFlipVState.classList.add('text-[#FFB800]', 'font-bold');
+      labelFlipVState.classList.remove('text-slate-400');
+    } else {
+      toggleFlipVBtn.classList.remove('bg-[#FFB800]/15', 'border-[#FFB800]/50');
+      toggleFlipVBtn.classList.add('bg-white/5', 'border-white/10');
+      labelFlipVState.textContent = 'Off';
+      labelFlipVState.classList.remove('text-[#FFB800]', 'font-bold');
+      labelFlipVState.classList.add('text-slate-400');
+    }
+
+    // Status Badge
+    if (isFlipH && isFlipV) {
+      flipStatusBadge.textContent = 'Horizontal + Vertical (180°)';
+    } else if (isFlipH) {
+      flipStatusBadge.textContent = 'Horizontal Flip Active';
+    } else if (isFlipV) {
+      flipStatusBadge.textContent = 'Vertical Flip Active';
+    } else {
+      flipStatusBadge.textContent = 'Original Orientation';
+    }
+  }
+
+  // Download flipped image blob
+  function downloadFlippedImage() {
+    if (!flipCanvas || !currentFile) return;
+
+    // Detect MIME type and maintain original format
+    let mimeType = currentFile.type || 'image/png';
+    let ext = currentFile.name.split('.').pop()?.toLowerCase() || 'png';
+    if (!['png', 'jpeg', 'jpg', 'webp'].includes(ext)) {
+      mimeType = 'image/png';
+      ext = 'png';
+    }
+
+    // Quality setting: 0.92 for JPEG, 1.0 for WebP/PNG
+    const quality = mimeType.includes('jpeg') || mimeType.includes('jpg') ? 0.92 : 1.0;
+
+    flipCanvas.toBlob(
+      (blob) => {
+        if (!blob) {
+          showError('Failed to generate output image.');
+          return;
+        }
+
+        const baseName = currentFile?.name.replace(/\.[^/.]+$/, '') || 'image';
+        const downloadName = `${baseName}-flipped.${ext}`;
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = downloadName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast();
+      },
+      mimeType,
+      quality
+    );
+  }
+
+  // Reset tool
+  function resetAll() {
+    hideError();
+    currentFile = null;
+    sourceImage = null;
+    isFlipH = false;
+    isFlipV = false;
+    if (fileInput) fileInput.value = '';
+    flipWorkspace.classList.add('hidden');
+    newUploadBtn.classList.add('hidden');
+    dropzone.classList.remove('hidden');
+  }
+
+  // Helper formatting
+  function formatBytes(bytes: number): string {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function showError(msg: string) {
+    if (errorMessage && errorBanner) {
+      errorMessage.textContent = msg;
+      errorBanner.classList.remove('hidden');
+    }
+  }
+
+  function hideError() {
+    if (errorBanner) errorBanner.classList.add('hidden');
+  }
+
+  function showToast() {
+    if (!downloadToast) return;
+    downloadToast.classList.remove('hidden');
+    setTimeout(() => {
+      downloadToast.classList.add('hidden');
+    }, 2500);
+  }
+
+  // Demo sample graphic loader
+  function loadDemoGraphic() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 630;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      // Create modern gradient banner with text arrow to make flip obvious
+      const grad = ctx.createLinearGradient(0, 0, 1200, 630);
+      grad.addColorStop(0, '#091124');
+      grad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      ctx.fillStyle = '#FFB800';
+      ctx.font = 'bold 54px sans-serif';
+      ctx.fillText('Bugsnip Flip Tool ➔', 150, 300);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '28px monospace';
+      ctx.fillText('Left-to-Right Vector Arrow Test', 150, 360);
+    }
+
+    canvas.toBlob((blob) => {
+      if (blob) {
+        const demoFile = new File([blob], 'sample-graphic.png', { type: 'image/png' });
+        processFile(demoFile);
+      }
+    }, 'image/png');
+  }
+
+  // Run on DOM ready
+  document.addEventListener('DOMContentLoaded', init);
+  init();
+</script>

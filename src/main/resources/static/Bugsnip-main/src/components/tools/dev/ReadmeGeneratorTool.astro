@@ -1,0 +1,387 @@
+---
+import {
+  BookOpen,
+  Eye,
+  Edit3,
+  Columns,
+  Copy,
+  Download,
+  Upload,
+  Trash2,
+  Sparkles,
+  Shield,
+  Code2,
+  Layers,
+  Terminal,
+  FileText,
+  RefreshCw,
+} from "lucide-react";
+---
+
+<div class="rounded-2xl bg-[#091124] border border-slate-800 p-4 sm:p-6 shadow-2xl space-y-6 min-h-[500px]">
+
+  <!-- Top Toolbar: View Mode & Actions -->
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+
+    <!-- View Mode Toggle -->
+    <div class="flex items-center gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
+      <button id="rg-view-split" data-view="split"
+        class="rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all bg-purple-600 text-white font-semibold shadow-md">
+        <Columns size={13} />
+        <span>Split View</span>
+      </button>
+      <button id="rg-view-edit" data-view="edit"
+        class="rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all text-slate-400 hover:text-slate-200">
+        <Edit3 size={13} />
+        <span>Edit Only</span>
+      </button>
+      <button id="rg-view-preview" data-view="preview"
+        class="rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all text-slate-400 hover:text-slate-200">
+        <Eye size={13} />
+        <span>Preview Only</span>
+      </button>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-wrap items-center gap-2">
+      <input type="file" id="rg-file-input" accept=".md,.txt" class="hidden" />
+
+      <button id="rg-upload-btn"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-colors text-xs font-mono">
+        <Upload size={13} />
+        <span>Upload .md</span>
+      </button>
+
+      <button id="rg-reset-btn"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-colors text-xs font-mono">
+        <RefreshCw size={13} />
+        <span>Reset Template</span>
+      </button>
+
+      <button id="rg-clear-btn"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-950/40 text-slate-300 hover:text-rose-400 border border-slate-700 transition-colors text-xs font-mono">
+        <Trash2 size={13} />
+        <span>Clear</span>
+      </button>
+
+      <button id="rg-copy-btn"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:text-white hover:border-purple-500/50 transition-colors text-xs font-mono">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <span id="rg-copy-label">Copy Raw</span>
+      </button>
+
+      <button id="rg-download-btn"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition-colors text-xs font-mono font-medium shadow-md">
+        <Download size={13} />
+        <span>Download README.md</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick Insert Toolbar -->
+  <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
+    <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+      <Sparkles size={14} class="text-amber-400" />
+      <span>Quick Insert Components:</span>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+        data-snippet="[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)">
+        <Shield size={12} class="text-blue-400" /><span>+ MIT Badge</span>
+      </button>
+      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+        data-snippet="[![Version](https://img.shields.io/badge/version-1.0.0-green.svg)]()">
+        <Shield size={12} class="text-emerald-400" /><span>+ Version Badge</span>
+      </button>
+      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+        data-snippet="[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]()">
+        <Shield size={12} class="text-emerald-400" /><span>+ Build Passing</span>
+      </button>
+      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+        data-snippet="![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)">
+        <Code2 size={12} class="text-cyan-400" /><span>+ React Badge</span>
+      </button>
+      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+        data-snippet="![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)">
+        <Code2 size={12} class="text-blue-400" /><span>+ TS Badge</span>
+      </button>
+      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+        data-snippet="![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)">
+        <Code2 size={12} class="text-teal-400" /><span>+ Tailwind Badge</span>
+      </button>
+      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+        data-snippet="## 📦 Installation\n\n```bash\nnpm install\nnpm run dev\n```">
+        <Terminal size={12} class="text-purple-400" /><span>+ Install Steps</span>
+      </button>
+      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+        data-snippet="## 🔑 Environment Variables\n\n```env\nAPI_KEY=your_key_here\n```">
+        <Layers size={12} class="text-amber-400" /><span>+ Env Vars Block</span>
+      </button>
+      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+        data-snippet="## 📜 License\n\nThis project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.">
+        <FileText size={12} class="text-rose-400" /><span>+ License Section</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Workspace: Split / Edit / Preview -->
+  <div id="rg-workspace" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- Editor Pane -->
+    <div id="rg-editor-pane" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <label class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+          <Edit3 size={14} class="text-purple-400" />
+          <span>Markdown Raw Input</span>
+        </label>
+        <span id="rg-char-count" class="text-xs font-mono text-slate-400">0 characters</span>
+      </div>
+      <textarea id="rg-editor"
+        placeholder="Write your GitHub README markdown here..."
+        rows={22}
+        class="w-full bg-slate-900 text-slate-100 border border-slate-800 rounded-xl p-4 font-mono text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-purple-500 resize-y"
+      ></textarea>
+    </div>
+
+    <!-- Preview Pane -->
+    <div id="rg-preview-pane" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <label class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+          <Eye size={14} class="text-emerald-400" />
+          <span>GitHub Live Preview</span>
+        </label>
+      </div>
+      <div id="rg-preview"
+        class="w-full bg-slate-900 text-slate-100 border border-slate-800 rounded-xl p-6 overflow-y-auto max-h-[560px] min-h-[480px] prose prose-invert max-w-none prose-headings:text-slate-100 prose-a:text-purple-400 prose-code:text-emerald-300 prose-pre:bg-slate-950 prose-pre:border prose-pre:border-slate-800">
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<style>
+  select, input, textarea {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #1e293b !important;
+  }
+  option {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+  }
+</style>
+
+<script>
+  import { marked } from 'marked';
+
+  marked.setOptions({ gfm: true, breaks: true });
+
+  const DEFAULT_TEMPLATE = `# 🚀 Project Title
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]()
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178C6.svg)]()
+[![React](https://img.shields.io/badge/React-19.0+-61DAFB.svg)]()
+
+> A modern, high-performance web application built for lightning-fast developer workflow.
+
+---
+
+## 📋 Table of Contents
+- [✨ Features](#-features)
+- [🛠️ Tech Stack](#️-tech-stack)
+- [📦 Installation](#-installation)
+- [🚀 Quick Start](#-quick-start)
+- [🔑 Environment Variables](#-environment-variables)
+- [📜 License](#-license)
+
+---
+
+## ✨ Features
+- [x] **100% Client-Side Processing**: Secure and private computation directly in local memory.
+- [x] **Dark Aesthetic UI**: Beautiful Linear/Vercel inspired interface.
+- [x] **Export & Download**: Instant single-click copy and file downloading.
+
+---
+
+## 🛠️ Tech Stack
+- ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+- ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+- ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
+- ![Astro](https://img.shields.io/badge/astro-%232C2052.svg?style=for-the-badge&logo=astro&logoColor=white)
+
+---
+
+## 📦 Installation
+
+Clone the repository and install dependencies:
+
+\`\`\`bash
+git clone https://github.com/username/project-name.git
+cd project-name
+npm install
+\`\`\`
+
+---
+
+## 🚀 Quick Start
+
+Run the development server locally:
+
+\`\`\`bash
+npm run dev
+\`\`\`
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to view the application.
+
+---
+
+## 🔑 Environment Variables
+
+To run this project, you will need to add the following environment variables to your \`.env\` file:
+
+\`\`\`env
+API_KEY=your_api_key_here
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+\`\`\`
+
+---
+
+## 📜 License
+
+Distributed under the MIT License. See \`LICENSE\` for more information.
+`;
+
+  function initReadmeGeneratorTool() {
+    const editor = document.getElementById('rg-editor') as HTMLTextAreaElement | null;
+    if (!editor) return;
+    let viewMode = 'split';
+    let markdownContent = DEFAULT_TEMPLATE;
+    const preview = document.getElementById('rg-preview');
+    const charCount = document.getElementById('rg-char-count');
+    const editorPane = document.getElementById('rg-editor-pane');
+    const previewPane = document.getElementById('rg-preview-pane');
+    const copyLabel = document.getElementById('rg-copy-label');
+    const fileInput = document.getElementById('rg-file-input') as HTMLInputElement | null;
+
+    function updatePreview() {
+      if (!editor) return;
+      markdownContent = editor.value;
+      if (charCount) charCount.textContent = `${markdownContent.length} characters`;
+      try {
+        if (preview) preview.innerHTML = marked.parse(markdownContent) as string;
+      } catch {
+        if (preview) preview.innerHTML = '<p class="text-rose-400 font-mono">Syntax Error in Markdown</p>';
+      }
+    }
+
+    function applyViewMode() {
+      const workspace = document.getElementById('rg-workspace');
+      document.querySelectorAll('.rg-view-btn').forEach(btn => {
+        const v = (btn as HTMLElement).dataset.view;
+        if (v === viewMode) {
+          btn.className = 'rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all bg-purple-600 text-white font-semibold shadow-md';
+        } else {
+          btn.className = 'rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all text-slate-400 hover:text-slate-200';
+        }
+      });
+
+      if (!editorPane || !previewPane || !workspace) return;
+      if (viewMode === 'split') {
+        workspace.className = 'grid grid-cols-1 lg:grid-cols-2 gap-6';
+        editorPane.classList.remove('hidden', 'lg:col-span-2');
+        previewPane.classList.remove('hidden', 'lg:col-span-2');
+      } else if (viewMode === 'edit') {
+        workspace.className = 'grid grid-cols-1 gap-6';
+        editorPane.classList.remove('hidden');
+        editorPane.classList.add('lg:col-span-2');
+        previewPane.classList.add('hidden');
+        previewPane.classList.remove('lg:col-span-2');
+      } else {
+        workspace.className = 'grid grid-cols-1 gap-6';
+        previewPane.classList.remove('hidden');
+        previewPane.classList.add('lg:col-span-2');
+        editorPane.classList.add('hidden');
+        editorPane.classList.remove('lg:col-span-2');
+      }
+    }
+
+    // Init
+    if (editor) editor.value = DEFAULT_TEMPLATE;
+    updatePreview();
+    applyViewMode();
+
+    editor?.addEventListener('input', updatePreview);
+
+    document.querySelectorAll('.rg-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        viewMode = (btn as HTMLElement).dataset.view || 'split';
+        applyViewMode();
+      });
+    });
+
+    document.querySelectorAll('.rg-insert-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const snippet = (btn as HTMLElement).dataset.snippet || '';
+        if (!editor) return;
+
+        // Capture cursor position at the moment of click
+        const start = editor.selectionStart;
+        const end = editor.selectionEnd;
+        const before = editor.value.substring(0, start);
+        const after = editor.value.substring(end);
+
+        // Insert snippet at cursor (replacing any selected text)
+        editor.value = before + snippet + after;
+
+        // Move cursor to the end of the inserted snippet and refocus
+        const newCursorPos = start + snippet.length;
+        editor.selectionStart = newCursorPos;
+        editor.selectionEnd = newCursorPos;
+        editor.focus();
+
+        updatePreview();
+      });
+    });
+
+    document.getElementById('rg-upload-btn')?.addEventListener('click', () => fileInput?.click());
+
+    fileInput?.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => { if (editor) { editor.value = (e.target?.result as string) || ''; updatePreview(); } };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('rg-reset-btn')?.addEventListener('click', () => {
+      if (editor) { editor.value = DEFAULT_TEMPLATE; updatePreview(); }
+    });
+
+    document.getElementById('rg-clear-btn')?.addEventListener('click', () => {
+      if (editor) { editor.value = ''; updatePreview(); }
+    });
+
+    document.getElementById('rg-copy-btn')?.addEventListener('click', () => {
+      if (!markdownContent) return;
+      navigator.clipboard.writeText(markdownContent);
+      if (copyLabel) { copyLabel.textContent = 'Copied!'; setTimeout(() => { copyLabel.textContent = 'Copy Raw'; }, 2000); }
+    });
+
+    document.getElementById('rg-download-btn')?.addEventListener('click', () => {
+      if (!markdownContent) return;
+      const blob = new Blob([markdownContent], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'README.md'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initReadmeGeneratorTool);
+  } else {
+    initReadmeGeneratorTool();
+  }
+  document.addEventListener('astro:page-load', initReadmeGeneratorTool);
+</script>

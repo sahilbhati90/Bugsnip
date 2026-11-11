@@ -1,0 +1,1128 @@
+---
+import { 
+  Palette, 
+  Layers, 
+  Pipette, 
+  Copy, 
+  Check, 
+  Plus, 
+  Trash2, 
+  RotateCw, 
+  Sliders, 
+  Sparkles, 
+  Eye, 
+  Maximize2,
+  HelpCircle,
+  ArrowRightLeft,
+  Share2
+} from 'lucide-react';
+---
+
+<div class="w-full space-y-8" id="color-gradient-app">
+  <!-- Toast Notification Container -->
+  <div 
+    id="toast-notification" 
+    class="fixed bottom-6 right-6 z-50 transform translate-y-12 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900/95 border border-emerald-500/40 text-white shadow-2xl backdrop-blur-md"
+  >
+    <div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+      <Check size={16} strokeWidth={2.5} />
+    </div>
+    <div>
+      <p id="toast-message" class="text-xs font-mono font-medium text-slate-100">Copied to clipboard!</p>
+    </div>
+  </div>
+
+  <!-- Mode Toggle / Tab Bar -->
+  <div class="flex items-center justify-center">
+    <div class="inline-flex p-1.5 rounded-2xl bg-[#091124] border border-white/10 shadow-2xl backdrop-blur-xl">
+      <button 
+        id="tab-btn-single" 
+        class="tab-btn flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200 bg-[#FFB900] text-slate-950 shadow-lg shadow-[#FFB900]/20"
+        data-tab="single"
+      >
+        <Palette size={18} strokeWidth={2.2} />
+        <span>Single Color & Palettes</span>
+      </button>
+      <button 
+        id="tab-btn-gradient" 
+        class="tab-btn flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white hover:bg-white/5"
+        data-tab="gradient"
+      >
+        <Layers size={18} strokeWidth={2.2} />
+        <span>CSS Gradient Generator</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TAB 1: Single Color Picker & Palette Tools -->
+  <div id="tab-content-single" class="tab-panel space-y-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Left Panel: Main Color Picker & Controls -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-6 shadow-xl relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <Palette size={18} className="text-[#FFB900]" />
+              Visual Color Inspector
+            </h3>
+            
+            <button 
+              id="btn-eyedropper" 
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 text-xs font-mono font-medium transition-all"
+              title="Pick color from anywhere on your screen"
+              aria-label="Pick color from screen using EyeDropper"
+            >
+              <Pipette size={14} />
+              <span>EyeDropper</span>
+            </button>
+          </div>
+
+          <!-- Color Preview Block with Swatch -->
+          <div class="relative group">
+            <div 
+              id="color-preview-box" 
+              class="w-full h-44 rounded-xl border border-white/20 shadow-2xl transition-all flex flex-col justify-between p-4 relative overflow-hidden cursor-pointer group"
+              style="background-color: #6366F1;"
+            >
+              <!-- Ambient Glow overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none"></div>
+
+              <!-- Top Row Info -->
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-md bg-black/40 backdrop-blur-md text-[11px] font-mono text-white/90 border border-white/10 uppercase tracking-wider">
+                  Active Swatch
+                </span>
+                <span id="eyedropper-badge" class="px-2.5 py-1 rounded-md bg-emerald-500/20 backdrop-blur-md text-[10px] font-mono text-emerald-300 border border-emerald-500/30 hidden">
+                  EyeDropper Ready
+                </span>
+              </div>
+
+              <!-- Native HTML Color Input overlaying bottom corner -->
+              <div class="relative z-10 flex items-end justify-between">
+                <div>
+                  <p class="text-xs font-mono text-white/70 uppercase">HEX CODE</p>
+                  <p id="main-hex-display" class="text-2xl font-mono font-bold text-white drop-shadow-md">#6366F1</p>
+                </div>
+
+                <label class="relative inline-flex items-center justify-center p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white cursor-pointer backdrop-blur-md transition-all">
+                  <Palette size={20} />
+                  <input 
+                    type="color" 
+                    id="html-color-input" 
+                    value="#6366F1" 
+                    class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" 
+                  />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hex Input & Quick Controls -->
+          <div class="space-y-2">
+            <label class="block text-xs font-mono text-slate-400">Manual Hex Entry</label>
+            <div class="flex items-center gap-3">
+              <div class="relative flex-1">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-mono text-sm">#</span>
+                <input 
+                  type="text" 
+                  id="hex-text-input" 
+                  value="6366F1" 
+                  maxlength="7"
+                  class="w-full pl-7 pr-4 py-2.5 rounded-xl bg-[#060b17] border border-white/10 text-white font-mono text-sm uppercase focus:outline-none focus:border-[#FFB900]"
+                />
+              </div>
+
+              <button 
+                id="btn-random-color"
+                class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 text-xs font-mono transition-all"
+                title="Randomize Color"
+                aria-label="Generate random color"
+                onclick="window.randomizeSingleColor()"
+              >
+                <RotateCw size={16} />
+              </button>
+            </div>
+          </div>
+
+          <!-- EyeDropper API Info Box -->
+          <div id="eyedropper-notice" class="p-3 rounded-xl bg-white/5 border border-white/5 text-[11px] font-mono text-slate-400 flex items-start gap-2.5">
+            <Eye size={16} className="text-amber-400 shrink-0 mt-0.5" />
+            <p>Use the EyeDropper tool to sample exact pixel colors anywhere on your monitor screen (Chrome, Edge, Opera).</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Panel: Formats, Shades/Tints & Harmonious Palettes -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Format Conversions (HEX, RGB, HSL, OKLCH) -->
+        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <Sliders size={18} className="text-[#FFB900]" />
+              <span>Color Format Conversions</span>
+            </h3>
+            <span class="text-xs font-mono text-slate-400">Click to Copy</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- HEX Card -->
+            <div class="p-3.5 rounded-xl bg-[#060b17] border border-white/10 space-y-1 hover:border-[#FFB900]/40 transition-all group">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>HEX</span>
+                <button class="btn-copy-format text-slate-400 hover:text-[#FFB900] transition-colors" data-format="hex">
+                  <Copy size={14} />
+                </button>
+              </div>
+              <p id="fmt-hex" class="text-sm font-mono font-bold text-white select-all">#6366F1</p>
+            </div>
+
+            <!-- RGB Card -->
+            <div class="p-3.5 rounded-xl bg-[#060b17] border border-white/10 space-y-1 hover:border-[#FFB900]/40 transition-all group">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>RGB</span>
+                <button class="btn-copy-format text-slate-400 hover:text-[#FFB900] transition-colors" data-format="rgb">
+                  <Copy size={14} />
+                </button>
+              </div>
+              <p id="fmt-rgb" class="text-sm font-mono font-bold text-white select-all">rgb(99, 102, 241)</p>
+            </div>
+
+            <!-- HSL Card -->
+            <div class="p-3.5 rounded-xl bg-[#060b17] border border-white/10 space-y-1 hover:border-[#FFB900]/40 transition-all group">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>HSL</span>
+                <button class="btn-copy-format text-slate-400 hover:text-[#FFB900] transition-colors" data-format="hsl">
+                  <Copy size={14} />
+                </button>
+              </div>
+              <p id="fmt-hsl" class="text-sm font-mono font-bold text-white select-all">hsl(239, 84%, 67%)</p>
+            </div>
+
+            <!-- OKLCH Card -->
+            <div class="p-3.5 rounded-xl bg-[#060b17] border border-white/10 space-y-1 hover:border-[#FFB900]/40 transition-all group">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>OKLCH (Modern CSS)</span>
+                <button class="btn-copy-format text-slate-400 hover:text-[#FFB900] transition-colors" data-format="oklch">
+                  <Copy size={14} />
+                </button>
+              </div>
+              <p id="fmt-oklch" class="text-sm font-mono font-bold text-white select-all">oklch(0.57 0.22 268.4)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shades & Tints 10-Step Palette -->
+        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <Sparkles size={18} className="text-[#FFB900]" />
+              10-Step Shades & Tints
+            </h3>
+            <span class="text-xs font-mono text-slate-400">Lighter → Darker</span>
+          </div>
+
+          <div id="shades-tints-container" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Harmonious Color Schemes -->
+        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <Share2 size={18} className="text-[#FFB900]" />
+            Harmonious Color Palettes
+          </h3>
+
+          <div class="space-y-5">
+            <!-- Complementary -->
+            <div class="space-y-2">
+              <span class="text-xs font-mono text-slate-300 font-semibold uppercase tracking-wider">Complementary (180°)</span>
+              <div id="palette-complementary" class="grid grid-cols-2 gap-3">
+                <!-- Dynamic -->
+              </div>
+            </div>
+
+            <!-- Analogous -->
+            <div class="space-y-2">
+              <span class="text-xs font-mono text-slate-300 font-semibold uppercase tracking-wider">Analogous (-30°, 0°, +30°)</span>
+              <div id="palette-analogous" class="grid grid-cols-3 gap-3">
+                <!-- Dynamic -->
+              </div>
+            </div>
+
+            <!-- Triadic -->
+            <div class="space-y-2">
+              <span class="text-xs font-mono text-slate-300 font-semibold uppercase tracking-wider">Triadic (0°, 120°, 240°)</span>
+              <div id="palette-triadic" class="grid grid-cols-3 gap-3">
+                <!-- Dynamic -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CSS Gradient Generator -->
+  <div id="tab-content-gradient" class="tab-panel hidden space-y-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Left Controls: Gradient Type, Angle, Stops -->
+      <div class="lg:col-span-6 space-y-6">
+        
+        <!-- Gradient Mode & Angle Controls -->
+        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+          
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <Sliders size={18} className="text-[#FFB800]" />
+              Gradient Type & Angle
+            </h3>
+            <button 
+              id="btn-reverse-stops" 
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-mono transition-all border border-white/10"
+              title="Reverse Color Stop Positions"
+              aria-label="Reverse color stop positions"
+            >
+              <ArrowRightLeft size={14} />
+              <span>Reverse Stops</span>
+            </button>
+          </div>
+
+          <!-- Type Selection Toggle -->
+          <div class="grid grid-cols-2 gap-3 p-1 rounded-xl bg-[#060b17] border border-white/10">
+            <button 
+              id="grad-type-linear" 
+              class="grad-type-btn py-2 rounded-lg text-xs font-mono font-semibold transition-all bg-[#FFB800] text-black shadow"
+              data-type="linear"
+            >
+              Linear Gradient
+            </button>
+            <button 
+              id="grad-type-radial" 
+              class="grad-type-btn py-2 rounded-lg text-xs font-mono font-semibold transition-all text-slate-400 hover:text-white"
+              data-type="radial"
+            >
+              Radial Gradient
+            </button>
+          </div>
+
+          <!-- Angle Slider (For Linear) -->
+          <div id="angle-control-container" class="space-y-4">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-mono text-slate-300">Angle Direction</label>
+              <span id="angle-value-display" class="px-2.5 py-1 rounded-md bg-[#FFB800]/20 text-[#FFB800] font-mono text-xs font-bold border border-[#FFB800]/30">135°</span>
+            </div>
+
+            <input 
+              type="range" 
+              id="angle-slider" 
+              min="0" 
+              max="360" 
+              value="135" 
+              class="w-full accent-[#FFB800] h-2 rounded-lg bg-[#060b17] cursor-pointer"
+            />
+
+            <!-- Preset Angle Direction Buttons -->
+            <div class="grid grid-cols-4 gap-2">
+              <button class="btn-angle-preset px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-[11px] font-mono border border-white/5 transition-all" data-angle="180">↓ 180°</button>
+              <button class="btn-angle-preset px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-[11px] font-mono border border-white/5 transition-all" data-angle="90">→ 90°</button>
+              <button class="btn-angle-preset px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-[11px] font-mono border border-white/5 transition-all" data-angle="45">↗ 45°</button>
+              <button class="btn-angle-preset px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-[11px] font-mono border border-white/5 transition-all" data-angle="135">↘ 135°</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Color Stop Management -->
+        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+          
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <Layers size={18} className="text-[#FFB800]" />
+              Color Stops ({'<'}stops{'>'})
+            </h3>
+            <button 
+              id="btn-add-stop" 
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFB800] hover:bg-[#e5a900] text-black text-xs font-mono font-semibold transition-all shadow-md shadow-[#FFB800]/20"
+            >
+              <Plus size={14} />
+              <span>Add Stop</span>
+            </button>
+          </div>
+
+          <!-- Interactive Stop Bar Preview -->
+          <div class="space-y-2">
+            <span class="text-[11px] font-mono text-slate-400">Click bar to add color stop at position</span>
+            <div 
+              id="interactive-stop-bar" 
+              class="w-full h-8 rounded-xl border border-white/20 relative cursor-pointer shadow-inner overflow-hidden"
+              style="background: linear-gradient(90deg, #6366F1 0%, #A855F7 100%);"
+            >
+              <!-- Dynamic Stop Markers Rendered Here -->
+            </div>
+          </div>
+
+          <!-- List of Color Stop Item Controls -->
+          <div id="color-stops-list" class="space-y-3">
+            <!-- Dynamic Color Stops -->
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Right Controls: Live Preview & CSS Export -->
+      <div class="lg:col-span-6 space-y-6">
+        
+        <!-- Live Preview Card -->
+        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <Eye size={18} className="text-[#FFB800]" />
+              Live Gradient Canvas
+            </h3>
+            <span class="text-xs font-mono text-slate-400">Real-time Preview</span>
+          </div>
+
+          <div 
+            id="gradient-preview-canvas" 
+            class="w-full h-64 sm:h-72 rounded-2xl border border-white/20 shadow-2xl transition-all p-6 flex flex-col justify-between relative overflow-hidden"
+            style="background: linear-gradient(135deg, #6366F1 0%, #A855F7 100%);"
+          >
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-xs font-mono text-white/90 border border-white/20">
+                CSS3 Gradient Preview
+              </span>
+              <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-mono text-white font-semibold">
+                Bugsnip Studio
+              </span>
+            </div>
+
+            <div class="relative z-10 max-w-sm space-y-2">
+              <div class="text-xl sm:text-2xl font-extrabold text-white drop-shadow-md">Modern Web Gradients</div>
+              <p class="text-xs text-white/80 leading-relaxed drop-shadow">
+                Production-ready multi-stop CSS background code for modern landing pages, cards, and UI components.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generated CSS Code Export Box -->
+        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <Copy size={18} className="text-[#FFB800]" />
+              Export CSS Code
+            </h3>
+
+            <button 
+              id="btn-copy-css" 
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFB800] hover:bg-[#e5a900] text-black text-xs font-mono font-bold transition-all shadow-lg shadow-[#FFB800]/30"
+            >
+              <Copy size={14} />
+              <span>Copy CSS</span>
+            </button>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#060b17] border border-white/10 font-mono text-xs text-[#FFB800] leading-relaxed overflow-x-auto relative group">
+            <pre id="css-code-display" class="whitespace-pre-wrap break-all select-all">background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);</pre>
+          </div>
+        </div>
+
+        <!-- Trendy Gradient Presets Grid -->
+        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <Sparkles size={18} className="text-[#FFB800]" />
+              Trendy Gradient Presets
+            </h3>
+            <span class="text-xs font-mono text-slate-400">Click to apply</span>
+          </div>
+
+          <div id="gradient-presets-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <!-- Dynamic 8 Presets -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Color Conversion Math Utilities
+  function hexToRgb(hex) {
+    let cleanHex = hex.replace('#', '');
+    if (cleanHex.length === 3) {
+      cleanHex = cleanHex.split('').map(c => c + c).join('');
+    }
+    const num = parseInt(cleanHex, 16);
+    return {
+      r: (num >> 16) & 255,
+      g: (num >> 8) & 255,
+      b: num & 255
+    };
+  }
+
+  function rgbToHex(r, g, b) {
+    const toHex = (c) => {
+      const h = Math.max(0, Math.min(255, Math.round(c))).toString(16);
+      return h.length === 1 ? '0' + h : h;
+    };
+    return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+  }
+
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0, l = (max + min) / 2;
+
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch (max) {
+        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+        case g: h = (b - r) / d + 2; break;
+        case b: h = (r - g) / d + 4; break;
+      }
+      h /= 6;
+    }
+
+    return {
+      h: Math.round(h * 360),
+      s: Math.round(s * 100),
+      l: Math.round(l * 100)
+    };
+  }
+
+  function hslToRgb(h, s, l) {
+    h = (h % 360 + 360) % 360;
+    h /= 360; s /= 100; l /= 100;
+    let r, g, b;
+
+    if (s === 0) {
+      r = g = b = l;
+    } else {
+      const hue2rgb = (p, q, t) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1/6) return p + (q - p) * 6 * t;
+        if (t < 1/2) return q;
+        if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+        return p;
+      };
+      const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+      const p = 2 * l - q;
+      r = hue2rgb(p, q, h + 1/3);
+      g = hue2rgb(p, q, h);
+      b = hue2rgb(p, q, h - 1/3);
+    }
+
+    return {
+      r: Math.round(r * 255),
+      g: Math.round(g * 255),
+      b: Math.round(b * 255)
+    };
+  }
+
+  function rgbToOklch(r, g, b) {
+    // Convert 8-bit sRGB to linear sRGB
+    let rL = r / 255, gL = g / 255, bL = b / 255;
+    rL = rL > 0.04045 ? Math.pow((rL + 0.055) / 1.055, 2.4) : rL / 12.92;
+    gL = gL > 0.04045 ? Math.pow((gL + 0.055) / 1.055, 2.4) : gL / 12.92;
+    bL = bL > 0.04045 ? Math.pow((bL + 0.055) / 1.055, 2.4) : bL / 12.92;
+
+    // Linear sRGB to LMS
+    const l = 0.4122214708 * rL + 0.5363325363 * gL + 0.0514459929 * bL;
+    const m = 0.2119034982 * rL + 0.6806995451 * gL + 0.1073969566 * bL;
+    const s = 0.0883024619 * rL + 0.2817188376 * gL + 0.6299787005 * bL;
+
+    // Non-linear transformation (cube root)
+    const l_ = Math.cbrt(l);
+    const m_ = Math.cbrt(m);
+    const s_ = Math.cbrt(s);
+
+    // LMS to Oklab
+    const L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
+    const a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
+    const b_val = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757973 * s_;
+
+    // Oklab to OKLCH
+    const C = Math.sqrt(a * a + b_val * b_val);
+    let H = Math.atan2(b_val, a) * (180 / Math.PI);
+    if (H < 0) H += 360;
+
+    return `oklch(${L.toFixed(2)} ${C.toFixed(2)} ${H.toFixed(1)})`;
+  }
+
+  // Toast Helper
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = document.getElementById('toast-notification');
+    const toastMsg = document.getElementById('toast-message');
+    if (!toast || !toastMsg) return;
+
+    toastMsg.textContent = msg;
+    toast.classList.remove('translate-y-12', 'opacity-0', 'pointer-events-none');
+    toast.classList.add('translate-y-0', 'opacity-100');
+
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('translate-y-12', 'opacity-0', 'pointer-events-none');
+    }, 2500);
+  }
+
+  function copyToClipboard(text, label = 'Copied') {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(`${label}: ${text}`);
+    }).catch(() => {
+      showToast(`Copied ${text}`);
+    });
+  }
+
+  // --- STATE MANAGEMENT ---
+  let singleColorHex = '#6366F1';
+  let gradientType = 'linear';
+  let gradientAngle = 135;
+  let colorStops = [
+    { id: 1, color: '#6366F1', position: 0 },
+    { id: 2, color: '#A855F7', position: 100 }
+  ];
+  let nextStopId = 3;
+
+  // Preset Gradients List
+  const PRESET_GRADIENTS = [
+    { name: 'Sunset Bliss', type: 'linear', angle: 135, stops: [{ id: 1, color: '#FF512F', position: 0 }, { id: 2, color: '#F09819', position: 100 }] },
+    { name: 'Cyberpunk', type: 'linear', angle: 135, stops: [{ id: 1, color: '#F355DA', position: 0 }, { id: 2, color: '#4E65FF', position: 100 }] },
+    { name: 'Electric Cyan', type: 'linear', angle: 135, stops: [{ id: 1, color: '#00F2FE', position: 0 }, { id: 2, color: '#4FACFE', position: 100 }] },
+    { name: 'Emerald Glow', type: 'linear', angle: 135, stops: [{ id: 1, color: '#11998E', position: 0 }, { id: 2, color: '#38EF7D', position: 100 }] },
+    { name: 'Deep Space', type: 'linear', angle: 135, stops: [{ id: 1, color: '#0F2027', position: 0 }, { id: 2, color: '#203A43', position: 50 }, { id: 3, color: '#2C5364', position: 100 }] },
+    { name: 'Cosmic Purple', type: 'linear', angle: 135, stops: [{ id: 1, color: '#6366F1', position: 0 }, { id: 2, color: '#A855F7', position: 50 }, { id: 3, color: '#EC4899', position: 100 }] },
+    { name: 'Sunset Fire', type: 'linear', angle: 135, stops: [{ id: 1, color: '#FF416C', position: 0 }, { id: 2, color: '#FF4B2B', position: 100 }] },
+    { name: 'Hyper Violet', type: 'linear', angle: 135, stops: [{ id: 1, color: '#8E2DE2', position: 0 }, { id: 2, color: '#4A00E0', position: 100 }] }
+  ];
+
+  // Tab Navigation Handler
+  function initTabs() {
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-tab');
+        tabBtns.forEach(b => {
+          b.classList.remove('bg-[#FFB900]', 'text-slate-950', 'shadow-lg', 'shadow-[#FFB900]/20');
+          b.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+        });
+        btn.classList.add('bg-[#FFB900]', 'text-slate-950', 'shadow-lg', 'shadow-[#FFB900]/20');
+        btn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+
+        document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+        const activePanel = document.getElementById(`tab-content-${tab}`);
+        if (activePanel) activePanel.classList.remove('hidden');
+      });
+    });
+  }
+
+  // Single Color Engine Updates
+  function updateSingleColor(hex) {
+    if (!hex.startsWith('#')) hex = '#' + hex;
+    if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
+
+    singleColorHex = hex.toUpperCase();
+
+    // Update UI elements
+    const previewBox = document.getElementById('color-preview-box');
+    const mainHexDisplay = document.getElementById('main-hex-display');
+    const htmlColorInput = document.getElementById('html-color-input') as HTMLInputElement;
+    const hexTextInput = document.getElementById('hex-text-input') as HTMLInputElement;
+
+    if (previewBox) previewBox.style.backgroundColor = singleColorHex;
+    if (mainHexDisplay) mainHexDisplay.textContent = singleColorHex;
+    if (htmlColorInput) htmlColorInput.value = singleColorHex;
+    if (hexTextInput) hexTextInput.value = singleColorHex.replace('#', '');
+
+    // Formats
+    const rgb = hexToRgb(singleColorHex);
+    const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+    const oklchStr = rgbToOklch(rgb.r, rgb.g, rgb.b);
+
+    const fmtHex = document.getElementById('fmt-hex');
+    const fmtRgb = document.getElementById('fmt-rgb');
+    const fmtHsl = document.getElementById('fmt-hsl');
+    const fmtOklch = document.getElementById('fmt-oklch');
+
+    if (fmtHex) fmtHex.textContent = singleColorHex;
+    if (fmtRgb) fmtRgb.textContent = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+    if (fmtHsl) fmtHsl.textContent = `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
+    if (fmtOklch) fmtOklch.textContent = oklchStr;
+
+    // Render Shades & Tints
+    renderShadesAndTints(hsl);
+
+    // Render Harmonious Palettes
+    renderHarmoniousPalettes(hsl);
+  }
+
+  function renderShadesAndTints(baseHsl) {
+    const container = document.getElementById('shades-tints-container');
+    if (!container) return;
+    container.innerHTML = '';
+
+    // 10 Lightness steps from 95% down to 10%
+    const lightnessSteps = [95, 85, 75, 65, 55, 45, 35, 25, 15, 8];
+    lightnessSteps.forEach(l => {
+      const stepRgb = hslToRgb(baseHsl.h, baseHsl.s, l);
+      const stepHex = rgbToHex(stepRgb.r, stepRgb.g, stepRgb.b);
+
+      const div = document.createElement('div');
+      div.className = 'group relative flex flex-col items-center cursor-pointer';
+      div.innerHTML = `
+        <div class="w-full h-12 rounded-lg border border-white/10 shadow-sm transition-transform group-hover:scale-105" style="background-color: ${stepHex};"></div>
+        <span class="text-[10px] font-mono text-slate-400 mt-1 opacity-80 group-hover:opacity-100 group-hover:text-white transition-all">${stepHex}</span>
+      `;
+      div.addEventListener('click', () => {
+        copyToClipboard(stepHex, 'Copied Hex');
+      });
+      container.appendChild(div);
+    });
+  }
+
+  function renderHarmoniousPalettes(baseHsl) {
+    // 1. Complementary (180deg offset)
+    const compHsl = { ...baseHsl, h: (baseHsl.h + 180) % 360 };
+    const compHex = rgbToHex(hslToRgb(compHsl.h, compHsl.s, compHsl.l).r, hslToRgb(compHsl.h, compHsl.s, compHsl.l).g, hslToRgb(compHsl.h, compHsl.s, compHsl.l).b);
+    
+    renderPaletteSection('palette-complementary', [
+      { name: 'Base', hex: singleColorHex },
+      { name: 'Complement', hex: compHex }
+    ]);
+
+    // 2. Analogous (-30, 0, +30)
+    const ana1 = { ...baseHsl, h: (baseHsl.h - 30 + 360) % 360 };
+    const ana2 = { ...baseHsl, h: (baseHsl.h + 30) % 360 };
+    renderPaletteSection('palette-analogous', [
+      { name: 'Analogous -30°', hex: rgbToHex(hslToRgb(ana1.h, ana1.s, ana1.l).r, hslToRgb(ana1.h, ana1.s, ana1.l).g, hslToRgb(ana1.h, ana1.s, ana1.l).b) },
+      { name: 'Base Color', hex: singleColorHex },
+      { name: 'Analogous +30°', hex: rgbToHex(hslToRgb(ana2.h, ana2.s, ana2.l).r, hslToRgb(ana2.h, ana2.s, ana2.l).g, hslToRgb(ana2.h, ana2.s, ana2.l).b) }
+    ]);
+
+    // 3. Triadic (0, 120, 240)
+    const tri1 = { ...baseHsl, h: (baseHsl.h + 120) % 360 };
+    const tri2 = { ...baseHsl, h: (baseHsl.h + 240) % 360 };
+    renderPaletteSection('palette-triadic', [
+      { name: 'Triadic 1', hex: singleColorHex },
+      { name: 'Triadic 2', hex: rgbToHex(hslToRgb(tri1.h, tri1.s, tri1.l).r, hslToRgb(tri1.h, tri1.s, tri1.l).g, hslToRgb(tri1.h, tri1.s, tri1.l).b) },
+      { name: 'Triadic 3', hex: rgbToHex(hslToRgb(tri2.h, tri2.s, tri2.l).r, hslToRgb(tri2.h, tri2.s, tri2.l).g, hslToRgb(tri2.h, tri2.s, tri2.l).b) }
+    ]);
+  }
+
+  function renderPaletteSection(containerId, items) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = items.map(item => `
+      <div 
+        class="palette-card p-2.5 rounded-xl bg-[#060b17] border border-white/10 flex items-center justify-between hover:border-[#FFB900]/40 transition-all cursor-pointer group"
+        onclick="navigator.clipboard.writeText('${item.hex}'); window.showToastNotification('Copied ${item.hex}');"
+      >
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg border border-white/20 shadow-sm" style="background-color: ${item.hex};"></div>
+          <div>
+            <p class="text-[11px] font-mono text-slate-400">${item.name}</p>
+            <p class="text-xs font-mono font-bold text-white group-hover:text-[#FFB900] transition-colors">${item.hex}</p>
+          </div>
+        </div>
+        <span class="text-slate-500 group-hover:text-[#FFB900] transition-colors text-xs font-mono">Copy</span>
+      </div>
+    `).join('');
+  }
+
+  // Randomize helper
+  window.randomizeSingleColor = function() {
+    const randomHex = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0').toUpperCase();
+    updateSingleColor(randomHex);
+  };
+
+  window.showToastNotification = function(msg) {
+    showToast(msg);
+  };
+
+  // --- GRADIENT GENERATOR ENGINE ---
+  function getGradientCSS() {
+    // Sort stops by position
+    const sorted = [...colorStops].sort((a, b) => a.position - b.position);
+    const stopsStr = sorted.map(s => `${s.color.toLowerCase()} ${s.position}%`).join(', ');
+
+    if (gradientType === 'radial') {
+      return `radial-gradient(circle at center, ${stopsStr})`;
+    }
+    return `linear-gradient(${gradientAngle}deg, ${stopsStr})`;
+  }
+
+  function updateGradientUI() {
+    const css = getGradientCSS();
+
+    // 1. Live Canvas preview
+    const previewCanvas = document.getElementById('gradient-preview-canvas');
+    if (previewCanvas) previewCanvas.style.background = css;
+
+    // 2. Interactive Bar Preview
+    const interactiveBar = document.getElementById('interactive-stop-bar');
+    if (interactiveBar) {
+      const sortedStops = [...colorStops].sort((a, b) => a.position - b.position);
+      const barStops = sortedStops.map(s => `${s.color} ${s.position}%`).join(', ');
+      interactiveBar.style.background = `linear-gradient(90deg, ${barStops})`;
+
+      // Render Stop Markers inside the bar
+      interactiveBar.querySelectorAll('.stop-marker').forEach(m => m.remove());
+      sortedStops.forEach(stop => {
+        const marker = document.createElement('div');
+        marker.className = 'stop-marker absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-6 rounded-md bg-white border-2 border-slate-900 shadow-md cursor-grab z-10 transition-transform hover:scale-110';
+        marker.style.left = `${stop.position}%`;
+        marker.title = `Stop ${stop.color} at ${stop.position}%`;
+        interactiveBar.appendChild(marker);
+      });
+    }
+
+    // 3. CSS Code Output
+    const cssDisplay = document.getElementById('css-code-display');
+    if (cssDisplay) {
+      cssDisplay.textContent = `background: ${css};`;
+    }
+
+    // 4. Render Color Stops Control List
+    renderColorStopsList();
+  }
+
+  function renderColorStopsList() {
+    const listContainer = document.getElementById('color-stops-list');
+    if (!listContainer) return;
+    listContainer.innerHTML = '';
+
+    const sortedStops = [...colorStops].sort((a, b) => a.position - b.position);
+
+    sortedStops.forEach((stop, index) => {
+      const item = document.createElement('div');
+      item.className = 'p-3.5 rounded-xl bg-[#060b17] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md';
+      
+      const disableDelete = colorStops.length <= 2;
+
+      item.innerHTML = `
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <label class="relative w-9 h-9 rounded-xl border border-white/20 cursor-pointer overflow-hidden shrink-0 shadow-inner" style="background-color: ${stop.color};">
+            <input 
+              type="color" 
+              value="${stop.color}" 
+              class="stop-color-picker absolute inset-0 opacity-0 cursor-pointer w-full h-full" 
+              data-id="${stop.id}"
+            />
+          </label>
+          <div>
+            <span class="text-[10px] font-mono text-slate-400 uppercase">Stop #${index + 1}</span>
+            <input 
+              type="text" 
+              value="${stop.color.toUpperCase()}" 
+              maxlength="7"
+              class="stop-hex-input block w-24 bg-transparent border-none p-0 text-xs font-mono font-bold text-white uppercase focus:outline-none focus:text-[#FFB800]"
+              data-id="${stop.id}"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 w-full sm:w-auto flex-1 max-w-xs">
+          <input 
+            type="range" 
+            min="0" 
+            max="100" 
+            value="${stop.position}" 
+            class="stop-pos-slider w-full accent-[#FFB800] h-1.5 rounded-lg bg-white/10 cursor-pointer"
+            data-id="${stop.id}"
+          />
+          <span class="text-xs font-mono font-bold text-slate-300 w-10 text-right">${stop.position}%</span>
+        </div>
+
+        <button 
+          class="btn-delete-stop p-2 rounded-lg bg-white/5 hover:bg-red-500/20 text-slate-400 hover:text-red-400 transition-all ${disableDelete ? 'opacity-30 cursor-not-allowed' : ''}"
+          data-id="${stop.id}"
+          ${disableDelete ? 'disabled' : ''}
+          title="Remove color stop"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        </button>
+      `;
+
+      listContainer.appendChild(item);
+    });
+
+    // Attach Event Listeners for Dynamic Stop Controls
+    listContainer.querySelectorAll('.stop-color-picker').forEach(picker => {
+      picker.addEventListener('input', (e) => {
+        const id = parseInt((e.target as HTMLElement).getAttribute('data-id'));
+        const val = (e.target as HTMLInputElement).value;
+        const targetStop = colorStops.find(s => s.id === id);
+        if (targetStop) {
+          targetStop.color = val.toUpperCase();
+          updateGradientUI();
+        }
+      });
+    });
+
+    listContainer.querySelectorAll('.stop-hex-input').forEach(input => {
+      input.addEventListener('change', (e) => {
+        const id = parseInt((e.target as HTMLElement).getAttribute('data-id'));
+        let val = (e.target as HTMLInputElement).value;
+        if (!val.startsWith('#')) val = '#' + val;
+        if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+          const targetStop = colorStops.find(s => s.id === id);
+          if (targetStop) {
+            targetStop.color = val.toUpperCase();
+            updateGradientUI();
+          }
+        }
+      });
+    });
+
+    listContainer.querySelectorAll('.stop-pos-slider').forEach(slider => {
+      slider.addEventListener('input', (e) => {
+        const id = parseInt((e.target as HTMLElement).getAttribute('data-id'));
+        const val = parseInt((e.target as HTMLInputElement).value);
+        const targetStop = colorStops.find(s => s.id === id);
+        if (targetStop) {
+          targetStop.position = val;
+          updateGradientUI();
+        }
+      });
+    });
+
+    listContainer.querySelectorAll('.btn-delete-stop').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (colorStops.length <= 2) return;
+        const id = parseInt((e.currentTarget as HTMLElement).getAttribute('data-id'));
+        colorStops = colorStops.filter(s => s.id !== id);
+        updateGradientUI();
+      });
+    });
+  }
+
+  function initPresetsGrid() {
+    const grid = document.getElementById('gradient-presets-grid');
+    if (!grid) return;
+    grid.innerHTML = PRESET_GRADIENTS.map((p, idx) => {
+      const sorted = [...p.stops].sort((a, b) => a.position - b.position);
+      const stopsStr = sorted.map(s => `${s.color} ${s.position}%`).join(', ');
+      const css = `linear-gradient(${p.angle}deg, ${stopsStr})`;
+
+      return `
+        <button 
+          class="preset-card group p-2.5 rounded-xl bg-[#060b17] border border-white/10 hover:border-[#FFB800]/50 transition-all flex flex-col gap-2 text-left"
+          data-preset-idx="${idx}"
+        >
+          <div class="w-full h-14 rounded-lg border border-white/10 shadow-md group-hover:scale-102 transition-transform" style="background: ${css};"></div>
+          <span class="text-xs font-mono font-semibold text-slate-300 group-hover:text-white transition-colors">${p.name}</span>
+        </button>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.preset-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-preset-idx'));
+        const preset = PRESET_GRADIENTS[idx];
+        if (preset) {
+          gradientType = preset.type;
+          gradientAngle = preset.angle;
+          colorStops = JSON.parse(JSON.stringify(preset.stops));
+          
+          // Update type buttons UI
+          document.querySelectorAll('.grad-type-btn').forEach(b => {
+            b.classList.remove('bg-[#FFB800]', 'text-black');
+            b.classList.add('text-slate-400');
+          });
+          const activeTypeBtn = document.getElementById(`grad-type-${gradientType}`);
+          if (activeTypeBtn) {
+            activeTypeBtn.classList.add('bg-[#FFB800]', 'text-black');
+            activeTypeBtn.classList.remove('text-slate-400');
+          }
+
+          // Update angle slider UI
+          const angleSlider = document.getElementById('angle-slider') as HTMLInputElement;
+          const angleDisplay = document.getElementById('angle-value-display');
+          if (angleSlider) angleSlider.value = gradientAngle.toString();
+          if (angleDisplay) angleDisplay.textContent = `${gradientAngle}°`;
+
+          updateGradientUI();
+          showToast(`Applied ${preset.name} preset!`);
+        }
+      });
+    });
+  }
+
+  // Document Ready Initialization
+  document.addEventListener('DOMContentLoaded', () => {
+    initTabs();
+
+    // EyeDropper API check
+    const eyedropperBtn = document.getElementById('btn-eyedropper');
+    const eyedropperBadge = document.getElementById('eyedropper-badge');
+
+    if ('EyeDropper' in window) {
+      if (eyedropperBadge) eyedropperBadge.classList.remove('hidden');
+      if (eyedropperBtn) {
+        eyedropperBtn.addEventListener('click', async () => {
+          try {
+            // @ts-ignore
+            const eyeDropper = new window.EyeDropper();
+            const result = await eyeDropper.open();
+            if (result && result.sRGBHex) {
+              updateSingleColor(result.sRGBHex);
+              showToast(`Picked color ${result.sRGBHex.toUpperCase()}`);
+            }
+          } catch (e) {
+            // User canceled selection
+          }
+        });
+      }
+    } else {
+      if (eyedropperBtn) {
+        eyedropperBtn.addEventListener('click', () => {
+          showToast('EyeDropper API is not supported in this browser.', 'warning');
+        });
+      }
+    }
+
+    // HTML Color Input & Text Hex listener
+    const htmlColorInput = document.getElementById('html-color-input');
+    if (htmlColorInput) {
+      htmlColorInput.addEventListener('input', (e) => {
+        updateSingleColor((e.target as HTMLInputElement).value);
+      });
+    }
+
+    const hexTextInput = document.getElementById('hex-text-input');
+    if (hexTextInput) {
+      hexTextInput.addEventListener('change', (e) => {
+        updateSingleColor((e.target as HTMLInputElement).value);
+      });
+    }
+
+    // Copy Format buttons
+    document.querySelectorAll('.btn-copy-format').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const fmt = btn.getAttribute('data-format');
+        const targetEl = document.getElementById(`fmt-${fmt}`);
+        if (targetEl) {
+          copyToClipboard(targetEl.textContent, `Copied ${fmt.toUpperCase()}`);
+        }
+      });
+    });
+
+    // Gradient Type Toggle
+    document.querySelectorAll('.grad-type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.getAttribute('data-type');
+        gradientType = type;
+        document.querySelectorAll('.grad-type-btn').forEach(b => {
+          b.classList.remove('bg-[#FFB800]', 'text-black');
+          b.classList.add('text-slate-400');
+        });
+        btn.classList.add('bg-[#FFB800]', 'text-black');
+        btn.classList.remove('text-slate-400');
+
+        const angleContainer = document.getElementById('angle-control-container');
+        if (angleContainer) {
+          if (gradientType === 'radial') {
+            angleContainer.classList.add('opacity-40', 'pointer-events-none');
+          } else {
+            angleContainer.classList.remove('opacity-40', 'pointer-events-none');
+          }
+        }
+
+        updateGradientUI();
+      });
+    });
+
+    // Angle Slider & Preset Angle Buttons
+    const angleSlider = document.getElementById('angle-slider');
+    const angleDisplay = document.getElementById('angle-value-display');
+    if (angleSlider) {
+      angleSlider.addEventListener('input', (e) => {
+        gradientAngle = parseInt((e.target as HTMLInputElement).value);
+        if (angleDisplay) angleDisplay.textContent = `${gradientAngle}°`;
+        updateGradientUI();
+      });
+    }
+
+    document.querySelectorAll('.btn-angle-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const angle = parseInt(btn.getAttribute('data-angle'));
+        gradientAngle = angle;
+        if (angleSlider) (angleSlider as HTMLInputElement).value = angle.toString();
+        if (angleDisplay) angleDisplay.textContent = `${angle}°`;
+        updateGradientUI();
+      });
+    });
+
+    // Add Color Stop Button
+    const btnAddStop = document.getElementById('btn-add-stop');
+    if (btnAddStop) {
+      btnAddStop.addEventListener('click', () => {
+        // Find mid point or new position
+        const randomHex = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0').toUpperCase();
+        colorStops.push({
+          id: nextStopId++,
+          color: randomHex,
+          position: 50
+        });
+        updateGradientUI();
+      });
+    }
+
+    // Reverse Stops Button
+    const btnReverseStops = document.getElementById('btn-reverse-stops');
+    if (btnReverseStops) {
+      btnReverseStops.addEventListener('click', () => {
+        colorStops.forEach(s => {
+          s.position = 100 - s.position;
+        });
+        updateGradientUI();
+      });
+    }
+
+    // Interactive Bar Click to Add Stop
+    const interactiveBar = document.getElementById('interactive-stop-bar');
+    if (interactiveBar) {
+      interactiveBar.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).classList.contains('stop-marker')) return;
+        const rect = interactiveBar.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const percentage = Math.round((clickX / rect.width) * 100);
+
+        const randomHex = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0').toUpperCase();
+        colorStops.push({
+          id: nextStopId++,
+          color: randomHex,
+          position: Math.max(0, Math.min(100, percentage))
+        });
+        updateGradientUI();
+      });
+    }
+
+    // Copy CSS Button
+    const btnCopyCss = document.getElementById('btn-copy-css');
+    if (btnCopyCss) {
+      btnCopyCss.addEventListener('click', () => {
+        const cssCode = `background: ${getGradientCSS()};`;
+        copyToClipboard(cssCode, 'Copied CSS Gradient');
+      });
+    }
+
+    // Initialize Presets Grid & Initial State
+    initPresetsGrid();
+    updateSingleColor(singleColorHex);
+    updateGradientUI();
+  });
+</script>

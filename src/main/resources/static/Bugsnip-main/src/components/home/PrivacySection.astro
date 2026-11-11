@@ -1,0 +1,99 @@
+---
+import { ShieldCheck, Lock, Cpu, Zap } from 'lucide-react';
+---
+
+<section class="py-24 bg-[#060b17] border-b border-white/5 relative overflow-hidden">
+  <!-- Subtle Gradient Accent in Background -->
+  <div class="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      
+      <!-- Left Column: Title & Intro -->
+      <div class="lg:col-span-5 space-y-6">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+          <ShieldCheck size={16} strokeWidth={2} className="text-emerald-400" />
+          <span>WEBASSEMBLY</span>
+        </div>
+
+        <!-- H2 Title -->
+        <h2 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.1]">
+          Zero Server.<br />
+          <span class="text-emerald-400">100% Private.</span>
+        </h2>
+
+        <!-- Description Paragraph -->
+        <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-md">
+          Every Bugsnip utility compiles to WebAssembly and executes inside your browser sandbox. Your data has nowhere to travel.
+        </p>
+      </div>
+
+      <!-- Right Column: 2x2 Grid Panel -->
+      <div class="lg:col-span-7">
+        <div class="rounded-3xl border border-white/10 bg-[#091124] grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-white/10 overflow-hidden shadow-2xl">
+          
+          <!-- Column 1 (Item 1 & Item 3) -->
+          <div class="divide-y divide-white/10">
+            <!-- Item 1: Nothing is uploaded -->
+            <div class="p-8 space-y-3 hover:bg-white/[0.02] transition-colors">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                <Lock size={20} strokeWidth={2} />
+              </div>
+              <h3 class="text-lg font-bold text-white">
+                Nothing is uploaded
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Files never leave the tab. There is no upload endpoint to leak from.
+              </p>
+            </div>
+
+            <!-- Item 3: No accounts, no tracking -->
+            <div class="p-8 space-y-3 hover:bg-white/[0.02] transition-colors">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                <ShieldCheck size={20} strokeWidth={2} />
+              </div>
+              <h3 class="text-lg font-bold text-white">
+                No accounts, no tracking
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                No sign-up, no analytics fingerprinting, no stored history.
+              </p>
+            </div>
+          </div>
+
+          <!-- Column 2 (Item 2 & Item 4) -->
+          <div class="divide-y divide-white/10">
+            <!-- Item 2: WebAssembly runtime -->
+            <div class="p-8 space-y-3 hover:bg-white/[0.02] transition-colors">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                <Cpu size={20} strokeWidth={2} />
+              </div>
+              <h3 class="text-lg font-bold text-white">
+                WebAssembly runtime
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Heavy encoding and parsing runs on your own CPU, at native speed.
+              </p>
+            </div>
+
+            <!-- Item 4: Works offline -->
+            <div class="p-8 space-y-3 hover:bg-white/[0.02] transition-colors">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                <Zap size={20} strokeWidth={2} />
+              </div>
+              <h3 class="text-lg font-bold text-white">
+                Works offline
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Once a tool loads it keeps working with the network switched off.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,387 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AiChatbotNameGeneratorTool from '../../components/tools/ai/AiChatbotNameGeneratorTool.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Sparkles, 
+  ChevronRight, 
+  Lock, 
+  Cpu, 
+  Globe, 
+  Star, 
+  ArrowRight,
+  Calculator,
+  Mail,
+  CaseSensitive,
+  Bot
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.id === 'ai-chatbot-name-generator' || t.slug === 'ai-chatbot-name-generator') || {
+  id: 'ai-chatbot-name-generator',
+  slug: 'ai-chatbot-name-generator',
+  category: 'ai' as const,
+  title: 'AI Chatbot & SaaS Brand Name Generator',
+  shortDescription: 'Brainstorm creative, brandable names for AI chatbots, virtual assistants, SaaS platforms, and tech startups.',
+  fullDescription: 'Generate memorable, modern name suggestions for AI chatbots, SaaS platforms, software products, and tech startups with client-side linguistic algorithms and zero server uploads.',
+  keywords: [
+    'SaaS brand name generator',
+    'SaaS name generator',
+    'AI chatbot name generator',
+    'AI startup name generator',
+    'SaaS company name generator',
+    'SaaS brand name generator free',
+    'software name generator',
+    'AI product name generator',
+    'startup name generator',
+    'SaaS brand name ideas',
+    'tech startup name generator'
+  ],
+  icon: 'Sparkles',
+  faqs: [
+    {
+      question: 'How does the SaaS Brand Name Generator work?',
+      answer: 'The generator uses curated linguistic word matrices, tech prefixes/suffixes, category keyword mapping, and portmanteau blending algorithms. It runs 100% client-side inside your browser memory to compute brandable name suggestions without sending data to remote servers.'
+    },
+    {
+      question: 'Is the SaaS Brand Name Generator free to use?',
+      answer: 'Yes, Bugsnip\'s SaaS name generator is 100% free with no registration, subscriptions, generation limits, or hidden fees.'
+    },
+    {
+      question: 'What is the difference between SaaS Startup and AI Chatbot mode?',
+      answer: 'SaaS Startup mode emphasizes platforms, engines, work suites, and infrastructure terms (e.g. Stack, Cloud, Hub, Forge, HQ, Grid), while AI Chatbot mode focuses on conversational, assistant, and intelligence themes (e.g. Chat, Convo, Mind, Bot, Agent).'
+    },
+    {
+      question: 'Are domain names and trademarks automatically checked?',
+      answer: 'No network calls are made to domain registries or trademark databases to guarantee 100% privacy and instant offline performance. We recommend verifying domain availability (.com, .ai, .io) and trademark registries before finalizing your choice.'
+    },
+    {
+      question: 'Are generated SaaS brand names guaranteed to be unique or trademark-safe?',
+      answer: 'No. The tool is a creative brainstorming generator. Generated names should be independently researched for domain availability, business registration, and trademark conflicts before commercial adoption.'
+    },
+    {
+      question: 'Is my keyword input or generated name list uploaded or stored?',
+      answer: 'No. All name generation algorithms, keyword mapping, style filters, and session favoriting execute locally in your web browser memory. Bugsnip does not log, track, or upload your brand ideas.'
+    },
+    {
+      question: 'How do I save and copy my favorite generated brand names?',
+      answer: 'Click the star icon (★) on any generated name card to save it to your Favorites drawer. You can copy individual names or click "Copy All" to export your entire list of saved favorites to your clipboard.'
+    }
+  ]
+};
+
+const title = "Free SaaS Brand Name Generator | Bugsnip";
+const description = "Generate SaaS brand names with this free online name generator. Enter seed keywords, pick brand styles, and discover creative software product names.";
+const canonicalUrl = "https://bugsnip.com/ai/saas-brand-name-generator";
+const ogImage = "/favicon.svg";
+
+// Schema.org JSON-LD Structured Data
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "SaaS Brand Name Generator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Target product mode selection (SaaS Startup vs AI Chatbot)",
+        "Brand vibe filters (Modern & Minimal, Playful & Fun, Corporate, Techy & Cyber)",
+        "Name length preferences (Any, Short 4-8, Medium 8-14)",
+        "Keyword seed inputs with quick topic preset chips",
+        "Instant batch generation with portmanteau, prefix, and suffix blending patterns",
+        "Session Favorites drawer with one-click Copy All export",
+        "100% private client-side execution in browser memory with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI & Communication Tools",
+          "item": "https://bugsnip.com/ai"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SaaS Brand Name Generator",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: "AI Chatbot Name Generator",
+    description: "Generate creative, brandable names for AI chatbots, virtual assistants, and conversational agents.",
+    href: "/ai/ai-chatbot-name-generator",
+    icon: Bot,
+    badge: "AI Suite"
+  },
+  {
+    title: "Chatbot ROI Calculator",
+    description: "Calculate expected financial return, support cost savings, and payback timelines from deploying AI chatbots.",
+    href: "/ai/chatbot-roi-calculator",
+    icon: Calculator,
+    badge: "AI Suite"
+  },
+  {
+    title: "Email Signature Generator",
+    description: "Design professional, responsive HTML email signatures with custom layouts, social icons, and branding.",
+    href: "/ai/email-signature-generator",
+    icon: Mail,
+    badge: "AI Suite"
+  },
+  {
+    title: "Text Case Converter",
+    description: "Format brand name ideas across UPPERCASE, lowercase, Title Case, camelCase, and kebab-case.",
+    href: "/student/text-case-converter",
+    icon: CaseSensitive,
+    badge: "Student Suite"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <ol class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+          <li>
+            <a href="/" class="hover:text-[#A855F7] transition-colors">Home</a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li>
+            <a href="/ai" class="hover:text-[#A855F7] transition-colors">AI Tools</a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#A855F7] font-semibold" aria-current="page">SaaS Brand Name Generator</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A855F7]/10 border border-[#A855F7]/20 text-xs font-mono font-semibold text-[#A855F7] uppercase tracking-wider">
+          <Globe size={14} strokeWidth={2} />
+          <span>AI Suite • SaaS Naming Engine</span>
+        </div>
+      </nav>
+
+      <!-- Primary Tool Workspace -->
+      <AiChatbotNameGeneratorTool />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip SaaS Brand Name Generator?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and creative brand brainstorming engine built for SaaS founders, AI developers, and product teams.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Your seed keywords, brand concepts, and saved favorites execute strictly in browser memory. Zero prompts are sent to external servers.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#A855F7]/10 border border-[#A855F7]/20 flex items-center justify-center text-[#A855F7]">
+              <Cpu size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Linguistic Word Matrices</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Uses curated tech prefixes, suffixes, category keyword mapping, and portmanteau blending algorithms for high-entropy naming options.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Globe size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Dual Product Modes</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Switch seamlessly between SaaS Startup mode (platform, cloud, HQ, stack) and AI Chatbot mode (assistant, bot, conversational).
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Star size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Favorites & One-Click Copy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Star your top name suggestions to build a session favorites list and export all saved ideas to your clipboard with a single click.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How In-Browser SaaS Name Generation Works
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Generating memorable brand names for software-as-a-service platforms, tech startups, and cloud apps relies on structured linguistic blending.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#A855F7] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#A855F7]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Define Topic & Vibe</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Enter a seed keyword or pick a topic chip (support, sales, code, finance), then select your target product type and brand style.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#A855F7] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#A855F7]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Algorithmic Matrix Blending</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              The in-browser engine combines category vocabulary, technical prefixes/suffixes, and portmanteau patterns to construct name batches.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#A855F7] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#A855F7]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Save & Export Name Ideas</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Star your top name candidates, copy individual names to your clipboard, or export your saved list for domain and trademark research.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free AI & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing.
+            </p>
+          </div>
+          <a
+            href="/ai"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#A855F7] hover:underline"
+          >
+            <span>View all AI tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#A855F7]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#A855F7]/10 border border-[#A855F7]/20 flex items-center justify-center text-[#A855F7] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#A855F7] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#A855F7] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="SaaS Brand Name Generator" 
+        renderJsonLd={false} 
+        accentColor="purple"
+      />
+
+    </div>
+  </section>
+</Layout>

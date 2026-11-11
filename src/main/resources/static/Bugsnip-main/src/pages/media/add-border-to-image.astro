@@ -1,0 +1,387 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AddBorderToImageTool from '../../components/tools/media/AddBorderToImageTool.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Square, 
+  ChevronRight, 
+  ShieldCheck, 
+  Lock, 
+  Palette, 
+  Sliders, 
+  Download,
+  Image as ImageIcon,
+  ArrowLeftRight,
+  Scissors,
+  Moon,
+  ArrowRight
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'add-border-to-image' || t.id === 'add-border-to-image') || {
+  id: 'add-border-to-image',
+  slug: 'add-border-to-image',
+  category: 'media' as const,
+  title: 'Add Border to Image',
+  shortDescription: 'Add stylish custom borders, frames, margins, and padding around images with custom colors.',
+  fullDescription: 'Enhance your images with customizable frame borders, outer margins, padding, border colors, rounded corners, and shadow effects.',
+  keywords: [
+    'add border to image',
+    'add border to image online',
+    'image border tool',
+    'add border to photo',
+    'add border to picture',
+    'add a border to a photo',
+    'add frame to image',
+    'image border maker',
+    'photo border maker',
+    'add frame to photo',
+    'free image border tool',
+    'add border to image free'
+  ],
+  icon: 'Square',
+  faqs: [
+    {
+      question: 'What does adding a border to an image do?',
+      answer: 'Adding a border places a customizable frame, margin, or padding around your image canvas. It enhances photo presentation for social media, portfolios, or print by creating visual separation with custom colors, thickness, or corner rounding.'
+    },
+    {
+      question: 'How do I add a border to an image online?',
+      answer: 'Upload any PNG, JPG, JPEG, or WebP photo into the Add Border to Image tool dropzone. Choose a border preset (Simple Frame, Polaroid Style, Rounded Frame, or Double Line), pick your border color, adjust width sliders, and click "Download Bordered Image".'
+    },
+    {
+      question: 'Can I customize the border color, width, and corner radius?',
+      answer: 'Yes! You can choose any custom color using the HEX color picker or preset color swatches, adjust border thickness (in pixels), control inner padding, and round the outer frame corners.'
+    },
+    {
+      question: 'Does adding a border expand the image dimensions or reduce quality?',
+      answer: 'Adding a border expands the canvas output size proportionally to accommodate your requested frame width while keeping 100% of your original image pixels intact without resizing or quality loss.'
+    },
+    {
+      question: 'Which image formats are supported for input and export?',
+      answer: 'You can upload PNG, JPG, JPEG, and WebP graphics. Output files preserve your original file format (or export as crisp PNGs/JPEGs) with alpha transparency support for rounded frames.'
+    },
+    {
+      question: 'Are my uploaded photos kept private and secure?',
+      answer: 'Yes, 100% private. All frame generation, canvas rendering, and color calculations happen locally inside your web browser using HTML5 Canvas. Your photos are never uploaded to remote servers.'
+    }
+  ]
+};
+
+const title = "Add Border to Image Online — Free Image Frame Tool | Bugsnip";
+const description = "Add a border to images online with this free tool. Customize border width, color, and padding around photos with 100% private client-side processing.";
+const canonicalUrl = "https://bugsnip.com/media/add-border-to-image";
+const ogImage = "/favicon.svg";
+
+// Structured Data (Schema.org JSON-LD @graph)
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Add Border to Image — Bugsnip",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Customizable border width and frame thickness in pixels",
+        "HEX color picker and preset color swatches",
+        "Multiple border presets (Simple Frame, Polaroid, Rounded Frame, Double Line)",
+        "Corner radius rounding and drop shadow controls",
+        "Full resolution preservation with canvas expansion",
+        "100% private client-side processing with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Media Utilities",
+          "item": "https://bugsnip.com/media"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Add Border to Image",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: 'Crop & Resize Image',
+    description: 'Crop photo regions, adjust pixel dimensions, and lock aspect ratios offline in your browser.',
+    href: '/media/crop-resize-image',
+    icon: Scissors,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Black & White Filter',
+    description: 'Convert color photos into high-contrast monochrome or classic grayscale with real-time tone controls.',
+    href: '/media/black-white-filter',
+    icon: Moon,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Format Converter',
+    description: 'Convert images between PNG, JPG, WebP, and AVIF formats with live quality adjustments offline.',
+    href: '/media/image-format-converter',
+    icon: ArrowLeftRight,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Compressor',
+    description: 'Shrink PNG, JPG, and WebP image sizes up to 80% with live quality controls and batch ZIP download.',
+    href: '/media/image-compressor',
+    icon: ImageIcon,
+    badge: 'Media Suite'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-[#FFB900] transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/media" class="hover:text-[#FFB900] transition-colors">
+              <span>Media Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#FFB900] font-semibold" aria-current="page">Add Border to Image</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB900]/10 border border-[#FFB900]/20 text-xs font-mono font-semibold text-[#FFB900] uppercase tracking-wider">
+          <ShieldCheck size={14} strokeWidth={2} />
+          <span>Media Utilities • HTML5 Canvas Engine</span>
+        </div>
+      </nav>
+
+      <!-- Main Interactive Tool Component -->
+      <AddBorderToImageTool hideSeoSection={true} />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip Add Border to Image?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and flexible browser-based image border tool for adding custom frames, margins, and padding around photos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              All frame calculations and HTML5 canvas renderings occur directly in your web browser. Your private photos are never uploaded to remote servers.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900]">
+              <Palette size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Custom Colors & Presets</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Pick any custom HEX color or select preset swatches. Apply popular style presets like Simple Frame, Polaroid, Rounded Frame, and Double Line.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Sliders size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Pixel-Precise Border Thickness</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Adjust border width and inner padding in pixels to achieve the exact margin thickness required for social media, print, or web graphics.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Square size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Rounded Corners & Shadows</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Add smooth corner rounding or subtle drop shadows around your frame while exporting crisp PNG or JPEG files.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How to Add a Border to an Image
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Add custom borders, frames, and padding around your photos in three simple steps.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Upload Image</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Drag and drop any PNG, JPG, JPEG, or WebP photo into the upload dropzone or click "Try sample photo".
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Choose Border Width & Color</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Select a frame preset or customize border color, width, padding, corner radius, and optional shadow effect.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Preview & Download</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Inspect the live framed image preview and click "Download Bordered Image" to save your high-resolution result instantly.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Media & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing. If you need to crop after framing, try Bugsnip's Crop & Resize tool.
+            </p>
+          </div>
+          <a
+            href="/media"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] hover:underline"
+          >
+            <span>View all media tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FFB900]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#FFB900] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="Add Border to Image" 
+        renderJsonLd={false} 
+      />
+
+    </div>
+  </section>
+</Layout>

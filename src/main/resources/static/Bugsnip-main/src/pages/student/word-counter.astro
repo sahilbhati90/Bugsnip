@@ -1,0 +1,502 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import WordCounterTool from "../../components/tools/student/WordCounterTool.astro";
+import { toolsConfig } from "../../config/tools";
+import {
+  CaseSensitive,
+  Type,
+  FileText,
+  FileType2,
+  ShieldCheck,
+  Lock,
+  Zap,
+  Sparkles,
+  CheckCircle2,
+  ChevronRight,
+  ChevronDown,
+  ArrowRight,
+  HelpCircle,
+  BookOpen,
+  ArrowLeftRight,
+  Clock,
+  BarChart3,
+  Target,
+  Layers
+} from "lucide-react";
+
+const tool = toolsConfig.find((t) => t.slug === "word-counter" || t.id === "word-counter") || {
+  id: "word-counter",
+  slug: "word-counter",
+  category: "student" as const,
+  title: "Word Counter & Character Count",
+  shortDescription: "Count words, characters, sentences, paragraphs, lines, and estimate reading time in real-time.",
+  fullDescription: "Count words, characters (with and without spaces), sentences, paragraphs, lines, and reading time online for free. 100% private, real-time client-side text analysis with zero server uploads.",
+  keywords: [
+    "word counter",
+    "word count",
+    "word count tool",
+    "online word counter",
+    "free word counter",
+    "character counter",
+    "count words online",
+    "online word count checker",
+    "text counter",
+    "word counter tool",
+    "count words in text",
+    "free online word counter",
+    "text statistics",
+    "reading time calculator",
+    "sentence counter",
+    "paragraph counter"
+  ],
+  icon: "CaseSensitive",
+  faqs: [
+    {
+      question: "How does the Bugsnip Word Counter count words?",
+      answer: "The Word Counter splits your text across whitespace sequences (spaces, tabs, and line breaks). Consecutive spaces or empty lines are filtered automatically to ensure exact, reliable word counts without overcounting."
+    },
+    {
+      question: "Does this tool count characters with and without spaces?",
+      answer: "Yes! Bugsnip provides dual character metrics: Total Characters (including all spaces, tabs, and line breaks) and Characters (No Spaces) which counts only visible text characters."
+    },
+    {
+      question: "How are reading time and speaking time calculated?",
+      answer: "Estimated reading time is calculated using an industry-standard benchmark of 200 words per minute (WPM) for silent reading, while speaking time is estimated at 130 words per minute for speeches and presentations."
+    },
+    {
+      question: "How does the counter handle emojis and Unicode characters?",
+      answer: "Standard JavaScript length properties miscount multi-byte Unicode characters and emojis as two or more units. Bugsnip uses ES6 Unicode code point iterators to accurately count emojis (such as 👨‍👩‍👧‍👦 or 🚀) as single characters."
+    },
+    {
+      question: "How does the Target Word Count Goal feature work?",
+      answer: "Type your assignment limit or goal (e.g. 500, 1000, or 2500 words) into the Target Word Count Goal box. The tool displays a real-time progress bar, percentage completion, and the remaining word count needed to reach your target."
+    },
+    {
+      question: "What is Word Frequency and Keyword Density analysis?",
+      answer: "The Word Frequency card identifies your top 5 most repeated words while filtering out common English stopwords (such as 'the', 'is', 'and'). It shows exact occurrence counts and percentage density to help you avoid repetitive phrasing."
+    },
+    {
+      question: "Can I export my text statistics and analysis report?",
+      answer: "Yes! Click the 'Export .txt' button in the toolbar to download a formatted text summary report containing all word, character, sentence, line, paragraph, reading time, and keyword frequency metrics along with your raw text."
+    },
+    {
+      question: "Is my text uploaded to a server or stored anywhere?",
+      answer: "No. 100% of the counting, line parsing, frequency analysis, and statistics calculations execute locally in your web browser memory. Your drafts, essays, and notes are never transmitted over the network."
+    }
+  ]
+};
+
+const title = "Word Counter Online Free | Bugsnip";
+const description = "Count words, characters, sentences, paragraphs, and reading time instantly with this free online Word Counter. 100% private in-browser text analysis.";
+const canonicalUrl = "https://bugsnip.com/student/word-counter";
+const ogImage = "/favicon.svg";
+
+// Schema.org JSON-LD Structured Data
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Word Counter Online — Bugsnip",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Real-time word, character, sentence, line, and paragraph counting",
+        "Dual character metrics: total characters with spaces and characters without whitespace",
+        "Estimated reading time (200 WPM) and speaking time (130 WPM) metrics",
+        "Target word count goal tracking with interactive visual progress bar",
+        "Top 5 keyword density and frequency analysis with configurable stopword filtering",
+        "Live cursor line and column position tracking with selection length indicator",
+        "Export comprehensive text analysis summary report as a .txt document",
+        "100% private in-browser processing with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Student & Academic Utilities",
+          "item": "https://bugsnip.com/student"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Word Counter",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: "Merge & Split PDF",
+    description: "Combine multiple PDF assignments into one document or extract custom page ranges...",
+    href: "/student/merge-split-pdf",
+    icon: FileType2,
+    badge: "Student Suite"
+  },
+  {
+    title: "PDF to Word / Word to PDF",
+    description: "Convert documents between PDF and editable Word DOCX formats directly in your browser with zero file uploads.",
+    href: "/student/pdf-word-converter",
+    icon: ArrowLeftRight,
+    badge: "Student Suite"
+  },
+  {
+    title: "Text Case Converter",
+    description: "Convert text instantly between UPPERCASE, lowercase, Title Case, camelCase, snake_case, and PascalCase.",
+    href: "/student/text-case-converter",
+    icon: Type,
+    badge: "Text Suite"
+  },
+  {
+    title: "Clean Text & Format Sanitizer",
+    description: "Strip duplicate line breaks, extra spaces, tabs, and unformatted smart characters from copied notes and text.",
+    href: "/student/clean-text",
+    icon: FileText,
+    badge: "Text Suite"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-10 bg-[#080c14] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+        <a href="/" class="hover:text-emerald-400 transition-colors flex items-center gap-1">
+          <span>Home</span>
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <a href="/student" class="hover:text-emerald-400 transition-colors">
+          Student & Academic Utilities
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <span class="text-emerald-400 font-semibold truncate" aria-current="page">
+          Word Counter
+        </span>
+      </nav>
+
+      <!-- Primary Heading & Detailed Tool Intro -->
+      <div class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-emerald-400" />
+          <span>Real-Time Text Analytics • 100% Client-Side</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+          Word Counter & Character Count Online
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          Bugsnip’s free online <strong>Word Counter</strong> provides students, writers, copywriters, and developers with instant, real-time statistics for any piece of text. Count words, characters (with and without spaces), sentences, paragraphs, lines, estimated reading time, speaking time, and top keyword frequencies directly inside your browser with zero server uploads.
+        </p>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          Need to sanitize copied essay drafts or change text casing? You can quickly clean up extra spaces with our <a href="/student/clean-text" class="text-emerald-400 hover:underline">Clean Text Sanitizer</a>, change variable casing with the <a href="/student/text-case-converter" class="text-emerald-400 hover:underline">Text Case Converter</a>, or transform notes into Word files using the <a href="/student/pdf-word-converter" class="text-emerald-400 hover:underline">PDF to Word Converter</a>.
+        </p>
+      </div>
+
+      <!-- Main Interactive Word Counter Tool Workspace -->
+      <WordCounterTool />
+
+      <!-- SEO Content Section: Guides, Stats Breakdown, FAQs & Internal Links -->
+      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+        
+        <!-- How-To Guide Section -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              How to Use the Free Word Counter
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Analyze your text and verify word counts in three simple steps:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+                1
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Type or Paste Your Text</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Enter your essay, article, blog post, or speech draft into the large input editor, or click "Sample Text" to load a demonstration passage.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+                2
+              </div>
+              <h3 class="text-base font-bold text-slate-100">View Live Text Statistics</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Watch words, characters, sentences, paragraphs, reading time, speaking time, and keyword frequency density calculate automatically on every keystroke.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+                3
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Track Goals or Export Report</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Set a target word count limit to track completion progress with a live progress bar, or click "Export .txt" to download a full text analysis report.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Text Statistics & Analysis Breakdown -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Key Text Statistics & Analysis Metrics
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Understand the exact counting methodology and calculations used by Bugsnip’s text analyzer:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-3">
+              <div class="flex items-center gap-2 text-emerald-400">
+                <CaseSensitive size={20} />
+                <h3 class="text-base font-bold text-slate-100">Words & Whitespace Splitting</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Words are determined by splitting on whitespace sequences (<code class="text-emerald-400 bg-slate-950 px-1 py-0.5 rounded text-xs">\s+</code>). Multiple spaces, tabs, or line breaks are normalized automatically so empty spaces never inflate counts.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-3">
+              <div class="flex items-center gap-2 text-emerald-400">
+                <Type size={20} />
+                <h3 class="text-base font-bold text-slate-100">Unicode & Emoji Character Count</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Provides dual metrics for characters with spaces and characters excluding whitespace. Uses ES6 Unicode iterators to ensure emojis and multi-byte characters count as single characters.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-3">
+              <div class="flex items-center gap-2 text-emerald-400">
+                <Clock size={20} />
+                <h3 class="text-base font-bold text-slate-100">Reading & Speaking Times</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Silent reading time is estimated using the industry standard of 200 words per minute (WPM). Speaking time is computed at 130 WPM to assist speechwriters and presentation speakers.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-3">
+              <div class="flex items-center gap-2 text-emerald-400">
+                <Layers size={20} />
+                <h3 class="text-base font-bold text-slate-100">Sentences, Lines & Paragraphs</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Sentences are parsed via punctuation boundaries (<code class="text-emerald-400 bg-slate-950 px-1 py-0.5 rounded text-xs">. ! ?</code>), lines by newline characters (<code class="text-emerald-400 bg-slate-950 px-1 py-0.5 rounded text-xs">\n</code>), and paragraphs by double line breaks.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-3">
+              <div class="flex items-center gap-2 text-emerald-400">
+                <Target size={20} />
+                <h3 class="text-base font-bold text-slate-100">Target Word Count Goal Tracker</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Set essay limits or article word goals (e.g., 500 or 2,000 words). The visual progress bar and percentage indicator show remaining words in real-time.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-3">
+              <div class="flex items-center gap-2 text-emerald-400">
+                <BarChart3 size={20} />
+                <h3 class="text-base font-bold text-slate-100">Keyword Density & Stopwords</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Identifies top 5 repeated keywords while filtering common English stopwords ("the", "is", "and"). Includes case-sensitivity toggle and percentage densities.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Features & Value Proposition Grid -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Why Use Bugsnip's Client-Side Word Counter?
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Designed for speed, accuracy, and absolute privacy during academic, professional, and personal writing.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <Zap size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Debounced Real-Time Engine</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Calculates statistics instantaneously on every keystroke. Intelligent debouncing ensures smooth performance even on 20,000+ word manuscripts without UI lag.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <Lock size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">100% Client-Side Privacy</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                All text counting and frequency analysis happen locally inside your browser memory. Your confidential essay drafts, journal entries, and notes are never sent to external servers.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <FileText size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Goal Tracking & Text Export</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Keep track of strict essay limits with real-time goal progress, copy text in one click, and export complete analysis reports as formatted .txt documents.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Internal Linking: Related Tools -->
+        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-white tracking-tight">
+                Related Academic & Document Utilities
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Explore complementary tools in the Bugsnip Student Suite.
+              </p>
+            </div>
+            <a
+              href="/student"
+              class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors shrink-0"
+            >
+              <span>View all student tools</span>
+              <ChevronRight size={14} />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {relatedTools.map((relTool) => {
+              const IconComponent = relTool.icon;
+              return (
+                <a
+                  href={relTool.href}
+                  class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-emerald-500/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                >
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                        <IconComponent size={18} />
+                      </div>
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                        {relTool.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
+                        {relTool.title}
+                      </h3>
+                      <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        {relTool.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 group-hover:translate-x-1 transition-transform">
+                    <span>Open tool</span>
+                    <ArrowRight size={12} />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
+              <HelpCircle size={28} className="text-emerald-400" />
+              <span>Frequently Asked Questions</span>
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Find answers to common questions about word counting methodology, character stats, and data privacy.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            {tool.faqs?.map((faq, index) => (
+              <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+                  <span class="flex items-center gap-3 pr-4 text-left">
+                    <span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 shrink-0">
+                      Q{index + 1}
+                    </span>
+                    <span>{faq.question}</span>
+                  </span>
+                  <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                </summary>
+                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</Layout>

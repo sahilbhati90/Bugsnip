@@ -1,0 +1,492 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ColorPickerGradientTool from '../../components/tools/media/ColorPickerGradientTool.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Palette, 
+  ShieldCheck, 
+  Sliders, 
+  Layers, 
+  Sparkles, 
+  Lock, 
+  Zap, 
+  Copy, 
+  CheckCircle2, 
+  ArrowRight, 
+  ChevronRight,
+  Scissors,
+  Image as ImageIcon,
+  ArrowLeftRight,
+  FileType2
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'color-picker-gradient-generator' || t.id === 'color-picker-gradient') || {
+  id: 'color-picker-gradient',
+  slug: 'color-picker-gradient-generator',
+  category: 'media' as const,
+  title: 'Color Picker & CSS Gradient Generator',
+  shortDescription: 'Pick HEX/RGB/HSL/OKLCH colors, generate harmonic palettes, and create multi-stop CSS linear and radial gradients.',
+  fullDescription: 'Free online color picker and gradient generator. Pick colors, create modern CSS gradients, and copy color values directly in your browser with zero uploads.',
+  keywords: [
+    'color picker',
+    'color picker online',
+    'gradient generator',
+    'css gradient generator',
+    'color palette generator',
+    'pick hex color',
+    'create css gradient',
+    'hex to rgb',
+    'hsl color converter',
+    'oklch color converter',
+    'linear gradient',
+    'radial gradient',
+    'gradient color picker',
+    'css background generator',
+    'color shades generator',
+    'shades and tints',
+    'complementary color palette',
+    'triadic color scheme',
+    'eyedropper color picker',
+    'web design colors'
+  ],
+  icon: 'Zap',
+  faqs: [
+    {
+      question: 'What is Bugsnip\'s Color Picker & Gradient Generator?',
+      answer: 'Bugsnip\'s Color Picker & Gradient Generator is a free browser-based utility that lets you inspect colors, convert values across HEX, RGB, HSL, and OKLCH, generate harmonious palettes, and design multi-stop CSS linear and radial gradients with instant code export.'
+    },
+    {
+      question: 'How do I sample colors from my screen using the EyeDropper?',
+      answer: 'Click the "EyeDropper" button on supported desktop browsers (such as Chrome, Edge, and Opera) to activate the magnifying glass sampler and click any pixel on your screen to load its exact HEX color.'
+    },
+    {
+      question: 'Which color formats are supported for real-time conversion?',
+      answer: 'The tool supports HEX, RGB (rgb(r, g, b)), HSL (hsl(h, s%, l%)), and modern CSS OKLCH (oklch(L C H)). Each format card includes a one-click copy button.'
+    },
+    {
+      question: 'How do I build and customize multi-stop CSS gradients?',
+      answer: 'Switch to the "CSS Gradient Generator" tab, select Linear or Radial gradient mode, adjust the angle slider or click an angle preset, and customize color stops along the interactive preview bar. You can add stops, change colors, and adjust position percentages.'
+    },
+    {
+      question: 'Can I copy generated CSS gradient code and color values?',
+      answer: 'Yes! The generated CSS rule (e.g., background: linear-gradient(...);) updates in real-time as you tweak stops and angles. Click the "Copy CSS" button to copy the snippet directly to your clipboard.'
+    },
+    {
+      question: 'How are harmonic color palettes (Complementary, Triadic) calculated?',
+      answer: 'Harmonious palettes are computed algorithmically in HSL color space: Complementary uses a 180° hue offset, Analogous uses ±30° offsets, and Triadic uses 120° and 240° hue rotations.'
+    },
+    {
+      question: 'Is this color picker and gradient tool free and private?',
+      answer: 'Yes, it is 100% free with no registration or limits. All color calculations, conversions, and gradient rendering happen entirely client-side in your browser, meaning zero data is sent to external servers.'
+    }
+  ]
+};
+
+const title = "Color Picker & Gradient Generator — Bugsnip";
+const description = "Free online color picker and gradient generator. Pick colors, create modern CSS gradients, and copy color values directly in your browser with zero uploads.";
+const canonicalUrl = "https://bugsnip.com/media/color-picker-gradient-generator";
+const ogImage = "/favicon.svg";
+
+// Schema.org JSON-LD Structured Data
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Color Picker & Gradient Generator — Bugsnip",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Visual color swatch inspector and manual HEX code input",
+        "Screen EyeDropper color sampler for supported desktop browsers",
+        "Instant color conversions for HEX, RGB, HSL, and modern CSS OKLCH",
+        "10-step shades and tints generator from light to dark",
+        "Harmonious color palette generation (Complementary, Analogous, Triadic)",
+        "Multi-stop CSS linear and radial gradient builder",
+        "Interactive gradient color stop positioning and angle controls",
+        "8 curated CSS gradient presets with live canvas preview",
+        "One-click copy to clipboard for CSS code and color values",
+        "100% private client-side processing with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Media Utilities",
+          "item": "https://bugsnip.com/media"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Color Picker & Gradient Generator",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: 'Crop & Resize Image',
+    description: 'Crop photo regions, resize pixel dimensions, lock aspect ratios, and export clean graphics for web pages and UI.',
+    href: '/media/crop-resize-image',
+    icon: Scissors,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Compressor',
+    description: 'Compress PNG, JPEG, and WebP graphics up to 80% with live quality controls before using them in stylesheets.',
+    href: '/media/image-compressor',
+    icon: ImageIcon,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Format Converter',
+    description: 'Convert web assets across PNG, JPG, WebP, and AVIF formats with client-side batch processing.',
+    href: '/media/image-format-converter',
+    icon: ArrowLeftRight,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'SVG to PNG Converter',
+    description: 'Rasterize vector SVG files into crisp transparent PNG graphics or trace raster icons into scalable vector SVGs.',
+    href: '/media/svg-png-converter',
+    icon: FileType2,
+    badge: 'Design Suite'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-[#FFB900] transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/media" class="hover:text-[#FFB900] transition-colors">
+              <span>Media Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#FFB900] font-semibold" aria-current="page">Color Picker & Gradient Generator</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-mono font-semibold text-purple-400 uppercase tracking-wider">
+          <Palette size={14} strokeWidth={2} />
+          <span>Media Suite • Client-Side Color & Gradient Studio</span>
+        </div>
+      </nav>
+
+      <!-- Hero Header Section with Single H1 -->
+      <header class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB900]/10 border border-[#FFB900]/20 text-xs font-mono font-semibold text-[#FFB900] uppercase tracking-wider">
+          <Sparkles size={14} strokeWidth={2} />
+          <span>Free Browser-Based Design Utility</span>
+        </div>
+        
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+          Color Picker & Gradient Generator
+        </h1>
+        
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Pick colors, explore 10-step shades and harmonious palettes, build multi-stop linear & radial CSS gradients, and copy production-ready code directly in your browser with zero server uploads.
+        </p>
+
+        <!-- Feature Highlights Pills -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+            <ShieldCheck size={14} className="text-emerald-400" />
+            100% Client-Side
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+            <Copy size={14} className="text-amber-400" />
+            Instant CSS Code Export
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+            <Sliders size={14} className="text-purple-400" />
+            HEX, RGB, HSL & OKLCH
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+            <Zap size={14} className="text-[#FFB900]" />
+            No Sign-Up Required
+          </span>
+        </div>
+      </header>
+
+      <!-- Main Interactive Tool Component -->
+      <ColorPickerGradientTool />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip Color Picker & Gradient Generator?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and precise browser-based color studio for UI/UX designers, frontend developers, and digital creators.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              All color inspecting, EyeDropper sampling, mathematical conversions, and CSS gradient computations occur locally in your browser sandbox. No telemetry or server uploads.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+              <Sliders size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Multi-Format & OKLCH Support</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Inspect and convert colors instantly across HEX, RGB, HSL, and modern CSS OKLCH color spaces with individual one-click copy buttons for seamless coding.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Layers size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Multi-Stop Gradient Builder</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Design multi-stop linear and radial gradients with an interactive stop bar, customizable angles (0°–360°), angle direction presets, and 8 curated visual presets.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Sparkles size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Harmonic Palettes & 10-Step Shades</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Generate 10 lightness steps (tints and shades) plus algorithmic Complementary, Analogous, and Triadic color harmonies in real-time.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How to Pick Colors and Build CSS Gradients
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Follow these straightforward steps to inspect color values, generate matching palettes, and build clean CSS gradient rules for your web projects.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Inspect & Convert Color Formats</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Select a color using the interactive color swatch, type a 6-character HEX code, or use the desktop EyeDropper tool to sample screen pixels. View real-time HEX, RGB, HSL, and OKLCH values.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Explore Harmonic Palettes & Shades</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Browse the automatically calculated 10-step shades and tints to find matching dark or light accents. Copy harmonious Complementary, Analogous, or Triadic palette codes with a single click.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Build & Export CSS Gradients</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Switch to the CSS Gradient Generator tab, choose Linear or Radial mode, place custom color stops along the interactive timeline bar, adjust angle directions, and click "Copy CSS" to paste into your stylesheet.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Technical Color & Gradient Guide (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            CSS Color Spaces and Gradient Guide
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Understanding digital color models and CSS background gradients helps you create accessible, high-performance web experiences.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-3 p-5 rounded-2xl bg-[#060b17] border border-white/10">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <Sliders size={16} className="text-[#FFB900]" />
+              <span>Supported Color Spaces</span>
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong>HEX:</strong> 6-character hexadecimal notation (<code class="text-amber-400 font-mono">#6366F1</code>) widely used in web stylesheets. <br />
+              <strong>RGB:</strong> Red, Green, and Blue channels from 0 to 255. <br />
+              <strong>HSL:</strong> Hue (0°–360°), Saturation (%), and Lightness (%), ideal for programmatic adjustments. <br />
+              <strong>OKLCH:</strong> Modern CSS color function offering perceptually uniform lightness and chroma for wide-gamut displays.
+            </p>
+          </div>
+
+          <div class="space-y-3 p-5 rounded-2xl bg-[#060b17] border border-white/10">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <Layers size={16} className="text-purple-400" />
+              <span>Linear vs. Radial Gradients</span>
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong>Linear Gradients:</strong> Blend colors along a straight directional line defined by degrees (such as 90° for horizontal or 135° for diagonal transitions). <br />
+              <strong>Radial Gradients:</strong> Radiate colors outward from a central origin point in circular or elliptical patterns, creating soft spotlights and spherical highlights.
+            </p>
+          </div>
+
+          <div class="space-y-3 p-5 rounded-2xl bg-[#060b17] border border-white/10">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <Sparkles size={16} className="text-emerald-400" />
+              <span>UI Design Best Practices</span>
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              When styling web backgrounds, buttons, and hero cards, pair analogous hues for gentle subtle gradients or high-contrast complementary stops for vibrant call-to-actions. Always ensure foreground text maintains sufficient legibility against gradient backdrops.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 4: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Design & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing. If you need to optimize web graphics after generating CSS gradient backgrounds, try Bugsnip's Image Compressor or Image Format Converter.
+            </p>
+          </div>
+          <a
+            href="/media"
+            class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] hover:underline shrink-0"
+          >
+            <span>View all media tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FFB900]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#FFB900] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 5: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="Color Picker & Gradient Generator" 
+        renderJsonLd={false} 
+      />
+
+    </div>
+  </section>
+</Layout>

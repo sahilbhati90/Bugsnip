@@ -1,0 +1,364 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ImageCompressorTool from '../../components/tools/media/ImageCompressorTool.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  ArrowLeft, 
+  Image as ImageIcon, 
+  ShieldCheck, 
+  Cpu, 
+  Lock, 
+  Zap, 
+  Archive, 
+  Layers, 
+  Sparkles, 
+  ArrowRight,
+  FileType,
+  Crop,
+  FileText,
+  CheckCircle2,
+  ChevronRight
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.id === 'image-compressor') || {
+  id: 'image-compressor',
+  slug: 'image-compressor',
+  category: 'media' as const,
+  title: 'Image Compressor (PNG / JPG / WebP)',
+  shortDescription: 'Shrink PNG, JPG & WebP image sizes up to 80% with batch compression and zero quality loss.',
+  fullDescription: 'Compress PNG, JPG, and WebP images online for free. Shrink image file size up to 80% with instant in-browser batch compression and zero server uploads.',
+  keywords: [
+    'image compressor',
+    'compress image online',
+    'shrink png',
+    'jpg compression',
+    'webp optimizer',
+    'reduce image size',
+    'batch image compressor',
+    'compress png to webp',
+    'client side image optimizer',
+    'free image compressor'
+  ],
+  icon: 'Image',
+  faqs: []
+};
+
+const title = "Image Compressor — Shrink PNG, JPG, WebP Online | Bugsnip";
+const description = "Compress PNG, JPG, and WebP images online for free. Shrink image file size up to 80% with instant in-browser batch compression and zero server uploads.";
+const canonicalUrl = "https://bugsnip.com/media/image-compressor";
+const ogImage = "/favicon.svg";
+
+// Structured Data (Schema.org JSON-LD @graph)
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Image Compressor — Bugsnip",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and HTML5 Canvas support",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "PNG compression",
+        "JPG/JPEG compression",
+        "WebP compression",
+        "Multi-file batch compression",
+        "Download All as ZIP",
+        "Client-side private processing",
+        "Live side-by-side preview"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Media Utilities",
+          "item": "https://bugsnip.com/media"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Image Compressor",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: 'Image Format Converter',
+    description: 'Convert images between PNG, JPG, WebP, and AVIF in bulk with zero server uploads.',
+    href: '/media/image-format-converter',
+    icon: FileType,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Crop & Resize Image',
+    description: 'Resize pixel dimensions and crop photos with locked aspect ratios for social media & web.',
+    href: '/media/crop-resize-image',
+    icon: Crop,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'SVG to PNG Converter',
+    description: 'Rasterize vector SVG files into crisp transparent PNGs or trace bitmap logos to SVG.',
+    href: '/media/svg-png-converter',
+    icon: Sparkles,
+    badge: 'Design Suite'
+  },
+  {
+    title: 'Compress PDF',
+    description: 'Shrink large PDF document file sizes directly in your browser with privacy protection.',
+    href: '/student/compress-pdf',
+    icon: FileText,
+    badge: 'Student Suite'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-[#FFB800] transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/media" class="hover:text-[#FFB800] transition-colors">
+              <span>Media Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#FFB800] font-semibold" aria-current="page">Image Compressor</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/20 text-xs font-mono font-semibold text-[#FFB800] uppercase tracking-wider">
+          <ImageIcon size={14} strokeWidth={2} />
+          <span>Media Utilities • HTML5 Canvas Compressor Engine</span>
+        </div>
+      </nav>
+
+      <!-- Main Interactive Tool Component (Contains single h1 for Image Compressor) -->
+      <ImageCompressorTool />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip Image Compressor?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and powerful image optimizer designed for web developers, designers, and content creators.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Your photos, graphics, and assets are processed strictly in browser memory. Zero files are uploaded to remote servers or cloud storage.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#FFB800]/10 border border-[#FFB800]/20 flex items-center justify-center text-[#FFB800]">
+              <Cpu size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Browser Canvas Engine</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Leverages hardware-accelerated HTML5 Canvas for real-time lossy and lossless re-encoding with instant side-by-side visual comparison.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Archive size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Multi-File Batch & ZIP</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Upload up to 20 images at once. Compress files sequentially to protect browser memory and download all results in a single ZIP archive.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Zap size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Next-Gen WebP Export</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Convert bulky PNG and JPEG images into modern WebP format for up to 80% file size reduction while maintaining transparent backgrounds.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How In-Browser Image Compression Works
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Optimizing images is essential for fast page load times, high Google Core Web Vitals scores (especially Largest Contentful Paint - LCP), and reduced mobile data consumption.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB800] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#FFB800]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Local Raster Decoding</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              When you drop or select your PNG, JPG, or WebP files, the browser decodes the raw image pixels into an offscreen HTML5 2D canvas context without network requests.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB800] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#FFB800]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Quantization & Re-Encoding</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              The engine applies compression algorithms, adjustable quality levels, and format conversion matrices (e.g. flattening alpha transparency onto white for JPEG exports).
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB800] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#FFB800]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Direct Download & ZIP Archive</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Compressed Blobs are generated directly in memory. You can instantly download individual files or package the entire batch into a clean ZIP archive via JSZip.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Media & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing.
+            </p>
+          </div>
+          <a
+            href="/media"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#FFB800] hover:underline"
+          >
+            <span>View all media tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FFB800]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#FFB800]/10 border border-[#FFB800]/20 flex items-center justify-center text-[#FFB800] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#FFB800] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB800] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="Image Compressor" 
+        renderJsonLd={false} 
+      />
+
+    </div>
+  </section>
+</Layout>

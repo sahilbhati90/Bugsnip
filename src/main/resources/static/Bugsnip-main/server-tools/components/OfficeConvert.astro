@@ -1,0 +1,398 @@
+---
+import { 
+  ArrowLeftRight, 
+  Upload, 
+  FileText, 
+  Download, 
+  AlertCircle, 
+  Sparkles,
+  ShieldCheck,
+  CheckCircle2,
+  FileCode,
+  FileType2,
+  Info
+} from 'lucide-react';
+
+export interface Props {
+  defaultMode?: 'pdf-to-word' | 'word-to-pdf';
+}
+
+const { defaultMode = 'pdf-to-word' } = Astro.props;
+---
+
+<div class="w-full max-w-5xl mx-auto space-y-8" data-default-mode={defaultMode}>
+  <!-- Tool Header Banner -->
+  <div class="p-8 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl relative overflow-hidden">
+    <div class="absolute -top-16 -right-16 w-44 h-44 bg-[#FF5722]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="flex items-start gap-4 mb-4 relative z-10">
+      <div class="w-12 h-12 rounded-2xl bg-[#FF5722]/20 border border-[#FF5722]/40 flex items-center justify-center text-[#FF5722] shrink-0">
+        <ArrowLeftRight size={26} strokeWidth={1.75} />
+      </div>
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-[#FF5722]">
+            Server-Side SSR Utility
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono text-emerald-400 font-semibold flex items-center gap-1">
+            <ShieldCheck size={12} />
+            <span>Native SSR Engine</span>
+          </span>
+        </div>
+        <h1 id="tool-heading" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          PDF to Word / Word to PDF Converter
+        </h1>
+      </div>
+    </div>
+
+    <p id="tool-description" class="text-slate-300 text-sm leading-relaxed max-w-3xl relative z-10">
+      Convert PDF documents into editable Word DOCX files or transform Word drafts into standard PDF submissions using native server conversion engines.
+    </p>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <div class="bg-[#091124] border border-white/10 rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 space-y-6">
+    
+    <!-- Mode Direction Tabs -->
+    <div class="flex items-center justify-center p-1 bg-[#060b17] rounded-xl border border-white/10 max-w-md mx-auto">
+      <button
+        id="tab-pdf-to-word"
+        class="flex-1 py-2.5 px-4 rounded-lg text-xs font-bold font-mono transition-all flex items-center justify-center gap-2 cursor-pointer bg-[#FF5722] text-white shadow-lg"
+      >
+        <FileType2 size={15} />
+        <span>PDF to Word (.docx)</span>
+      </button>
+
+      <button
+        id="tab-word-to-pdf"
+        class="flex-1 py-2.5 px-4 rounded-lg text-xs font-bold font-mono transition-all flex items-center justify-center gap-2 cursor-pointer text-slate-400 hover:text-white"
+      >
+        <FileCode size={15} />
+        <span>Word (.docx) to PDF</span>
+      </button>
+    </div>
+
+    <!-- Drag and Drop File Upload Area -->
+    <div 
+      id="doc-drop-zone"
+      class="border-2 border-dashed border-white/20 hover:border-[#FF5722]/60 bg-[#060b17]/60 hover:bg-[#060b17]/90 rounded-2xl p-8 sm:p-12 text-center transition-all cursor-pointer group relative"
+    >
+      <input 
+        type="file" 
+        id="doc-file-input" 
+        accept="application/pdf,.pdf" 
+        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
+      />
+
+      <div class="flex flex-col items-center justify-center space-y-4 relative z-10">
+        <div class="w-16 h-16 rounded-2xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722] group-hover:scale-110 transition-transform">
+          <Upload size={32} strokeWidth={1.75} />
+        </div>
+
+        <div class="space-y-1">
+          <p id="drop-zone-prompt" class="text-base font-bold text-white group-hover:text-[#FF5722] transition-colors">
+            Drop your PDF document here, or <span class="text-[#FF5722] underline underline-offset-4">browse</span>
+          </p>
+          <p id="drop-zone-accept-label" class="text-xs text-slate-400 font-mono">
+            Supports PDF files up to 20MB
+          </p>
+        </div>
+
+        <!-- Selected File Indicator -->
+        <div id="selected-file-info" class="hidden items-center gap-3 px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-slate-200">
+          <FileText size={16} className="text-[#FF5722]" />
+          <span id="selected-file-name" class="font-semibold truncate max-w-xs"></span>
+          <span id="selected-file-size" class="font-mono text-slate-400"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PDF to Word Layout Disclaimer Notice -->
+    <div 
+      id="pdf-layout-disclaimer" 
+      class="flex items-start gap-3 px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-slate-400 text-xs leading-relaxed"
+    >
+      <Info size={16} className="text-slate-400 shrink-0 mt-0.5" />
+      <p>
+        <span class="text-slate-300 font-medium">Note:</span> Works best with simple, text-based PDFs. Complex layouts (resumes, brochures, multi-column designs, PDFs with icons/graphics) may not convert perfectly due to limitations of automated PDF-to-Word conversion.
+      </p>
+    </div>
+
+    <!-- Actions & Error Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div id="error-banner" class="hidden flex-1 items-center gap-2.5 px-4 py-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-medium">
+        <AlertCircle size={16} className="text-red-400 shrink-0" />
+        <span id="error-message"></span>
+      </div>
+
+      <div class="flex items-center gap-3 ml-auto">
+        <button
+          id="convert-btn"
+          disabled
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5722] text-white font-bold text-sm hover:bg-[#ff6c3b] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shadow-lg shadow-[#FF5722]/20"
+        >
+          <span id="convert-btn-icon"><Sparkles size={16} /></span>
+          <span id="convert-btn-text">Convert to Word</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Display Section -->
+    <div id="results-container" class="hidden space-y-4 pt-6 border-t border-white/10">
+      
+      <div class="p-6 rounded-2xl bg-[#060b17] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+            <CheckCircle2 size={22} />
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Document Converted Successfully</h3>
+            <p id="result-filename-label" class="text-xs text-slate-400 font-mono mt-0.5"></p>
+          </div>
+        </div>
+
+        <button
+          id="download-btn"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-600 transition-all cursor-pointer shadow-lg shadow-emerald-500/20 shrink-0"
+        >
+          <Download size={16} />
+          <span id="download-btn-label">Download Converted File</span>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  import { convertOfficeClient } from '../lib/officeConvert.js';
+
+  let currentMode: 'pdf-to-word' | 'word-to-pdf' = 'pdf-to-word';
+  let selectedFile: File | null = null;
+  let convertedResult: { blob: Blob; filename: string } | null = null;
+
+  const container = document.querySelector('[data-default-mode]') as HTMLElement | null;
+  if (container?.dataset?.defaultMode === 'word-to-pdf') {
+    currentMode = 'word-to-pdf';
+  }
+
+  const tabPdfToWord = document.getElementById('tab-pdf-to-word');
+  const tabWordToPdf = document.getElementById('tab-word-to-pdf');
+
+  const fileInput = document.getElementById('doc-file-input') as HTMLInputElement | null;
+  const dropZone = document.getElementById('doc-drop-zone');
+  const dropZonePrompt = document.getElementById('drop-zone-prompt');
+  const dropZoneAcceptLabel = document.getElementById('drop-zone-accept-label');
+  const pdfLayoutDisclaimer = document.getElementById('pdf-layout-disclaimer');
+
+  const selectedFileInfo = document.getElementById('selected-file-info');
+  const selectedFileName = document.getElementById('selected-file-name');
+  const selectedFileSize = document.getElementById('selected-file-size');
+
+  const convertBtn = document.getElementById('convert-btn') as HTMLButtonElement | null;
+  const convertBtnText = document.getElementById('convert-btn-text');
+  const convertBtnIcon = document.getElementById('convert-btn-icon');
+  const errorBanner = document.getElementById('error-banner');
+  const errorMessage = document.getElementById('error-message');
+
+  const resultsContainer = document.getElementById('results-container');
+  const resultFilenameLabel = document.getElementById('result-filename-label');
+  const downloadBtn = document.getElementById('download-btn');
+  const downloadBtnLabel = document.getElementById('download-btn-label');
+
+  function updateModeUI() {
+    hideError();
+    selectedFile = null;
+    if (fileInput) fileInput.value = '';
+    if (selectedFileInfo) {
+      selectedFileInfo.classList.add('hidden');
+      selectedFileInfo.classList.remove('flex');
+    }
+    if (convertBtn) convertBtn.disabled = true;
+    if (resultsContainer) resultsContainer.classList.add('hidden');
+
+    if (currentMode === 'pdf-to-word') {
+      tabPdfToWord?.classList.add('bg-[#FF5722]', 'text-white', 'shadow-lg');
+      tabPdfToWord?.classList.remove('text-slate-400');
+
+      tabWordToPdf?.classList.remove('bg-[#FF5722]', 'text-white', 'shadow-lg');
+      tabWordToPdf?.classList.add('text-slate-400');
+
+      if (fileInput) fileInput.accept = 'application/pdf,.pdf';
+      if (dropZonePrompt) {
+        dropZonePrompt.innerHTML = `Drop your PDF document here, or <span class="text-[#FF5722] underline underline-offset-4">browse</span>`;
+      }
+      if (dropZoneAcceptLabel) dropZoneAcceptLabel.textContent = 'Supports PDF files up to 20MB';
+      if (convertBtnText) convertBtnText.textContent = 'Convert to Word';
+      if (downloadBtnLabel) downloadBtnLabel.textContent = 'Download Word Document (.docx)';
+      if (pdfLayoutDisclaimer) {
+        pdfLayoutDisclaimer.classList.remove('hidden');
+        pdfLayoutDisclaimer.classList.add('flex');
+      }
+    } else {
+      tabWordToPdf?.classList.add('bg-[#FF5722]', 'text-white', 'shadow-lg');
+      tabWordToPdf?.classList.remove('text-slate-400');
+
+      tabPdfToWord?.classList.remove('bg-[#FF5722]', 'text-white', 'shadow-lg');
+      tabPdfToWord?.classList.add('text-slate-400');
+
+      if (fileInput) fileInput.accept = '.docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+      if (dropZonePrompt) {
+        dropZonePrompt.innerHTML = `Drop your Word document (.docx) here, or <span class="text-[#FF5722] underline underline-offset-4">browse</span>`;
+      }
+      if (dropZoneAcceptLabel) dropZoneAcceptLabel.textContent = 'Supports DOCX / DOC files up to 20MB';
+      if (convertBtnText) convertBtnText.textContent = 'Convert to PDF';
+      if (downloadBtnLabel) downloadBtnLabel.textContent = 'Download PDF File (.pdf)';
+      if (pdfLayoutDisclaimer) {
+        pdfLayoutDisclaimer.classList.add('hidden');
+        pdfLayoutDisclaimer.classList.remove('flex');
+      }
+    }
+  }
+
+  tabPdfToWord?.addEventListener('click', () => {
+    if (currentMode !== 'pdf-to-word') {
+      currentMode = 'pdf-to-word';
+      updateModeUI();
+    }
+  });
+
+  tabWordToPdf?.addEventListener('click', () => {
+    if (currentMode !== 'word-to-pdf') {
+      currentMode = 'word-to-pdf';
+      updateModeUI();
+    }
+  });
+
+  function showError(msg: string) {
+    if (errorMessage && errorBanner) {
+      errorMessage.textContent = msg;
+      errorBanner.classList.remove('hidden');
+      errorBanner.classList.add('flex');
+    }
+  }
+
+  function hideError() {
+    if (errorBanner) {
+      errorBanner.classList.add('hidden');
+      errorBanner.classList.remove('flex');
+    }
+  }
+
+  function formatBytes(bytes: number) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  function handleFileSelect(file: File | undefined) {
+    hideError();
+    if (!file) return;
+
+    const fileName = file.name.toLowerCase();
+    if (currentMode === 'pdf-to-word' && !fileName.endsWith('.pdf')) {
+      showError('Selected file is not a PDF. Please select a .pdf document for PDF to Word mode.');
+      selectedFile = null;
+      if (convertBtn) convertBtn.disabled = true;
+      if (selectedFileInfo) {
+        selectedFileInfo.classList.add('hidden');
+        selectedFileInfo.classList.remove('flex');
+      }
+      return;
+    }
+
+    if (currentMode === 'word-to-pdf' && !fileName.endsWith('.docx') && !fileName.endsWith('.doc')) {
+      showError('Selected file is not a Word document. Please select a .docx or .doc file for Word to PDF mode.');
+      selectedFile = null;
+      if (convertBtn) convertBtn.disabled = true;
+      if (selectedFileInfo) {
+        selectedFileInfo.classList.add('hidden');
+        selectedFileInfo.classList.remove('flex');
+      }
+      return;
+    }
+
+    selectedFile = file;
+    if (selectedFileName) selectedFileName.textContent = file.name;
+    if (selectedFileSize) selectedFileSize.textContent = `(${formatBytes(file.size)})`;
+    if (selectedFileInfo) {
+      selectedFileInfo.classList.remove('hidden');
+      selectedFileInfo.classList.add('flex');
+    }
+    if (convertBtn) convertBtn.disabled = false;
+  }
+
+  fileInput?.addEventListener('change', (e: Event) => {
+    const target = e.target as HTMLInputElement;
+    const file = target.files?.[0];
+    handleFileSelect(file);
+  });
+
+  dropZone?.addEventListener('dragover', (e: DragEvent) => {
+    e.preventDefault();
+    dropZone.classList.add('border-[#FF5722]', 'bg-[#060b17]');
+  });
+
+  dropZone?.addEventListener('dragleave', () => {
+    dropZone.classList.remove('border-[#FF5722]', 'bg-[#060b17]');
+  });
+
+  dropZone?.addEventListener('drop', (e: DragEvent) => {
+    e.preventDefault();
+    dropZone.classList.remove('border-[#FF5722]', 'bg-[#060b17]');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) {
+      handleFileSelect(file);
+    }
+  });
+
+  convertBtn?.addEventListener('click', async () => {
+    if (!selectedFile) return;
+
+    hideError();
+    convertBtn.disabled = true;
+    if (convertBtnText) convertBtnText.textContent = 'Converting Document...';
+    if (convertBtnIcon) {
+      convertBtnIcon.innerHTML = `<svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+    }
+
+    try {
+      const res = await convertOfficeClient(selectedFile, currentMode);
+      convertedResult = res;
+
+      if (resultFilenameLabel) resultFilenameLabel.textContent = `File ready: ${res.filename}`;
+
+      if (resultsContainer) {
+        resultsContainer.classList.remove('hidden');
+        resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    } catch (err: any) {
+      showError(err.message || 'Document conversion failed.');
+      if (resultsContainer) resultsContainer.classList.add('hidden');
+    } finally {
+      if (convertBtn) convertBtn.disabled = false;
+      if (convertBtnText) convertBtnText.textContent = currentMode === 'pdf-to-word' ? 'Convert to Word' : 'Convert to PDF';
+      if (convertBtnIcon) {
+        convertBtnIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`;
+      }
+    }
+  });
+
+  downloadBtn?.addEventListener('click', () => {
+    if (!convertedResult) return;
+    const url = URL.createObjectURL(convertedResult.blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = convertedResult.filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  // Initialize initial mode state
+  updateModeUI();
+</script>

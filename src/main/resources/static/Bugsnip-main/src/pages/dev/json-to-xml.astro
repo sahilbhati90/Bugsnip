@@ -1,0 +1,368 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import JsonToXmlTool from '../../components/tools/dev/JsonToXmlTool.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Code2, 
+  ChevronRight, 
+  ShieldCheck, 
+  ArrowRight,
+  Zap,
+  Lock,
+  Cpu,
+  FileCode,
+  FileSpreadsheet
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'json-to-xml' || t.id === 'json-to-xml') || {
+  id: 'json-to-xml',
+  slug: 'json-to-xml',
+  category: 'dev' as const,
+  title: 'JSON to XML Converter',
+  shortDescription: 'Convert JSON payloads and object arrays into well-formed XML documents with syntax highlighting and client-side privacy.',
+  fullDescription: 'Convert structured JSON objects and arrays into clean, well-formed XML text. Features customizable root tag conventions, automatic tag name sanitization, pretty-printed formatting, and instant export.',
+  keywords: [
+    'JSON to XML',
+    'Convert JSON to XML',
+    'JSON to XML Converter',
+    'JSON to XML Converter Online',
+    'JSON to XML Online',
+    'Free JSON to XML Converter',
+    'JSON array to XML'
+  ],
+  icon: 'FileCode',
+  faqs: [
+    {
+      question: 'How are JSON arrays converted to XML?',
+      answer: 'JSON arrays are converted into repeated XML elements enclosed within parent tags, ensuring valid and readable XML structures.'
+    },
+    {
+      question: 'What happens if a JSON key contains characters invalid in XML tag names?',
+      answer: 'Keys with spaces or invalid tag characters are automatically sanitized (e.g. spaces replaced with underscores) to produce valid XML.'
+    },
+    {
+      question: 'Is my JSON data uploaded or stored anywhere?',
+      answer: 'No. All validation and XML building execute locally inside your web browser with zero server roundtrips.'
+    }
+  ]
+};
+
+const title = "JSON to XML Converter — Free Online XML Builder | Bugsnip";
+const description = "Convert JSON objects and arrays into well-formed XML markup online with tag sanitization, attribute support, and 100% private in-browser execution.";
+const canonicalUrl = "https://bugsnip.com/dev/json-to-xml";
+const ogImage = "/favicon.svg";
+
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "JSON to XML Converter — Bugsnip",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Fast-XML-Parser XMLBuilder integration",
+        "Converts arrays to repeated child element tags",
+        "Automatic tag name sanitization for spaces and special characters",
+        "Supports @_ attribute prefix for XML attributes",
+        "100% private in-browser execution with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Developer Tools",
+          "item": "https://bugsnip.com/dev"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "JSON to XML Converter",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+const relatedTools = [
+  {
+    title: "XML to JSON Converter",
+    description: "Convert XML documents to formatted JSON structures online with attribute preservation.",
+    href: "/dev/xml-to-json",
+    icon: FileCode,
+    badge: "JSON Suite"
+  },
+  {
+    title: "JSON Formatter & Validator",
+    description: "Inspect, format, and validate complex JSON data payloads directly in your browser.",
+    href: "/dev/json-formatter",
+    icon: Code2,
+    badge: "JSON Suite"
+  },
+  {
+    title: "JSON to CSV & CSV to JSON",
+    description: "Bi-directional conversion between JSON array payloads and CSV spreadsheets.",
+    href: "/dev/json-to-csv",
+    icon: Code2,
+    badge: "JSON Suite"
+  },
+  {
+    title: "JSON Minifier",
+    description: "Compress JSON payloads by stripping redundant whitespace and line breaks.",
+    href: "/dev/json-minifier",
+    icon: Code2,
+    badge: "JSON Suite"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+        <a href="/" class="hover:text-[#FF5722] transition-colors flex items-center gap-1">
+          <span>Home</span>
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <a href="/dev" class="hover:text-[#FF5722] transition-colors">
+          Developer Tools
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <span class="text-[#FF5722] font-semibold truncate" aria-current="page">
+          JSON to XML Converter
+        </span>
+      </nav>
+
+      <!-- Primary Heading & Tool Intro -->
+      <div class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[#FF5722]" />
+          <span>JSON Suite • 100% Client-Side Engine</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+          JSON to XML Converter
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+          Convert structured JSON objects and arrays into clean, well-formed XML documents. Features automatic tag name sanitization, pretty-printed formatting, and 100% private in-browser processing.
+        </p>
+      </div>
+
+      <!-- Main Interactive Tool -->
+      <JsonToXmlTool hideSeoSection={true} />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip JSON to XML Converter?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and flexible data serializer for constructing well-formed XML documents from JSON payloads.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Your JSON objects and data payloads are processed strictly in local browser memory with zero server uploads or tracking.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722]">
+              <Cpu size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Automatic Tag Sanitization</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Automatically sanitizes spaces and invalid characters in JSON keys to generate strictly compliant, well-formed XML tags.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <FileCode size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Array & Attribute Support</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Converts JSON array elements into repeated XML child nodes and maps <code class="text-[#FF5722]">@_</code> keys into XML element attributes.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Zap size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Pretty XML Formatting</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Generates beautifully indented XML output with syntax highlighting, custom root element names, and instant file export.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How In-Browser JSON to XML Conversion Works
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Constructing XML markup documents from JSON objects in your browser guarantees data privacy, instant feedback, and valid syntax.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#FF5722]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Local JSON Parsing</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Paste your JSON payload or drop a file. The browser validates syntax and parses JSON objects and arrays into memory.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#FF5722]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Tag Sanitization & Mapping</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              The builder maps JSON key-value pairs to XML elements, wrapping root nodes and converting array items into structured child tags.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#FF5722]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. XML Formatting & Download</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Instantly preview pretty-printed XML markup, copy code to clipboard, or download the result directly as an <code class="text-[#FF5722]">.xml</code> document.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Data & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing.
+            </p>
+          </div>
+          <a
+            href="/dev"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] hover:underline"
+          >
+            <span>View all dev tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FF5722]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#FF5722] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="JSON to XML Converter" 
+        renderJsonLd={false} 
+        accentColor="orange"
+      />
+
+    </div>
+  </section>
+</Layout>

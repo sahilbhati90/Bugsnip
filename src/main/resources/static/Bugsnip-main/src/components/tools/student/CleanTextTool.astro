@@ -1,0 +1,978 @@
+---
+import { 
+  Code2, 
+  Copy, 
+  Download, 
+  Trash2, 
+  Check, 
+  Sparkles, 
+  ShieldCheck, 
+  HelpCircle,
+  ArrowLeftRight,
+  FileText,
+  Zap,
+  AlignLeft,
+  CheckSquare,
+  Square,
+  Eye,
+  Settings2,
+  Sliders
+} from 'lucide-react';
+import { DEFAULT_CLEAN_OPTIONS } from '../../../utils/textCleaner';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  headingTitle?: string;
+  seoParagraph1?: string;
+  seoParagraph2?: string;
+  faqs?: FaqItem[];
+}
+
+const defaultFaqs: FaqItem[] = [
+  {
+    question: "Is my text saved or sent to any remote server?",
+    answer: "No, absolutely not. 100% of the text cleaning logic runs locally inside your browser memory. Your text never leaves your computer."
+  },
+  {
+    question: "How does the HTML stripping option work?",
+    answer: "It converts HTML block tags (<p>, <br>, <div>, <li>) into proper line breaks first, strips all remaining HTML tags, and decodes HTML entities (&amp;, &lt;, &gt;, &quot;, &nbsp;) into clean text."
+  },
+  {
+    question: "Does removing extra spaces corrupt emojis or non-English text?",
+    answer: "No! All regex transformations in our engine use Unicode-safe flags (\\p{L} and \\p{N}), ensuring emojis, accents, and non-Latin characters (Arabic, Chinese, Cyrillic, etc.) are preserved intact."
+  },
+  {
+    question: "Why should I use the 'Swap' button?",
+    answer: "The 'Swap' button moves your cleaned text back into the input panel so you can apply additional rounds of cleaning or combine different rules sequentially."
+  }
+];
+
+const {
+  headingTitle = "Professional Clean Text & Extra Space Remover",
+  seoParagraph1 = "Bugsnip's Clean Text Tool is a high-speed, privacy-first web utility for writers, developers, students, and editors. Strip extra spaces, double line breaks, tabs, HTML tags, smart quotes, and duplicate lines from your text in real time with zero server uploads.",
+  seoParagraph2 = "Equipped with 11 combinable cleaning rules, real-time before/after character savings metrics, and visual diff previews, all transformations execute 100% locally in your browser with debounced performance for large 10,000+ word inputs.",
+  faqs = defaultFaqs
+} = Astro.props;
+---
+
+<div id="clean-text-tool-container" class="space-y-8 text-slate-100 transition-colors duration-200">
+  
+  <!-- Floating Toast Notification -->
+  <div 
+    id="toast-notification" 
+    class="fixed bottom-6 right-6 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 px-4 py-3 rounded-xl bg-emerald-500 text-slate-950 font-mono text-xs font-bold shadow-2xl"
+  >
+    <Check size={16} />
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Main Container Card -->
+  <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-6 shadow-2xl space-y-6">
+    
+    <!-- Top Header Control Bar -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      <div>
+        <div class="flex items-center gap-2">
+          <Code2 class="text-emerald-400 w-5 h-5" />
+          <h2 class="text-xl font-bold font-sans text-white tracking-tight" id="tool-title">{headingTitle}</h2>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mt-1">Live client-side text sanitization • 11 combinable cleaning rules</p>
+      </div>
+
+      <!-- Action Buttons (Top Right) -->
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <button
+          type="button"
+          id="btn-select-all-rules"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+          title="Enable all cleaning rules"
+        >
+          <CheckSquare size={13} class="text-emerald-400" />
+          <span>Select All</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-deselect-all-rules"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+          title="Reset to minimal rules"
+        >
+          <Square size={13} class="text-slate-400" />
+          <span>Deselect All</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-load-sample"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+          title="Load sample text with messy formatting"
+        >
+          <Sparkles size={13} class="text-amber-400" />
+          <span class="hidden sm:inline">Sample Text</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-clear-all"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-red-500/10 text-slate-300 hover:text-red-400 border border-slate-800 hover:border-red-500/30 transition-colors cursor-pointer"
+          title="Clear input and output text"
+        >
+          <Trash2 size={13} />
+          <span>Clear</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Rule Toggles Dashboard (Grouped into 3 Sections) -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <Sliders size={14} class="text-emerald-400" />
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-300">Cleaning Rules & Operations</span>
+        </div>
+        <span id="active-rules-badge" class="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-0.5 rounded-full font-medium">
+          5 Rules Active
+        </span>
+      </div>
+
+      <!-- Grid of Rule Groups -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <!-- Group 1: Whitespace & Spaces -->
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-3">
+          <div class="flex items-center gap-2 border-b border-slate-800/80 pb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <h3 class="text-xs font-bold font-mono text-slate-200 uppercase tracking-wide">Whitespace & Spaces</h3>
+          </div>
+
+          <div class="space-y-3 text-xs font-mono">
+            <!-- 1. Remove extra spaces -->
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+              <input type="checkbox" id="opt-extra-spaces" class="rule-checkbox mt-0.5 rounded accent-emerald-500" checked />
+              <div>
+                <div class="font-semibold text-slate-200">Remove extra spaces</div>
+                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Collapse multiple consecutive spaces into one</div>
+              </div>
+            </label>
+
+            <!-- 2. Remove tabs -->
+            <div class="rule-card p-2 rounded-lg bg-slate-900/60 border border-slate-800 space-y-2">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" id="opt-tabs" class="rule-checkbox mt-0.5 rounded accent-emerald-500" checked />
+                <div>
+                  <div class="font-semibold text-slate-200">Remove or convert tabs</div>
+                  <div class="text-[10px] text-slate-400 font-sans mt-0.5">Handle tab characters (\t)</div>
+                </div>
+              </label>
+              <div class="pl-6 pt-1 flex items-center gap-2 text-[11px]">
+                <span class="text-slate-400">Action:</span>
+                <select id="opt-tab-mode" class="bg-slate-950 border border-slate-800 rounded px-2 py-0.5 text-emerald-400 focus:outline-none focus:border-emerald-500">
+                  <option value="space">Convert to single space</option>
+                  <option value="remove">Remove completely</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 3. Trim per-line spaces -->
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+              <input type="checkbox" id="opt-line-padding" class="rule-checkbox mt-0.5 rounded accent-emerald-500" checked />
+              <div>
+                <div class="font-semibold text-slate-200">Trim spaces on every line</div>
+                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Remove leading and trailing spaces per line</div>
+              </div>
+            </label>
+
+            <!-- 4. Trim overall text -->
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+              <input type="checkbox" id="opt-trim-overall" class="rule-checkbox mt-0.5 rounded accent-emerald-500" checked />
+              <div>
+                <div class="font-semibold text-slate-200">Trim start/end of text</div>
+                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Strip leading and trailing whitespace from overall text</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Group 2: Lines & Paragraphs -->
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-3">
+          <div class="flex items-center gap-2 border-b border-slate-800/80 pb-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            <h3 class="text-xs font-bold font-mono text-slate-200 uppercase tracking-wide">Lines & Breaks</h3>
+          </div>
+
+          <div class="space-y-3 text-xs font-mono">
+            <!-- 5. Collapse blank lines -->
+            <div class="rule-card p-2 rounded-lg bg-slate-900/60 border border-slate-800 space-y-2">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" id="opt-collapse-blank" class="rule-checkbox mt-0.5 rounded accent-emerald-500" checked />
+                <div>
+                  <div class="font-semibold text-slate-200">Collapse extra blank lines</div>
+                  <div class="text-[10px] text-slate-400 font-sans mt-0.5">Limit consecutive line breaks</div>
+                </div>
+              </label>
+              <div class="pl-6 pt-1 flex items-center gap-2 text-[11px]">
+                <span class="text-slate-400">Max lines:</span>
+                <select id="opt-blank-mode" class="bg-slate-950 border border-slate-800 rounded px-2 py-0.5 text-cyan-400 focus:outline-none focus:border-cyan-500">
+                  <option value="max_1_blank">Max 1 blank line (\n\n)</option>
+                  <option value="single_line">Single line break (\n)</option>
+                  <option value="max_2_blank">Max 2 blank lines (\n\n\n)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 6. Remove empty lines completely -->
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+              <input type="checkbox" id="opt-empty-lines" class="rule-checkbox mt-0.5 rounded accent-emerald-500" />
+              <div>
+                <div class="font-semibold text-slate-200">Remove all empty lines</div>
+                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Delete empty lines completely</div>
+              </div>
+            </label>
+
+            <!-- 7. Remove duplicate lines -->
+            <div class="rule-card p-2 rounded-lg bg-slate-900/60 border border-slate-800 space-y-2">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" id="opt-duplicate-lines" class="rule-checkbox mt-0.5 rounded accent-emerald-500" />
+                <div>
+                  <div class="font-semibold text-slate-200">Remove duplicate lines</div>
+                  <div class="text-[10px] text-slate-400 font-sans mt-0.5">Filter out identical lines</div>
+                </div>
+              </label>
+              <div class="pl-6 pt-0.5 flex items-center gap-2 text-[11px]">
+                <label class="flex items-center gap-1.5 text-slate-400 cursor-pointer">
+                  <input type="checkbox" id="opt-dup-case" class="rounded accent-emerald-500 text-[10px]" checked />
+                  <span>Case-sensitive check</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 8. Remove all line breaks -->
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+              <input type="checkbox" id="opt-remove-all-breaks" class="rule-checkbox mt-0.5 rounded accent-emerald-500" />
+              <div>
+                <div class="font-semibold text-slate-200">Remove all line breaks</div>
+                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Turn multi-line text into a single line</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Group 3: Formatting & Symbols -->
+        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-3">
+          <div class="flex items-center gap-2 border-b border-slate-800/80 pb-2">
+            <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+            <h3 class="text-xs font-bold font-mono text-slate-200 uppercase tracking-wide">Formatting & HTML</h3>
+          </div>
+
+          <div class="space-y-3 text-xs font-mono">
+            <!-- 9. Strip HTML tags -->
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+              <input type="checkbox" id="opt-strip-html" class="rule-checkbox mt-0.5 rounded accent-emerald-500" />
+              <div>
+                <div class="font-semibold text-slate-200">Strip HTML tags</div>
+                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Remove &lt;p&gt;, &lt;br&gt;, &lt;div&gt; & decode entities</div>
+              </div>
+            </label>
+
+            <!-- 10. Normalize smart quotes -->
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+              <input type="checkbox" id="opt-normalize-quotes" class="rule-checkbox mt-0.5 rounded accent-emerald-500" checked />
+              <div>
+                <div class="font-semibold text-slate-200">Normalize smart quotes/dashes</div>
+                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Convert “ ” — … to plain ASCII (" ' - ...)</div>
+              </div>
+            </label>
+
+            <!-- 11. Remove special characters -->
+            <div class="rule-card p-2 rounded-lg bg-slate-900/60 border border-slate-800 space-y-2">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" id="opt-special-chars" class="rule-checkbox mt-0.5 rounded accent-emerald-500" />
+                <div>
+                  <div class="font-semibold text-slate-200">Remove special characters</div>
+                  <div class="text-[10px] text-slate-400 font-sans mt-0.5">Strip non-alphanumeric symbols</div>
+                </div>
+              </label>
+              <div class="pl-6 pt-0.5 flex items-center gap-2 text-[11px]">
+                <label class="flex items-center gap-1.5 text-slate-400 cursor-pointer">
+                  <input type="checkbox" id="opt-keep-punctuation" class="rounded accent-emerald-500 text-[10px]" checked />
+                  <span>Keep basic punctuation (. , ! ? -)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Savings & Character Impact Live Summary Banner -->
+    <div id="savings-banner" class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
+      <div class="flex items-center gap-2">
+        <Zap size={14} class="text-amber-400 shrink-0" />
+        <span class="text-slate-400">Cleanup Comparison:</span>
+        <strong id="savings-summary" class="text-emerald-400 font-semibold">0 characters</strong>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400 text-[11px]">
+        <span>Lines: <strong id="stat-lines-before" class="text-slate-200">0</strong> → <strong id="stat-lines-after" class="text-emerald-400">0</strong></span>
+        <span>Words: <strong id="stat-words-before" class="text-slate-200">0</strong> → <strong id="stat-words-after" class="text-emerald-400">0</strong></span>
+      </div>
+    </div>
+
+    <!-- Two Panel Editor Layout: Raw Input vs Cleaned Output -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-1">
+      
+      <!-- Left Panel: Raw Input -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <label for="input-text" class="text-xs font-mono font-semibold text-slate-300 flex items-center gap-1.5">
+            <AlignLeft size={14} class="text-slate-400" />
+            <span>Raw Input Text</span>
+          </label>
+          <div class="flex items-center gap-3 text-xs font-mono text-slate-400">
+            <span>Chars: <strong id="stat-input-chars" class="text-slate-200">0</strong></span>
+          </div>
+        </div>
+
+        <div class="relative">
+          <textarea
+            id="input-text"
+            rows="12"
+            class="w-full rounded-xl bg-slate-950 border border-slate-800 p-4 text-sm font-mono text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all resize-y min-h-[300px] leading-relaxed"
+            placeholder="Paste raw text, HTML snippets, or messy copied notes here..."
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-between text-xs font-mono text-slate-500 px-1 pt-1">
+          <span class="flex items-center gap-1">
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] text-slate-300">Ctrl</kbd>
+            <span>+</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] text-slate-300">A</kbd>
+            <span class="ml-1 text-slate-400">Select All</span>
+          </span>
+
+          <button
+            type="button"
+            id="btn-copy-input"
+            class="flex items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+          >
+            <Copy size={12} />
+            <span>Copy Input</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Panel: Cleaned Output & Visual Diff -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <!-- View Mode Tabs -->
+            <div class="flex items-center rounded-lg bg-slate-950 p-1 border border-slate-800 text-[11px] font-mono">
+              <button
+                type="button"
+                id="tab-view-cleaned"
+                class="px-2.5 py-1 rounded-md font-semibold text-emerald-400 bg-slate-900 border border-slate-800 transition-all cursor-pointer flex items-center gap-1"
+              >
+                <Zap size={12} />
+                <span>Cleaned Result</span>
+              </button>
+              <button
+                type="button"
+                id="tab-view-diff"
+                class="px-2.5 py-1 rounded-md font-semibold text-slate-400 hover:text-white transition-all cursor-pointer flex items-center gap-1"
+              >
+                <Eye size={12} />
+                <span>Visual Diff</span>
+              </button>
+            </div>
+          </div>
+
+          <span id="output-char-count" class="text-xs font-mono text-slate-400">
+            0 chars
+          </span>
+        </div>
+
+        <div class="relative">
+          <!-- Textarea View for Cleaned Result -->
+          <div id="cleaned-text-wrapper" class="block">
+            <textarea
+              id="output-text"
+              readonly
+              rows="12"
+              class="w-full rounded-xl bg-slate-950/90 border border-slate-800 p-4 text-sm font-mono text-emerald-300 placeholder-slate-700 focus:outline-none transition-all resize-y min-h-[300px] leading-relaxed select-all"
+              placeholder="Cleaned text will appear here live as you type or toggle rules..."
+            ></textarea>
+          </div>
+
+          <!-- HTML Container for Visual Line Diff -->
+          <div 
+            id="diff-wrapper" 
+            class="hidden w-full rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs font-mono min-h-[300px] max-h-[420px] overflow-y-auto space-y-1"
+          >
+            <div id="diff-content-container" class="space-y-1">
+              <div class="text-slate-500 italic">No text to diff yet...</div>
+            </div>
+          </div>
+
+          <!-- Floating quick swap icon inside output top-right -->
+          <button
+            type="button"
+            id="btn-swap-text"
+            class="absolute top-3 right-3 p-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white transition-all cursor-pointer shadow-lg flex items-center gap-1.5 text-xs font-mono z-10"
+            title="Swap cleaned result back into raw input for chained cleaning"
+          >
+            <ArrowLeftRight size={13} class="text-emerald-400" />
+            <span class="hidden sm:inline">Swap</span>
+          </button>
+        </div>
+
+        <!-- Output Action Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="btn-copy-result"
+              class="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-bold transition-all shadow-lg hover:shadow-emerald-500/20 cursor-pointer"
+            >
+              <Copy size={14} />
+              <span>Copy Cleaned Text</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-export-txt"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-mono transition-colors cursor-pointer"
+            >
+              <Download size={13} />
+              <span>Export .txt</span>
+            </button>
+          </div>
+
+          <span class="text-[11px] font-mono text-slate-500 hidden sm:inline">
+            100% Client-Side Engine
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Privacy Security & Engine Feature Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-4 flex items-start gap-3">
+      <div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
+        <ShieldCheck size={18} />
+      </div>
+      <div>
+        <h3 class="text-xs font-bold font-mono text-slate-200">100% Local & Private</h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">No data is sent to external servers. Your text remains isolated inside your browser thread.</p>
+      </div>
+    </div>
+
+    <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-4 flex items-start gap-3">
+      <div class="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 shrink-0">
+        <Zap size={18} />
+      </div>
+      <div>
+        <h3 class="text-xs font-bold font-mono text-slate-200">Debounced & High Speed</h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">Handles 10,000+ words smoothly with 150ms debounced live updates without input lag.</p>
+      </div>
+    </div>
+
+    <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-4 flex items-start gap-3">
+      <div class="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 shrink-0">
+        <FileText size={18} />
+      </div>
+      <div>
+        <h3 class="text-xs font-bold font-mono text-slate-200">Unicode & Emoji Safe</h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">Fully compatible with international scripts, math symbols, and multi-byte emojis.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Branding -->
+  <div class="text-center pt-2 pb-4">
+    <p class="text-xs font-mono text-slate-500">
+      Bugsnip Clean Text Utility • Built for Writers, Developers, Editors & Students
+    </p>
+  </div>
+</div>
+
+<script>
+  import { 
+    cleanText, 
+    getSavingsStats, 
+    generateSimpleLineDiff, 
+    type CleanTextOptions,
+    DEFAULT_CLEAN_OPTIONS 
+  } from '../../../utils/textCleaner';
+  import { getWordCount, getCharacterCount, getLineCount, debounce } from '../../../utils/textStats';
+
+  // Sample texts with messy formatting for quick testing
+  const MESSY_SAMPLES = [
+    `<p>Welcome to <b>Bugsnip's</b> Clean Text Tool!   </p>\n\n\n\tThis is a sample messy text with   double spaces,   tabs, and extra line breaks.\n\n\nIt also contains “smart quotes”, ‘single quotes’, and — em dashes!\n\n<p>Duplicate line sample</p>\n<p>Duplicate line sample</p>`,
+    `Header Section   \n\n\n\nLine 1 with trailing space   \nLine 2 with \t tabs \t inside \nLine 3 is identical\nLine 3 is identical\n\n\n\nFooter note with   extra    spaces.`,
+    `<h1>Article Title</h1>\n<div class="content">\n\t<p>First paragraph with “curly quotes” and   multiple   spaces.</p>\n\n\n\t<p>Second paragraph with <a href="#">link tag</a> and   extra   blank lines.</p>\n</div>`
+  ];
+
+  let sampleIndex = 0;
+  let currentViewMode: 'cleaned' | 'diff' = 'cleaned';
+
+  // Local Storage Key
+  const STORAGE_KEY = 'bugsnip_clean_text_options';
+
+  // DOM Elements
+  const inputEl = document.getElementById('input-text') as HTMLTextAreaElement | null;
+  const outputEl = document.getElementById('output-text') as HTMLTextAreaElement | null;
+  
+  const statInputCharsEl = document.getElementById('stat-input-chars');
+  const outputCharCountEl = document.getElementById('output-char-count');
+  const savingsSummaryEl = document.getElementById('savings-summary');
+  
+  const statLinesBeforeEl = document.getElementById('stat-lines-before');
+  const statLinesAfterEl = document.getElementById('stat-lines-after');
+  const statWordsBeforeEl = document.getElementById('stat-words-before');
+  const statWordsAfterEl = document.getElementById('stat-words-after');
+  const activeRulesBadgeEl = document.getElementById('active-rules-badge');
+
+  // View Mode Elements
+  const tabViewCleaned = document.getElementById('tab-view-cleaned');
+  const tabViewDiff = document.getElementById('tab-view-diff');
+  const cleanedTextWrapper = document.getElementById('cleaned-text-wrapper');
+  const diffWrapper = document.getElementById('diff-wrapper');
+  const diffContentContainer = document.getElementById('diff-content-container');
+
+  // Option Checkboxes & Selects
+  const optExtraSpaces = document.getElementById('opt-extra-spaces') as HTMLInputElement | null;
+  const optTabs = document.getElementById('opt-tabs') as HTMLInputElement | null;
+  const optTabMode = document.getElementById('opt-tab-mode') as HTMLSelectElement | null;
+  const optLinePadding = document.getElementById('opt-line-padding') as HTMLInputElement | null;
+  const optTrimOverall = document.getElementById('opt-trim-overall') as HTMLInputElement | null;
+
+  const optCollapseBlank = document.getElementById('opt-collapse-blank') as HTMLInputElement | null;
+  const optBlankMode = document.getElementById('opt-blank-mode') as HTMLSelectElement | null;
+  const optEmptyLines = document.getElementById('opt-empty-lines') as HTMLInputElement | null;
+  const optDuplicateLines = document.getElementById('opt-duplicate-lines') as HTMLInputElement | null;
+  const optDupCase = document.getElementById('opt-dup-case') as HTMLInputElement | null;
+  const optRemoveAllBreaks = document.getElementById('opt-remove-all-breaks') as HTMLInputElement | null;
+
+  const optStripHtml = document.getElementById('opt-strip-html') as HTMLInputElement | null;
+  const optNormalizeQuotes = document.getElementById('opt-normalize-quotes') as HTMLInputElement | null;
+  const optSpecialChars = document.getElementById('opt-special-chars') as HTMLInputElement | null;
+  const optKeepPunctuation = document.getElementById('opt-keep-punctuation') as HTMLInputElement | null;
+
+  // Control Buttons
+  const btnSelectAllRules = document.getElementById('btn-select-all-rules');
+  const btnDeselectAllRules = document.getElementById('btn-deselect-all-rules');
+  const btnLoadSample = document.getElementById('btn-load-sample');
+  const btnClearAll = document.getElementById('btn-clear-all');
+  const btnCopyResult = document.getElementById('btn-copy-result');
+  const btnCopyInput = document.getElementById('btn-copy-input');
+  const btnSwapText = document.getElementById('btn-swap-text');
+  const btnExportTxt = document.getElementById('btn-export-txt');
+  
+  const toastEl = document.getElementById('toast-notification');
+  const toastMsgEl = document.getElementById('toast-message');
+
+  let toastTimeout: ReturnType<typeof setTimeout> | null = null;
+
+  function showToast(msg: string) {
+    if (!toastEl || !toastMsgEl) return;
+    toastMsgEl.textContent = msg;
+    toastEl.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+    toastEl.classList.add('translate-y-0', 'opacity-100');
+
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toastEl.classList.remove('translate-y-0', 'opacity-100');
+      toastEl.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+    }, 2500);
+  }
+
+  // Read options from DOM checkboxes/selects
+  function getOptionsFromUI(): CleanTextOptions {
+    return {
+      stripHtml: optStripHtml?.checked ?? false,
+      normalizeQuotes: optNormalizeQuotes?.checked ?? true,
+      removeSpecialChars: optSpecialChars?.checked ?? false,
+      keepPunctuation: optKeepPunctuation?.checked ?? true,
+      removeTabs: optTabs?.checked ?? true,
+      tabMode: (optTabMode?.value as 'space' | 'remove') || 'space',
+      removeLinePadding: optLinePadding?.checked ?? true,
+      removeExtraSpaces: optExtraSpaces?.checked ?? true,
+      removeEmptyLines: optEmptyLines?.checked ?? false,
+      collapseBlankLines: optCollapseBlank?.checked ?? true,
+      blankLineMode: (optBlankMode?.value as 'single_line' | 'max_1_blank' | 'max_2_blank') || 'max_1_blank',
+      removeDuplicateLines: optDuplicateLines?.checked ?? false,
+      dupCaseSensitive: optDupCase?.checked ?? true,
+      removeAllLineBreaks: optRemoveAllBreaks?.checked ?? false,
+      trimOverall: optTrimOverall?.checked ?? true,
+    };
+  }
+
+  // Save options to localStorage
+  function saveOptionsToStorage(options: CleanTextOptions) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(options));
+    } catch {
+      // Ignore localStorage errors in private mode
+    }
+  }
+
+  // Load options from localStorage
+  function loadOptionsFromStorage() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return;
+      const opts: CleanTextOptions = JSON.parse(saved);
+
+      if (optStripHtml) optStripHtml.checked = opts.stripHtml;
+      if (optNormalizeQuotes) optNormalizeQuotes.checked = opts.normalizeQuotes;
+      if (optSpecialChars) optSpecialChars.checked = opts.removeSpecialChars;
+      if (optKeepPunctuation) optKeepPunctuation.checked = opts.keepPunctuation;
+      if (optTabs) optTabs.checked = opts.removeTabs;
+      if (optTabMode) optTabMode.value = opts.tabMode;
+      if (optLinePadding) optLinePadding.checked = opts.removeLinePadding;
+      if (optExtraSpaces) optExtraSpaces.checked = opts.removeExtraSpaces;
+      if (optEmptyLines) optEmptyLines.checked = opts.removeEmptyLines;
+      if (optCollapseBlank) optCollapseBlank.checked = opts.collapseBlankLines;
+      if (optBlankMode) optBlankMode.value = opts.blankLineMode;
+      if (optDuplicateLines) optDuplicateLines.checked = opts.removeDuplicateLines;
+      if (optDupCase) optDupCase.checked = opts.dupCaseSensitive;
+      if (optRemoveAllBreaks) optRemoveAllBreaks.checked = opts.removeAllLineBreaks;
+      if (optTrimOverall) optTrimOverall.checked = opts.trimOverall;
+    } catch {
+      // Use defaults
+    }
+  }
+
+  // Count active rules
+  function updateActiveRulesBadge(options: CleanTextOptions) {
+    let count = 0;
+    if (options.stripHtml) count++;
+    if (options.normalizeQuotes) count++;
+    if (options.removeSpecialChars) count++;
+    if (options.removeTabs) count++;
+    if (options.removeLinePadding) count++;
+    if (options.removeExtraSpaces) count++;
+    if (options.removeEmptyLines) count++;
+    if (options.collapseBlankLines && !options.removeEmptyLines) count++;
+    if (options.removeDuplicateLines) count++;
+    if (options.removeAllLineBreaks) count++;
+    if (options.trimOverall) count++;
+
+    if (activeRulesBadgeEl) {
+      activeRulesBadgeEl.textContent = `${count} Rule${count === 1 ? '' : 's'} Active`;
+    }
+
+    // Highlight active rule cards visually
+    document.querySelectorAll('.rule-card').forEach((card) => {
+      const checkbox = card.querySelector('input[type="checkbox"]') as HTMLInputElement | null;
+      if (checkbox && checkbox.checked) {
+        card.classList.add('border-emerald-500/40', 'bg-emerald-500/5');
+      } else {
+        card.classList.remove('border-emerald-500/40', 'bg-emerald-500/5');
+      }
+    });
+  }
+
+  // Render Visual Line Diff
+  function renderVisualDiff(rawText: string, cleanedText: string) {
+    if (!diffContentContainer) return;
+    diffContentContainer.innerHTML = '';
+
+    if (!rawText && !cleanedText) {
+      diffContentContainer.innerHTML = `<div class="text-slate-500 italic p-2">No text to compare...</div>`;
+      return;
+    }
+
+    const diffs = generateSimpleLineDiff(rawText, cleanedText);
+    if (diffs.length === 0) {
+      diffContentContainer.innerHTML = `<div class="text-slate-400 p-2 font-mono">Original and cleaned text are identical.</div>`;
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+
+    diffs.forEach((item) => {
+      const div = document.createElement('div');
+      div.className = 'px-2.5 py-1 rounded font-mono text-[11px] leading-relaxed flex items-start gap-2 whitespace-pre-wrap break-all';
+
+      if (item.type === 'added') {
+        div.classList.add('bg-emerald-500/10', 'text-emerald-300', 'border-l-2', 'border-emerald-500');
+        div.innerHTML = `<span class="text-emerald-400 select-none shrink-0">+</span><span>${escapeHtml(item.value || '(empty line)')}</span>`;
+      } else if (item.type === 'removed') {
+        div.classList.add('bg-red-500/10', 'text-red-300', 'line-through', 'opacity-70', 'border-l-2', 'border-red-500');
+        div.innerHTML = `<span class="text-red-400 select-none shrink-0">-</span><span>${escapeHtml(item.value || '(empty line)')}</span>`;
+      } else {
+        div.classList.add('text-slate-400');
+        div.innerHTML = `<span class="text-slate-600 select-none shrink-0">&nbsp;</span><span>${escapeHtml(item.value)}</span>`;
+      }
+
+      fragment.appendChild(div);
+    });
+
+    diffContentContainer.appendChild(fragment);
+  }
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // Core Processing Loop
+  function runCleaning() {
+    if (!inputEl || !outputEl) return;
+
+    const rawText = inputEl.value;
+    const options = getOptionsFromUI();
+
+    saveOptionsToStorage(options);
+    updateActiveRulesBadge(options);
+
+    const origChars = getCharacterCount(rawText);
+    const origWords = getWordCount(rawText);
+    const origLines = getLineCount(rawText);
+
+    if (statInputCharsEl) statInputCharsEl.textContent = origChars.toLocaleString();
+    if (statLinesBeforeEl) statLinesBeforeEl.textContent = origLines.toLocaleString();
+    if (statWordsBeforeEl) statWordsBeforeEl.textContent = origWords.toLocaleString();
+
+    if (!rawText) {
+      outputEl.value = '';
+      if (outputCharCountEl) outputCharCountEl.textContent = '0 chars';
+      if (savingsSummaryEl) savingsSummaryEl.textContent = '0 characters';
+      if (statLinesAfterEl) statLinesAfterEl.textContent = '0';
+      if (statWordsAfterEl) statWordsAfterEl.textContent = '0';
+      renderVisualDiff('', '');
+      return;
+    }
+
+    // Clean text fresh from raw input
+    const cleaned = cleanText(rawText, options);
+    outputEl.value = cleaned;
+
+    const cleanChars = getCharacterCount(cleaned);
+    const cleanWords = getWordCount(cleaned);
+    const cleanLines = getLineCount(cleaned);
+
+    if (outputCharCountEl) outputCharCountEl.textContent = `${cleanChars.toLocaleString()} chars`;
+    if (statLinesAfterEl) statLinesAfterEl.textContent = cleanLines.toLocaleString();
+    if (statWordsAfterEl) statWordsAfterEl.textContent = cleanWords.toLocaleString();
+
+    // Savings calculation
+    const savings = getSavingsStats(origChars, cleanChars);
+    if (savingsSummaryEl) savingsSummaryEl.textContent = savings.summaryText;
+
+    // Update diff preview if tab active
+    renderVisualDiff(rawText, cleaned);
+  }
+
+  const debouncedRunCleaning = debounce(runCleaning, 150);
+
+  // Switch View Tab (Cleaned Output vs Visual Diff)
+  function setViewMode(mode: 'cleaned' | 'diff') {
+    currentViewMode = mode;
+
+    if (mode === 'cleaned') {
+      tabViewCleaned?.classList.add('text-emerald-400', 'bg-slate-900', 'border-slate-800');
+      tabViewCleaned?.classList.remove('text-slate-400');
+
+      tabViewDiff?.classList.remove('text-emerald-400', 'bg-slate-900', 'border-slate-800');
+      tabViewDiff?.classList.add('text-slate-400');
+
+      cleanedTextWrapper?.classList.remove('hidden');
+      cleanedTextWrapper?.classList.add('block');
+
+      diffWrapper?.classList.remove('block');
+      diffWrapper?.classList.add('hidden');
+    } else {
+      tabViewDiff?.classList.add('text-emerald-400', 'bg-slate-900', 'border-slate-800');
+      tabViewDiff?.classList.remove('text-slate-400');
+
+      tabViewCleaned?.classList.remove('text-emerald-400', 'bg-slate-900', 'border-slate-800');
+      tabViewCleaned?.classList.add('text-slate-400');
+
+      diffWrapper?.classList.remove('hidden');
+      diffWrapper?.classList.add('block');
+
+      cleanedTextWrapper?.classList.remove('block');
+      cleanedTextWrapper?.classList.add('hidden');
+
+      if (inputEl && outputEl) {
+        renderVisualDiff(inputEl.value, outputEl.value);
+      }
+    }
+  }
+
+  // Initialize & Attach Listeners
+  function init() {
+    loadOptionsFromStorage();
+
+    // Load initial sample text if input is empty
+    if (inputEl && !inputEl.value) {
+      inputEl.value = MESSY_SAMPLES[0];
+    }
+
+    runCleaning();
+
+    // Input Typing Listener (Debounced 150ms)
+    if (inputEl) {
+      inputEl.addEventListener('input', () => {
+        debouncedRunCleaning();
+      });
+    }
+
+    // Attach listeners to all option inputs
+    const allOptions: (HTMLInputElement | HTMLSelectElement | null)[] = [
+      optExtraSpaces, optTabs, optTabMode, optLinePadding, optTrimOverall,
+      optCollapseBlank, optBlankMode, optEmptyLines, optDuplicateLines, optDupCase, optRemoveAllBreaks,
+      optStripHtml, optNormalizeQuotes, optSpecialChars, optKeepPunctuation
+    ];
+
+    allOptions.forEach((element) => {
+      if (element) {
+        element.addEventListener('change', () => {
+          runCleaning();
+        });
+      }
+    });
+
+    // View Mode Tabs
+    tabViewCleaned?.addEventListener('click', () => setViewMode('cleaned'));
+    tabViewDiff?.addEventListener('click', () => setViewMode('diff'));
+
+    // Select All Rules Button
+    btnSelectAllRules?.addEventListener('click', () => {
+      if (optExtraSpaces) optExtraSpaces.checked = true;
+      if (optTabs) optTabs.checked = true;
+      if (optLinePadding) optLinePadding.checked = true;
+      if (optTrimOverall) optTrimOverall.checked = true;
+      if (optCollapseBlank) optCollapseBlank.checked = true;
+      if (optStripHtml) optStripHtml.checked = true;
+      if (optNormalizeQuotes) optNormalizeQuotes.checked = true;
+      if (optSpecialChars) optSpecialChars.checked = true;
+
+      runCleaning();
+      showToast('All cleaning rules enabled!');
+    });
+
+    // Deselect All Rules Button
+    btnDeselectAllRules?.addEventListener('click', () => {
+      if (optExtraSpaces) optExtraSpaces.checked = false;
+      if (optTabs) optTabs.checked = false;
+      if (optLinePadding) optLinePadding.checked = false;
+      if (optTrimOverall) optTrimOverall.checked = false;
+      if (optCollapseBlank) optCollapseBlank.checked = false;
+      if (optEmptyLines) optEmptyLines.checked = false;
+      if (optDuplicateLines) optDuplicateLines.checked = false;
+      if (optRemoveAllBreaks) optRemoveAllBreaks.checked = false;
+      if (optStripHtml) optStripHtml.checked = false;
+      if (optNormalizeQuotes) optNormalizeQuotes.checked = false;
+      if (optSpecialChars) optSpecialChars.checked = false;
+
+      runCleaning();
+      showToast('All rules disabled!');
+    });
+
+    // Load Sample Button
+    btnLoadSample?.addEventListener('click', () => {
+      if (!inputEl) return;
+      sampleIndex = (sampleIndex + 1) % MESSY_SAMPLES.length;
+      inputEl.value = MESSY_SAMPLES[sampleIndex];
+      runCleaning();
+      showToast('Sample text loaded!');
+    });
+
+    // Clear Button
+    btnClearAll?.addEventListener('click', () => {
+      if (inputEl) inputEl.value = '';
+      if (outputEl) outputEl.value = '';
+      runCleaning();
+      showToast('Input & output cleared!');
+    });
+
+    // Copy Result Button
+    btnCopyResult?.addEventListener('click', async () => {
+      if (!outputEl) return;
+      const text = outputEl.value;
+      if (!text) {
+        showToast('Nothing to copy!');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Cleaned text copied to clipboard!');
+      } catch {
+        outputEl.select();
+        document.execCommand('copy');
+        showToast('Cleaned text copied!');
+      }
+    });
+
+    // Copy Input Button
+    btnCopyInput?.addEventListener('click', async () => {
+      if (!inputEl) return;
+      const text = inputEl.value;
+      if (!text) {
+        showToast('Nothing to copy!');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Input copied to clipboard!');
+      } catch {
+        inputEl.select();
+        document.execCommand('copy');
+        showToast('Input copied!');
+      }
+    });
+
+    // Swap Button (Move output into input)
+    btnSwapText?.addEventListener('click', () => {
+      if (!inputEl || !outputEl) return;
+      const val = outputEl.value;
+      if (!val) {
+        showToast('No output to swap!');
+        return;
+      }
+      inputEl.value = val;
+      runCleaning();
+      showToast('Swapped result into input!');
+    });
+
+    // Export .txt Button
+    btnExportTxt?.addEventListener('click', () => {
+      if (!outputEl) return;
+      const text = outputEl.value;
+      if (!text) {
+        showToast('No output to export!');
+        return;
+      }
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cleaned-text-${Date.now()}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported .txt file!');
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+</script>

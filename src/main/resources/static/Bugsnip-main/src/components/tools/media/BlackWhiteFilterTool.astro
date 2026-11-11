@@ -1,0 +1,913 @@
+---
+/**
+ * Black & White Filter Component (Media Suite)
+ * 100% Client-Side Canvas-based image manipulation.
+ * Converts color images to monochrome/grayscale with multiple filter algorithms,
+ * live side-by-side preview, intensity blending, format & transparency preservation,
+ * and zero server uploads.
+ */
+import { 
+  Moon, 
+  ShieldCheck, 
+  Upload, 
+  Sliders, 
+  Sun, 
+  Download,
+  RotateCcw,
+  AlertCircle,
+  Sparkles,
+  RefreshCw,
+  Eye,
+  FileImage,
+  Layers,
+  Check
+} from 'lucide-react';
+---
+
+<div id="black-white-app" class="space-y-8 select-none-children">
+  
+  <!-- Header Control Card -->
+  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- Title & Badges -->
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-[#FFB800]/15 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0 shadow-lg shadow-[#FFB800]/10">
+          <Moon size={24} strokeWidth={1.75} />
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Black & White Filter
+            </h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/25 text-[10px] font-mono font-semibold text-[#FFB800] uppercase tracking-wider">
+              Monochrome • Grayscale • Sepia
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Convert photos to high-contrast monochrome and vintage grayscale styles in your browser. Zero server uploads.
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Badges & Actions -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+          <ShieldCheck size={14} className="text-emerald-400" />
+          <span>100% Client-Side Engine</span>
+        </div>
+
+        <button
+          id="new-upload-btn"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+        >
+          <RotateCcw size={13} className="text-[#FFB800]" />
+          <span>Upload Another Image</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Inline Error / Alert Banner -->
+  <div 
+    id="error-banner" 
+    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+  >
+    <div class="flex items-center gap-3">
+      <AlertCircle size={18} className="shrink-0 text-red-400" />
+      <span id="error-message">Invalid file type. Please upload a valid PNG, JPG, JPEG, or WebP image.</span>
+    </div>
+    <button id="dismiss-error-btn" type="button" class="text-red-400 hover:text-white p-1 cursor-pointer">
+      ✕
+    </button>
+  </div>
+
+  <!-- Drag-and-Drop Upload Dropzone -->
+  <div 
+    id="dropzone" 
+    class="relative p-10 sm:p-14 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB800] transition-all cursor-pointer group text-center space-y-4 overflow-hidden shadow-2xl"
+  >
+    <input 
+      type="file" 
+      id="file-input" 
+      accept="image/png, image/jpeg, image/jpg, image/webp" 
+      class="hidden" 
+    />
+
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] group-hover:scale-110 transition-transform duration-300 shadow-xl shadow-[#FFB800]/10">
+      <Upload size={30} strokeWidth={1.75} />
+    </div>
+
+    <div class="space-y-1 relative z-10">
+      <h3 class="text-lg font-bold text-white tracking-tight">
+        Drag & Drop Photo Here to Apply Black & White Filter
+      </h3>
+      <p class="text-xs text-slate-400 max-w-md mx-auto">
+        Convert color images to high-contrast monochrome with custom style presets & intensity fine-tuning. 100% private in browser.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-2 relative z-10">
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .PNG
+      </span>
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .JPG / .JPEG
+      </span>
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .WEBP
+      </span>
+    </div>
+
+    <!-- Sample / Demo Trigger -->
+    <div class="pt-3 relative z-10">
+      <button 
+        id="demo-photo-btn"
+        type="button" 
+        class="inline-flex items-center gap-1.5 text-xs text-[#FFB800] hover:text-amber-300 hover:underline font-mono cursor-pointer"
+      >
+        <Sparkles size={12} />
+        <span>Try with sample graphic</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div id="loading-indicator" class="hidden py-12 text-center space-y-3">
+    <div class="w-10 h-10 border-3 border-[#FFB800] border-t-transparent rounded-full animate-spin mx-auto"></div>
+    <p id="loading-text" class="text-xs font-mono text-slate-400">Validating image data & initializing canvas...</p>
+  </div>
+
+  <!-- Main Filter Workspace (Hidden until image loaded) -->
+  <div id="bw-workspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- LEFT COLUMN: Live Preview Box (7/8 Cols) -->
+    <div class="lg:col-span-7 xl:col-span-8 space-y-6">
+      
+      <!-- Preview Header & View Mode Switcher -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-4">
+          <div class="flex items-center gap-2.5">
+            <Eye size={18} className="text-[#FFB800]" />
+            <h2 class="text-base font-bold text-white tracking-tight">Live Filter Preview</h2>
+          </div>
+
+          <!-- View Mode Toggle Group (Side-by-Side / Filtered Only / Original Only) -->
+          <div class="inline-flex p-1 rounded-xl bg-white/5 border border-white/10" id="view-mode-group">
+            <button
+              type="button"
+              id="view-btn-side"
+              data-view="side"
+              class="view-btn active px-3 py-1.5 rounded-lg bg-[#FFB800] text-black text-xs font-mono font-bold transition-all cursor-pointer"
+            >
+              Side-by-Side
+            </button>
+            <button
+              type="button"
+              id="view-btn-filtered"
+              data-view="filtered"
+              class="view-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white text-xs font-mono font-medium transition-all cursor-pointer"
+            >
+              Filtered Only
+            </button>
+            <button
+              type="button"
+              id="view-btn-original"
+              data-view="original"
+              class="view-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white text-xs font-mono font-medium transition-all cursor-pointer"
+            >
+              Original Only
+            </button>
+          </div>
+        </div>
+
+        <!-- Processing Badge Overlay (shown when updating large images) -->
+        <div id="processing-badge" class="hidden items-center justify-center gap-2 py-1 px-3 rounded-lg bg-[#FFB800]/10 border border-[#FFB800]/30 text-[#FFB800] text-xs font-mono">
+          <div class="w-3 h-3 border-2 border-[#FFB800] border-t-transparent rounded-full animate-spin"></div>
+          <span>Processing pixel data...</span>
+        </div>
+
+        <!-- Side-by-Side Container -->
+        <div id="preview-container-side" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          
+          <!-- Original Image Card -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
+              <span class="font-bold text-slate-300">Original Color</span>
+              <span id="card-orig-size" class="text-slate-400">0 KB</span>
+            </div>
+            <div class="relative p-3 rounded-2xl bg-[#060b17] border border-white/10 min-h-[300px] flex items-center justify-center overflow-hidden group">
+              <!-- Grid background for transparent images -->
+              <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+              <img 
+                id="preview-img-orig-side" 
+                alt="Original Image Preview"
+                class="max-h-[400px] w-auto h-auto object-contain rounded-lg relative z-10 shadow-lg"
+              />
+            </div>
+          </div>
+
+          <!-- Filtered Image Card -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
+              <span class="font-bold text-[#FFB800]">Filtered Output</span>
+              <span id="card-filtered-size" class="text-[#FFB800] font-semibold">Processing...</span>
+            </div>
+            <div class="relative p-3 rounded-2xl bg-[#060b17] border border-[#FFB800]/30 min-h-[300px] flex items-center justify-center overflow-hidden group shadow-lg shadow-[#FFB800]/5">
+              <!-- Grid background for transparent images -->
+              <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+              <img 
+                id="preview-img-filtered-side" 
+                alt="Filtered B&W Preview"
+                class="max-h-[400px] w-auto h-auto object-contain rounded-lg relative z-10 shadow-lg"
+              />
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Single Image Container (Filtered Only or Original Only) -->
+        <div id="preview-container-single" class="hidden space-y-2">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
+            <span id="single-preview-title" class="font-bold text-slate-300">Filtered Image Preview</span>
+            <span id="single-preview-stats" class="text-slate-400">0 KB</span>
+          </div>
+          <div class="relative p-4 rounded-2xl bg-[#060b17] border border-white/10 min-h-[380px] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <img 
+              id="preview-img-single" 
+              alt="Single View Preview"
+              class="max-h-[500px] w-auto h-auto object-contain rounded-lg relative z-10 shadow-xl"
+            />
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Control Panel & Actions (5/4 Cols) -->
+    <div class="lg:col-span-5 xl:col-span-4 space-y-6">
+      
+      <!-- Card 1: Selectable Filter Style Cards -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+          <div class="flex items-center gap-2">
+            <Moon size={16} className="text-[#FFB800]" />
+            <h2 class="text-sm font-bold text-white tracking-tight">Filter Mode / Style</h2>
+          </div>
+          <span class="text-[10px] font-mono text-slate-400 uppercase">3 Presets</span>
+        </div>
+
+        <!-- Style Cards Stack -->
+        <div class="space-y-3" id="style-cards-group">
+          
+          <!-- Preset 1: Classic Grayscale -->
+          <div 
+            data-style="classic"
+            class="style-card active p-3.5 rounded-xl bg-[#060b17] border-2 border-[#FFB800] hover:border-[#FFB800] transition-all cursor-pointer flex items-start gap-3 shadow-md shadow-[#FFB800]/5"
+          >
+            <div class="w-8 h-8 rounded-lg bg-[#FFB800]/20 border border-[#FFB800]/40 flex items-center justify-center text-[#FFB800] shrink-0 mt-0.5">
+              <Moon size={16} />
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Classic Grayscale</span>
+                <span class="style-badge px-2 py-0.5 rounded bg-[#FFB800]/20 text-[10px] font-mono text-[#FFB800] font-bold">ACTIVE</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug">
+                Standard perceptual luminosity weighting (0.299R + 0.587G + 0.114B) for accurate tonal balance.
+              </p>
+            </div>
+          </div>
+
+          <!-- Preset 2: High Contrast B&W -->
+          <div 
+            data-style="high-contrast"
+            class="style-card p-3.5 rounded-xl bg-[#060b17] border border-white/10 hover:border-white/30 transition-all cursor-pointer flex items-start gap-3"
+          >
+            <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 shrink-0 mt-0.5">
+              <Sun size={16} />
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">High Contrast B&W</span>
+                <span class="style-badge hidden px-2 py-0.5 rounded bg-[#FFB800]/20 text-[10px] font-mono text-[#FFB800] font-bold">ACTIVE</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug">
+                Grayscale conversion followed by an S-curve contrast boost for a dramatic, punchy look.
+              </p>
+            </div>
+          </div>
+
+          <!-- Preset 3: Vintage / Sepia-tone -->
+          <div 
+            data-style="vintage"
+            class="style-card p-3.5 rounded-xl bg-[#060b17] border border-white/10 hover:border-white/30 transition-all cursor-pointer flex items-start gap-3"
+          >
+            <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
+              <Sparkles size={16} />
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Vintage / Sepia Monochrome</span>
+                <span class="style-badge hidden px-2 py-0.5 rounded bg-[#FFB800]/20 text-[10px] font-mono text-[#FFB800] font-bold">ACTIVE</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug">
+                Grayscale conversion infused with a subtle warm tone overlay for nostalgic vintage aesthetics.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Card 2: Fine-Tuning Controls -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+          <div class="flex items-center gap-2">
+            <Sliders size={16} className="text-[#FFB800]" />
+            <h2 class="text-sm font-bold text-white tracking-tight">Fine-Tuning</h2>
+          </div>
+        </div>
+
+        <!-- Intensity Slider -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <label for="intensity-range" class="font-medium text-slate-300">Filter Intensity</label>
+            <span id="intensity-val" class="font-mono text-[#FFB800] font-bold">100%</span>
+          </div>
+          <input 
+            type="range" 
+            id="intensity-range" 
+            min="0" 
+            max="100" 
+            value="100" 
+            class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#FFB800]"
+          />
+          <div class="flex justify-between text-[10px] font-mono text-slate-500 pt-0.5">
+            <span>0% (Original Color)</span>
+            <span>50% (Partial)</span>
+            <span>100% (Full B&W)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Output File Summary -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+          <div class="flex items-center gap-2">
+            <FileImage size={16} className="text-[#FFB800]" />
+            <h2 class="text-sm font-bold text-white tracking-tight">Image Summary</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
+            <span class="text-[10px] text-slate-400 uppercase block">Resolution</span>
+            <span id="info-dimensions" class="text-white font-bold truncate block">0 × 0 px</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
+            <span class="text-[10px] text-slate-400 uppercase block">Format preserved</span>
+            <span id="info-format" class="text-white font-bold truncate block">JPG</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
+            <span class="text-[10px] text-slate-400 uppercase block">Original Size</span>
+            <span id="info-orig-size" class="text-slate-300 truncate block">0 KB</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
+            <span class="text-[10px] text-slate-400 uppercase block">Output Quality</span>
+            <span id="info-quality" class="text-emerald-400 font-bold truncate block">Preserved / 0.92</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Action Buttons -->
+      <div class="space-y-3">
+        <button
+          type="button"
+          id="download-btn"
+          class="w-full py-3.5 px-4 rounded-xl bg-[#FFB800] hover:bg-amber-400 text-black text-sm font-bold font-mono transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#FFB800]/20 cursor-pointer active:scale-[0.98]"
+        >
+          <Download size={18} strokeWidth={2.2} />
+          <span>Download Filtered Image</span>
+        </button>
+
+        <button
+          type="button"
+          id="reset-btn"
+          class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white text-xs font-mono font-medium transition-all flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <RefreshCw size={14} />
+          <span>Reset to Default Filter</span>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Offscreen Canvases for processing -->
+  <canvas id="offscreen-orig-canvas" class="hidden"></canvas>
+  <canvas id="offscreen-filtered-canvas" class="hidden"></canvas>
+
+</div>
+
+<script>
+  import { validateImageFile } from '../../../utils/imageValidation';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // DOM Elements
+    const dropzone = document.getElementById('dropzone') as HTMLDivElement | null;
+    const fileInput = document.getElementById('file-input') as HTMLInputElement | null;
+    const errorBanner = document.getElementById('error-banner') as HTMLDivElement | null;
+    const errorMessage = document.getElementById('error-message') as HTMLSpanElement | null;
+    const dismissErrorBtn = document.getElementById('dismiss-error-btn') as HTMLButtonElement | null;
+    const loadingIndicator = document.getElementById('loading-indicator') as HTMLDivElement | null;
+    const loadingText = document.getElementById('loading-text') as HTMLParagraphElement | null;
+    const bwWorkspace = document.getElementById('bw-workspace') as HTMLDivElement | null;
+    const newUploadBtn = document.getElementById('new-upload-btn') as HTMLButtonElement | null;
+    const demoPhotoBtn = document.getElementById('demo-photo-btn') as HTMLButtonElement | null;
+
+    // View Mode Elements
+    const viewBtnSide = document.getElementById('view-btn-side') as HTMLButtonElement | null;
+    const viewBtnFiltered = document.getElementById('view-btn-filtered') as HTMLButtonElement | null;
+    const viewBtnOriginal = document.getElementById('view-btn-original') as HTMLButtonElement | null;
+    const previewContainerSide = document.getElementById('preview-container-side') as HTMLDivElement | null;
+    const previewContainerSingle = document.getElementById('preview-container-single') as HTMLDivElement | null;
+    const singlePreviewTitle = document.getElementById('single-preview-title') as HTMLSpanElement | null;
+    const singlePreviewStats = document.getElementById('single-preview-stats') as HTMLSpanElement | null;
+
+    // Image Previews
+    const previewImgOrigSide = document.getElementById('preview-img-orig-side') as HTMLImageElement | null;
+    const previewImgFilteredSide = document.getElementById('preview-img-filtered-side') as HTMLImageElement | null;
+    const previewImgSingle = document.getElementById('preview-img-single') as HTMLImageElement | null;
+    const cardOrigSize = document.getElementById('card-orig-size') as HTMLSpanElement | null;
+    const cardFilteredSize = document.getElementById('card-filtered-size') as HTMLSpanElement | null;
+    const processingBadge = document.getElementById('processing-badge') as HTMLDivElement | null;
+
+    // Controls
+    const styleCardsGroup = document.getElementById('style-cards-group') as HTMLDivElement | null;
+    const intensityRange = document.getElementById('intensity-range') as HTMLInputElement | null;
+    const intensityVal = document.getElementById('intensity-val') as HTMLSpanElement | null;
+
+    // Info Grid
+    const infoDimensions = document.getElementById('info-dimensions') as HTMLSpanElement | null;
+    const infoFormat = document.getElementById('info-format') as HTMLSpanElement | null;
+    const infoOrigSize = document.getElementById('info-orig-size') as HTMLSpanElement | null;
+    const infoQuality = document.getElementById('info-quality') as HTMLSpanElement | null;
+
+    // Actions
+    const downloadBtn = document.getElementById('download-btn') as HTMLButtonElement | null;
+    const resetBtn = document.getElementById('reset-btn') as HTMLButtonElement | null;
+
+    // Canvases
+    const origCanvas = document.getElementById('offscreen-orig-canvas') as HTMLCanvasElement | null;
+    const filteredCanvas = document.getElementById('offscreen-filtered-canvas') as HTMLCanvasElement | null;
+
+    if (
+      !dropzone || !fileInput || !errorBanner || !errorMessage || 
+      !bwWorkspace || !origCanvas || !filteredCanvas
+    ) {
+      return;
+    }
+
+    const origCtx = origCanvas.getContext('2d', { willReadFrequently: true });
+    const filteredCtx = filteredCanvas.getContext('2d', { willReadFrequently: true });
+
+    // Application State
+    let currentFile: File | Blob | null = null;
+    let originalImage: HTMLImageElement | null = null;
+    let origWidth = 0;
+    let origHeight = 0;
+    let mimeType = 'image/jpeg';
+    let fileExtension = 'jpg';
+    let originalFileName = 'image';
+    let originalFileSizeText = '0 KB';
+    
+    let selectedStyle: 'classic' | 'high-contrast' | 'vintage' = 'classic';
+    let intensity = 100;
+    let viewMode: 'side' | 'filtered' | 'original' = 'side';
+    let originalImageData: ImageData | null = null;
+    let filteredBlob: Blob | null = null;
+    let filteredBlobUrl: string | null = null;
+    let renderAnimationFrame: number | null = null;
+
+    // Utility: Format File Size
+    function formatBytes(bytes: number): string {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // Utility: Show Error
+    function showError(msg: string) {
+      if (errorMessage && errorBanner) {
+        errorMessage.textContent = msg;
+        errorBanner.classList.remove('hidden');
+      }
+    }
+
+    // Utility: Hide Error
+    function hideError() {
+      if (errorBanner) {
+        errorBanner.classList.add('hidden');
+      }
+    }
+
+    // Dismiss Error Button
+    dismissErrorBtn?.addEventListener('click', hideError);
+
+    // Dropzone Event Listeners
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-[#FFB800]', 'bg-[#FFB800]/5');
+    });
+
+    dropzone.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[#FFB800]', 'bg-[#FFB800]/5');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[#FFB800]', 'bg-[#FFB800]/5');
+      if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
+        handleFileSelect(e.dataTransfer.files[0]);
+      }
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files.length > 0) {
+        handleFileSelect(fileInput.files[0]);
+      }
+    });
+
+    newUploadBtn?.addEventListener('click', () => {
+      fileInput.value = '';
+      fileInput.click();
+    });
+
+    // Handle File Selection and Validation
+    async function handleFileSelect(file: File | Blob) {
+      hideError();
+      
+      if (loadingIndicator && loadingText) {
+        loadingIndicator.classList.remove('hidden');
+        loadingText.textContent = 'Validating image data & byte structure...';
+      }
+
+      try {
+        // 1. Shared byte-structure validation
+        const valResult = await validateImageFile(file);
+        if (!valResult.valid) {
+          showError(valResult.error || 'The uploaded file is not a valid or supported image.');
+          if (loadingIndicator) loadingIndicator.classList.add('hidden');
+          return;
+        }
+
+        // Store file meta
+        currentFile = file;
+        const fname = (file as File).name || 'image.jpg';
+        const lastDot = fname.lastIndexOf('.');
+        if (lastDot !== -1) {
+          originalFileName = fname.substring(0, lastDot);
+          fileExtension = fname.substring(lastDot + 1).toLowerCase();
+        } else {
+          originalFileName = fname;
+          fileExtension = valResult.format?.toLowerCase() || 'jpg';
+        }
+
+        if (file.type) {
+          mimeType = file.type;
+        } else if (fileExtension === 'png') {
+          mimeType = 'image/png';
+        } else if (fileExtension === 'webp') {
+          mimeType = 'image/webp';
+        } else {
+          mimeType = 'image/jpeg';
+        }
+
+        originalFileSizeText = formatBytes(file.size);
+
+        // 2. Load into HTML Image & verify decode()
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.src = objectUrl;
+
+        await new Promise<void>((resolve, reject) => {
+          img.onload = async () => {
+            try {
+              if ('decode' in img) {
+                await img.decode();
+              }
+              resolve();
+            } catch (err) {
+              reject(new Error('Image decoding failed. File data may be corrupted.'));
+            }
+          };
+          img.onerror = () => reject(new Error('Failed to load image element from blob.'));
+        });
+
+        originalImage = img;
+        origWidth = img.naturalWidth || img.width;
+        origHeight = img.naturalHeight || img.height;
+
+        if (origWidth === 0 || origHeight === 0) {
+          throw new Error('Invalid image dimensions (0x0).');
+        }
+
+        // Setup Original Canvas & Extract ImageData
+        origCanvas!.width = origWidth;
+        origCanvas!.height = origHeight;
+        origCtx!.clearRect(0, 0, origWidth, origHeight);
+        origCtx!.drawImage(img, 0, 0);
+
+        originalImageData = origCtx!.getImageData(0, 0, origWidth, origHeight);
+
+        // Setup Filtered Canvas
+        filteredCanvas!.width = origWidth;
+        filteredCanvas!.height = origHeight;
+
+        // Update Original Image Previews
+        if (previewImgOrigSide) previewImgOrigSide.src = objectUrl;
+        if (cardOrigSize) cardOrigSize.textContent = originalFileSizeText;
+
+        // Update Info Summary
+        if (infoDimensions) infoDimensions.textContent = `${origWidth} × ${origHeight} px`;
+        if (infoFormat) infoFormat.textContent = fileExtension.toUpperCase();
+        if (infoOrigSize) infoOrigSize.textContent = originalFileSizeText;
+        if (infoQuality) {
+          infoQuality.textContent = mimeType === 'image/jpeg' ? 'JPEG (0.92 Quality)' : 'Lossless Preserved';
+        }
+
+        // Switch Views: Hide Dropzone, Show Workspace & Upload Another button
+        dropzone?.classList.add('hidden');
+        bwWorkspace?.classList.remove('hidden');
+        newUploadBtn?.classList.remove('hidden');
+
+        // Apply Initial Filter
+        applyFilter();
+
+      } catch (err: any) {
+        showError(err.message || 'An error occurred while loading the image.');
+      } finally {
+        if (loadingIndicator) loadingIndicator.classList.add('hidden');
+      }
+    }
+
+    // Core Canvas Image Manipulation Filter Engine
+    function applyFilter() {
+      if (!originalImageData || !origCtx || !filteredCtx || !filteredCanvas) return;
+
+      if (processingBadge) processingBadge.classList.remove('hidden');
+
+      if (renderAnimationFrame) {
+        cancelAnimationFrame(renderAnimationFrame);
+      }
+
+      renderAnimationFrame = requestAnimationFrame(() => {
+        const width = origWidth;
+        const height = origHeight;
+
+        // Create fresh ImageData container
+        const inputData = originalImageData!.data;
+        const outputImageData = filteredCtx.createImageData(width, height);
+        const outData = outputImageData.data;
+
+        const style = selectedStyle;
+        const factor = intensity / 100;
+
+        // Pixel loop: Process RGB channels, leave Alpha untouched
+        const len = inputData.length;
+        for (let i = 0; i < len; i += 4) {
+          const r = inputData[i];
+          const g = inputData[i + 1];
+          const b = inputData[i + 2];
+          const a = inputData[i + 3];
+
+          // 1. Standard Perceptual Luminance Grayscale: 0.299R + 0.587G + 0.114B
+          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+
+          let targetR = gray;
+          let targetG = gray;
+          let targetB = gray;
+
+          if (style === 'high-contrast') {
+            // Contrast curve boost (Factor 1.45 centered at 128)
+            const cGray = (gray - 128) * 1.45 + 128;
+            const clamped = cGray < 0 ? 0 : cGray > 255 ? 255 : cGray;
+            targetR = clamped;
+            targetG = clamped;
+            targetB = clamped;
+          } else if (style === 'vintage') {
+            // Subtle Sepia Warm Overlay on Grayscale
+            const vR = gray + 28;
+            const vG = gray + 12;
+            const vB = gray - 12;
+            targetR = vR > 255 ? 255 : vR;
+            targetG = vG > 255 ? 255 : vG;
+            targetB = vB < 0 ? 0 : vB;
+          }
+
+          // 2. Intensity Blending (Blend between original color & target filter)
+          outData[i]     = r + (targetR - r) * factor;
+          outData[i + 1] = g + (targetG - g) * factor;
+          outData[i + 2] = b + (targetB - b) * factor;
+          outData[i + 3] = a; // Alpha Channel Untouched!
+        }
+
+        // Put Filtered ImageData onto offscreen filtered canvas
+        filteredCtx.putImageData(outputImageData, 0, 0);
+
+        // Export canvas to Blob & update previews
+        const exportQuality = mimeType === 'image/jpeg' ? 0.92 : undefined;
+        filteredCanvas.toBlob((blob) => {
+          if (!blob) {
+            if (processingBadge) processingBadge.classList.add('hidden');
+            return;
+          }
+
+          if (filteredBlobUrl) {
+            URL.revokeObjectURL(filteredBlobUrl);
+          }
+
+          filteredBlob = blob;
+          filteredBlobUrl = URL.createObjectURL(blob);
+
+          const filteredSizeText = formatBytes(blob.size);
+
+          if (previewImgFilteredSide) previewImgFilteredSide.src = filteredBlobUrl;
+          if (cardFilteredSize) cardFilteredSize.textContent = filteredSizeText;
+
+          // Update active view mode single preview image if active
+          updateViewMode(viewMode);
+
+          if (processingBadge) processingBadge.classList.add('hidden');
+        }, mimeType, exportQuality);
+      });
+    }
+
+    // Style Card Selection Listeners
+    styleCardsGroup?.querySelectorAll('.style-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const style = (card as HTMLElement).dataset.style as 'classic' | 'high-contrast' | 'vintage';
+        if (!style || style === selectedStyle) return;
+
+        selectedStyle = style;
+
+        // Update active UI card state
+        styleCardsGroup.querySelectorAll('.style-card').forEach((c) => {
+          const isMe = c === card;
+          if (isMe) {
+            c.classList.add('active', 'border-[#FFB800]', 'shadow-md', 'shadow-[#FFB800]/5');
+            c.classList.remove('border-white/10');
+            c.querySelector('.style-badge')?.classList.remove('hidden');
+          } else {
+            c.classList.remove('active', 'border-[#FFB800]', 'shadow-md', 'shadow-[#FFB800]/5');
+            c.classList.add('border-white/10');
+            c.querySelector('.style-badge')?.classList.add('hidden');
+          }
+        });
+
+        applyFilter();
+      });
+    });
+
+    // Intensity Slider Listener
+    intensityRange?.addEventListener('input', () => {
+      intensity = parseInt(intensityRange.value, 10);
+      if (intensityVal) intensityVal.textContent = `${intensity}%`;
+      applyFilter();
+    });
+
+    // View Mode Toggle Logic
+    function updateViewMode(mode: 'side' | 'filtered' | 'original') {
+      viewMode = mode;
+
+      [viewBtnSide, viewBtnFiltered, viewBtnOriginal].forEach((btn) => {
+        if (!btn) return;
+        const isMe = btn.dataset.view === mode;
+        if (isMe) {
+          btn.classList.add('active', 'bg-[#FFB800]', 'text-black', 'font-bold');
+          btn.classList.remove('text-slate-400', 'hover:text-white', 'font-medium');
+        } else {
+          btn.classList.remove('active', 'bg-[#FFB800]', 'text-black', 'font-bold');
+          btn.classList.add('text-slate-400', 'hover:text-white', 'font-medium');
+        }
+      });
+
+      if (mode === 'side') {
+        previewContainerSide?.classList.remove('hidden');
+        previewContainerSingle?.classList.add('hidden');
+      } else {
+        previewContainerSide?.classList.add('hidden');
+        previewContainerSingle?.classList.remove('hidden');
+
+        if (mode === 'filtered') {
+          if (singlePreviewTitle) singlePreviewTitle.textContent = 'Filtered B&W Preview';
+          if (singlePreviewStats) singlePreviewStats.textContent = cardFilteredSize?.textContent || '';
+          if (previewImgSingle && filteredBlobUrl) previewImgSingle.src = filteredBlobUrl;
+        } else {
+          if (singlePreviewTitle) singlePreviewTitle.textContent = 'Original Color Preview';
+          if (singlePreviewStats) singlePreviewStats.textContent = originalFileSizeText;
+          if (previewImgSingle && previewImgOrigSide) previewImgSingle.src = previewImgOrigSide.src;
+        }
+      }
+    }
+
+    viewBtnSide?.addEventListener('click', () => updateViewMode('side'));
+    viewBtnFiltered?.addEventListener('click', () => updateViewMode('filtered'));
+    viewBtnOriginal?.addEventListener('click', () => updateViewMode('original'));
+
+    // Download Button Handler
+    downloadBtn?.addEventListener('click', () => {
+      if (!filteredCanvas) return;
+
+      const downloadFormat = mimeType;
+      const downloadExt = fileExtension;
+      const downloadName = `${originalFileName}-bw.${downloadExt}`;
+
+      filteredCanvas.toBlob((blob) => {
+        if (!blob) return;
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = downloadName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+      }, downloadFormat, downloadFormat === 'image/jpeg' ? 0.92 : undefined);
+    });
+
+    // Reset Settings Button Handler
+    resetBtn?.addEventListener('click', () => {
+      selectedStyle = 'classic';
+      intensity = 100;
+
+      if (intensityRange) intensityRange.value = '100';
+      if (intensityVal) intensityVal.textContent = '100%';
+
+      // Reset card UI
+      const defaultCard = styleCardsGroup?.querySelector('[data-style="classic"]');
+      if (defaultCard) {
+        (defaultCard as HTMLElement).click();
+      } else {
+        applyFilter();
+      }
+    });
+
+    // Sample Graphic Demo Trigger
+    demoPhotoBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      
+      // Generate a vibrant sample canvas graphic with rich colors & transparency
+      const sampleCanvas = document.createElement('canvas');
+      sampleCanvas.width = 1200;
+      sampleCanvas.height = 800;
+      const ctx = sampleCanvas.getContext('2d')!;
+
+      // Background Gradient
+      const grad = ctx.createLinearGradient(0, 0, 1200, 800);
+      grad.addColorStop(0, '#FF5722');
+      grad.addColorStop(0.5, '#FFB800');
+      grad.addColorStop(1, '#A855F7');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1200, 800);
+
+      // Geometric shapes
+      ctx.fillStyle = '#060b17';
+      ctx.beginPath();
+      ctx.arc(600, 400, 240, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#22C55E';
+      ctx.beginPath();
+      ctx.arc(420, 320, 100, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#3B82F6';
+      ctx.fillRect(680, 260, 200, 200);
+
+      ctx.font = 'bold 54px sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.fillText('Bugsnip B&W Demo', 600, 415);
+
+      sampleCanvas.toBlob((blob) => {
+        if (blob) {
+          const sampleFile = new File([blob], 'bugsnip-sample.png', { type: 'image/png' });
+          handleFileSelect(sampleFile);
+        }
+      }, 'image/png');
+    });
+
+  });
+</script>

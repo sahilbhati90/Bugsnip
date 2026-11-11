@@ -1,0 +1,391 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ExifViewerTool from '../../components/tools/media/ExifViewerTool.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  FileSearch, 
+  ChevronRight, 
+  ShieldCheck, 
+  Lock, 
+  Camera, 
+  MapPin, 
+  FileText,
+  FileType2,
+  ArrowLeftRight,
+  Image as ImageIcon,
+  Scissors,
+  ArrowRight
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'exif-viewer' || t.id === 'exif-viewer') || {
+  id: 'exif-viewer',
+  slug: 'exif-viewer',
+  category: 'media' as const,
+  title: 'View Metadata (EXIF Viewer)',
+  shortDescription: 'Inspect camera settings, exposure specs, dimensions, location data, and EXIF metadata embedded in photos.',
+  fullDescription: 'Extract and view comprehensive EXIF metadata embedded in JPG, PNG, TIFF, and WebP images including aperture, ISO, shutter speed, camera model, and GPS location.',
+  keywords: [
+    'exif viewer',
+    'exif reader',
+    'view exif data',
+    'exif data viewer',
+    'image metadata viewer',
+    'photo metadata viewer',
+    'view image metadata',
+    'image metadata checker',
+    'exif viewer online',
+    'free exif viewer',
+    'camera metadata inspector',
+    'photo GPS location viewer'
+  ],
+  icon: 'FileSearch',
+  faqs: [
+    {
+      question: 'What is EXIF data and what does an EXIF Viewer do?',
+      answer: 'EXIF (Exchangeable Image File Format) is embedded metadata stored inside photo files captured by digital cameras, iPhones, and smartphones. An EXIF Viewer reads and displays this hidden information, including camera make and model, aperture, shutter speed, ISO sensitivity, focal length, capture timestamp, and GPS coordinates.'
+    },
+    {
+      question: 'How do I view EXIF metadata from a photo?',
+      answer: 'Drag and drop any supported image file (JPG, JPEG, PNG, WEBP, TIFF, or HEIC) into the upload dropzone, or click "Try with sample photo". The EXIF Viewer will immediately parse the binary header structure and display organized metadata categories in your browser.'
+    },
+    {
+      question: 'What camera settings and metadata fields can I inspect?',
+      answer: 'Depending on what information was embedded by your camera or phone, you can inspect camera specs (Make, Model, Lens), exposure settings (Aperture/F-number, Shutter Speed, ISO, Focal Length, Flash mode, Metering mode), capture timestamp, image dimensions (Width, Height), color profile, and embedded GPS location data.'
+    },
+    {
+      question: 'Does the tool show GPS location data where the photo was taken?',
+      answer: 'If your smartphone or camera had location services enabled when taking the photo, embedded GPS coordinates (Latitude, Longitude, Altitude) will be extracted and displayed alongside an interactive Google Maps link for location inspection.'
+    },
+    {
+      question: 'Are my photos uploaded to an external server when viewing EXIF data?',
+      answer: 'No, 100% private. All binary header parsing and EXIF extraction happen locally in your web browser memory using client-side JavaScript libraries (exifr). Your photos and sensitive metadata are never uploaded to or stored on remote servers.'
+    },
+    {
+      question: 'Can this tool remove or edit EXIF metadata?',
+      answer: 'This utility is a read-only metadata inspector designed to display embedded photo data cleanly. It does not alter or re-save your original image file.'
+    },
+    {
+      question: 'Why do some images show no EXIF data or camera settings?',
+      answer: 'Many social media platforms (like WhatsApp, Instagram, Facebook, or Twitter) and web optimization tools automatically strip EXIF metadata from uploaded photos to protect user privacy and reduce file sizes. If an image shows minimal metadata, the EXIF headers were likely removed before you saved the file.'
+    }
+  ]
+};
+
+const title = "EXIF Viewer Online — View Image Metadata | Bugsnip";
+const description = "View EXIF data and photo metadata online with this free EXIF Viewer. Inspect camera settings, EXIF tags, GPS coordinates, and file properties privately.";
+const canonicalUrl = "https://bugsnip.com/media/exif-viewer";
+const ogImage = "/favicon.svg";
+
+// Structured Data (Schema.org JSON-LD @graph)
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "View Metadata (EXIF Viewer) — Bugsnip",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "In-browser binary EXIF header parsing (exifr engine)",
+        "Camera & lens metadata extraction (Make, Model, Lens)",
+        "Exposure settings inspection (Aperture, Shutter Speed, ISO, Focal Length)",
+        "Embedded GPS location coordinate extraction with map links",
+        "Raw & structured JSON metadata viewer",
+        "100% private client-side execution with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Media Utilities",
+          "item": "https://bugsnip.com/media"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "View Metadata (EXIF Viewer)",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: 'HEIC to JPG / PNG Converter',
+    description: 'Convert Apple iPhone HEIC and HEIF photos to standard JPG or PNG format offline in your browser.',
+    href: '/media/heic-to-jpg-png',
+    icon: FileType2,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Format Converter',
+    description: 'Convert images between PNG, JPG, WebP, and AVIF formats with live quality adjustments offline.',
+    href: '/media/image-format-converter',
+    icon: ArrowLeftRight,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Compressor',
+    description: 'Shrink PNG, JPG, and WebP image sizes up to 80% with live quality controls and batch ZIP download.',
+    href: '/media/image-compressor',
+    icon: ImageIcon,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Crop & Resize Image',
+    description: 'Crop photo regions, adjust pixel dimensions, and lock aspect ratios offline in your browser.',
+    href: '/media/crop-resize-image',
+    icon: Scissors,
+    badge: 'Media Suite'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-[#FFB900] transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/media" class="hover:text-[#FFB900] transition-colors">
+              <span>Media Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#FFB900] font-semibold" aria-current="page">View Metadata (EXIF Viewer)</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB900]/10 border border-[#FFB900]/20 text-xs font-mono font-semibold text-[#FFB900] uppercase tracking-wider">
+          <ShieldCheck size={14} strokeWidth={2} />
+          <span>Media Utilities • EXIF Engine</span>
+        </div>
+      </nav>
+
+      <!-- Main Interactive Tool Component -->
+      <ExifViewerTool hideSeoSection={true} />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip EXIF Viewer?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and comprehensive browser-based image metadata reader and EXIF inspector.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              All binary header parsing and EXIF extraction happen directly in your browser. Your private photos and location tags are never uploaded to remote servers.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900]">
+              <Camera size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Deep EXIF Header Parsing</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Extract detailed camera settings including aperture (F-number), shutter speed, ISO sensitivity, focal length, metering mode, and capture timestamp.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <MapPin size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Camera & GPS Location Insights</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Read embedded GPS latitude, longitude, and altitude data with direct map links when location tags exist in photo files.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <FileText size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">JSON Metadata Export</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Inspect structured metadata categories or copy raw JSON data with a single click for analysis, debugging, or documentation.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How to View Image Metadata & EXIF Tags
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Easily inspect camera properties, exposure specs, and location coordinates embedded in digital photo files.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Upload Image File</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Drag and drop any JPG, PNG, WebP, TIFF, or HEIC image into the dropzone or click "Try with sample photo".
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Inspect EXIF Categories</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Explore organized metadata sections including Camera Specs, Exposure Settings, Timestamps, Dimensions, and GPS Coordinates.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Copy or Export JSON</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Click individual metadata fields to copy values, or switch to the Raw JSON tab to copy complete EXIF metadata.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Media & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing. If you need to convert iPhone photos, try Bugsnip's HEIC Converter.
+            </p>
+          </div>
+          <a
+            href="/media"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] hover:underline"
+          >
+            <span>View all media tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FFB900]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#FFB900] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="EXIF Viewer" 
+        renderJsonLd={false} 
+      />
+
+    </div>
+  </section>
+</Layout>

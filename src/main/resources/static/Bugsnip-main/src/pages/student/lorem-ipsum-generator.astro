@@ -1,0 +1,326 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import LoremDummyGeneratorTool from '../../components/tools/dev/LoremDummyGeneratorTool.astro';
+import {
+  BookOpen,
+  GraduationCap,
+  Lock,
+  Database,
+  HelpCircle,
+  ChevronDown,
+  FileText,
+  Sliders,
+  Sparkles,
+  ArrowRight,
+  ShieldCheck,
+  Code2
+} from 'lucide-react';
+
+const title = "Lorem Ipsum & Dummy Data Generator for Students | Bugsnip";
+const description = "Generate placeholder text paragraphs, fake names, emails, addresses, and dummy student JSON mock data for school projects & presentation mockups. 100% private, client-side execution.";
+const keywords = [
+  "lorem ipsum generator for students",
+  "dummy student data generator",
+  "fake json mock data",
+  "lorem text generator online",
+  "random mock data csv json",
+  "synthetic placeholder text",
+  "project presentation mockups"
+];
+
+const canonicalUrl = "https://bugsnip.com/student/lorem-ipsum-generator";
+
+const faqs = [
+  {
+    question: "What is Lorem Ipsum and why do students use it?",
+    answer: "Lorem Ipsum is standard placeholder text used to mock up web pages, slide decks, and design layouts before final written copy is available."
+  },
+  {
+    question: "Is the generated dummy student data safe and private?",
+    answer: "Yes, 100%. All generation runs completely client-side in your web browser memory. No text strings, names, or addresses are ever transmitted to or stored on external servers."
+  },
+  {
+    question: "How can I use this for coding and school projects?",
+    answer: "You can generate placeholder paragraph text for UI designs, or export structured JSON arrays and CSV tables for mock databases, API testing, and presentation prototypes."
+  },
+  {
+    question: "Are generated emails and phone numbers real?",
+    answer: "No. All generated names, emails, and phone numbers are purely synthetic and fake. Email domains use safe test domains (@examplemail.com) and phone numbers use reserved non-real 555 prefixes."
+  }
+];
+
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "name": "Student Lorem Ipsum & Dummy Data Generator — Bugsnip",
+      "url": canonicalUrl,
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Lorem Ipsum Paragraphs, Sentences, and Words Generation",
+        "Optional HTML <p> Tag Wrapping for CMS & Web Editors",
+        "10 Synthetic Dummy Data Types (Names, Emails, Phones, Addresses, Companies, Job Titles, Dates, UUIDv4, Numbers, Booleans)",
+        "Multi-Format Structured Export: JSON Array, CSV Spreadsheet, and Plain Text",
+        "Custom Date Ranges and Random Integer Bounds Configuration",
+        "Reproducible Deterministic Pseudo-Random Generation via PRNG Integer Seed",
+        "Instant 1-Click Clipboard Copy and Direct File Download (.txt, .json, .csv)",
+        "100% Private Client-Side In-Browser Execution with Zero Server Uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Student & Academic Utilities",
+          "item": "https://bugsnip.com/student"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lorem Ipsum & Dummy Data Generator",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      "mainEntity": faqs.map((faq) => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.answer
+        }
+      }))
+    }
+  ]
+};
+
+const relatedTools = [
+  {
+    title: "Word & Character Counter",
+    description: "Count words, characters, sentences, paragraphs, and reading time for school essays.",
+    href: "/student/word-counter",
+    badge: "Student Suite",
+    icon: FileText
+  },
+  {
+    title: "Text Case Converter",
+    description: "Convert text between UPPERCASE, lowercase, Title Case, and camelCase for assignments.",
+    href: "/student/text-case-converter",
+    badge: "Student Suite",
+    icon: Sliders
+  },
+  {
+    title: "Citation Builder",
+    description: "Generate APA, MLA, Chicago, and Harvard bibliography citations in seconds.",
+    href: "/student/citation-builder",
+    badge: "Student Suite",
+    icon: BookOpen
+  },
+  {
+    title: "JSON Formatter & Validator",
+    description: "Format, validate, and inspect JSON mock data with interactive tree navigation.",
+    href: "/dev/json-formatter",
+    badge: "Developer Suite",
+    icon: Code2
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonicalUrl={canonicalUrl}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <main class="min-h-screen bg-[#050814] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <!-- Hero / Header Section -->
+    <div class="border-b border-white/5 bg-gradient-to-b from-[#091124] to-[#050814]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
+        <!-- Breadcrumb Navigation -->
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+            <li>
+              <a href="/" class="hover:text-emerald-400 transition-colors">Home</a>
+            </li>
+            <li class="text-slate-600">/</li>
+            <li>
+              <a href="/student" class="hover:text-emerald-400 transition-colors">Student & Academic Utilities</a>
+            </li>
+            <li class="text-slate-600">/</li>
+            <li class="text-emerald-400 font-semibold truncate" aria-current="page">
+              Lorem Ipsum & Dummy Data Generator
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Primary Heading & Contextual Introduction -->
+        <div class="space-y-4 max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-medium text-emerald-400">
+            <GraduationCap class="w-3.5 h-3.5" />
+            <span>Academic & Student Utilities • 100% Client-Side</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+            Lorem Ipsum & Dummy Data Generator for Students
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Generate clean <strong class="text-white">Lorem Ipsum placeholder copy</strong> and <strong class="text-white">synthetic student mock data</strong> (names, emails, phone numbers, addresses, dates, and UUIDs) directly in your browser. Format outputs as plain text, <strong class="text-emerald-400">JSON</strong>, or <strong class="text-emerald-400">CSV</strong> tables for coding assignments, web design mockups, and presentations. Analyze word limits with our <a href="/student/word-counter" class="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">Word Counter</a> or format essay titles with the <a href="/student/text-case-converter" class="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">Text Case Converter</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Interactive Tool Workspace -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <LoremDummyGeneratorTool />
+    </div>
+
+    <!-- Informational SEO & Documentation Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+      
+      <!-- 1. Feature Highlights Grid -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-[#091124] border border-white/10 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <Lock class="w-5 h-5" />
+          </div>
+          <h3 class="text-lg font-bold text-white">100% Private In-Browser</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            All text and dummy data algorithms run directly in your web browser memory. Zero server uploads or tracking.
+          </p>
+        </div>
+
+        <div class="p-6 bg-[#091124] border border-white/10 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <Database class="w-5 h-5" />
+          </div>
+          <h3 class="text-lg font-bold text-white">JSON & CSV Mock Export</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Combine multiple data fields into structured student mock datasets and export as valid JSON or CSV spreadsheets for class projects.
+          </p>
+        </div>
+
+        <div class="p-6 bg-[#091124] border border-white/10 rounded-2xl space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <ShieldCheck class="w-5 h-5" />
+          </div>
+          <h3 class="text-lg font-bold text-white">Safe Synthetic Data</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            All generated data is purely artificial and safe to use in public design portfolios, GitHub repositories, and class presentations.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Related Student & Text Utilities Grid -->
+      <section class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white">Related Academic & Document Utilities</h2>
+            <p class="text-sm text-slate-400">Explore complementary utilities in the Bugsnip Student Suite.</p>
+          </div>
+          <a
+            href="/student"
+            class="text-xs font-mono text-emerald-400 hover:text-emerald-300 flex items-center gap-1 shrink-0 transition-colors"
+          >
+            <span>View all student tools</span>
+            <ArrowRight class="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((tool) => {
+            const Icon = tool.icon;
+            return (
+              <a
+                href={tool.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-emerald-500/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                      <Icon class="w-4 h-4" />
+                    </div>
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 px-2 py-0.5 rounded bg-white/5 border border-white/10">
+                      {tool.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
+                    {tool.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                    {tool.description}
+                  </p>
+                </div>
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight class="w-3 h-3" />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- 3. Frequently Asked Questions Accordion (At bottom before footer) -->
+      <section class="space-y-6 pt-6 border-t border-white/10">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-medium text-emerald-400">
+            <HelpCircle class="w-3.5 h-3.5" />
+            <span>Got Questions?</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-slate-400 text-sm">
+            Common questions about using placeholder text and dummy data for academic assignments.
+          </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto space-y-3">
+          {faqs.map((faq, index) => (
+            <details class="group rounded-2xl bg-[#091124] border border-white/10 overflow-hidden transition-colors">
+              <summary class="flex items-center justify-between p-5 cursor-pointer select-none text-sm font-semibold text-white group-open:text-emerald-400 transition-colors">
+                <span class="flex items-center gap-3 pr-4 text-left">
+                  <span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 shrink-0">
+                    Q{index + 1}
+                  </span>
+                  <span>{faq.question}</span>
+                </span>
+                <ChevronDown class="w-4 h-4 text-slate-400 group-open:rotate-180 group-open:text-emerald-400 transition-transform duration-200 ml-2 shrink-0" />
+              </summary>
+              <div class="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-4">
+                {faq.answer}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+    </div>
+  </main>
+</Layout>

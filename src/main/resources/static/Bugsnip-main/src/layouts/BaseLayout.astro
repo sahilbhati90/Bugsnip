@@ -1,0 +1,149 @@
+---
+import Navbar from '../components/Navbar.astro';
+import '../styles/global.css';
+import '../styles/auth.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  maxWidth?: string;
+  hideNavbar?: boolean;
+  hideFooter?: boolean;
+  fullHeight?: boolean;
+}
+
+const {
+  title = 'Bugsnip — Developer Platform & Coding Challenges',
+  description = 'Bugsnip is a developer-first coding platform and utility suite built for speed, privacy, and mastery.',
+  maxWidth = '1200px',
+  hideNavbar = false,
+  hideFooter = false,
+  fullHeight = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Subtle Background Ambient Grid -->
+    <div class="base-bg-grid" aria-hidden="true"></div>
+
+    <div class={fullHeight ? "base-layout-container h-screen overflow-hidden" : "base-layout-container"}>
+      {!hideNavbar && <Navbar currentPath={Astro.url.pathname} />}
+
+      <main class={fullHeight ? "flex-1 w-full h-full overflow-hidden" : "base-layout-main"} style={(!fullHeight && maxWidth) ? `max-width: ${maxWidth};` : undefined}>
+        <slot />
+      </main>
+
+      {!hideFooter && (
+        <footer class="base-layout-footer">
+          <div class="footer-inner">
+            <div class="footer-left">
+              <span class="footer-logo">Bugsnip</span>
+              <span class="footer-text">© {new Date().getFullYear()} Bugsnip. All rights reserved.</span>
+            </div>
+            <div class="footer-links">
+              <a href="/problems">Problems</a>
+              <a href="/terms">Terms</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/docs">Docs</a>
+            </div>
+          </div>
+        </footer>
+      )}
+    </div>
+  </body>
+</html>
+
+<style>
+  .base-bg-grid {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-size: 48px 48px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  }
+
+  .base-layout-container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .base-layout-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+  }
+
+  .base-layout-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(8, 12, 20, 0.95);
+    padding: 1.5rem 1rem;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-weight: 700;
+    color: var(--color-brand-primary, #ff5722);
+    font-size: 0.9375rem;
+  }
+
+  .footer-text {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted, #64748b);
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .footer-links a {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary, #94a3b8);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--color-text-primary, #f8fafc);
+  }
+</style>

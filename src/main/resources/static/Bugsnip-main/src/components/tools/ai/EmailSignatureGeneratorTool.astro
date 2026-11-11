@@ -1,0 +1,1258 @@
+---
+/**
+ * Email Signature Generator Component (AI Suite)
+ * Production-ready client-side interactive tool for Bugsnip
+ * Fixed & Optimized: Social Icons, Image Upload Previews, Desync Prevention & Export Formatting
+ */
+import { 
+  Mail, 
+  ShieldCheck, 
+  Sparkles, 
+  User, 
+  Briefcase, 
+  Building, 
+  Phone, 
+  Globe, 
+  Copy, 
+  Download, 
+  CheckCircle2, 
+  MapPin, 
+  Palette, 
+  LayoutGrid, 
+  Share2, 
+  Upload, 
+  Trash2, 
+  Image as ImageIcon, 
+  Type, 
+  ChevronDown, 
+  ChevronUp, 
+  HelpCircle, 
+  AlertCircle, 
+  RefreshCw,
+  FileCode,
+  Check
+} from 'lucide-react';
+---
+
+<div id="email-signature-app" class="space-y-8">
+  
+  <!-- Header Control Card -->
+  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- Title & Badges -->
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-[#A855F7]/15 border border-[#A855F7]/30 flex items-center justify-center text-[#A855F7] shrink-0 shadow-lg shadow-[#A855F7]/10">
+          <Mail size={24} strokeWidth={1.75} />
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Email Signature Generator
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#A855F7]/10 border border-[#A855F7]/25 text-[10px] font-mono font-semibold text-[#A855F7] uppercase tracking-wider flex items-center gap-1">
+              <Sparkles size={10} /> AI SUITE
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Design professional, responsive HTML email signatures with live preview & 100% email client compatibility.
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Quick Badges & Preset Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="esg-btn-sample" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#A855F7]/15 hover:bg-[#A855F7]/25 border border-[#A855F7]/30 text-xs font-mono font-semibold text-[#A855F7] transition-all cursor-pointer">
+          <Sparkles size={13} />
+          <span>Load Sample Data</span>
+        </button>
+        <button id="esg-btn-clear" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 transition-all cursor-pointer">
+          <RefreshCw size={13} />
+          <span>Reset</span>
+        </button>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-emerald-400 font-mono">
+          <ShieldCheck size={14} />
+          <span>100% Private Engine</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Validation / Toast Alert Banner -->
+  <div id="esg-toast-banner" class="hidden p-4 rounded-2xl transition-all duration-300 flex items-center justify-between gap-4 font-mono text-xs shadow-lg">
+    <div class="flex items-center gap-3">
+      <span id="esg-toast-icon"></span>
+      <span id="esg-toast-msg" class="font-medium"></span>
+    </div>
+    <button id="esg-toast-close" type="button" class="text-current opacity-70 hover:opacity-100 text-sm font-bold">&times;</button>
+  </div>
+
+  <!-- Workspace Grid: 2 Columns -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- Left Column: Input Form (5 Cols) -->
+    <div class="lg:col-span-5 space-y-6">
+      
+      <!-- Section 1: Template Picker -->
+      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
+        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2 border-b border-white/10 pb-3">
+          <LayoutGrid size={15} className="text-[#A855F7]" />
+          <span>1. Select Layout Template</span>
+        </h2>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-template="classic" class="esg-tpl-btn active p-3 rounded-xl border bg-white/5 text-left transition-all cursor-pointer flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-mono font-bold text-white">Classic</span>
+              <span class="esg-tpl-check w-4 h-4 rounded-full bg-[#A855F7] text-white flex items-center justify-center text-[10px]"><Check size={10} /></span>
+            </div>
+            <p class="text-[11px] text-slate-400">Photo left, vertical divider line</p>
+          </button>
+
+          <button type="button" data-template="modern" class="esg-tpl-btn p-3 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-mono font-bold text-white">Modern</span>
+              <span class="esg-tpl-check hidden w-4 h-4 rounded-full bg-[#A855F7] text-white flex items-center justify-center text-[10px]"><Check size={10} /></span>
+            </div>
+            <p class="text-[11px] text-slate-400">Horizontal bar, top header style</p>
+          </button>
+
+          <button type="button" data-template="minimal" class="esg-tpl-btn p-3 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-mono font-bold text-white">Minimal</span>
+              <span class="esg-tpl-check hidden w-4 h-4 rounded-full bg-[#A855F7] text-white flex items-center justify-center text-[10px]"><Check size={10} /></span>
+            </div>
+            <p class="text-[11px] text-slate-400">Text-focused, clean left accent</p>
+          </button>
+
+          <button type="button" data-template="compact" class="esg-tpl-btn p-3 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-mono font-bold text-white">Compact</span>
+              <span class="esg-tpl-check hidden w-4 h-4 rounded-full bg-[#A855F7] text-white flex items-center justify-center text-[10px]"><Check size={10} /></span>
+            </div>
+            <p class="text-[11px] text-slate-400">2-line inline layout, small space</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Section 2: Personal & Contact Details -->
+      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
+        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2 border-b border-white/10 pb-3">
+          <User size={15} className="text-[#A855F7]" />
+          <span>2. Personal & Contact Details</span>
+        </h2>
+
+        <div class="space-y-3.5">
+          <!-- Full Name -->
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label for="esg-input-name" class="block text-xs font-mono text-slate-300">
+                Full Name <span class="text-rose-400 font-bold">*</span>
+              </label>
+              <span id="esg-name-warn" class="hidden text-[10px] font-mono text-rose-400 font-bold">Required field</span>
+            </div>
+            <div class="relative">
+              <input id="esg-input-name" type="text" placeholder="e.g. Sarah Jenkins" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+            </div>
+          </div>
+
+          <!-- Job Title & Company -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="esg-input-title" class="block text-xs font-mono text-slate-300 mb-1">Job Title</label>
+              <input id="esg-input-title" type="text" placeholder="e.g. Lead Designer" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+            </div>
+            <div>
+              <label for="esg-input-company" class="block text-xs font-mono text-slate-300 mb-1">Company Name</label>
+              <input id="esg-input-company" type="text" placeholder="e.g. Acme Studio" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+            </div>
+          </div>
+
+          <!-- Phone & Email -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="esg-input-phone" class="block text-xs font-mono text-slate-300 mb-1">Phone Number</label>
+              <input id="esg-input-phone" type="text" placeholder="+1 (555) 019-2834" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+            </div>
+            <div>
+              <label for="esg-input-email" class="block text-xs font-mono text-slate-300 mb-1">Email Address</label>
+              <input id="esg-input-email" type="email" placeholder="sarah@acmestudio.com" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+            </div>
+          </div>
+
+          <!-- Website & Address -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="esg-input-website" class="block text-xs font-mono text-slate-300 mb-1">Website URL</label>
+              <input id="esg-input-website" type="text" placeholder="https://acmestudio.com" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+            </div>
+            <div>
+              <label for="esg-input-address" class="block text-xs font-mono text-slate-300 mb-1">Office Address</label>
+              <input id="esg-input-address" type="text" placeholder="New York, NY 10001" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Media Images (Photo & Logo) -->
+      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
+        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center justify-between border-b border-white/10 pb-3">
+          <span class="flex items-center gap-2">
+            <ImageIcon size={15} className="text-[#A855F7]" />
+            <span>3. Images (Photo & Logo)</span>
+          </span>
+          <span class="text-[10px] text-slate-400 normal-case font-sans">Optional</span>
+        </h2>
+
+        <!-- Profile Photo -->
+        <div class="space-y-2">
+          <label class="block text-xs font-mono text-slate-300">Profile Photo</label>
+          <div class="flex items-center gap-2">
+            <div id="esg-thumb-photo-container" class="w-9 h-9 rounded-xl bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center text-slate-500">
+              <img id="esg-thumb-photo" src="" class="hidden w-full h-full object-cover" alt="Photo Preview" />
+              <User id="esg-thumb-photo-icon" size={16} />
+            </div>
+            <input id="esg-input-photo-url" type="text" placeholder="Image URL (e.g. https://...)" class="flex-1 px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+            
+            <label for="esg-file-photo" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs cursor-pointer shrink-0 transition-colors flex items-center gap-1">
+              <Upload size={12} />
+              <span>Upload</span>
+            </label>
+            <input id="esg-file-photo" type="file" accept="image/*" class="hidden" />
+
+            <button id="esg-btn-photo-clear" type="button" title="Remove photo" class="p-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border border-white/10 transition-colors">
+              <Trash2 size={14} />
+            </button>
+          </div>
+        </div>
+
+        <!-- Company Logo -->
+        <div class="space-y-2">
+          <label class="block text-xs font-mono text-slate-300">Company Logo</label>
+          <div class="flex items-center gap-2">
+            <div id="esg-thumb-logo-container" class="w-9 h-9 rounded-xl bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center text-slate-500">
+              <img id="esg-thumb-logo" src="" class="hidden w-full h-full object-contain p-1" alt="Logo Preview" />
+              <Building id="esg-thumb-logo-icon" size={16} />
+            </div>
+            <input id="esg-input-logo-url" type="text" placeholder="Logo URL (e.g. https://...)" class="flex-1 px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+            
+            <label for="esg-file-logo" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs cursor-pointer shrink-0 transition-colors flex items-center gap-1">
+              <Upload size={12} />
+              <span>Upload</span>
+            </label>
+            <input id="esg-file-logo" type="file" accept="image/*" class="hidden" />
+
+            <button id="esg-btn-logo-clear" type="button" title="Remove logo" class="p-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border border-white/10 transition-colors">
+              <Trash2 size={14} />
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-purple-950/30 border border-purple-800/40 text-[11px] text-purple-200 leading-relaxed font-sans flex items-start gap-2">
+          <HelpCircle size={14} className="shrink-0 text-[#A855F7] mt-0.5" />
+          <span><strong>Deliverability Tip:</strong> Publicly hosted image URLs work reliably in Microsoft Outlook and Gmail. Uploaded files use embedded base64 data URLs.</span>
+        </div>
+      </div>
+
+      <!-- Section 4: Social Media Links -->
+      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <Share2 size={15} className="text-[#A855F7]" />
+            <span>4. Social Media Links</span>
+          </h2>
+
+          <!-- Toggle switch -->
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="esg-toggle-social" type="checkbox" checked class="sr-only peer" />
+            <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#A855F7]"></div>
+            <span class="ml-2 text-xs font-mono text-slate-300">Show Icons</span>
+          </label>
+        </div>
+
+        <div id="esg-social-inputs-container" class="space-y-2.5 transition-opacity">
+          <div>
+            <label class="block text-[11px] font-mono text-slate-400 mb-1">LinkedIn URL</label>
+            <input id="esg-social-linkedin" type="text" placeholder="https://linkedin.com/in/username" class="w-full px-3 py-1.5 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono text-slate-400 mb-1">Twitter / X URL</label>
+            <input id="esg-social-twitter" type="text" placeholder="https://x.com/username" class="w-full px-3 py-1.5 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono text-slate-400 mb-1">Instagram URL</label>
+            <input id="esg-social-instagram" type="text" placeholder="https://instagram.com/username" class="w-full px-3 py-1.5 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-mono text-slate-400 mb-1">Facebook URL</label>
+              <input id="esg-social-facebook" type="text" placeholder="https://facebook.com/page" class="w-full px-3 py-1.5 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono text-slate-400 mb-1">GitHub URL</label>
+              <input id="esg-social-github" type="text" placeholder="https://github.com/username" class="w-full px-3 py-1.5 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Brand Styling (Color & Font) -->
+      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
+        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2 border-b border-white/10 pb-3">
+          <Palette size={15} className="text-[#A855F7]" />
+          <span>5. Design Customization</span>
+        </h2>
+
+        <!-- Accent Color Picker -->
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-2">Accent & Brand Color</label>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <button type="button" data-color="#A855F7" class="esg-color-swatch active w-7 h-7 rounded-full bg-[#A855F7] border-2 border-white ring-2 ring-[#A855F7] transition-transform hover:scale-110 cursor-pointer"></button>
+            <button type="button" data-color="#2563EB" class="esg-color-swatch w-7 h-7 rounded-full bg-[#2563EB] border-2 border-transparent transition-transform hover:scale-110 cursor-pointer"></button>
+            <button type="button" data-color="#0D9488" class="esg-color-swatch w-7 h-7 rounded-full bg-[#0D9488] border-2 border-transparent transition-transform hover:scale-110 cursor-pointer"></button>
+            <button type="button" data-color="#E11D48" class="esg-color-swatch w-7 h-7 rounded-full bg-[#E11D48] border-2 border-transparent transition-transform hover:scale-110 cursor-pointer"></button>
+            <button type="button" data-color="#D97706" class="esg-color-swatch w-7 h-7 rounded-full bg-[#D97706] border-2 border-transparent transition-transform hover:scale-110 cursor-pointer"></button>
+            <button type="button" data-color="#0F172A" class="esg-color-swatch w-7 h-7 rounded-full bg-[#0F172A] border-2 border-slate-600 transition-transform hover:scale-110 cursor-pointer"></button>
+            
+            <!-- Custom HTML Color Picker -->
+            <div class="relative flex items-center gap-1 pl-2 border-l border-white/10">
+              <input id="esg-input-custom-color" type="color" value="#A855F7" class="w-8 h-8 rounded-lg bg-transparent border-0 cursor-pointer" />
+              <span class="text-[11px] font-mono text-slate-400">Custom</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Font Choice -->
+        <div>
+          <label for="esg-select-font" class="block text-xs font-mono text-slate-300 mb-1">Email-Safe Font Family</label>
+          <select id="esg-select-font" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-xs focus:outline-none focus:border-[#A855F7] transition-all">
+            <option value="Arial, Helvetica, sans-serif">Arial / Helvetica (Sans-Serif - Recommended)</option>
+            <option value="Georgia, 'Times New Roman', serif">Georgia (Serif - Elegant & Formal)</option>
+            <option value="Verdana, Geneva, sans-serif">Verdana (Sans-Serif - High Legibility)</option>
+            <option value="'Trebuchet MS', Tahoma, sans-serif">Trebuchet MS / Tahoma (Modern Sans)</option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Live Render Preview & Export Actions (7 Cols) -->
+    <div class="lg:col-span-7 space-y-6 lg:sticky lg:top-6">
+      
+      <!-- Primary Preview Card -->
+      <div class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-6">
+        
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <div class="flex items-center gap-2">
+            <Mail size={18} className="text-[#A855F7]" />
+            <h2 class="text-sm font-mono font-bold text-white uppercase tracking-wider">
+              Live Signature Preview
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] flex items-center gap-1 font-semibold">
+              <CheckCircle2 size={12} /> Live Render
+            </span>
+          </div>
+        </div>
+
+        <!-- Email Reader Mockup Container -->
+        <div class="rounded-2xl border border-slate-700 bg-slate-900 overflow-hidden shadow-2xl">
+          <!-- Envelope Toolbar Header -->
+          <div class="bg-slate-800 px-4 py-2.5 border-b border-slate-700 flex items-center justify-between text-xs font-sans text-slate-300">
+            <div class="flex items-center gap-2">
+              <div class="flex gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+              </div>
+              <span class="ml-2 font-mono text-[11px] text-slate-400">New Message &bull; Email Client View</span>
+            </div>
+            <span class="text-[10px] font-mono text-slate-400">Gmail / Outlook Compatible</span>
+          </div>
+
+          <!-- Email Client Message Body -->
+          <div class="p-6 sm:p-8 bg-white text-slate-900 min-h-[220px] flex flex-col justify-between select-text overflow-x-auto">
+            <!-- Dummy email text body -->
+            <div class="text-xs text-slate-500 space-y-2 mb-6 font-sans border-b border-slate-100 pb-4">
+              <p>Hi Team,</p>
+              <p>Please find attached the updated project specifications for review.</p>
+              <p>Best regards,</p>
+            </div>
+
+            <!-- Dynamic HTML Signature Container -->
+            <div id="esg-signature-preview-render" class="transition-all duration-200">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Action Buttons -->
+        <div class="space-y-3 pt-2">
+          
+          <button id="esg-btn-copy-rich" type="button" class="w-full py-3.5 rounded-2xl bg-[#A855F7] hover:bg-[#9333ea] text-white font-bold text-xs font-mono uppercase tracking-wider transition-all shadow-lg shadow-[#A855F7]/25 cursor-pointer flex items-center justify-center gap-2">
+            <Copy size={16} />
+            <span>Copy Signature to Clipboard (Rich Text)</span>
+          </button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="esg-btn-copy-html" type="button" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors">
+              <FileCode size={14} className="text-[#A855F7]" />
+              <span>Copy Raw HTML</span>
+            </button>
+            <button id="esg-btn-download-html" type="button" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors">
+              <Download size={14} className="text-emerald-400" />
+              <span>Download .html File</span>
+            </button>
+          </div>
+
+          <p class="text-[11px] text-slate-400 font-sans text-center">
+            💡 <strong>Pro Tip:</strong> Click "Copy Signature to Clipboard" to paste directly into Gmail or Outlook settings without touching code!
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Raw HTML Drawer Accordion -->
+      <div class="rounded-2xl bg-[#091124] border border-white/10 overflow-hidden">
+        <button id="esg-toggle-code-view" type="button" class="w-full p-4 flex items-center justify-between text-left text-xs font-mono font-bold text-white hover:bg-white/5 transition-colors">
+          <span class="flex items-center gap-2">
+            <FileCode size={15} className="text-[#A855F7]" />
+            <span>View Generated HTML Code</span>
+          </span>
+          <ChevronDown id="esg-code-chevron" size={16} className="text-slate-400 transition-transform" />
+        </button>
+
+        <div id="esg-code-view-container" class="hidden p-4 bg-[#030712] border-t border-white/10 font-mono text-xs text-slate-300 overflow-x-auto max-h-64">
+          <pre id="esg-code-output" class="whitespace-pre-wrap break-all text-[11px] leading-relaxed text-slate-400"></pre>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Instruction Guides (Gmail, Outlook, Apple Mail Accordion) -->
+  <div class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-6">
+    <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+      <HelpCircle size={20} className="text-[#A855F7]" />
+      <div>
+        <h2 class="text-base font-bold text-white">How to Install Your Signature in Email Clients</h2>
+        <p class="text-xs text-slate-400">Step-by-step setup instructions for major email providers</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      
+      <!-- Gmail Guide -->
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-xs flex items-center justify-center font-mono">G</span>
+          <h3 class="text-xs font-bold text-white font-mono">Gmail</h3>
+        </div>
+        <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside font-sans leading-relaxed">
+          <li>Click <strong>"Copy Signature to Clipboard"</strong> above.</li>
+          <li>Open Gmail &rarr; click gear icon ⚙️ &rarr; <strong>"See all settings"</strong>.</li>
+          <li>Scroll down to the <strong>"Signature"</strong> section.</li>
+          <li>Click <strong>"+ Create new"</strong>, then paste (<kbd class="px-1 py-0.5 rounded bg-slate-800 text-[10px] font-mono">Ctrl+V</kbd> / <kbd class="px-1 py-0.5 rounded bg-slate-800 text-[10px] font-mono">⌘+V</kbd>).</li>
+          <li>Scroll to bottom and click <strong>"Save Changes"</strong>.</li>
+        </ol>
+      </div>
+
+      <!-- Outlook Guide -->
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-blue-500/20 border border-blue-500/40 text-blue-400 font-bold text-xs flex items-center justify-center font-mono">O</span>
+          <h3 class="text-xs font-bold text-white font-mono">Outlook (Web & App)</h3>
+        </div>
+        <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside font-sans leading-relaxed">
+          <li>Click <strong>"Copy Signature to Clipboard"</strong> above.</li>
+          <li>In Outlook, go to <strong>Settings ⚙️ &rarr; Mail &rarr; Signatures</strong>.</li>
+          <li>Create a new signature entry.</li>
+          <li>Paste signature into the edit box (<kbd class="px-1 py-0.5 rounded bg-slate-800 text-[10px] font-mono">Ctrl+V</kbd>).</li>
+          <li>Set as default for new messages & click <strong>Save</strong>.</li>
+        </ol>
+      </div>
+
+      <!-- Apple Mail Guide -->
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-400 font-bold text-xs flex items-center justify-center font-mono">A</span>
+          <h3 class="text-xs font-bold text-white font-mono">Apple Mail</h3>
+        </div>
+        <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside font-sans leading-relaxed">
+          <li>Click <strong>"Copy Signature to Clipboard"</strong> above.</li>
+          <li>Open Apple Mail &rarr; <strong>Settings &rarr; Signatures</strong>.</li>
+          <li>Create a signature and paste your signature.</li>
+          <li>Uncheck <strong>"Always match my default font"</strong>.</li>
+          <li>Close settings window to auto-save.</li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Client-Side Engine Script -->
+<script>
+  // State Interface
+  interface SignatureState {
+    template: string;
+    name: string;
+    title: string;
+    company: string;
+    phone: string;
+    email: string;
+    website: string;
+    address: string;
+    photoUrl: string;
+    logoUrl: string;
+    showSocial: boolean;
+    social: {
+      linkedin: string;
+      twitter: string;
+      instagram: string;
+      facebook: string;
+      github: string;
+    };
+    accentColor: string;
+    fontFamily: string;
+  }
+
+  // Dynamic State Store
+  const state: SignatureState = {
+    template: 'classic',
+    name: 'Sarah Jenkins',
+    title: 'Lead Product Designer',
+    company: 'Acme Studio Inc.',
+    phone: '+1 (555) 019-2834',
+    email: 'sarah@acmestudio.com',
+    website: 'https://acmestudio.com',
+    address: 'New York, NY 10001',
+    photoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=80',
+    logoUrl: 'https://img.icons8.com/color/96/000000/google-logo.png',
+    showSocial: true,
+    social: {
+      linkedin: 'https://linkedin.com/in/sarahjenkins',
+      twitter: 'https://x.com/sarahjenkins',
+      instagram: 'https://instagram.com/sarahjenkins',
+      facebook: '',
+      github: 'https://github.com/sarahjenkins'
+    },
+    accentColor: '#A855F7',
+    fontFamily: "Arial, Helvetica, sans-serif"
+  };
+
+  let currentGeneratedHtml = '';
+
+  // DOM Elements
+  const previewRenderEl = document.getElementById('esg-signature-preview-render');
+  const codeOutputEl = document.getElementById('esg-code-output');
+  const nameWarnEl = document.getElementById('esg-name-warn');
+
+  // Input Fields
+  const nameInput = document.getElementById('esg-input-name') as HTMLInputElement;
+  const titleInput = document.getElementById('esg-input-title') as HTMLInputElement;
+  const companyInput = document.getElementById('esg-input-company') as HTMLInputElement;
+  const phoneInput = document.getElementById('esg-input-phone') as HTMLInputElement;
+  const emailInput = document.getElementById('esg-input-email') as HTMLInputElement;
+  const websiteInput = document.getElementById('esg-input-website') as HTMLInputElement;
+  const addressInput = document.getElementById('esg-input-address') as HTMLInputElement;
+
+  // Media Inputs & Thumbnails
+  const photoUrlInput = document.getElementById('esg-input-photo-url') as HTMLInputElement;
+  const photoFileInput = document.getElementById('esg-file-photo') as HTMLInputElement;
+  const photoClearBtn = document.getElementById('esg-btn-photo-clear');
+  const thumbPhotoImg = document.getElementById('esg-thumb-photo') as HTMLImageElement;
+  const thumbPhotoIcon = document.getElementById('esg-thumb-photo-icon');
+
+  const logoUrlInput = document.getElementById('esg-input-logo-url') as HTMLInputElement;
+  const logoFileInput = document.getElementById('esg-file-logo') as HTMLInputElement;
+  const logoClearBtn = document.getElementById('esg-btn-logo-clear');
+  const thumbLogoImg = document.getElementById('esg-thumb-logo') as HTMLImageElement;
+  const thumbLogoIcon = document.getElementById('esg-thumb-logo-icon');
+
+  // Social Inputs & Toggle
+  const socialToggle = document.getElementById('esg-toggle-social') as HTMLInputElement;
+  const socialInputsContainer = document.getElementById('esg-social-inputs-container');
+  const linkedinInput = document.getElementById('esg-social-linkedin') as HTMLInputElement;
+  const twitterInput = document.getElementById('esg-social-twitter') as HTMLInputElement;
+  const instagramInput = document.getElementById('esg-social-instagram') as HTMLInputElement;
+  const facebookInput = document.getElementById('esg-social-facebook') as HTMLInputElement;
+  const githubInput = document.getElementById('esg-social-github') as HTMLInputElement;
+
+  // Design Inputs
+  const customColorInput = document.getElementById('esg-input-custom-color') as HTMLInputElement;
+  const fontSelect = document.getElementById('esg-select-font') as HTMLSelectElement;
+
+  // Toast Banner
+  const toastBanner = document.getElementById('esg-toast-banner');
+  const toastMsg = document.getElementById('esg-toast-msg');
+  const toastIcon = document.getElementById('esg-toast-icon');
+  const toastClose = document.getElementById('esg-toast-close');
+
+  // Helper Toast Notifications
+  function showToast(msg: string, type: 'success' | 'warning' | 'error' = 'success') {
+    if (!toastBanner || !toastMsg || !toastIcon) return;
+    toastMsg.textContent = msg;
+
+    toastBanner.className = 'p-4 rounded-2xl transition-all duration-300 flex items-center justify-between gap-4 font-mono text-xs shadow-lg ';
+    if (type === 'success') {
+      toastBanner.classList.add('bg-emerald-950/80', 'border', 'border-emerald-500/40', 'text-emerald-300');
+      toastIcon.innerHTML = '✅';
+    } else if (type === 'warning') {
+      toastBanner.classList.add('bg-amber-950/80', 'border', 'border-amber-500/40', 'text-amber-300');
+      toastIcon.innerHTML = '⚠️';
+    } else {
+      toastBanner.classList.add('bg-rose-950/80', 'border', 'border-rose-500/40', 'text-rose-300');
+      toastIcon.innerHTML = '❌';
+    }
+
+    toastBanner.classList.remove('hidden');
+    setTimeout(() => {
+      toastBanner.classList.add('hidden');
+    }, 5000);
+  }
+
+  if (toastClose) {
+    toastClose.addEventListener('click', () => toastBanner?.classList.add('hidden'));
+  }
+
+  // Update Media Thumbnail Previews
+  function updateMediaThumbnails() {
+    // Photo Thumbnail
+    if (state.photoUrl) {
+      if (thumbPhotoImg) {
+        thumbPhotoImg.src = state.photoUrl;
+        thumbPhotoImg.classList.remove('hidden');
+      }
+      if (thumbPhotoIcon) thumbPhotoIcon.classList.add('hidden');
+    } else {
+      if (thumbPhotoImg) {
+        thumbPhotoImg.src = '';
+        thumbPhotoImg.classList.add('hidden');
+      }
+      if (thumbPhotoIcon) thumbPhotoIcon.classList.remove('hidden');
+    }
+
+    // Logo Thumbnail
+    if (state.logoUrl) {
+      if (thumbLogoImg) {
+        thumbLogoImg.src = state.logoUrl;
+        thumbLogoImg.classList.remove('hidden');
+      }
+      if (thumbLogoIcon) thumbLogoIcon.classList.add('hidden');
+    } else {
+      if (thumbLogoImg) {
+        thumbLogoImg.src = '';
+        thumbLogoImg.classList.add('hidden');
+      }
+      if (thumbLogoIcon) thumbLogoIcon.classList.remove('hidden');
+    }
+  }
+
+  // Sync state to UI input controls & visual selections
+  function syncStateToInputs() {
+    nameInput.value = state.name;
+    titleInput.value = state.title;
+    companyInput.value = state.company;
+    phoneInput.value = state.phone;
+    emailInput.value = state.email;
+    websiteInput.value = state.website;
+    addressInput.value = state.address;
+
+    // Set text input value cleanly (show label for base64 uploads)
+    if (state.photoUrl.startsWith('data:image')) {
+      photoUrlInput.value = '[Uploaded Image File]';
+    } else {
+      photoUrlInput.value = state.photoUrl;
+    }
+
+    if (state.logoUrl.startsWith('data:image')) {
+      logoUrlInput.value = '[Uploaded Image File]';
+    } else {
+      logoUrlInput.value = state.logoUrl;
+    }
+
+    // Sync Socials
+    socialToggle.checked = state.showSocial;
+    if (socialInputsContainer) {
+      socialInputsContainer.style.opacity = state.showSocial ? '1' : '0.4';
+      socialInputsContainer.style.pointerEvents = state.showSocial ? 'auto' : 'none';
+    }
+    linkedinInput.value = state.social.linkedin;
+    twitterInput.value = state.social.twitter;
+    instagramInput.value = state.social.instagram;
+    facebookInput.value = state.social.facebook;
+    githubInput.value = state.social.github;
+
+    // Sync Font & Color
+    fontSelect.value = state.fontFamily;
+    customColorInput.value = state.accentColor;
+
+    // Sync Active Color Swatch Highlight
+    const swatches = document.querySelectorAll('.esg-color-swatch');
+    swatches.forEach(swatch => {
+      const color = swatch.getAttribute('data-color');
+      if (color && color.toLowerCase() === state.accentColor.toLowerCase()) {
+        swatch.classList.add('active', 'ring-2', 'ring-[#A855F7]', 'border-white');
+      } else {
+        swatch.classList.remove('active', 'ring-2', 'ring-[#A855F7]', 'border-white');
+      }
+    });
+
+    // Sync Active Template Highlight
+    const tplBtns = document.querySelectorAll('.esg-tpl-btn');
+    tplBtns.forEach(btn => {
+      const tpl = btn.getAttribute('data-template');
+      const check = btn.querySelector('.esg-tpl-check');
+      if (tpl === state.template) {
+        btn.classList.add('active', 'bg-white/5');
+        btn.classList.remove('bg-slate-900/50');
+        if (check) check.classList.remove('hidden');
+      } else {
+        btn.classList.remove('active', 'bg-white/5');
+        btn.classList.add('border-white/10', 'bg-slate-900/50');
+        if (check) check.classList.add('hidden');
+      }
+    });
+
+    updateMediaThumbnails();
+  }
+
+  // Read inputs into state object
+  function syncInputsToState() {
+    state.name = nameInput.value.trim();
+    state.title = titleInput.value.trim();
+    state.company = companyInput.value.trim();
+    state.phone = phoneInput.value.trim();
+    state.email = emailInput.value.trim();
+    state.website = websiteInput.value.trim();
+    state.address = addressInput.value.trim();
+
+    // Read photo URL input if not placeholder
+    const pVal = photoUrlInput.value.trim();
+    if (pVal && pVal !== '[Uploaded Image File]') {
+      state.photoUrl = pVal;
+    }
+
+    // Read logo URL input if not placeholder
+    const lVal = logoUrlInput.value.trim();
+    if (lVal && lVal !== '[Uploaded Image File]') {
+      state.logoUrl = lVal;
+    }
+
+    state.showSocial = socialToggle.checked;
+    state.social.linkedin = linkedinInput.value.trim();
+    state.social.twitter = twitterInput.value.trim();
+    state.social.instagram = instagramInput.value.trim();
+    state.social.facebook = facebookInput.value.trim();
+    state.social.github = githubInput.value.trim();
+
+    state.fontFamily = fontSelect.value;
+
+    // Toggle required warning
+    if (!state.name) {
+      nameWarnEl?.classList.remove('hidden');
+    } else {
+      nameWarnEl?.classList.add('hidden');
+    }
+
+    updateMediaThumbnails();
+  }
+
+  // Reliable Social Icon Generator (Self-contained Base64 SVG Data URIs - 100% offline & client-safe)
+  function getSocialIconHtml(platform: string, url: string, color: string) {
+    if (!url) return '';
+    let href = url;
+    if (!href.startsWith('http://') && !href.startsWith('https://')) {
+      href = 'https://' + href;
+    }
+
+    let svgPath = '';
+    if (platform === 'linkedin') {
+      svgPath = 'M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z';
+    } else if (platform === 'twitter') {
+      svgPath = 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z';
+    } else if (platform === 'instagram') {
+      svgPath = 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z';
+    } else if (platform === 'facebook') {
+      svgPath = 'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z';
+    } else if (platform === 'github') {
+      svgPath = 'M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z';
+    }
+
+    const rawSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="${color}"><path d="${svgPath}"/></svg>`;
+    const base64Svg = `data:image/svg+xml;base64,${btoa(rawSvg)}`;
+
+    return `<td style="padding-right: 8px; vertical-align: middle;"><a href="${href}" target="_blank" style="text-decoration: none; display: inline-block;"><img src="${base64Svg}" width="18" height="18" border="0" style="display: block; border: 0;" alt="${platform}"></a></td>`;
+  }
+
+  // Generate HTML based on state
+  function generateSignatureHtml(): string {
+    const { template, name, title, company, phone, email, website, address, photoUrl, logoUrl, showSocial, social, accentColor, fontFamily } = state;
+
+    const displayName = name || 'Your Full Name';
+    const font = fontFamily;
+    
+    // Website format
+    let websiteFix = website;
+    let websiteDisplay = website.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    if (websiteFix && !websiteFix.startsWith('http://') && !websiteFix.startsWith('https://')) {
+      websiteFix = 'https://' + websiteFix;
+    }
+
+    // Social Links HTML
+    let socialHtml = '';
+    if (showSocial) {
+      const iconNodes = [
+        getSocialIconHtml('linkedin', social.linkedin, accentColor),
+        getSocialIconHtml('twitter', social.twitter, accentColor),
+        getSocialIconHtml('instagram', social.instagram, accentColor),
+        getSocialIconHtml('facebook', social.facebook, accentColor),
+        getSocialIconHtml('github', social.github, accentColor)
+      ].join('');
+
+      if (iconNodes) {
+        socialHtml = `<div style="margin-top: 10px;"><table cellpadding="0" cellspacing="0" border="0"><tr>${iconNodes}</tr></table></div>`;
+      }
+    }
+
+    // TEMPLATE 1: CLASSIC (Photo left, vertical bar, details right)
+    if (template === 'classic') {
+      return `<table cellpadding="0" cellspacing="0" border="0" style="font-family: ${font}; color: #333333; line-height: 1.4; border-collapse: collapse; max-width: 480px;">
+  <tr>
+    ${photoUrl ? `<td style="vertical-align: top; padding-right: 16px; border-right: 2px solid ${accentColor};"><img src="${photoUrl}" width="80" height="80" style="display:block; border-radius: 50%; object-fit: cover; border: 0;" border="0" alt="${displayName}"></td>` : ''}
+    <td style="vertical-align: top; padding-left: ${photoUrl ? '16px' : '0'};">
+      <div style="font-size: 17px; font-weight: bold; color: #111827; line-height: 1.2;">${displayName}</div>
+      ${title || company ? `<div style="font-size: 13px; font-weight: 600; color: ${accentColor}; margin-top: 3px;">${title}${title && company ? ' &bull; ' : ''}${company}</div>` : ''}
+      
+      <div style="font-size: 12px; color: #4b5563; margin-top: 8px; line-height: 1.5;">
+        ${phone ? `<div><span style="color:${accentColor}; font-weight:bold;">P:</span> <a href="tel:${phone}" style="color:#4b5563; text-decoration:none;">${phone}</a></div>` : ''}
+        ${email ? `<div><span style="color:${accentColor}; font-weight:bold;">E:</span> <a href="mailto:${email}" style="color:${accentColor}; text-decoration:none;">${email}</a></div>` : ''}
+        ${website ? `<div><span style="color:${accentColor}; font-weight:bold;">W:</span> <a href="${websiteFix}" target="_blank" style="color:#4b5563; text-decoration:none;">${websiteDisplay}</a></div>` : ''}
+        ${address ? `<div><span style="color:${accentColor}; font-weight:bold;">A:</span> ${address}</div>` : ''}
+      </div>
+      
+      ${socialHtml}
+      ${logoUrl ? `<div style="margin-top: 10px;"><img src="${logoUrl}" height="30" style="display:block; max-height: 30px; width: auto;" border="0" alt="Logo"></div>` : ''}
+    </td>
+  </tr>
+</table>`;
+    }
+
+    // TEMPLATE 2: MODERN (Header bar with accent line and logo right)
+    if (template === 'modern') {
+      return `<table cellpadding="0" cellspacing="0" border="0" style="font-family: ${font}; color: #333333; line-height: 1.4; border-collapse: collapse; max-width: 480px;">
+  <tr>
+    <td style="vertical-align: top;">
+      <table cellpadding="0" cellspacing="0" border="0" style="width: 100%;">
+        <tr>
+          ${photoUrl ? `<td style="width: 56px; vertical-align: middle; padding-right: 12px;"><img src="${photoUrl}" width="50" height="50" style="display:block; border-radius: 10px; object-fit: cover;" border="0" alt="${displayName}"></td>` : ''}
+          <td style="vertical-align: middle;">
+            <div style="font-size: 18px; font-weight: 800; color: #0f172a; letter-spacing: -0.2px;">${displayName}</div>
+            ${title || company ? `<div style="font-size: 12px; font-weight: 600; color: ${accentColor};">${title}${title && company ? ' | ' : ''}${company}</div>` : ''}
+          </td>
+          ${logoUrl ? `<td style="vertical-align: middle; text-align: right; padding-left: 12px;"><img src="${logoUrl}" height="32" style="display:block; max-height:32px; margin-left:auto;" border="0" alt="Logo"></td>` : ''}
+        </tr>
+      </table>
+      
+      <div style="height: 2px; background-color: ${accentColor}; margin: 10px 0;"></div>
+      
+      <table cellpadding="0" cellspacing="0" border="0" style="width: 100%; font-size: 12px; color: #475569;">
+        <tr>
+          <td style="padding-right: 12px; vertical-align: top;">
+            ${email ? `<div><a href="mailto:${email}" style="color: ${accentColor}; text-decoration: none; font-weight: 600;">${email}</a></div>` : ''}
+            ${phone ? `<div><a href="tel:${phone}" style="color: #475569; text-decoration: none;">${phone}</a></div>` : ''}
+          </td>
+          <td style="vertical-align: top;">
+            ${website ? `<div><a href="${websiteFix}" target="_blank" style="color: #475569; text-decoration: none;">${websiteDisplay}</a></div>` : ''}
+            ${address ? `<div>${address}</div>` : ''}
+          </td>
+        </tr>
+      </table>
+      
+      ${socialHtml}
+    </td>
+  </tr>
+</table>`;
+    }
+
+    // TEMPLATE 3: MINIMAL (Text-focused, left accent border, clean lines)
+    if (template === 'minimal') {
+      return `<table cellpadding="0" cellspacing="0" border="0" style="font-family: ${font}; color: #1e293b; line-height: 1.5; border-collapse: collapse; max-width: 480px;">
+  <tr>
+    <td style="border-left: 3px solid ${accentColor}; padding-left: 14px;">
+      <div style="font-size: 16px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px;">${displayName}</div>
+      ${title || company ? `<div style="font-size: 12px; color: #64748b; font-weight: 500; margin-bottom: 6px;">${title}${title && company ? ' &bull; ' : ''}${company}</div>` : ''}
+      
+      <div style="font-size: 12px; color: #475569;">
+        ${phone ? `<span>${phone}</span>` : ''}
+        ${phone && email ? ` <span style="color: ${accentColor}; font-weight:bold;">&bull;</span> ` : ''}
+        ${email ? `<a href="mailto:${email}" style="color: ${accentColor}; text-decoration: none;">${email}</a>` : ''}
+        ${(phone || email) && website ? ` <span style="color: ${accentColor}; font-weight:bold;">&bull;</span> ` : ''}
+        ${website ? `<a href="${websiteFix}" target="_blank" style="color: #475569; text-decoration: none;">${websiteDisplay}</a>` : ''}
+      </div>
+      
+      ${address ? `<div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">${address}</div>` : ''}
+      ${socialHtml}
+      ${logoUrl ? `<div style="margin-top: 8px;"><img src="${logoUrl}" height="24" style="display:block; max-height:24px;" border="0" alt="Logo"></div>` : ''}
+    </td>
+  </tr>
+</table>`;
+    }
+
+    // TEMPLATE 4: COMPACT (Small footprint, 2-line inline layout)
+    return `<table cellpadding="0" cellspacing="0" border="0" style="font-family: ${font}; color: #334155; line-height: 1.3; border-collapse: collapse; max-width: 480px;">
+  <tr>
+    ${photoUrl ? `<td style="vertical-align: middle; padding-right: 10px;"><img src="${photoUrl}" width="42" height="42" style="display:block; border-radius: 50%; object-fit: cover;" border="0" alt="${displayName}"></td>` : ''}
+    <td style="vertical-align: middle;">
+      <div>
+        <strong style="font-size: 14px; color: #0f172a;">${displayName}</strong>
+        ${title ? `<span style="font-size: 12px; color: ${accentColor}; font-weight: 600;"> &bull; ${title}</span>` : ''}
+        ${company ? `<span style="font-size: 12px; color: #64748b;"> (${company})</span>` : ''}
+      </div>
+      
+      <div style="font-size: 11px; color: #64748b; margin-top: 3px;">
+        ${phone ? `<a href="tel:${phone}" style="color:#64748b; text-decoration:none;">${phone}</a>` : ''}
+        ${phone && email ? ' | ' : ''}
+        ${email ? `<a href="mailto:${email}" style="color:${accentColor}; text-decoration:none;">${email}</a>` : ''}
+        ${(phone || email) && website ? ' | ' : ''}
+        ${website ? `<a href="${websiteFix}" target="_blank" style="color:#64748b; text-decoration:none;">${websiteDisplay}</a>` : ''}
+      </div>
+      ${socialHtml}
+    </td>
+  </tr>
+</table>`;
+  }
+
+  // Update UI & Code Output
+  function render() {
+    syncInputsToState();
+    currentGeneratedHtml = generateSignatureHtml();
+
+    if (previewRenderEl) {
+      previewRenderEl.innerHTML = currentGeneratedHtml;
+    }
+    if (codeOutputEl) {
+      codeOutputEl.textContent = currentGeneratedHtml;
+    }
+  }
+
+  // File Upload Helper (Base64)
+  function handleFileUpload(fileInput: HTMLInputElement, stateProp: 'photoUrl' | 'logoUrl') {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+
+    if (file.size > 3 * 1024 * 1024) {
+      showToast('Image file size should be under 3MB', 'warning');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const dataUrl = e.target?.result as string;
+      if (dataUrl) {
+        state[stateProp] = dataUrl;
+        syncStateToInputs();
+        render();
+        showToast('Image uploaded & converted for signature preview!', 'success');
+      }
+    };
+    reader.onerror = () => {
+      showToast('Error reading image file.', 'error');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Event Listeners Registration
+  function initListeners() {
+    // Form Inputs real-time listener
+    const inputs = [
+      nameInput, titleInput, companyInput, phoneInput, emailInput, websiteInput, addressInput,
+      photoUrlInput, logoUrlInput, linkedinInput, twitterInput, instagramInput, facebookInput, githubInput
+    ];
+
+    inputs.forEach(input => {
+      if (input) {
+        input.addEventListener('input', render);
+      }
+    });
+
+    // Social Toggle
+    if (socialToggle) {
+      socialToggle.addEventListener('change', () => {
+        state.showSocial = socialToggle.checked;
+        if (socialInputsContainer) {
+          socialInputsContainer.style.opacity = socialToggle.checked ? '1' : '0.4';
+          socialInputsContainer.style.pointerEvents = socialToggle.checked ? 'auto' : 'none';
+        }
+        render();
+      });
+    }
+
+    // Font Select
+    if (fontSelect) {
+      fontSelect.addEventListener('change', render);
+    }
+
+    // Color Pickers
+    const swatches = document.querySelectorAll('.esg-color-swatch');
+    swatches.forEach(swatch => {
+      swatch.addEventListener('click', (e) => {
+        const btn = e.currentTarget as HTMLButtonElement;
+        const color = btn.getAttribute('data-color');
+        if (color) {
+          state.accentColor = color;
+          customColorInput.value = color;
+
+          swatches.forEach(s => s.classList.remove('active', 'ring-2', 'ring-[#A855F7]', 'border-white'));
+          btn.classList.add('active', 'ring-2', 'ring-[#A855F7]', 'border-white');
+
+          render();
+        }
+      });
+    });
+
+    if (customColorInput) {
+      customColorInput.addEventListener('input', () => {
+        state.accentColor = customColorInput.value;
+        swatches.forEach(s => s.classList.remove('active', 'ring-2', 'ring-[#A855F7]', 'border-white'));
+        render();
+      });
+    }
+
+    // Template Selector
+    const tplBtns = document.querySelectorAll('.esg-tpl-btn');
+    tplBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const target = e.currentTarget as HTMLButtonElement;
+        const tpl = target.getAttribute('data-template');
+        if (tpl) {
+          state.template = tpl;
+          syncStateToInputs();
+          render();
+        }
+      });
+    });
+
+    // Image Upload Handlers
+    if (photoFileInput) {
+      photoFileInput.addEventListener('change', () => handleFileUpload(photoFileInput, 'photoUrl'));
+    }
+    if (logoFileInput) {
+      logoFileInput.addEventListener('change', () => handleFileUpload(logoFileInput, 'logoUrl'));
+    }
+
+    if (photoClearBtn) {
+      photoClearBtn.addEventListener('click', () => {
+        state.photoUrl = '';
+        if (photoFileInput) photoFileInput.value = '';
+        syncStateToInputs();
+        render();
+      });
+    }
+
+    if (logoClearBtn) {
+      logoClearBtn.addEventListener('click', () => {
+        state.logoUrl = '';
+        if (logoFileInput) logoFileInput.value = '';
+        syncStateToInputs();
+        render();
+      });
+    }
+
+    // Header Controls: Sample Data & Clear
+    const btnSample = document.getElementById('esg-btn-sample');
+    const btnClear = document.getElementById('esg-btn-clear');
+
+    if (btnSample) {
+      btnSample.addEventListener('click', () => {
+        state.template = 'classic';
+        state.name = 'Sarah Jenkins';
+        state.title = 'Lead Product Designer';
+        state.company = 'Acme Studio Inc.';
+        state.phone = '+1 (555) 019-2834';
+        state.email = 'sarah@acmestudio.com';
+        state.website = 'https://acmestudio.com';
+        state.address = 'New York, NY 10001';
+        state.photoUrl = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=80';
+        state.logoUrl = 'https://img.icons8.com/color/96/000000/google-logo.png';
+        state.showSocial = true;
+        state.social.linkedin = 'https://linkedin.com/in/sarahjenkins';
+        state.social.twitter = 'https://x.com/sarahjenkins';
+        state.social.instagram = 'https://instagram.com/sarahjenkins';
+        state.social.facebook = '';
+        state.social.github = 'https://github.com/sarahjenkins';
+        state.accentColor = '#A855F7';
+        state.fontFamily = "Arial, Helvetica, sans-serif";
+
+        syncStateToInputs();
+        render();
+        showToast('Sample data loaded!', 'success');
+      });
+    }
+
+    if (btnClear) {
+      btnClear.addEventListener('click', () => {
+        state.name = '';
+        state.title = '';
+        state.company = '';
+        state.phone = '';
+        state.email = '';
+        state.website = '';
+        state.address = '';
+        state.photoUrl = '';
+        state.logoUrl = '';
+        state.social.linkedin = '';
+        state.social.twitter = '';
+        state.social.instagram = '';
+        state.social.facebook = '';
+        state.social.github = '';
+        
+        if (photoFileInput) photoFileInput.value = '';
+        if (logoFileInput) logoFileInput.value = '';
+
+        syncStateToInputs();
+        render();
+        showToast('Form cleared.', 'warning');
+      });
+    }
+
+    // Output Actions
+    const btnCopyRich = document.getElementById('esg-btn-copy-rich');
+    const btnCopyHtml = document.getElementById('esg-btn-copy-html');
+    const btnDownloadHtml = document.getElementById('esg-btn-download-html');
+
+    // COPY RICH TEXT SIGNATURE (Direct Paste into Gmail/Outlook)
+    if (btnCopyRich) {
+      btnCopyRich.addEventListener('click', async () => {
+        if (!state.name) {
+          showToast('Please fill out your Full Name before copying.', 'warning');
+          nameInput.focus();
+          return;
+        }
+
+        const htmlStr = currentGeneratedHtml;
+        // Full HTML document wrapper for ClipboardItem compatibility
+        const fullDocHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>${htmlStr}</body></html>`;
+
+        try {
+          if (navigator.clipboard && window.ClipboardItem) {
+            const blobHtml = new Blob([fullDocHtml], { type: 'text/html' });
+            const blobText = new Blob([previewRenderEl?.innerText || ''], { type: 'text/plain' });
+            const item = new ClipboardItem({
+              'text/html': blobHtml,
+              'text/plain': blobText
+            });
+            await navigator.clipboard.write([item]);
+            showToast('Copied Rich Text Signature! Paste directly into Gmail/Outlook.', 'success');
+            return;
+          }
+        } catch (err) {
+          console.warn('ClipboardItem API fallback used:', err);
+        }
+
+        // Selection Fallback
+        try {
+          if (previewRenderEl) {
+            const range = document.createRange();
+            range.selectNodeContents(previewRenderEl);
+            const selection = window.getSelection();
+            if (selection) {
+              selection.removeAllRanges();
+              selection.addRange(range);
+              const success = document.execCommand('copy');
+              selection.removeAllRanges();
+              if (success) {
+                showToast('Copied Signature! Ready to paste into Gmail/Outlook.', 'success');
+                return;
+              }
+            }
+          }
+        } catch (err) {
+          // Ignore
+        }
+
+        showToast('Failed to auto-copy. Please select preview text and press Ctrl+C.', 'error');
+      });
+    }
+
+    // COPY RAW HTML
+    if (btnCopyHtml) {
+      btnCopyHtml.addEventListener('click', async () => {
+        if (!state.name) {
+          showToast('Please fill out your Full Name before copying HTML.', 'warning');
+          nameInput.focus();
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(currentGeneratedHtml);
+          showToast('Raw HTML code copied to clipboard!', 'success');
+        } catch (err) {
+          showToast('Failed to copy HTML code.', 'error');
+        }
+      });
+    }
+
+    // DOWNLOAD HTML FILE
+    if (btnDownloadHtml) {
+      btnDownloadHtml.addEventListener('click', () => {
+        if (!state.name) {
+          showToast('Please fill out your Full Name before downloading.', 'warning');
+          nameInput.focus();
+          return;
+        }
+        const fullPageHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Signature — ${state.name}</title>
+</head>
+<body style="font-family: sans-serif; padding: 20px; background-color: #ffffff;">
+  ${currentGeneratedHtml}
+</body>
+</html>`;
+        const blob = new Blob([fullPageHtml], { type: 'text/html;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `email-signature-${state.name.toLowerCase().replace(/\s+/g, '-')}.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded email-signature.html', 'success');
+      });
+    }
+
+    // Raw Code View Toggle Accordion
+    const codeToggleBtn = document.getElementById('esg-toggle-code-view');
+    const codeContainer = document.getElementById('esg-code-view-container');
+    const codeChevron = document.getElementById('esg-code-chevron');
+
+    if (codeToggleBtn && codeContainer && codeChevron) {
+      codeToggleBtn.addEventListener('click', () => {
+        const isHidden = codeContainer.classList.contains('hidden');
+        if (isHidden) {
+          codeContainer.classList.remove('hidden');
+          codeChevron.style.transform = 'rotate(180deg)';
+        } else {
+          codeContainer.classList.add('hidden');
+          codeChevron.style.transform = 'rotate(0deg)';
+        }
+      });
+    }
+  }
+
+  // Initial setup on DOM ready
+  document.addEventListener('DOMContentLoaded', () => {
+    syncStateToInputs();
+    initListeners();
+    render();
+  });
+</script>

@@ -1,0 +1,395 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EmailSignatureGeneratorTool from '../../components/tools/ai/EmailSignatureGeneratorTool.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Mail, 
+  ChevronRight, 
+  Lock, 
+  LayoutGrid, 
+  Share2, 
+  FileCode, 
+  ArrowRight,
+  CaseSensitive,
+  FileText,
+  Zap,
+  FileType2
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.id === 'email-signature-generator' || t.slug === 'email-signature-generator') || {
+  id: 'email-signature-generator',
+  slug: 'email-signature-generator',
+  category: 'ai' as const,
+  title: 'Email Signature Generator',
+  shortDescription: 'Create professional, responsive HTML email signatures with customizable layouts, fonts, brand colors, social links, and privacy-first local processing.',
+  fullDescription: 'Create clean, professional HTML email signatures for Gmail, Outlook, Apple Mail, and Yahoo Mail with customizable templates, social links, brand colors, and zero server uploads.',
+  keywords: [
+    'Email Signature Generator',
+    'email signature generator free',
+    'free email signature generator',
+    'email signature maker',
+    'email signature creator',
+    'create email signature',
+    'email signature generator online',
+    'professional email signature generator',
+    'email signature maker online',
+    'HTML email signature generator',
+    'email signature template generator',
+    'free email signature maker',
+    'Gmail signature generator',
+    'Outlook signature generator',
+    'business email signature generator',
+    'personal email signature generator',
+    'email signature with photo',
+    'email signature with logo'
+  ],
+  icon: 'Mail',
+  faqs: [
+    {
+      question: 'What is an email signature generator?',
+      answer: 'An email signature generator is a tool that formats your personal contact details, job title, company information, profile photo, company logo, and social media links into a professional HTML signature block that can be added to your email client.'
+    },
+    {
+      question: 'Is the Email Signature Generator free to use?',
+      answer: 'Yes, Bugsnip\'s Email Signature Generator is 100% free with no registration, subscriptions, limitations, or hidden fees.'
+    },
+    {
+      question: 'Is my personal contact information stored or uploaded to remote servers?',
+      answer: 'No. All input parsing, photo Data URI encoding, design rendering, and HTML code generation happen 100% client-side inside your browser memory. Your personal details and images are never uploaded or saved to any external server.'
+    },
+    {
+      question: 'Which email clients are compatible with generated signatures?',
+      answer: 'Signatures created with this tool are compatible with major email providers including Gmail, Microsoft Outlook (Web & Desktop), Apple Mail, Thunderbird, and Yahoo Mail.'
+    },
+    {
+      question: 'Can I add a profile photo or company logo to my email signature?',
+      answer: 'Yes. You can paste public image URLs or upload local image files directly. Uploaded images are converted into browser-compatible base64 Data URIs so they display cleanly in signature previews and HTML exports.'
+    },
+    {
+      question: 'How do I add social media icons and links to my signature?',
+      answer: 'Enter your profile links for LinkedIn, Twitter/X, Instagram, Facebook, or GitHub in Section 4 of the generator. Vector SVG icons will automatically render with your selected brand accent color.'
+    },
+    {
+      question: 'How do I copy or download my generated email signature?',
+      answer: 'Click "Copy Signature to Clipboard" to copy rich text formatting directly for pasting into Gmail or Outlook settings. You can also click "Copy Raw HTML" to get the raw source code or "Download .html File" to save the signature locally.'
+    }
+  ]
+};
+
+const title = "Free Email Signature Generator | Bugsnip";
+const description = "Create professional email signatures online with this free email signature generator. Customize fields, brand colors, social links, and copy or export HTML.";
+const canonicalUrl = "https://bugsnip.com/ai/email-signature-generator";
+const ogImage = "/favicon.svg";
+
+// Schema.org JSON-LD Structured Data
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Email Signature Generator",
+      "applicationCategory": "CommunicationApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "4 responsive email signature templates (Classic, Modern, Minimal, Compact)",
+        "Custom contact fields for name, job title, company, phone, email, website, and office address",
+        "Profile photo and company logo upload with base64 Data URI conversion or URL link",
+        "Social media links for LinkedIn, Twitter/X, Instagram, Facebook, and GitHub",
+        "Custom font families (Arial, Georgia, Verdana, Trebuchet MS) and brand accent color selection",
+        "One-click rich text clipboard copy for direct paste into Gmail, Outlook, and Apple Mail",
+        "Raw HTML code generator and standalone .html file download export",
+        "100% private client-side execution in browser memory with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI & Communication Tools",
+          "item": "https://bugsnip.com/ai"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Email Signature Generator",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: "Text Case Converter",
+    description: "Format names, job titles, and company text between Title Case, UPPERCASE, camelCase, and clean prose formats.",
+    href: "/student/text-case-converter",
+    icon: CaseSensitive,
+    badge: "Student Suite"
+  },
+  {
+    title: "Word & Character Counter",
+    description: "Inspect character count and sentence length for custom email disclaimer footers and professional bios.",
+    href: "/student/word-counter",
+    icon: FileText,
+    badge: "Student Suite"
+  },
+  {
+    title: "Color Picker & CSS Gradient Generator",
+    description: "Pick brand HEX colors, inspect HSL values, and build color palettes for your email signature accent lines.",
+    href: "/media/color-picker-gradient-generator",
+    icon: Zap,
+    badge: "Design Suite"
+  },
+  {
+    title: "SVG to PNG Converter",
+    description: "Rasterize vector logos and icon graphics into crisp transparent PNG images suitable for email signatures.",
+    href: "/media/svg-png-converter",
+    icon: FileType2,
+    badge: "Design Suite"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <ol class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+          <li>
+            <a href="/" class="hover:text-[#A855F7] transition-colors">Home</a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li>
+            <a href="/ai" class="hover:text-[#A855F7] transition-colors">AI Tools</a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#A855F7] font-semibold" aria-current="page">Email Signature Generator</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A855F7]/10 border border-[#A855F7]/20 text-xs font-mono font-semibold text-[#A855F7] uppercase tracking-wider">
+          <Mail size={14} strokeWidth={2} />
+          <span>AI Suite • Responsive HTML Signature Engine</span>
+        </div>
+      </nav>
+
+      <!-- Primary Tool Workspace -->
+      <EmailSignatureGeneratorTool />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip Email Signature Generator?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and powerful signature builder designed for professionals, teams, and content creators.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Your contact details, photos, and links are processed strictly in browser memory. Zero data is uploaded to remote servers.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#A855F7]/10 border border-[#A855F7]/20 flex items-center justify-center text-[#A855F7]">
+              <LayoutGrid size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">4 Responsive Templates</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Select Classic, Modern, Minimal, or Compact layout templates with real-time preview rendering for desktop and mobile email clients.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Share2 size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Social Icons & Media</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Add profile photos, logos, and vector social media icons with Base64 Data URI encoding for instant deliverability.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <FileCode size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Direct Copy & Export</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Copy rich text directly for Gmail and Outlook settings, copy raw HTML code, or download a standalone .html signature file.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How In-Browser Email Signature Generation Works
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Creating professional email signatures with compliant inline HTML formatting ensures clean rendering across Gmail, Outlook, Apple Mail, and Yahoo Mail.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#A855F7] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#A855F7]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Local Contact & Media Input</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              When you fill out your contact details, upload photos, or add social links, the browser decodes raw inputs in memory without network calls.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#A855F7] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#A855F7]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Inline HTML & Base64 Encoding</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              The engine formats your data into inline-styled nested HTML tables, converts uploaded image files into Base64 Data URIs, and applies custom brand colors.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#A855F7] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#A855F7]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Direct Clipboard Copy & Export</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Formatted rich text is copied directly for Gmail and Outlook signature settings, or raw HTML code can be exported as a standalone .html file.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Media & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing.
+            </p>
+          </div>
+          <a
+            href="/ai"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#A855F7] hover:underline"
+          >
+            <span>View all AI tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#A855F7]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#A855F7]/10 border border-[#A855F7]/20 flex items-center justify-center text-[#A855F7] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#A855F7] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#A855F7] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="Email Signature Generator" 
+        renderJsonLd={false} 
+        accentColor="purple"
+      />
+
+    </div>
+  </section>
+</Layout>

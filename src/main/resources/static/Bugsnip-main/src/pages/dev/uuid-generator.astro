@@ -1,0 +1,545 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import UuidGeneratorTool from '../../components/tools/dev/UuidGeneratorTool.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Key, 
+  ShieldCheck, 
+  Zap, 
+  Lock, 
+  HelpCircle, 
+  ChevronDown, 
+  ChevronRight, 
+  ArrowRight, 
+  Hash, 
+  KeyRound, 
+  Type, 
+  Code2, 
+  Layers, 
+  Sparkles,
+  Cpu,
+  Binary,
+  Database,
+  Terminal,
+  FileCode,
+  CheckCircle2
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'uuid-generator' || t.id === 'uuid-generator') || {
+  id: 'uuid-generator',
+  slug: 'uuid-generator',
+  category: 'dev' as const,
+  title: 'UUID & API Key Generator',
+  shortDescription: 'Generate cryptographically secure UUID v4 strings, secret API keys, and random tokens.',
+  fullDescription: 'Create cryptographically secure v4 UUIDs, random API secrets, alphanumeric strings, and hex keys in bulk using crypto.getRandomValues(). 100% private client-side CSPRNG.',
+  keywords: [
+    'uuid generator',
+    'api key generator',
+    'generate uuid v4 online',
+    'random secret key generator',
+    'uuid v4 bulk generator',
+    'crypto secure uuid',
+    'guid generator online',
+    'high entropy token generator',
+    'hex secret generator',
+    'base64 key generator',
+    'random string generator'
+  ],
+  icon: 'Key',
+  faqs: [
+    {
+      question: 'Are the generated UUIDs and API keys truly random and secure?',
+      answer: 'Yes. All UUIDs and random keys are generated using your web browser\'s native Web Crypto API (crypto.getRandomValues), providing hardware-level high entropy suitable for secret keys and authentication tokens.'
+    },
+    {
+      question: 'Are any generated keys stored or logged on a server?',
+      answer: 'No. Random token generation happens 100% locally in your browser memory. Bugsnip does not log, track, or transmit your generated secrets over the network.'
+    },
+    {
+      question: 'What is the probability of a UUID v4 collision?',
+      answer: 'A UUID v4 contains 122 bits of random entropy with 5.3x10^36 possible combinations. To reach a 50% collision probability, you would need to generate approximately 2.71 quintillion UUIDs.'
+    },
+    {
+      question: 'What is the difference between Web Crypto API crypto.getRandomValues() and Math.random()?',
+      answer: 'Math.random() uses deterministic pseudo-random algorithms unsuitable for cryptographic keys. crypto.getRandomValues() uses OS-level hardware entropy sources to produce true cryptographically secure random values.'
+    },
+    {
+      question: 'What format standards do UUID v4 and GUID follow?',
+      answer: 'UUID v4 conforms to RFC 4122 / RFC 9562 standards with 32 hexadecimal digits separated by hyphens (8-4-4-4-12 pattern). GUID is Microsoft\'s term for the same standard.'
+    },
+    {
+      question: 'How do custom key formats and prefixes (like sk_live_ or pk_test_) work?',
+      answer: 'You can define custom prefixes in the options panel. The generator automatically prepends your prefix to all batch items, creating production-ready keys for Stripe, AWS, or custom auth services.'
+    },
+    {
+      question: 'How can I bulk generate and export UUIDs or API keys to JSON and TXT?',
+      answer: 'Select any batch quantity up to 100 items and click Copy All, .TXT, or .JSON to export your secrets directly into your development workflow, .env files, or database seeds.'
+    }
+  ]
+};
+
+const title = "UUID v4 & Random API Key Generator Online | Bugsnip";
+const description = "Generate cryptographically secure UUID v4 strings and random API keys instantly in your browser. 100% client-side, private, and free.";
+const canonicalUrl = "https://bugsnip.com/dev/uuid-generator";
+const ogImage = "/favicon.svg";
+
+// Single unified JSON-LD schema graph passed cleanly to Layout
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "UUID & API Key Generator",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free online developer tool to generate cryptographically secure UUID v4 identifiers and custom API keys locally in your browser.",
+      "featureList": [
+        "Bulk generation of RFC 4122 and RFC 9562 compliant UUID v4 identifiers",
+        "Hardware-level cryptographic pseudo-random number generator (CSPRNG) via Web Crypto API (window.crypto.getRandomValues)",
+        "Multiple secret key formats: RFC4122 UUID v4, Hexadecimal Secrets, Alphanumeric Tokens, URL-safe Base64, and High-Entropy ASCII strings",
+        "Custom prefix configuration (e.g. sk_live_, pk_test_, Bearer) for API secrets and OAuth tokens",
+        "Customizable key length from 8 to 128 characters and optional uppercase hexadecimal formatting",
+        "Hyphen removal option for clean 32-character database keys",
+        "Bulk batch generation up to 100 keys per batch with zero browser freezing",
+        "One-click clipboard copying and bulk exports to plain text (.txt) and JSON (.json) files",
+        "100% private client-side browser execution with zero server uploads and zero logging"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Developer Tools",
+          "item": "https://bugsnip.com/dev"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "UUID & API Key Generator",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related developer utilities for internal linking
+const relatedTools = [
+  {
+    title: "Hash Generator",
+    description: "Generate MD5, SHA-1, SHA-256, SHA-512, and HMAC checksums directly in browser memory.",
+    href: "/dev/hash-generator",
+    icon: Hash,
+    badge: "Cryptography"
+  },
+  {
+    title: "Token Decoder & Debugger",
+    description: "Safely decode and inspect JSON Web Token authentication headers, payload claims, and signature validity.",
+    href: "/dev/jwt-decoder-encoder",
+    icon: KeyRound,
+    badge: "Security & Auth"
+  },
+  {
+    title: "Base64 Encoder & Decoder",
+    description: "Encode text strings and binary data to Base64 format or decode back to readable UTF-8 text.",
+    href: "/dev/base64-encoder-decoder",
+    icon: Type,
+    badge: "Data Encoding"
+  },
+  {
+    title: "Regex Tester & Match Highlighter",
+    description: "Test regular expressions with real-time match highlighting, capture groups, and flag controls.",
+    href: "/dev/regex-tester",
+    icon: FileCode,
+    badge: "Pattern Matching"
+  },
+  {
+    title: "JSON Formatter & Validator",
+    description: "Beautify, inspect tree structures, and generate TypeScript interfaces from JSON payloads.",
+    href: "/dev/json-formatter",
+    icon: Code2,
+    badge: "JSON Suite"
+  }
+];
+
+const formatBreakdown = [
+  {
+    name: "RFC 4122 v4 UUID",
+    badge: "UUIDv4 / GUID",
+    pattern: "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx",
+    entropy: "122 bits of CSPRNG entropy",
+    description: "Standard 36-character canonical UUID format. Byte 7 indicates version 4 (random) and Byte 9 specifies the variant (RFC 4122). Ideal for database primary keys, distributed IDs, and transaction tracing."
+  },
+  {
+    name: "Hexadecimal Secret Key",
+    badge: "Hex (0-9, a-f)",
+    pattern: "3f8a4b1c9e2d7f0a...",
+    entropy: "4 bits per character",
+    description: "High-entropy hexadecimal strings containing characters 0-9 and a-f. Configurable from 8 to 128 characters. Standard format for HMAC secret keys, webhook signing secrets, and encryption salts."
+  },
+  {
+    name: "AlphaNumeric Token",
+    badge: "Base62 (a-z, A-Z, 0-9)",
+    pattern: "K9xL2pQ8mR4wV1zT...",
+    entropy: "5.95 bits per character",
+    description: "Clean alphanumeric strings excluding special characters. Excellent for user invite codes, short verification tokens, session tokens, and human-readable API identifiers."
+  },
+  {
+    name: "URL-Safe Base64 Key",
+    badge: "Base64URL",
+    pattern: "dGhpcyBpcyBhIHNhZmU...",
+    entropy: "6 bits per character",
+    description: "RFC 4648 URL-safe Base64 tokens using alphanumeric characters, hyphens (-), and underscores (_). Perfect for OAuth2 bearer tokens, API client secrets, and JWT secret signatures."
+  },
+  {
+    name: "High-Entropy Secret",
+    badge: "ASCII 94-Char Pool",
+    pattern: "k#9!mQ$8*vL&2pZ@...",
+    entropy: "6.55 bits per character",
+    description: "Maximum entropy strings generated from 94 printable ASCII characters (letters, numbers, and symbols). Recommended for master database passwords, root admin credentials, and cryptographic seed phrases."
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+        <a href="/" class="hover:text-[#FF5722] transition-colors flex items-center gap-1">
+          <span>Home</span>
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <a href="/dev" class="hover:text-[#FF5722] transition-colors">
+          Developer Tools
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <span class="text-[#FF5722] font-semibold truncate" aria-current="page">
+          UUID &amp; API Key Generator
+        </span>
+      </nav>
+
+      <!-- Primary Heading & Detailed Tool Intro -->
+      <div class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[#FF5722]" />
+          <span>Web Crypto CSPRNG • 100% Client-Side</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+          UUID &amp; API Key Generator
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+          Generate cryptographically secure <strong class="text-slate-100">RFC 4122 v4 UUIDs</strong>, random <strong class="text-slate-100">API keys</strong>, Hex secrets, and high-entropy authentication tokens in bulk. Powered by the native Web Crypto API (<code class="text-[#FF5722] text-xs font-mono">crypto.getRandomValues</code>) with 100% client-side execution and zero server-side logging.
+        </p>
+      </div>
+
+      <!-- Main Interactive Tool Workspace Container -->
+      <UuidGeneratorTool />
+
+      <!-- Below-the-Fold SEO Content Sections -->
+      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+        
+        <!-- How-To Guide Section -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              How to Generate Secure UUIDs &amp; Keys Online
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Create production-ready random tokens and identifiers in four simple steps:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                1
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Select Generation Mode</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Choose between standard <strong class="text-slate-200">RFC4122 v4 UUID</strong>, <strong class="text-slate-200">Hex Secret</strong>, <strong class="text-slate-200">AlphaNumeric</strong>, <strong class="text-slate-200">Base64 Secret</strong>, or <strong class="text-slate-200">High Entropy</strong> modes.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                2
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Customize Batch &amp; Format</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Set batch quantity (1–100), adjust key length (8–128 chars), toggle hyphens or uppercase formatting, and add custom prefixes like <code class="text-[#FF5722] text-xs">sk_live_</code>.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                3
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Instant Hardware Generation</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                The generator harvests entropy from your operating system's CSPRNG directly inside browser memory, recalculating instantly with zero network delay.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                4
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Copy or Export Files</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Copy individual keys, copy the full newline-separated batch with <strong class="text-slate-200">Copy All</strong>, or export formatted <strong class="text-slate-200">.TXT</strong> and <strong class="text-slate-200">.JSON</strong> files.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Features Grid -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Key Features of Bugsnip's UUID &amp; Key Generator
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Designed for backend engineers, DevOps specialists, and security teams needing fast, uncompromised token generation:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+                <Lock size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">100% Private Hardware CSPRNG</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                All random bytes are collected via <code class="text-[#FF5722] text-xs font-mono">window.crypto.getRandomValues()</code>. Your generated secrets never leave your device and are never sent to external servers.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+                <Zap size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Bulk Batch Generation</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Generate up to 100 unique UUIDs or secret API keys simultaneously. Customize length, hyphen inclusion, capitalization, and prefixes with live re-rendering.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+                <Layers size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Multi-Format Batch Export</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Seamlessly copy all tokens to your clipboard or download pre-formatted <code class="text-[#FF5722] text-xs">.txt</code> and <code class="text-[#FF5722] text-xs">.json</code> data payloads for environment configuration and database seeds.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Token Formats Breakdown Section -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              UUID v4 vs. Custom API Key Formats
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Understand the structure, entropy density, and primary use cases for each supported generation format:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {formatBreakdown.map((item) => (
+              <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-1 rounded-md bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-bold text-[#FF5722]">
+                      {item.badge}
+                    </span>
+                    <span class="text-[11px] font-mono text-slate-500 font-semibold">
+                      {item.entropy}
+                    </span>
+                  </div>
+                  <h3 class="text-base font-bold text-slate-100">{item.name}</h3>
+                  <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-slate-800/80">
+                  <div class="text-[11px] font-mono text-slate-500 mb-1">Example Structure:</div>
+                  <code class="block text-xs font-mono text-slate-300 bg-slate-950 p-2 rounded border border-slate-800/80 truncate">
+                    {item.pattern}
+                  </code>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Educational / Security Section: Cryptographic Randomness vs Math.random() -->
+        <div class="space-y-6 bg-slate-900/40 border border-slate-800/80 rounded-3xl p-8 sm:p-10">
+          <div class="space-y-3 max-w-3xl">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Cryptographic Security &amp; Web Crypto CSPRNG Architecture
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Generating API keys, session secrets, and database identifiers requires true non-deterministic randomness. Here is why Bugsnip relies strictly on the browser's native Web Crypto API:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] bg-[#FF5722]/10 px-3 py-1 rounded-md border border-[#FF5722]/20">
+                <Cpu size={14} />
+                <span>Web Crypto API (CSPRNG)</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Hardware-Seeded Entropy Pool</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                The <code class="text-[#FF5722] text-xs font-mono">crypto.getRandomValues()</code> interface accesses your operating system's cryptographic pseudo-random number generator (e.g., <code class="text-slate-300 text-xs">/dev/urandom</code> on Linux/macOS, <code class="text-slate-300 text-xs">CryptGenRandom / BCryptGenRandom</code> on Windows). It gathers entropy from physical hardware fluctuations and CPU timing jitter, ensuring values cannot be predicted even if an attacker observes previous outputs.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-rose-400 bg-rose-500/10 px-3 py-1 rounded-md border border-rose-500/20">
+                <Binary size={14} />
+                <span>Why Math.random() is Insecure</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Vulnerability of PRNG Algorithms</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                JavaScript's standard <code class="text-rose-400 text-xs font-mono">Math.random()</code> uses algorithms like xorshift128+. Because it maintains a small deterministic internal state, observing just a few generated numbers allows an adversary to reverse-engineer the seed and predict all future keys. For API authentication and secrets, <code class="text-slate-300 text-xs">Math.random()</code> is strictly prohibited by security standards.
+              </p>
+            </div>
+          </div>
+
+          <!-- Collision Probability Explainer -->
+          <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 mt-4">
+            <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+              <Database class="w-5 h-5 text-[#FF5722]" />
+              <span>UUID v4 Collision Probability &amp; Birthday Paradox</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              A version 4 UUID contains 122 bits of pure random entropy (with 6 fixed version/variant bits), yielding <strong class="text-[#FF5722] font-mono">2^122 ≈ 5.3 × 10^36</strong> total possibilities. According to the Birthday Paradox formula, to have a 50% chance of experiencing a single duplicate UUID v4, you would have to generate <strong class="text-slate-100">2.71 × 10^18 (2.71 quintillion)</strong> UUIDs. For virtually all practical database architectures and microservice clusters, UUID v4 collisions are mathematically impossible.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion Section -->
+        <div class="space-y-6 max-w-4xl mx-auto">
+          <div class="space-y-2 text-center sm:text-left">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 flex items-center justify-center sm:justify-start gap-2">
+              <HelpCircle class="w-6 h-6 text-[#FF5722] shrink-0" />
+              <span>Frequently Asked Questions</span>
+            </h2>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Common questions about UUID v4 standards, cryptographic security, and key export options.
+            </p>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            {tool.faqs.map((faq) => (
+              <details class="group rounded-xl border border-slate-800 bg-slate-900 overflow-hidden transition-all">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 border border-slate-800 rounded-xl transition-all font-semibold text-slate-100 text-sm select-none">
+                  <h3 class="text-sm font-semibold text-slate-100 pr-4">{faq.question}</h3>
+                  <ChevronDown class="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                </summary>
+                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+
+        <!-- Contextual Internal Linking: Related Tools -->
+        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-white tracking-tight">
+                Related Developer Utilities
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Explore complementary security and data processing tools in the Bugsnip suite, including our <a href="/dev/hash-generator" class="text-[#FF5722] hover:underline">Hash Generator</a>, <a href="/dev/jwt-decoder-encoder" class="text-[#FF5722] hover:underline">Token Decoder &amp; Debugger</a>, and <a href="/dev/base64-encoder-decoder" class="text-[#FF5722] hover:underline">Base64 Encoder &amp; Decoder</a>.
+              </p>
+            </div>
+            <a
+              href="/dev"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs font-mono hover:text-[#FF5722] hover:border-[#FF5722]/30 transition-all shrink-0 self-start sm:self-auto"
+            >
+              <span>View All Dev Tools</span>
+              <ArrowRight size={14} />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
+            {relatedTools.map((relTool) => {
+              const Icon = relTool.icon;
+              return (
+                <a
+                  href={relTool.href}
+                  class="p-6 bg-slate-900 border border-slate-800 rounded-2xl hover:border-[#FF5722]/40 hover:bg-slate-800/60 transition-all group block space-y-3"
+                >
+                  <div class="flex items-center justify-between">
+                    <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] group-hover:bg-[#FF5722]/20 transition-colors">
+                      <Icon size={20} />
+                    </div>
+                    <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-400 group-hover:text-[#FF5722] transition-colors">
+                      {relTool.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-base font-bold text-slate-100 group-hover:text-[#FF5722] transition-colors">
+                    {relTool.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {relTool.description}
+                  </p>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</Layout>

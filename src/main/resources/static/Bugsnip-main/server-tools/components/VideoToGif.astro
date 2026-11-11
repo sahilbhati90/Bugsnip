@@ -1,0 +1,835 @@
+---
+import { 
+  Video, 
+  Upload, 
+  Film, 
+  Download, 
+  AlertCircle, 
+  Sparkles,
+  ShieldCheck,
+  CheckCircle2,
+  Play,
+  RotateCcw,
+  Clock,
+  Sliders,
+  FileVideo,
+  Info,
+  Layers,
+  Settings2
+} from 'lucide-react';
+---
+
+<div class="w-full max-w-5xl mx-auto space-y-8">
+  <!-- Tool Header Banner -->
+  <div class="p-8 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl relative overflow-hidden">
+    <div class="absolute -top-16 -right-16 w-44 h-44 bg-[#EAB308]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="flex items-start gap-4 mb-4 relative z-10">
+      <div class="w-12 h-12 rounded-2xl bg-[#EAB308]/20 border border-[#EAB308]/40 flex items-center justify-center text-[#EAB308] shrink-0">
+        <Video size={26} strokeWidth={1.75} />
+      </div>
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-[#EAB308]">
+            Server-Side SSR Utility
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono text-emerald-400 font-semibold flex items-center gap-1">
+            <ShieldCheck size={12} />
+            <span>2-Step Palette Engine</span>
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Video to GIF Converter Online
+        </h1>
+      </div>
+    </div>
+
+    <p class="text-slate-300 text-sm leading-relaxed max-w-3xl relative z-10">
+      Convert MP4 & WebM video clips into crisp, lightweight animated GIFs using high-fidelity 2-step palette generation powered by FFmpeg.
+    </p>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <div class="bg-[#091124] border border-white/10 rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 space-y-6">
+
+    <!-- Drag and Drop File Upload Area -->
+    <div 
+      id="video-drop-zone"
+      class="border-2 border-dashed border-white/20 hover:border-[#EAB308]/60 bg-[#060b17]/60 hover:bg-[#060b17]/90 rounded-2xl p-8 sm:p-12 text-center transition-all cursor-pointer group relative"
+    >
+      <input 
+        type="file" 
+        id="video-file-input" 
+        accept="video/mp4,video/webm,.mp4,.webm,.mov,.mkv" 
+        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
+      />
+
+      <div class="flex flex-col items-center justify-center space-y-4 relative z-10">
+        <div class="w-16 h-16 rounded-2xl bg-[#EAB308]/15 border border-[#EAB308]/30 flex items-center justify-center text-[#EAB308] group-hover:scale-110 transition-transform">
+          <Upload size={32} strokeWidth={1.75} />
+        </div>
+
+        <div class="space-y-1">
+          <p id="drop-prompt" class="text-base font-bold text-white group-hover:text-[#EAB308] transition-colors">
+            Drop your video clip here, or <span class="text-[#EAB308] underline underline-offset-4">browse</span>
+          </p>
+          <p class="text-xs text-slate-400 font-mono">
+            Supports MP4 & WebM up to 100MB
+          </p>
+        </div>
+
+        <!-- Selected File Indicator -->
+        <div id="selected-file-info" class="hidden items-center gap-3 px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-slate-200">
+          <FileVideo size={16} className="text-[#EAB308]" />
+          <span id="selected-file-name" class="font-semibold truncate max-w-xs"></span>
+          <span id="selected-file-size" class="font-mono text-slate-400"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Conversion Controls Area (Hidden initially) -->
+    <div id="converter-controls" class="hidden space-y-6 pt-2">
+      
+      <!-- Video Preview Player Card -->
+      <div class="p-5 rounded-2xl bg-[#060b17] border border-white/10 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 text-xs font-mono text-slate-300">
+            <Film size={15} className="text-[#EAB308]" />
+            <span class="font-bold text-white uppercase tracking-wider">Video Source Preview</span>
+          </div>
+          <div class="text-xs font-mono text-slate-400">
+            Duration: <span id="total-duration-label" class="text-[#EAB308] font-bold">00:00.0</span>
+          </div>
+        </div>
+
+        <!-- Native Video Element -->
+        <div class="rounded-xl overflow-hidden bg-black flex items-center justify-center max-h-96">
+          <video id="video-preview" class="w-full max-h-96 object-contain" controls></video>
+        </div>
+      </div>
+
+      <!-- Dual-Handle Timeline Slider Card -->
+      <div class="p-6 rounded-2xl bg-[#060b17] border border-white/10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <Sliders size={16} className="text-[#EAB308]" />
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">Clip Range Selection</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="preview-segment-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-200 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer"
+            >
+              <Play size={13} className="text-[#EAB308]" />
+              <span>Play Selected Clip</span>
+            </button>
+            <button
+              id="reset-range-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-400 hover:text-slate-200 flex items-center gap-1 transition-all cursor-pointer"
+            >
+              <RotateCcw size={12} />
+              <span>Reset Range</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 20-Second Constraint Info Callout -->
+        <div class="flex items-start gap-2.5 px-4 py-2.5 rounded-xl bg-[#EAB308]/10 border border-[#EAB308]/20 text-[#FEF08A] text-xs leading-relaxed">
+          <Info size={16} className="text-[#EAB308] shrink-0 mt-0.5" />
+          <p>
+            <strong class="text-white font-semibold">20s Clip Limit:</strong> GIFs are restricted to a maximum of 20 seconds to prevent oversized output files and ensure optimal playback performance.
+          </p>
+        </div>
+
+        <!-- Visual Dual Range Slider Container -->
+        <div class="relative py-4 select-none">
+          <!-- Background Track -->
+          <div class="w-full h-3.5 bg-slate-800/80 rounded-full relative overflow-hidden border border-white/5">
+            <!-- Active Selected Region Highlight -->
+            <div 
+              id="slider-highlight" 
+              class="absolute top-0 bottom-0 bg-gradient-to-r from-[#EAB308] to-[#F59E0B] rounded-full shadow-[0_0_12px_rgba(234,179,8,0.4)]"
+              style="left: 0%; width: 100%;"
+            ></div>
+          </div>
+
+          <!-- Dual Sliders Layer -->
+          <div class="absolute inset-x-0 top-0 bottom-0 pointer-events-none flex items-center">
+            <input 
+              type="range" 
+              id="range-start" 
+              min="0" 
+              max="100" 
+              value="0" 
+              step="0.01" 
+              class="dual-range-input absolute w-full pointer-events-auto cursor-pointer"
+            />
+            <input 
+              type="range" 
+              id="range-end" 
+              min="0" 
+              max="100" 
+              value="100" 
+              step="0.01" 
+              class="dual-range-input absolute w-full pointer-events-auto cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <!-- Time Readouts & Numeric Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <!-- Start Timestamp Box -->
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Start Timestamp</span>
+              <span id="start-time-formatted" class="text-white font-bold">00:00.0</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input
+                type="number"
+                id="start-time-input"
+                min="0"
+                step="0.1"
+                value="0"
+                class="w-full px-3 py-1.5 rounded-lg bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#EAB308]"
+              />
+              <span class="text-xs font-mono text-slate-500">sec</span>
+            </div>
+          </div>
+
+          <!-- End Timestamp Box -->
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>End Timestamp</span>
+              <span id="end-time-formatted" class="text-white font-bold">00:00.0</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input
+                type="number"
+                id="end-time-input"
+                min="0"
+                step="0.1"
+                value="0"
+                class="w-full px-3 py-1.5 rounded-lg bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#EAB308]"
+              />
+              <span class="text-xs font-mono text-slate-500">sec</span>
+            </div>
+          </div>
+
+          <!-- Selected Clip Duration Box -->
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>GIF Duration</span>
+              <Clock size={12} className="text-[#EAB308]" />
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span id="clip-duration-formatted" class="text-base font-bold font-mono text-[#EAB308]">00:00.0</span>
+              <span id="clip-duration-seconds" class="text-xs font-mono text-slate-400">(0.0s / max 20s)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- GIF Quality & Dimension Settings Card -->
+      <div class="p-6 rounded-2xl bg-[#060b17] border border-white/10 space-y-6">
+        <div class="flex items-center gap-2">
+          <Settings2 size={16} className="text-[#EAB308]" />
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">GIF Quality & Dimension Presets</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Width / Scale Preset Selector -->
+          <div class="space-y-2">
+            <label class="text-xs font-mono text-slate-300 font-semibold block">Max Width (Scale)</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                data-width="320"
+                class="width-btn px-3 py-2.5 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer border-white/10 text-slate-400 hover:text-white"
+              >
+                320px <span class="block text-[10px] font-normal text-slate-500">Compact</span>
+              </button>
+              <button
+                type="button"
+                data-width="480"
+                class="width-btn px-3 py-2.5 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer bg-[#EAB308] text-black border-[#EAB308] shadow-md shadow-[#EAB308]/20"
+              >
+                480px <span class="block text-[10px] font-normal text-slate-900">Standard</span>
+              </button>
+              <button
+                type="button"
+                data-width="720"
+                class="width-btn px-3 py-2.5 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer border-white/10 text-slate-400 hover:text-white"
+              >
+                720px <span class="block text-[10px] font-normal text-slate-500">HD / Sharp</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Frame Rate (FPS) Preset Selector -->
+          <div class="space-y-2">
+            <label class="text-xs font-mono text-slate-300 font-semibold block">Frame Rate (FPS)</label>
+            <div class="grid grid-cols-4 gap-2">
+              <button
+                type="button"
+                data-fps="10"
+                class="fps-btn px-2.5 py-2.5 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer border-white/10 text-slate-400 hover:text-white text-center"
+              >
+                10 fps <span class="block text-[10px] font-normal text-slate-500">Small</span>
+              </button>
+              <button
+                type="button"
+                data-fps="12"
+                class="fps-btn px-2.5 py-2.5 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer bg-[#EAB308] text-black border-[#EAB308] shadow-md shadow-[#EAB308]/20 text-center"
+              >
+                12 fps <span class="block text-[10px] font-normal text-slate-900">Default</span>
+              </button>
+              <button
+                type="button"
+                data-fps="15"
+                class="fps-btn px-2.5 py-2.5 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer border-white/10 text-slate-400 hover:text-white text-center"
+              >
+                15 fps <span class="block text-[10px] font-normal text-slate-500">Smooth</span>
+              </button>
+              <button
+                type="button"
+                data-fps="20"
+                class="fps-btn px-2.5 py-2.5 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer border-white/10 text-slate-400 hover:text-white text-center"
+              >
+                20 fps <span class="block text-[10px] font-normal text-slate-500">Fluid</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Actions & Error Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div id="error-banner" class="hidden flex-1 items-center gap-2.5 px-4 py-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-medium">
+        <AlertCircle size={16} className="text-red-400 shrink-0" />
+        <span id="error-message"></span>
+      </div>
+
+      <div class="flex items-center gap-3 ml-auto">
+        <button
+          id="convert-btn"
+          disabled
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#EAB308] text-black font-bold text-sm hover:bg-[#FACC15] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shadow-lg shadow-[#EAB308]/20"
+        >
+          <span id="convert-btn-icon"><Sparkles size={16} /></span>
+          <span id="convert-btn-text">Convert to GIF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Display Section -->
+    <div id="results-container" class="hidden space-y-4 pt-6 border-t border-white/10">
+      
+      <div class="p-6 rounded-2xl bg-[#060b17] border border-white/10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+              <CheckCircle2 size={22} />
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white">GIF Generated Successfully</h3>
+              <p id="result-filename-label" class="text-xs text-slate-400 font-mono mt-0.5"></p>
+            </div>
+          </div>
+
+          <button
+            id="download-btn"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-600 transition-all cursor-pointer shadow-lg shadow-emerald-500/20 shrink-0"
+          >
+            <Download size={16} />
+            <span id="download-btn-label">Download GIF</span>
+          </button>
+        </div>
+
+        <!-- Inline GIF Output Display -->
+        <div class="flex flex-col items-center justify-center p-6 rounded-xl bg-black/50 border border-white/10 space-y-4">
+          <img id="result-gif-image" class="max-w-full max-h-[480px] rounded-lg shadow-2xl border border-white/10" alt="Generated Animated GIF" />
+          <div id="result-dimensions-label" class="text-xs font-mono text-slate-400"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<style>
+  /* Dual range inputs styling */
+  .dual-range-input {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    height: 14px;
+    margin: 0;
+  }
+
+  .dual-range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 3px solid #EAB308;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+    cursor: grab;
+    pointer-events: auto;
+    transition: transform 0.1s ease;
+  }
+
+  .dual-range-input::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  .dual-range-input::-webkit-slider-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.25);
+  }
+
+  .dual-range-input::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 3px solid #EAB308;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+    cursor: grab;
+    pointer-events: auto;
+    transition: transform 0.1s ease;
+  }
+
+  .dual-range-input::-moz-range-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  .dual-range-input::-moz-range-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.25);
+  }
+
+  .dual-range-input::-webkit-slider-runnable-track {
+    background: transparent;
+    border: none;
+  }
+
+  .dual-range-input::-moz-range-track {
+    background: transparent;
+    border: none;
+  }
+</style>
+
+<script>
+  import { getVideoDuration, convertToGif } from '../lib/videoToGif.js';
+
+  let selectedFile: File | null = null;
+  let totalDuration = 0;
+  let startTime = 0;
+  let endTime = 0;
+  let selectedFps = 12;
+  let selectedWidth = 480;
+  let generatedGifResult: { blob: Blob; filename: string } | null = null;
+  let previewSegmentInterval: number | null = null;
+
+  const MAX_CLIP_SECONDS = 20;
+
+  const fileInput = document.getElementById('video-file-input') as HTMLInputElement | null;
+  const dropZone = document.getElementById('video-drop-zone');
+  const dropPrompt = document.getElementById('drop-prompt');
+
+  const selectedFileInfo = document.getElementById('selected-file-info');
+  const selectedFileName = document.getElementById('selected-file-name');
+  const selectedFileSize = document.getElementById('selected-file-size');
+
+  const converterControls = document.getElementById('converter-controls');
+  const videoPreview = document.getElementById('video-preview') as HTMLVideoElement | null;
+  const totalDurationLabel = document.getElementById('total-duration-label');
+
+  const rangeStart = document.getElementById('range-start') as HTMLInputElement | null;
+  const rangeEnd = document.getElementById('range-end') as HTMLInputElement | null;
+  const sliderHighlight = document.getElementById('slider-highlight');
+
+  const startTimeInput = document.getElementById('start-time-input') as HTMLInputElement | null;
+  const endTimeInput = document.getElementById('end-time-input') as HTMLInputElement | null;
+  const startTimeFormatted = document.getElementById('start-time-formatted');
+  const endTimeFormatted = document.getElementById('end-time-formatted');
+  const clipDurationFormatted = document.getElementById('clip-duration-formatted');
+  const clipDurationSeconds = document.getElementById('clip-duration-seconds');
+
+  const previewSegmentBtn = document.getElementById('preview-segment-btn');
+  const resetRangeBtn = document.getElementById('reset-range-btn');
+  const widthButtons = document.querySelectorAll('.width-btn');
+  const fpsButtons = document.querySelectorAll('.fps-btn');
+
+  const convertBtn = document.getElementById('convert-btn') as HTMLButtonElement | null;
+  const convertBtnText = document.getElementById('convert-btn-text');
+  const convertBtnIcon = document.getElementById('convert-btn-icon');
+  const errorBanner = document.getElementById('error-banner');
+  const errorMessage = document.getElementById('error-message');
+
+  const resultsContainer = document.getElementById('results-container');
+  const resultFilenameLabel = document.getElementById('result-filename-label');
+  const resultGifImage = document.getElementById('result-gif-image') as HTMLImageElement | null;
+  const resultDimensionsLabel = document.getElementById('result-dimensions-label');
+  const downloadBtn = document.getElementById('download-btn');
+
+  function formatTime(seconds: number): string {
+    if (isNaN(seconds) || seconds < 0) seconds = 0;
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    const minsStr = mins.toString().padStart(2, '0');
+    const secsStr = secs.toFixed(1).padStart(4, '0');
+    return `${minsStr}:${secsStr}`;
+  }
+
+  function formatBytes(bytes: number): string {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  function showError(msg: string) {
+    if (errorMessage && errorBanner) {
+      errorMessage.textContent = msg;
+      errorBanner.classList.remove('hidden');
+      errorBanner.classList.add('flex');
+    }
+  }
+
+  function hideError() {
+    if (errorBanner) {
+      errorBanner.classList.add('hidden');
+      errorBanner.classList.remove('flex');
+    }
+  }
+
+  function updateSliderHighlight() {
+    if (!totalDuration || !sliderHighlight) return;
+
+    // Enforce 20s max clip duration
+    if (endTime - startTime > MAX_CLIP_SECONDS) {
+      endTime = Math.min(totalDuration, startTime + MAX_CLIP_SECONDS);
+    }
+
+    const startPct = Math.max(0, Math.min(100, (startTime / totalDuration) * 100));
+    const endPct = Math.max(0, Math.min(100, (endTime / totalDuration) * 100));
+    const widthPct = Math.max(0, endPct - startPct);
+
+    sliderHighlight.style.left = `${startPct}%`;
+    sliderHighlight.style.width = `${widthPct}%`;
+
+    if (rangeStart) rangeStart.value = startPct.toString();
+    if (rangeEnd) rangeEnd.value = endPct.toString();
+
+    if (startTimeInput) startTimeInput.value = startTime.toFixed(1);
+    if (endTimeInput) endTimeInput.value = endTime.toFixed(1);
+
+    if (startTimeFormatted) startTimeFormatted.textContent = formatTime(startTime);
+    if (endTimeFormatted) endTimeFormatted.textContent = formatTime(endTime);
+
+    const clipLen = Math.max(0, endTime - startTime);
+    if (clipDurationFormatted) clipDurationFormatted.textContent = formatTime(clipLen);
+    if (clipDurationSeconds) clipDurationSeconds.textContent = `(${clipLen.toFixed(1)}s / max 20s)`;
+  }
+
+  // Width Presets Listener
+  widthButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const target = e.currentTarget as HTMLElement;
+      const w = parseInt(target.dataset.width || '480', 10);
+      selectedWidth = w;
+
+      widthButtons.forEach((b) => {
+        const el = b as HTMLElement;
+        if (el.dataset.width === w.toString()) {
+          el.classList.add('bg-[#EAB308]', 'text-black', 'border-[#EAB308]', 'shadow-md', 'shadow-[#EAB308]/20');
+          el.classList.remove('border-white/10', 'text-slate-400');
+          const sub = el.querySelector('span');
+          if (sub) sub.classList.replace('text-slate-500', 'text-slate-900');
+        } else {
+          el.classList.remove('bg-[#EAB308]', 'text-black', 'border-[#EAB308]', 'shadow-md', 'shadow-[#EAB308]/20');
+          el.classList.add('border-white/10', 'text-slate-400');
+          const sub = el.querySelector('span');
+          if (sub) sub.classList.replace('text-slate-900', 'text-slate-500');
+        }
+      });
+    });
+  });
+
+  // FPS Presets Listener
+  fpsButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const target = e.currentTarget as HTMLElement;
+      const f = parseInt(target.dataset.fps || '12', 10);
+      selectedFps = f;
+
+      fpsButtons.forEach((b) => {
+        const el = b as HTMLElement;
+        if (el.dataset.fps === f.toString()) {
+          el.classList.add('bg-[#EAB308]', 'text-black', 'border-[#EAB308]', 'shadow-md', 'shadow-[#EAB308]/20');
+          el.classList.remove('border-white/10', 'text-slate-400');
+          const sub = el.querySelector('span');
+          if (sub) sub.classList.replace('text-slate-500', 'text-slate-900');
+        } else {
+          el.classList.remove('bg-[#EAB308]', 'text-black', 'border-[#EAB308]', 'shadow-md', 'shadow-[#EAB308]/20');
+          el.classList.add('border-white/10', 'text-slate-400');
+          const sub = el.querySelector('span');
+          if (sub) sub.classList.replace('text-slate-900', 'text-slate-500');
+        }
+      });
+    });
+  });
+
+  async function handleVideoSelect(file: File | undefined) {
+    hideError();
+    if (!file) return;
+
+    selectedFile = file;
+    if (selectedFileName) selectedFileName.textContent = file.name;
+    if (selectedFileSize) selectedFileSize.textContent = `(${formatBytes(file.size)})`;
+    if (selectedFileInfo) {
+      selectedFileInfo.classList.remove('hidden');
+      selectedFileInfo.classList.add('flex');
+    }
+
+    if (convertBtn) convertBtn.disabled = true;
+    if (convertBtnText) convertBtnText.textContent = 'Inspecting Video...';
+    if (convertBtnIcon) {
+      convertBtnIcon.innerHTML = `<svg class="animate-spin h-4 w-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+    }
+
+    try {
+      // 1. Get exact video duration via server-side ffprobe
+      const dur = await getVideoDuration(file);
+      totalDuration = dur;
+      startTime = 0;
+      // Default to initial 0-20s (or full length if < 20s)
+      endTime = Math.min(dur, MAX_CLIP_SECONDS);
+
+      if (totalDurationLabel) totalDurationLabel.textContent = formatTime(dur);
+
+      // 2. Setup video preview
+      if (videoPreview) {
+        videoPreview.src = URL.createObjectURL(file);
+        videoPreview.currentTime = 0;
+      }
+
+      // 3. Update sliders & inputs
+      if (rangeStart) {
+        rangeStart.min = '0';
+        rangeStart.max = '100';
+        rangeStart.value = '0';
+      }
+      if (rangeEnd) {
+        rangeEnd.min = '0';
+        rangeEnd.max = '100';
+        rangeEnd.value = ((endTime / dur) * 100).toString();
+      }
+      if (startTimeInput) {
+        startTimeInput.max = dur.toString();
+      }
+      if (endTimeInput) {
+        endTimeInput.max = dur.toString();
+      }
+
+      updateSliderHighlight();
+
+      if (converterControls) converterControls.classList.remove('hidden');
+      if (convertBtn) convertBtn.disabled = false;
+      if (resultsContainer) resultsContainer.classList.add('hidden');
+    } catch (err: any) {
+      showError(err.message || 'Failed to inspect video file.');
+      if (converterControls) converterControls.classList.add('hidden');
+      if (convertBtn) convertBtn.disabled = true;
+    } finally {
+      if (convertBtnText) convertBtnText.textContent = 'Convert to GIF';
+      if (convertBtnIcon) {
+        convertBtnIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`;
+      }
+    }
+  }
+
+  fileInput?.addEventListener('change', (e: Event) => {
+    const target = e.target as HTMLInputElement;
+    const file = target.files?.[0];
+    handleVideoSelect(file);
+  });
+
+  dropZone?.addEventListener('dragover', (e: DragEvent) => {
+    e.preventDefault();
+    dropZone.classList.add('border-[#EAB308]', 'bg-[#060b17]');
+  });
+
+  dropZone?.addEventListener('dragleave', () => {
+    dropZone.classList.remove('border-[#EAB308]', 'bg-[#060b17]');
+  });
+
+  dropZone?.addEventListener('drop', (e: DragEvent) => {
+    e.preventDefault();
+    dropZone.classList.remove('border-[#EAB308]', 'bg-[#060b17]');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) {
+      handleVideoSelect(file);
+    }
+  });
+
+  // Range Slider Drag Listeners (Enforcing 20s Max Constraint)
+  rangeStart?.addEventListener('input', () => {
+    if (!totalDuration) return;
+    const pct = parseFloat(rangeStart.value);
+    let newStart = (pct * totalDuration) / 100;
+
+    if (newStart >= endTime) {
+      newStart = Math.max(0, endTime - 0.1);
+    }
+
+    if (endTime - newStart > MAX_CLIP_SECONDS) {
+      endTime = Math.min(totalDuration, newStart + MAX_CLIP_SECONDS);
+    }
+
+    startTime = newStart;
+    if (videoPreview) videoPreview.currentTime = startTime;
+    updateSliderHighlight();
+  });
+
+  rangeEnd?.addEventListener('input', () => {
+    if (!totalDuration) return;
+    const pct = parseFloat(rangeEnd.value);
+    let newEnd = (pct * totalDuration) / 100;
+
+    if (newEnd <= startTime) {
+      newEnd = Math.min(totalDuration, startTime + 0.1);
+    }
+
+    if (newEnd - startTime > MAX_CLIP_SECONDS) {
+      startTime = Math.max(0, newEnd - MAX_CLIP_SECONDS);
+    }
+
+    endTime = newEnd;
+    updateSliderHighlight();
+  });
+
+  // Direct Number Input Listeners
+  startTimeInput?.addEventListener('change', () => {
+    if (!totalDuration) return;
+    let val = parseFloat(startTimeInput.value);
+    if (isNaN(val) || val < 0) val = 0;
+    if (val >= endTime) val = Math.max(0, endTime - 0.1);
+    if (endTime - val > MAX_CLIP_SECONDS) {
+      endTime = Math.min(totalDuration, val + MAX_CLIP_SECONDS);
+    }
+    startTime = val;
+    if (videoPreview) videoPreview.currentTime = startTime;
+    updateSliderHighlight();
+  });
+
+  endTimeInput?.addEventListener('change', () => {
+    if (!totalDuration) return;
+    let val = parseFloat(endTimeInput.value);
+    if (isNaN(val) || val > totalDuration) val = totalDuration;
+    if (val <= startTime) val = Math.min(totalDuration, startTime + 0.1);
+    if (val - startTime > MAX_CLIP_SECONDS) {
+      startTime = Math.max(0, val - MAX_CLIP_SECONDS);
+    }
+    endTime = val;
+    updateSliderHighlight();
+  });
+
+  // Reset to initial 20s (or full length if < 20s)
+  resetRangeBtn?.addEventListener('click', () => {
+    if (!totalDuration) return;
+    startTime = 0;
+    endTime = Math.min(totalDuration, MAX_CLIP_SECONDS);
+    if (videoPreview) videoPreview.currentTime = 0;
+    updateSliderHighlight();
+  });
+
+  // Play Selected Segment
+  previewSegmentBtn?.addEventListener('click', () => {
+    if (!videoPreview || !totalDuration) return;
+
+    if (previewSegmentInterval) {
+      clearInterval(previewSegmentInterval);
+      previewSegmentInterval = null;
+    }
+
+    videoPreview.currentTime = startTime;
+    videoPreview.play();
+
+    previewSegmentInterval = window.setInterval(() => {
+      if (videoPreview.currentTime >= endTime || videoPreview.paused) {
+        videoPreview.pause();
+        if (previewSegmentInterval) {
+          clearInterval(previewSegmentInterval);
+          previewSegmentInterval = null;
+        }
+      }
+    }, 50);
+  });
+
+  // Convert to GIF Action Button
+  convertBtn?.addEventListener('click', async () => {
+    if (!selectedFile) return;
+
+    hideError();
+    convertBtn.disabled = true;
+    if (convertBtnText) convertBtnText.textContent = 'Generating 2-step palette & converting to GIF...';
+    if (convertBtnIcon) {
+      convertBtnIcon.innerHTML = `<svg class="animate-spin h-4 w-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+    }
+
+    try {
+      const res = await convertToGif(selectedFile, startTime, endTime, selectedFps, selectedWidth);
+      generatedGifResult = res;
+
+      if (resultFilenameLabel) {
+        resultFilenameLabel.textContent = `File ready: ${res.filename} (${formatBytes(res.blob.size)})`;
+      }
+
+      if (resultGifImage) {
+        resultGifImage.src = URL.createObjectURL(res.blob);
+      }
+
+      if (resultDimensionsLabel) {
+        resultDimensionsLabel.textContent = `Dimensions: max ${selectedWidth}px width | Frame rate: ${selectedFps} fps | Duration: ${(endTime - startTime).toFixed(1)}s`;
+      }
+
+      if (resultsContainer) {
+        resultsContainer.classList.remove('hidden');
+        resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    } catch (err: any) {
+      showError(err.message || 'Video to GIF conversion failed.');
+      if (resultsContainer) resultsContainer.classList.add('hidden');
+    } finally {
+      if (convertBtn) convertBtn.disabled = false;
+      if (convertBtnText) convertBtnText.textContent = 'Convert to GIF';
+      if (convertBtnIcon) {
+        convertBtnIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`;
+      }
+    }
+  });
+
+  downloadBtn?.addEventListener('click', () => {
+    if (!generatedGifResult) return;
+    const url = URL.createObjectURL(generatedGifResult.blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = generatedGifResult.filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+</script>

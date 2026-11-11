@@ -1,0 +1,1592 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { toolsConfig } from "../../config/tools";
+import {
+  FileType2,
+  Minimize2,
+  ArrowLeftRight,
+  CaseSensitive,
+  FileText,
+  ShieldCheck,
+  Lock,
+  Zap,
+  Sparkles,
+  Layers,
+  Scissors,
+  ArrowDownUp,
+  FolderArchive,
+  CheckCircle2,
+  ChevronRight,
+  ArrowRight,
+  HelpCircle,
+} from "lucide-react";
+
+const tool = toolsConfig.find((t) => t.slug === "merge-split-pdf" || t.id === "pdf-merger") || {
+  id: "pdf-merger",
+  slug: "merge-split-pdf",
+  category: "student" as const,
+  title: "Merge PDF & Split PDF",
+  shortDescription: "Combine multiple PDF assignments into one document or split pages effortlessly.",
+  fullDescription: "Merge assignment files, lab reports, and lecture slides into a single PDF or extract specific pages. 100% private, client-side WebAssembly processing with zero server uploads.",
+  keywords: [
+    "merge pdf",
+    "merge pdfs online",
+    "pdf merger",
+    "combine pdf files",
+    "split pdf",
+    "split pdf online",
+    "pdf splitter",
+    "extract pages from pdf",
+    "merge and split pdf",
+    "combine assignment pdfs",
+    "pdf joiner browser",
+    "pdf page splitter",
+    "free pdf merger no upload"
+  ],
+  icon: "FileType2",
+  faqs: [
+    {
+      question: "How do I combine multiple PDF files into a single document?",
+      answer: "Upload or drag and drop two or more PDF files into the Merge PDFs tab, use the up and down arrow controls to arrange the documents in your preferred order, and click \"Merge & Download PDF\". The combined document is assembled instantly in your browser memory for immediate download."
+    },
+    {
+      question: "How do I split a PDF or extract specific pages?",
+      answer: "Switch to the Split PDF tab and select your PDF file. Choose between \"Extract All Pages\" (which exports each page as an individual PDF inside a ZIP archive) or \"Extract Custom Page Range\" (where you can enter specific page numbers or ranges like 1, 3-5). Click \"Download ZIP\" to save the extracted pages."
+    },
+    {
+      question: "Are my uploaded PDF documents sent to any server?",
+      answer: "No. All PDF parsing, merging, splitting, and ZIP packaging operate 100% client-side in your web browser using WebAssembly and local JavaScript. Your files and data never leave your computer and are never uploaded to any remote server or cloud database."
+    },
+    {
+      question: "Can I reorder PDF files before merging them?",
+      answer: "Yes. Once you add multiple PDF files to the merge queue, use the up (↑) and down (↓) buttons next to each file to arrange them in the exact order you want them combined."
+    },
+    {
+      question: "Does Bugsnip support password-protected or encrypted PDF files?",
+      answer: "The tool can load unencrypted or standard PDFs. Encrypted or password-protected PDF files that require an access key must be unlocked prior to merging or page extraction."
+    },
+    {
+      question: "Is there a file size or document limit for merging and splitting PDFs?",
+      answer: "Bugsnip does not impose arbitrary file size limits or paywalls. Processing capacity depends on your device's available memory and browser resources, allowing you to combine and extract multi-page documents smoothly without sign-ups."
+    },
+    {
+      question: "How do I extract odd, even, or first/last pages quickly?",
+      answer: "In the Split PDF tab under Custom Page Range mode, use the one-click preset buttons for \"Pages 1-3\", \"Pages 1-5\", \"Odd Pages\", \"Even Pages\", \"First Page\", or \"Last Page\" to instantly populate the extraction sequence."
+    }
+  ]
+};
+
+const title = "Merge & Split PDF Online — Free PDF Tools — Bugsnip";
+const description = "Merge and split PDF files online for free. Combine PDFs or extract page ranges directly in your browser with zero server uploads. Fast, private, and secure.";
+const canonicalUrl = "https://bugsnip.com/student/merge-split-pdf";
+const ogImage = "/favicon.svg";
+
+// Schema.org JSON-LD Structured Data
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Merge & Split PDF Online — Bugsnip",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Combine multiple PDF documents into a single organized file",
+        "Reorder PDF files with one-click up and down controls before merging",
+        "Extract all pages into individual PDF files bundled in a ZIP archive",
+        "Extract custom page ranges and comma-separated sequences (e.g. 1, 5-8)",
+        "Quick selection presets for first, last, odd, and even pages",
+        "100% private client-side processing using WebAssembly and pdf-lib",
+        "Zero server uploads and zero file tracking"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Student & Academic Utilities",
+          "item": "https://bugsnip.com/student"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Merge & Split PDF",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: "Compress PDF Size",
+    description: "Shrink PDF file sizes to fit LMS upload limits on Canvas, Moodle, and Blackboard without compromising readability.",
+    href: "/student/compress-pdf",
+    icon: Minimize2,
+    badge: "Student Suite"
+  },
+  {
+    title: "PDF to Word / Word to PDF",
+    description: "Convert documents between PDF and editable Word DOCX formats directly in your browser with no file uploads.",
+    href: "/student/pdf-word-converter",
+    icon: ArrowLeftRight,
+    badge: "Student Suite"
+  },
+  {
+    title: "Word & Character Counter",
+    description: "Count words, characters, sentences, and paragraphs in real time with reading-time metrics for essays and reports.",
+    href: "/student/word-counter",
+    icon: CaseSensitive,
+    badge: "Text Suite"
+  },
+  {
+    title: "Clean Text & Format Sanitizer",
+    description: "Strip duplicate line breaks, extra spaces, tabs, and unformatted smart characters from copied lecture notes and text.",
+    href: "/student/clean-text",
+    icon: FileText,
+    badge: "Text Suite"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <!-- Standardize External CDN Libraries (CDNJS globals: window.PDFLib, window.JSZip) -->
+  <script
+    is:inline
+    src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"
+  ></script>
+  <script
+    is:inline
+    src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
+  ></script>
+
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-emerald-400 transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/student" class="hover:text-emerald-400 transition-colors">
+              <span>Student & Academic Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-emerald-400 font-semibold" aria-current="page">Merge & Split PDF</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+          <FileType2 size={14} strokeWidth={2} />
+          <span>Student Suite • 100% Client-Side PDF Tools</span>
+        </div>
+      </nav>
+
+      <!-- Hero Header Section with Single H1 -->
+      <header class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+          <Sparkles size={14} strokeWidth={2} />
+          <span>Free Browser-Based PDF Utility</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+          Merge & Split PDF Online
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Combine multiple PDF documents into a single organized file or extract individual pages and custom page ranges directly in your browser with 100% private, client-side processing and zero server uploads.
+        </p>
+
+        <!-- Feature Highlights Pills -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+            <ShieldCheck size={14} className="text-emerald-400" />
+            100% Client-Side
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+            <Layers size={14} className="text-amber-400" />
+            In-Memory PDF Merging
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+            <Scissors size={14} className="text-purple-400" />
+            Custom Page Range ZIPs
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+            <Zap size={14} className="text-emerald-400" />
+            No Sign-Up Required
+          </span>
+        </div>
+      </header>
+
+      <!-- Main Tool Workspace Container Card -->
+      <div
+        class="bg-[#091124] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6"
+      >
+        <!-- Main Utility Tab Switcher (Merge vs Split) -->
+        <div
+          class="flex items-center gap-2 bg-[#060b17] p-1.5 rounded-2xl border border-white/10 max-w-md mx-auto"
+        >
+          <button
+            id="tab-btn-merge"
+            type="button"
+            class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-md"
+          >
+            <svg
+              class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+              ></path>
+            </svg>
+            <span>Merge PDFs</span>
+          </button>
+
+          <button
+            id="tab-btn-split"
+            type="button"
+            class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[#091124] text-slate-400 border border-white/5 hover:text-slate-200"
+          >
+            <svg
+              class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"
+              ></path>
+            </svg>
+            <span>Split PDF</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: MERGE MODE PANEL -->
+        <div id="panel-merge" class="space-y-6">
+          <!-- Drag & Drop Dropzone -->
+          <div
+            id="merge-dropzone"
+            class="border-2 border-dashed border-slate-700 hover:border-emerald-500 bg-[#060b17] rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 relative group"
+          >
+            <input
+              type="file"
+              id="merge-file-input"
+              multiple
+              accept=".pdf"
+              class="hidden"
+            />
+            <div class="space-y-4 pointer-events-none">
+              <div
+                class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto group-hover:scale-110 transition-transform"
+              >
+                <svg
+                  class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <p class="text-base sm:text-lg font-bold text-slate-100">
+                  Drag & drop PDF files here, or <span
+                    class="text-emerald-400 underline">browse</span
+                  >
+                </p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                  Select 2 or more PDF assignments to combine into one file.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Files List Container -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3
+                class="text-sm font-bold text-slate-200 flex items-center gap-2"
+              >
+                <svg
+                  class="w-5 h-5 min-w-[20px] min-h-[20px] text-emerald-400 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                  ></path>
+                </svg>
+                <span>Files to Merge (Arranged in order)</span>
+              </h3>
+              <button
+                id="merge-clear-btn"
+                type="button"
+                class="text-xs font-mono text-slate-400 hover:text-rose-400 transition-colors hidden cursor-pointer"
+              >
+                Clear All Files
+              </button>
+            </div>
+
+            <!-- Merge Queue Container -->
+            <div id="merge-files-queue" class="space-y-2">
+              <div class="text-center py-8 text-xs text-slate-500 font-mono">
+                No PDF files selected yet. Drag & drop files above to start.
+              </div>
+            </div>
+          </div>
+
+          <!-- Merge Status & Action Box -->
+          <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-xs font-mono text-slate-400 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <span id="merge-status-text">Add at least 2 PDFs to merge.</span>
+            </div>
+
+            <button
+              id="merge-action-btn"
+              type="button"
+              disabled
+              class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg
+                class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                ></path>
+              </svg>
+              <span>Merge & Download PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: SPLIT MODE PANEL -->
+        <div id="panel-split" class="space-y-6 hidden">
+          <!-- Single PDF Upload Dropzone -->
+          <div
+            id="split-dropzone"
+            class="border-2 border-dashed border-slate-700 hover:border-emerald-500 bg-[#060b17] rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 relative group"
+          >
+            <input
+              type="file"
+              id="split-file-input"
+              accept=".pdf"
+              class="hidden"
+            />
+            <div class="space-y-4 pointer-events-none">
+              <div
+                class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto group-hover:scale-110 transition-transform"
+              >
+                <svg
+                  class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <p class="text-base sm:text-lg font-bold text-slate-100">
+                  Drag & drop a PDF to split, or <span
+                    class="text-emerald-400 underline">browse</span
+                  >
+                </p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                  Extract individual pages or specific ranges into a ZIP
+                  archive.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Split Configuration Controls (Hidden until file selected) -->
+          <div id="split-controls" class="space-y-6 hidden">
+            <!-- Loaded File Header -->
+            <div
+              class="p-4 rounded-2xl bg-[#060b17] border border-white/10 flex items-center justify-between gap-4"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <div
+                  class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0"
+                >
+                  <svg
+                    class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    ></path>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <h4
+                    id="split-filename"
+                    class="text-sm font-bold text-slate-100 truncate"
+                  >
+                    Document.pdf
+                  </h4>
+                  <p
+                    id="split-filemeta"
+                    class="text-xs text-slate-400 font-mono"
+                  >
+                    0 KB • 0 pages
+                  </p>
+                </div>
+              </div>
+
+              <button
+                id="split-change-file"
+                type="button"
+                class="px-3 py-1.5 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300 hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
+              >
+                Change PDF
+              </button>
+            </div>
+
+            <!-- Extraction Mode Options -->
+            <div class="space-y-3">
+              <label
+                class="block text-xs font-mono font-bold text-slate-200 uppercase tracking-wider"
+              >
+                Choose Extraction Mode:
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Mode A: Extract All Pages -->
+                <button
+                  id="mode-btn-all"
+                  type="button"
+                  class="p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-left transition-all cursor-pointer space-y-1"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-slate-100"
+                      >Extract All Pages</span
+                    >
+                    <span
+                      class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                      >Mode A</span
+                    >
+                  </div>
+                  <p class="text-[11px] text-slate-400 leading-tight">
+                    Saves every single page as a standalone PDF in a ZIP
+                    archive.
+                  </p>
+                </button>
+
+                <!-- Mode B: Select Specific Pages -->
+                <button
+                  id="mode-btn-custom"
+                  type="button"
+                  class="p-4 rounded-xl border border-white/10 bg-[#060b17] text-left hover:border-slate-700 transition-all cursor-pointer space-y-1"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-slate-100"
+                      >Select Custom Pages / Ranges</span
+                    >
+                    <span
+                      class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-400"
+                      >Mode B</span
+                    >
+                  </div>
+                  <p class="text-[11px] text-slate-400 leading-tight">
+                    Extracts specified page ranges (e.g. 1, 5-8) into a ZIP archive.
+                  </p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Page Range Input Container (Shown in Mode B) -->
+            <div id="custom-range-container" class="space-y-3 hidden">
+              <label
+                for="page-range-input"
+                class="block text-xs font-mono font-bold text-slate-200 uppercase tracking-wider"
+              >
+                Pages to extract:
+              </label>
+              <!-- Hidden radio inputs for script detection -->
+              <input
+                type="radio"
+                id="extract-all-radio"
+                name="extract-mode"
+                class="hidden"
+              />
+              <input
+                type="radio"
+                id="extract-custom-radio"
+                name="extract-mode"
+                class="hidden"
+                checked
+              />
+              <input
+                type="text"
+                id="page-range-input"
+                placeholder="example: 1, 5-8"
+                class="w-full bg-[#060b17] text-slate-100 border border-white/10 rounded-xl px-4 py-3 font-mono text-sm focus:outline-none focus:border-emerald-500 transition-all"
+              />
+              <p class="text-xs text-slate-400">
+                Enter page numbers or ranges separated by commas (e.g. <code
+                  class="font-mono text-emerald-400 bg-[#060b17] px-1 py-0.5 rounded border border-white/10"
+                  >1, 5-8</code
+                >).
+              </p>
+
+              <!-- Quick Presets -->
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button
+                  type="button"
+                  data-preset="first3"
+                  class="preset-pill px-3 py-1 rounded-lg bg-[#060b17] border border-white/10 text-xs font-mono text-slate-300 hover:border-emerald-500 hover:text-emerald-400 transition-colors cursor-pointer"
+                >
+                  Pages 1-3
+                </button>
+                <button
+                  type="button"
+                  data-preset="first5"
+                  class="preset-pill px-3 py-1 rounded-lg bg-[#060b17] border border-white/10 text-xs font-mono text-slate-300 hover:border-emerald-500 hover:text-emerald-400 transition-colors cursor-pointer"
+                >
+                  Pages 1-5
+                </button>
+                <button
+                  type="button"
+                  data-preset="odd"
+                  class="preset-pill px-3 py-1 rounded-lg bg-[#060b17] border border-white/10 text-xs font-mono text-slate-300 hover:border-emerald-500 hover:text-emerald-400 transition-colors cursor-pointer"
+                >
+                  Odd Pages
+                </button>
+                <button
+                  type="button"
+                  data-preset="even"
+                  class="preset-pill px-3 py-1 rounded-lg bg-[#060b17] border border-white/10 text-xs font-mono text-slate-300 hover:border-emerald-500 hover:text-emerald-400 transition-colors cursor-pointer"
+                >
+                  Even Pages
+                </button>
+                <button
+                  type="button"
+                  data-preset="first"
+                  class="preset-pill px-3 py-1 rounded-lg bg-[#060b17] border border-white/10 text-xs font-mono text-slate-300 hover:border-emerald-500 hover:text-emerald-400 transition-colors cursor-pointer"
+                >
+                  First Page
+                </button>
+                <button
+                  type="button"
+                  data-preset="last"
+                  class="preset-pill px-3 py-1 rounded-lg bg-[#060b17] border border-white/10 text-xs font-mono text-slate-300 hover:border-emerald-500 hover:text-emerald-400 transition-colors cursor-pointer"
+                >
+                  Last Page
+                </button>
+              </div>
+
+              <!-- Selected Summary Box -->
+              <div
+                class="p-4 rounded-2xl bg-[#060b17] border border-white/10 space-y-3 mt-2"
+              >
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-300 font-semibold"
+                    >Selected Pages Summary:</span
+                  >
+                  <span
+                    id="split-count-badge"
+                    class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-mono font-bold text-xs border border-emerald-500/30"
+                  >
+                    0 page(s) selected
+                  </span>
+                </div>
+                <div
+                  id="split-pages-preview"
+                  class="flex flex-wrap gap-1.5 pt-1 max-h-32 overflow-y-auto"
+                >
+                  <span class="text-xs text-slate-500 font-mono"
+                    >No pages selected</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline Status & Feedback Indicator Box -->
+            <div
+              id="split-status-box"
+              class="p-3.5 rounded-xl bg-[#060b17] border border-white/10 text-xs font-mono text-slate-400 flex items-center gap-2"
+            >
+              <span
+                id="split-status-dot"
+                class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <span id="split-status-text">Ready to extract pages.</span>
+            </div>
+
+            <!-- Split Action Button -->
+            <div class="pt-4 border-t border-white/10 flex justify-end">
+              <button
+                id="split-download-btn"
+                type="button"
+                class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500 transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <svg
+                  class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"
+                  ></path>
+                </svg>
+                <span id="split-btn-text">Download ZIP</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip Merge & Split PDF?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and precise browser-based PDF utility for students, researchers, and professionals.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              All PDF parsing, page copying, and ZIP archive generation run entirely inside your browser sandbox. Your confidential documents never leave your computer.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+              <ArrowDownUp size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Reorderable Merge Queue</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Upload multiple PDF documents, adjust their sequence with intuitive move up and move down controls, and combine them into a single consolidated document.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Scissors size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Custom Range & Page Splitting</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Extract every page into individual PDFs or specify custom page sequences (such as 1, 5-8) with quick preset selectors for odd, even, and range filters.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <FolderArchive size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Instant ZIP Archive Download</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Extracted PDF pages are automatically packaged into a clean downloadable ZIP file generated in memory, making it easy to organize large document batches.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Step-by-Step How-To Guide (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How to Merge and Split PDF Files Online
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Follow these simple steps to combine multi-part assignments or extract specific chapters from large PDF documents without software installations.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-emerald-500/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Upload or Select PDF Files</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Choose the Merge tab to add two or more PDF documents, or select the Split tab to upload a single PDF file you wish to unpack into separate pages.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-emerald-500/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Reorder Files or Choose Page Ranges</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              In Merge mode, use the up and down arrow buttons to set the final document order. In Split mode, choose All Pages or type custom page ranges (e.g. 1, 3-5).
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-emerald-500/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Merge or Extract Pages Instantly</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Click "Merge & Download PDF" to save your single consolidated PDF, or click "Download ZIP" to export your extracted page files in an organized archive.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Technical Document & Privacy Guide (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Client-Side PDF Processing & Document Privacy Guide
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Understanding browser-side PDF document manipulation and how client-side processing keeps your academic and sensitive work secure.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-3 p-5 rounded-2xl bg-[#060b17] border border-white/10">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <Layers size={16} className="text-emerald-400" />
+              <span>In-Browser PDF Manipulation</span>
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Bugsnip uses client-side WebAssembly and modern PDF stream libraries to read, parse, copy, and rebuild PDF binary structures directly within your browser thread. This eliminates transmission latency and server queues.
+            </p>
+          </div>
+
+          <div class="space-y-3 p-5 rounded-2xl bg-[#060b17] border border-white/10">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <Scissors size={16} className="text-purple-400" />
+              <span>Precise Page Extraction & Presets</span>
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Whether you need to extract odd-numbered exam worksheets, the first chapter of a textbook, or a non-contiguous list of slides, our range parser reads 1-based page numbers and bundles individual PDF documents into a single compressed ZIP file.
+            </p>
+          </div>
+
+          <div class="space-y-3 p-5 rounded-2xl bg-[#060b17] border border-white/10">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <Lock size={16} className="text-amber-400" />
+              <span>Zero-Upload Document Security</span>
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Traditional online PDF tools upload your assignments, research papers, and sensitive documents to third-party cloud servers. Bugsnip guarantees that all processing occurs locally on your machine, ensuring full privacy and GDPR compliance.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 4: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free PDF & Student Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing.
+            </p>
+          </div>
+          <a
+            href="/student"
+            class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 hover:underline shrink-0"
+          >
+            <span>View all student tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-emerald-500/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 5: Semantic FAQ Accordion Section (h2) -->
+      <div class="space-y-6 max-w-4xl mx-auto pt-4">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+            <HelpCircle className="w-6 h-6 text-emerald-400 shrink-0" />
+            <span>Frequently Asked Questions About Merge & Split PDF</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Answers to common questions regarding combining PDF documents, page extraction ranges, file limitations, and client-side privacy.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          {tool.faqs.map((faq, index) => (
+            <details class="group rounded-2xl border border-white/10 bg-[#091124] overflow-hidden transition-all">
+              <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-[#091124] hover:bg-[#0c1630] transition-all font-semibold text-slate-100 text-sm sm:text-base select-none">
+                <span class="flex items-center gap-3 pr-4 text-left">
+                  <span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 shrink-0">
+                    Q{index + 1}
+                  </span>
+                  <span>{faq.question}</span>
+                </span>
+                <svg
+                  class="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </summary>
+              <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm border-t border-white/5">
+                {faq.answer}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Client-Side Logic -->
+  <script is:inline>
+    document.addEventListener("DOMContentLoaded", function () {
+      // ═══════════════════════════════════════════════════════════════
+      // SPLIT PDF — User's exact verified working script
+      // ═══════════════════════════════════════════════════════════════
+      var splitInput = document.getElementById("split-file-input");
+      var splitBtn = document.getElementById("split-download-btn");
+      var pageRangeInput = document.getElementById("page-range-input");
+      var extractAllRadio = document.getElementById("extract-all-radio");
+      var statusText = document.getElementById("split-status-text");
+
+      if (splitBtn && splitInput) {
+        splitBtn.addEventListener("click", async function (e) {
+          e.preventDefault();
+
+          var files = splitInput.files;
+          if (!files || files.length === 0) {
+            alert("Please select a PDF file first!");
+            return;
+          }
+
+          try {
+            splitBtn.disabled = true;
+            var btnLabel = document.getElementById("split-btn-text");
+            if (btnLabel) btnLabel.textContent = "Processing PDF...";
+            if (statusText)
+              statusText.textContent = "Processing PDF... Please wait.";
+
+            var file = files[0];
+            var arrayBuffer = await file.arrayBuffer();
+
+            // Load PDF using window.PDFLib global
+            var PDFDocument = window.PDFLib.PDFDocument;
+            var srcDoc = await PDFDocument.load(arrayBuffer);
+            var totalPages = srcDoc.getPageCount();
+
+            var zip = new JSZip();
+            var pageIndicesToExtract = [];
+
+            // Check if Mode A is active (or if Extract All is selected)
+            var modeACard = document.getElementById("mode-btn-all");
+            var customRangeCtr = document.getElementById(
+              "custom-range-container",
+            );
+            var isModeA =
+              (extractAllRadio && extractAllRadio.checked) ||
+              (modeACard &&
+                (modeACard.classList.contains("active") ||
+                  modeACard.classList.contains("bg-emerald-500/15"))) ||
+              (typeof currentExtractMode !== "undefined" &&
+                currentExtractMode === "all") ||
+              (customRangeCtr && customRangeCtr.classList.contains("hidden"));
+
+            if (isModeA) {
+              // FORCE extract all pages without reading or validating pageRangeInput
+              pageIndicesToExtract = Array.from(
+                { length: totalPages },
+                function (_, i) {
+                  return i;
+                },
+              );
+            } else {
+              // ONLY validate range if Mode B is explicitly selected
+              var rangeVal = pageRangeInput ? pageRangeInput.value.trim() : "";
+              if (!rangeVal) {
+                alert("Please enter page numbers to extract (e.g. 1, 3-5)");
+                splitBtn.disabled = false;
+                if (btnLabel) btnLabel.textContent = "Download ZIP";
+                return;
+              }
+
+              // Parse page numbers (1-based to 0-based)
+              var parts = rangeVal.split(",");
+              parts.forEach(function (part) {
+                part = part.trim();
+                if (part.includes("-")) {
+                  var sides = part.split("-");
+                  var start = parseInt(sides[0].trim(), 10);
+                  var end = parseInt(sides[1].trim(), 10);
+                  if (!isNaN(start) && !isNaN(end)) {
+                    for (
+                      var p = Math.max(1, start);
+                      p <= Math.min(totalPages, end);
+                      p++
+                    ) {
+                      pageIndicesToExtract.push(p - 1);
+                    }
+                  }
+                } else {
+                  var num = parseInt(part, 10);
+                  if (!isNaN(num) && num >= 1 && num <= totalPages) {
+                    pageIndicesToExtract.push(num - 1);
+                  }
+                }
+              });
+
+              // Deduplicate
+              pageIndicesToExtract = pageIndicesToExtract.filter(
+                function (v, i, a) {
+                  return a.indexOf(v) === i;
+                },
+              );
+            }
+
+            if (pageIndicesToExtract.length === 0) {
+              alert("No valid pages selected!");
+              splitBtn.disabled = false;
+              if (btnLabel) btnLabel.textContent = "Download ZIP";
+              return;
+            }
+
+            // Create individual PDFs and add to ZIP
+            for (var idx of pageIndicesToExtract) {
+              var newPdf = await PDFDocument.create();
+              var copied = await newPdf.copyPages(srcDoc, [idx]);
+              newPdf.addPage(copied[0]);
+              var pdfBytes = await newPdf.save();
+              zip.file("page_" + (idx + 1) + ".pdf", pdfBytes);
+            }
+
+            if (statusText) statusText.textContent = "Compressing into ZIP...";
+            if (btnLabel) btnLabel.textContent = "Zipping Files...";
+
+            // Generate ZIP Blob
+            var zipBlob = await zip.generateAsync({ type: "blob" });
+
+            // Trigger Download
+            var downloadUrl = URL.createObjectURL(zipBlob);
+            var a = document.createElement("a");
+            a.style.display = "none";
+            a.href = downloadUrl;
+            a.download = isModeA
+              ? "all_extracted_pages.zip"
+              : "selected_pages.zip";
+            document.body.appendChild(a);
+            a.click();
+
+            setTimeout(function () {
+              document.body.removeChild(a);
+              URL.revokeObjectURL(downloadUrl);
+              splitBtn.disabled = false;
+              if (btnLabel) btnLabel.textContent = "Download ZIP";
+              if (statusText)
+                statusText.textContent =
+                  "Extraction complete! Download started.";
+            }, 1000);
+          } catch (err) {
+            console.error("Split PDF Error:", err);
+            alert("Error processing PDF: " + err.message);
+            splitBtn.disabled = false;
+            var btnLabel2 = document.getElementById("split-btn-text");
+            if (btnLabel2) btnLabel2.textContent = "Download ZIP";
+            if (statusText) statusText.textContent = "Failed to extract PDF.";
+          }
+        });
+      }
+
+      // ═══════════════════════════════════════════════════════════════
+      // SPLIT UI — Tab switching, dropzone, file load, mode toggle
+      // ═══════════════════════════════════════════════════════════════
+      var splitDropzone = document.getElementById("split-dropzone");
+      var splitFileInput = document.getElementById("split-file-input");
+      var splitControls = document.getElementById("split-controls");
+      var splitFilename = document.getElementById("split-filename");
+      var splitFilemeta = document.getElementById("split-filemeta");
+      var splitChangeFile = document.getElementById("split-change-file");
+      var modeBtnAll = document.getElementById("mode-btn-all");
+      var modeBtnCustom = document.getElementById("mode-btn-custom");
+      var customRangeCtr = document.getElementById("custom-range-container");
+      var splitCountBadge = document.getElementById("split-count-badge");
+      var splitPagesPreview = document.getElementById("split-pages-preview");
+      var splitStatusBox = document.getElementById("split-status-box");
+      var splitStatusDot = document.getElementById("split-status-dot");
+      var extractCustomRadio = document.getElementById("extract-custom-radio");
+      var splitBtnText = document.getElementById("split-btn-text");
+      var presetPills = document.querySelectorAll(".preset-pill");
+      var splitTotalPages = 0;
+
+      function formatBytes(bytes) {
+        if (bytes === 0) return "0 Bytes";
+        var k = 1024,
+          sizes = ["Bytes", "KB", "MB", "GB"];
+        var i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+      }
+
+      function setSplitStatus(msg, type) {
+        if (statusText) statusText.textContent = msg;
+        if (!type) type = "info";
+        if (type === "error") {
+          if (splitStatusDot)
+            splitStatusDot.className =
+              "w-2 h-2 rounded-full bg-rose-400 shrink-0";
+          if (splitStatusBox)
+            splitStatusBox.className =
+              "p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs font-mono text-rose-300 flex items-center gap-2";
+        } else if (type === "working") {
+          if (splitStatusDot)
+            splitStatusDot.className =
+              "w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0";
+          if (splitStatusBox)
+            splitStatusBox.className =
+              "p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs font-mono text-amber-300 flex items-center gap-2";
+        } else if (type === "success") {
+          if (splitStatusDot)
+            splitStatusDot.className =
+              "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
+          if (splitStatusBox)
+            splitStatusBox.className =
+              "p-3.5 rounded-xl bg-[#060b17] border border-white/10 text-xs font-mono text-emerald-400 flex items-center gap-2";
+        } else {
+          if (splitStatusDot)
+            splitStatusDot.className =
+              "w-2 h-2 rounded-full bg-slate-400 shrink-0";
+          if (splitStatusBox)
+            splitStatusBox.className =
+              "p-3.5 rounded-xl bg-[#060b17] border border-white/10 text-xs font-mono text-slate-400 flex items-center gap-2";
+        }
+      }
+
+      function parsePageIndices(rangeStr, maxPages) {
+        if (!rangeStr || !maxPages) return [];
+        var cleaned = rangeStr
+          .replace(/[\u2013\u2014]/g, "-")
+          .replace(/\bto\b/gi, "-")
+          .replace(/\s+/g, "");
+        var indices = {};
+        var parts = cleaned.split(",").filter(Boolean);
+        parts.forEach(function (part) {
+          if (part.indexOf("-") > 0) {
+            var sides = part.split("-");
+            var start = parseInt(sides[0], 10),
+              end = parseInt(sides[1], 10);
+            if (!isNaN(start) && !isNaN(end)) {
+              if (start > end) {
+                var t = start;
+                start = end;
+                end = t;
+              }
+              for (var i = start; i <= end; i++) {
+                if (i >= 1 && i <= maxPages) indices[i - 1] = true;
+              }
+            }
+          } else {
+            var num = parseInt(part, 10);
+            if (!isNaN(num) && num >= 1 && num <= maxPages)
+              indices[num - 1] = true;
+          }
+        });
+        return Object.keys(indices)
+          .map(Number)
+          .sort(function (a, b) {
+            return a - b;
+          });
+      }
+
+      function updateSplitUIState() {
+        if (!splitTotalPages) return;
+        var isAll = extractAllRadio && extractAllRadio.checked;
+        if (isAll) {
+          if (splitCountBadge)
+            splitCountBadge.textContent = "All " + splitTotalPages + " page(s)";
+          if (splitBtnText)
+            splitBtnText.textContent =
+              "Download ZIP (All " + splitTotalPages + " Pages)";
+          setSplitStatus(
+            "Mode A: Every page will be extracted into a separate PDF inside a .ZIP archive.",
+            "info",
+          );
+        } else {
+          var rangeVal = pageRangeInput ? pageRangeInput.value : "";
+          var indices = parsePageIndices(rangeVal, splitTotalPages);
+          if (splitCountBadge)
+            splitCountBadge.textContent =
+              indices.length + " of " + splitTotalPages + " page(s) selected";
+          if (indices.length === 0) {
+            if (splitPagesPreview)
+              splitPagesPreview.innerHTML =
+                '<span class="text-xs text-rose-400 font-mono">\u26a0\ufe0f Invalid range. Enter numbers 1\u2013' +
+                splitTotalPages +
+                ".</span>";
+            if (splitBtnText)
+              splitBtnText.textContent = "No valid pages selected";
+            setSplitStatus("Invalid page range provided.", "error");
+            return;
+          }
+          if (splitBtnText)
+            splitBtnText.textContent =
+              "Download ZIP (" + indices.length + " Selected Pages)";
+          setSplitStatus(
+            "Mode B: Pages " +
+              indices
+                .map(function (i) {
+                  return i + 1;
+                })
+                .join(", ") +
+              " will be zipped.",
+            "info",
+          );
+          if (splitPagesPreview) {
+            splitPagesPreview.innerHTML = indices
+              .map(function (idx) {
+                return (
+                  '<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] font-semibold">Page ' +
+                  (idx + 1) +
+                  "</span>"
+                );
+              })
+              .join("");
+          }
+        }
+      }
+
+      // Mode A toggle
+      if (modeBtnAll) {
+        modeBtnAll.addEventListener("click", function () {
+          if (extractAllRadio) extractAllRadio.checked = true;
+          if (extractCustomRadio) extractCustomRadio.checked = false;
+          modeBtnAll.className =
+            "p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-left transition-all cursor-pointer space-y-1";
+          if (modeBtnCustom)
+            modeBtnCustom.className =
+              "p-4 rounded-xl border border-white/10 bg-[#060b17] text-left hover:border-slate-700 transition-all cursor-pointer space-y-1";
+          if (customRangeCtr) customRangeCtr.classList.add("hidden");
+          updateSplitUIState();
+        });
+      }
+
+      // Mode B toggle
+      if (modeBtnCustom) {
+        modeBtnCustom.addEventListener("click", function () {
+          if (extractCustomRadio) extractCustomRadio.checked = true;
+          if (extractAllRadio) extractAllRadio.checked = false;
+          modeBtnCustom.className =
+            "p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-left transition-all cursor-pointer space-y-1";
+          if (modeBtnAll)
+            modeBtnAll.className =
+              "p-4 rounded-xl border border-white/10 bg-[#060b17] text-left hover:border-slate-700 transition-all cursor-pointer space-y-1";
+          if (customRangeCtr) customRangeCtr.classList.remove("hidden");
+          updateSplitUIState();
+        });
+      }
+
+      // Dropzone
+      if (splitDropzone) {
+        splitDropzone.addEventListener("click", function () {
+          if (splitFileInput) splitFileInput.click();
+        });
+        splitDropzone.addEventListener("dragover", function (e) {
+          e.preventDefault();
+          splitDropzone.classList.add("border-emerald-500");
+        });
+        splitDropzone.addEventListener("dragleave", function () {
+          splitDropzone.classList.remove("border-emerald-500");
+        });
+        splitDropzone.addEventListener("drop", async function (e) {
+          e.preventDefault();
+          splitDropzone.classList.remove("border-emerald-500");
+          if (e.dataTransfer.files.length) {
+            await loadSplitFile(e.dataTransfer.files[0]);
+          }
+        });
+      }
+
+      if (splitFileInput) {
+        splitFileInput.addEventListener("change", async function () {
+          if (splitFileInput.files.length)
+            await loadSplitFile(splitFileInput.files[0]);
+        });
+      }
+
+      if (splitChangeFile) {
+        splitChangeFile.addEventListener("click", function () {
+          if (splitFileInput) splitFileInput.value = "";
+          if (splitControls) splitControls.classList.add("hidden");
+          if (splitDropzone) splitDropzone.classList.remove("hidden");
+          splitTotalPages = 0;
+        });
+      }
+
+      async function loadSplitFile(file) {
+        try {
+          setSplitStatus("Reading PDF...", "working");
+          var PDFDocument = window.PDFLib.PDFDocument;
+          var buf = await file.arrayBuffer();
+          var pdfDoc = await PDFDocument.load(buf, { ignoreEncryption: true });
+          splitTotalPages = pdfDoc.getPageCount();
+          if (splitFilename) splitFilename.textContent = file.name;
+          if (splitFilemeta)
+            splitFilemeta.textContent =
+              formatBytes(file.size) +
+              " \u2022 " +
+              splitTotalPages +
+              " page(s) total";
+          if (splitDropzone) splitDropzone.classList.add("hidden");
+          if (splitControls) splitControls.classList.remove("hidden");
+          updateSplitUIState();
+          setSplitStatus(
+            "PDF loaded: " +
+              splitTotalPages +
+              " total pages. Click Download ZIP.",
+            "success",
+          );
+        } catch (err) {
+          setSplitStatus("Could not read PDF: " + err.message, "error");
+          alert("Could not read PDF: " + err.message);
+        }
+      }
+
+      if (pageRangeInput)
+        pageRangeInput.addEventListener("input", updateSplitUIState);
+
+      presetPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          if (!splitTotalPages || !pageRangeInput) return;
+          var preset = pill.dataset.preset;
+          if (preset === "first3")
+            pageRangeInput.value = "1-" + Math.min(3, splitTotalPages);
+          else if (preset === "first5")
+            pageRangeInput.value = "1-" + Math.min(5, splitTotalPages);
+          else if (preset === "odd") {
+            var o = [];
+            for (var i = 1; i <= splitTotalPages; i += 2) o.push(i);
+            pageRangeInput.value = o.join(", ");
+          } else if (preset === "even") {
+            var e = [];
+            for (var i = 2; i <= splitTotalPages; i += 2) e.push(i);
+            pageRangeInput.value = e.join(", ");
+          } else if (preset === "first") pageRangeInput.value = "1";
+          else if (preset === "last")
+            pageRangeInput.value = String(splitTotalPages);
+          updateSplitUIState();
+        });
+      });
+
+      // ═══════════════════════════════════════════════════════════════
+      // MERGE PDF — Tab switching + merge logic
+      // ═══════════════════════════════════════════════════════════════
+      var btnMergeTab = document.getElementById("tab-btn-merge");
+      var btnSplitTab = document.getElementById("tab-btn-split");
+      var panelMerge = document.getElementById("panel-merge");
+      var panelSplit = document.getElementById("panel-split");
+      var mergeDropzone = document.getElementById("merge-dropzone");
+      var mergeFileInput = document.getElementById("merge-file-input");
+      var mergeFilesQueue = document.getElementById("merge-files-queue");
+      var mergeClearBtn = document.getElementById("merge-clear-btn");
+      var mergeActionBtn = document.getElementById("merge-action-btn");
+      var mergeStatusText = document.getElementById("merge-status-text");
+      var mergeFiles = [];
+
+      var TAB_ACTIVE =
+        "flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-md";
+      var TAB_INACTIVE =
+        "flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[#091124] text-slate-400 border border-white/5 hover:text-slate-200";
+
+      if (btnMergeTab)
+        btnMergeTab.addEventListener("click", function () {
+          btnMergeTab.className = TAB_ACTIVE;
+          if (btnSplitTab) btnSplitTab.className = TAB_INACTIVE;
+          if (panelMerge) panelMerge.classList.remove("hidden");
+          if (panelSplit) panelSplit.classList.add("hidden");
+        });
+
+      if (btnSplitTab)
+        btnSplitTab.addEventListener("click", function () {
+          btnSplitTab.className = TAB_ACTIVE;
+          if (btnMergeTab) btnMergeTab.className = TAB_INACTIVE;
+          if (panelSplit) panelSplit.classList.remove("hidden");
+          if (panelMerge) panelMerge.classList.add("hidden");
+        });
+
+      function renderMergeQueue() {
+        if (!mergeFilesQueue) return;
+        mergeFilesQueue.innerHTML = "";
+        if (mergeFiles.length === 0) {
+          mergeFilesQueue.innerHTML =
+            '<div class="text-center py-8 text-xs text-slate-500 font-mono">No PDF files selected yet. Drag & drop files above to start.</div>';
+          if (mergeClearBtn) mergeClearBtn.classList.add("hidden");
+          if (mergeActionBtn) mergeActionBtn.disabled = true;
+          if (mergeStatusText)
+            mergeStatusText.textContent = "Add at least 2 PDFs to merge.";
+          return;
+        }
+        if (mergeClearBtn) mergeClearBtn.classList.remove("hidden");
+        if (mergeActionBtn) mergeActionBtn.disabled = mergeFiles.length < 2;
+        if (mergeStatusText)
+          mergeStatusText.textContent =
+            mergeFiles.length +
+            " file(s) in queue. " +
+            (mergeFiles.length >= 2 ? "Ready to merge!" : "Add 1 more file.");
+
+        mergeFiles.forEach(function (file, index) {
+          var card = document.createElement("div");
+          card.className =
+            "p-3 rounded-xl bg-[#060b17] border border-white/10 flex items-center justify-between gap-3 text-xs";
+          card.innerHTML =
+            '<div class="flex items-center gap-3 min-w-0"><span class="w-6 h-6 rounded-lg bg-emerald-500/10 text-emerald-400 font-mono font-bold flex items-center justify-center shrink-0">' +
+            (index + 1) +
+            '</span><div class="min-w-0"><p class="font-bold text-slate-100 truncate">' +
+            file.name +
+            '</p><p class="text-[11px] font-mono text-slate-400">' +
+            formatBytes(file.size) +
+            '</p></div></div><div class="flex items-center gap-1 shrink-0"><button type="button" class="mu p-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="md p-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button><button type="button" class="mr p-1.5 rounded bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 ml-1 cursor-pointer"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></div>';
+          card.querySelector(".mu").addEventListener("click", function () {
+            if (index > 0) {
+              var t = mergeFiles[index];
+              mergeFiles[index] = mergeFiles[index - 1];
+              mergeFiles[index - 1] = t;
+              renderMergeQueue();
+            }
+          });
+          card.querySelector(".md").addEventListener("click", function () {
+            if (index < mergeFiles.length - 1) {
+              var t = mergeFiles[index];
+              mergeFiles[index] = mergeFiles[index + 1];
+              mergeFiles[index + 1] = t;
+              renderMergeQueue();
+            }
+          });
+          card.querySelector(".mr").addEventListener("click", function () {
+            mergeFiles.splice(index, 1);
+            renderMergeQueue();
+          });
+          mergeFilesQueue.appendChild(card);
+        });
+      }
+
+      function addMergeFiles(newFiles) {
+        mergeFiles = mergeFiles.concat(newFiles);
+        renderMergeQueue();
+      }
+
+      if (mergeDropzone) {
+        mergeDropzone.addEventListener("click", function () {
+          if (mergeFileInput) mergeFileInput.click();
+        });
+        mergeDropzone.addEventListener("dragover", function (e) {
+          e.preventDefault();
+          mergeDropzone.classList.add("border-emerald-500");
+        });
+        mergeDropzone.addEventListener("dragleave", function () {
+          mergeDropzone.classList.remove("border-emerald-500");
+        });
+        mergeDropzone.addEventListener("drop", function (e) {
+          e.preventDefault();
+          mergeDropzone.classList.remove("border-emerald-500");
+          if (e.dataTransfer.files.length)
+            addMergeFiles(
+              Array.from(e.dataTransfer.files).filter(function (f) {
+                return f.name.endsWith(".pdf");
+              }),
+            );
+        });
+      }
+      if (mergeFileInput)
+        mergeFileInput.addEventListener("change", function () {
+          if (mergeFileInput.files.length) {
+            addMergeFiles(Array.from(mergeFileInput.files));
+            mergeFileInput.value = "";
+          }
+        });
+      if (mergeClearBtn)
+        mergeClearBtn.addEventListener("click", function () {
+          mergeFiles = [];
+          renderMergeQueue();
+        });
+
+      if (mergeActionBtn) {
+        mergeActionBtn.addEventListener("click", async function () {
+          if (mergeFiles.length < 2) return;
+          try {
+            mergeActionBtn.disabled = true;
+            mergeActionBtn.innerHTML = "<span>Merging PDFs...</span>";
+            if (mergeStatusText) mergeStatusText.textContent = "Merging...";
+            var PDFDocument = window.PDFLib.PDFDocument;
+            var merged = await PDFDocument.create();
+            for (var fi = 0; fi < mergeFiles.length; fi++) {
+              var buf = await mergeFiles[fi].arrayBuffer();
+              var src = await PDFDocument.load(buf, { ignoreEncryption: true });
+              var pages = await merged.copyPages(src, src.getPageIndices());
+              pages.forEach(function (p) {
+                merged.addPage(p);
+              });
+            }
+            var bytes = await merged.save();
+            var blob = new Blob([bytes], { type: "application/pdf" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.style.display = "none";
+            a.href = url;
+            a.download = "Merged_Assignment_" + Date.now() + ".pdf";
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function () {
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+            }, 2000);
+            if (mergeStatusText)
+              mergeStatusText.textContent = "\u2705 PDFs merged successfully!";
+          } catch (err) {
+            console.error(err);
+            alert("Merge failed: " + err.message);
+            if (mergeStatusText)
+              mergeStatusText.textContent = "\u274c " + err.message;
+          } finally {
+            mergeActionBtn.disabled = false;
+            mergeActionBtn.innerHTML =
+              '<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><span>Merge & Download PDF</span>';
+          }
+        });
+      }
+    }); // end DOMContentLoaded
+  </script>
+</Layout>

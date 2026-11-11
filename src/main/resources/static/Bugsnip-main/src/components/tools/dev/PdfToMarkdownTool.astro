@@ -1,0 +1,625 @@
+---
+import {
+  FileUp,
+  Download,
+  Trash2,
+  FileText,
+  Filter,
+  Sparkles,
+  AlertCircle,
+  FileCheck,
+} from "lucide-astro";
+---
+
+
+<div class="rounded-2xl bg-[#091124] border border-slate-800 p-4 sm:p-6 shadow-2xl space-y-6 min-h-[500px]">
+
+  <!-- Upload / Drop Zone -->
+  <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" class="hidden" />
+  <label for="pdf-file-input" id="pdf-drop-zone"
+    class="block border-2 border-dashed rounded-xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 border-slate-700 bg-slate-900/50 hover:border-purple-500/50 hover:bg-slate-900/80">
+    <div class="max-w-md mx-auto space-y-4">
+      <div class="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mx-auto">
+        <FileUp size={32} strokeWidth={1.5} />
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-slate-100">
+          Drop your PDF file here, or <span class="text-purple-400 underline decoration-purple-500/40">browse</span>
+        </h3>
+        <p class="text-xs text-slate-400 mt-1">
+          Supports technical documents, e-books, specs &amp; whitepapers. 100% private client-side parsing.
+        </p>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-400">
+        <Sparkles size={13} class="text-amber-400" />
+        <span>Zero server uploads &bull; Offline secure</span>
+      </div>
+    </div>
+  </label>
+
+  <!-- File Active Header (hidden until file loaded) -->
+  <div id="pdf-file-header" class="hidden space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+          <FileCheck size={20} />
+        </div>
+        <div class="min-w-0">
+          <h4 id="pdf-file-name" class="text-sm font-semibold text-slate-100 truncate">—</h4>
+          <p id="pdf-file-meta" class="text-xs text-slate-400 font-mono">—</p>
+        </div>
+      </div>
+      <button id="pdf-remove-btn"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-rose-400 hover:bg-rose-950/40 border border-slate-700 transition-colors text-xs font-mono">
+        <Trash2 size={14} />
+        <span>Remove PDF</span>
+      </button>
+    </div>
+
+    <!-- Page Range Filter Controls -->
+    <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-1.5 text-xs font-mono text-slate-400">
+          <Filter size={14} class="text-purple-400" />
+          <span>Page Filter:</span>
+        </div>
+        <select id="pdf-page-filter"
+          class="bg-slate-900 text-slate-100 border border-slate-800 rounded-lg px-3 py-1.5 text-xs font-mono focus:outline-none focus:border-purple-500">
+          <option value="all">All Pages</option>
+          <option value="single">Single Page</option>
+          <option value="range">Custom Page Range</option>
+        </select>
+
+        <div id="pdf-single-page-input" class="hidden flex items-center gap-2">
+          <span class="text-xs text-slate-400 font-mono">Page:</span>
+          <input id="pdf-single-page" type="number" min="1" value="1"
+            class="w-16 bg-slate-900 text-slate-100 border border-slate-800 rounded-lg px-2 py-1 text-xs font-mono focus:outline-none focus:border-purple-500" />
+        </div>
+
+        <div id="pdf-range-inputs" class="hidden flex items-center gap-2 font-mono text-xs">
+          <span class="text-slate-400">From:</span>
+          <input id="pdf-range-start" type="number" min="1" value="1"
+            class="w-16 bg-slate-900 text-slate-100 border border-slate-800 rounded-lg px-2 py-1 text-xs focus:outline-none focus:border-purple-500" />
+          <span class="text-slate-400">To:</span>
+          <input id="pdf-range-end" type="number" min="1" value="1"
+            class="w-16 bg-slate-900 text-slate-100 border border-slate-800 rounded-lg px-2 py-1 text-xs focus:outline-none focus:border-purple-500" />
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+        <span id="pdf-word-count">0 Words</span>
+        <span>&bull;</span>
+        <span id="pdf-char-count">0 Chars</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Banner -->
+  <div id="pdf-error-banner" class="hidden p-4 rounded-xl bg-rose-950/40 border border-rose-800/60 text-rose-300 text-xs flex items-center gap-2">
+    <AlertCircle size={16} class="shrink-0" />
+    <span id="pdf-error-text"></span>
+  </div>
+
+  <!-- Output Markdown Workspace -->
+  <div class="space-y-3">
+    <div class="flex items-center justify-between">
+      <span class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+        <FileText size={14} class="text-purple-400" />
+        <span>Extracted Markdown Output</span>
+      </span>
+      <div class="flex items-center gap-2">
+        <button id="pdf-copy-btn"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:text-white hover:border-purple-500/50 transition-colors text-xs font-mono">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span id="pdf-copy-label">Copy Markdown</span>
+        </button>
+        <button id="pdf-download-btn"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition-colors text-xs font-mono font-medium shadow-lg">
+          <Download size={14} />
+          <span>Download .md</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div id="pdf-loading-overlay" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm rounded-xl flex flex-col items-center justify-center gap-3 z-10">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+        <p class="text-xs font-mono text-slate-300">Extracting text &amp; formatting PDF structure...</p>
+      </div>
+      <textarea
+        id="pdf-md-output"
+        rows={16}
+        placeholder="Drag and drop a PDF file above to extract headings, text paragraphs, and bullet lists into clean Markdown..."
+        class="w-full bg-slate-900 text-slate-100 border border-slate-800 rounded-xl p-4 font-mono text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-purple-500 resize-y"
+      ></textarea>
+    </div>
+  </div>
+
+</div>
+
+<style>
+  select, input[type="number"], textarea {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #1e293b !important;
+  }
+  option {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    // ── PDF.js CDN (UMD build → window.pdfjsLib global, no Vite bundling) ─────
+    var PDFJS_VERSION  = '3.11.174';
+    var PDFJS_CDN_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/' + PDFJS_VERSION;
+    var PDFJS_LIB_URL  = PDFJS_CDN_BASE + '/pdf.min.js';
+    var PDFJS_WORKER   = PDFJS_CDN_BASE + '/pdf.worker.min.js';
+
+    function loadScript(src) {
+      return new Promise(function (resolve, reject) {
+        if (document.querySelector('script[src="' + src + '"]')) { resolve(); return; }
+        var s = document.createElement('script');
+        s.src = src;
+        s.onload  = resolve;
+        s.onerror = function () { reject(new Error('Failed to load: ' + src)); };
+        document.head.appendChild(s);
+      });
+    }
+
+    async function getPdfJs() {
+      if (window.pdfjsLib) return window.pdfjsLib;
+      await loadScript(PDFJS_LIB_URL);
+      if (!window.pdfjsLib) throw new Error('pdfjsLib unavailable after CDN load.');
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+      return window.pdfjsLib;
+    }
+
+    // ── Tool ──────────────────────────────────────────────────────────────────
+    function initPdfTool() {
+      var dropZone  = document.getElementById('pdf-drop-zone');
+      var fileInput = document.getElementById('pdf-file-input');
+      if (!dropZone || !fileInput) return;
+
+      var pdfDoc = null, pdfFile = null, totalPages = 0;
+
+      var fileHeader   = document.getElementById('pdf-file-header');
+      var fileNameEl   = document.getElementById('pdf-file-name');
+      var fileMetaEl   = document.getElementById('pdf-file-meta');
+      var removeBtn    = document.getElementById('pdf-remove-btn');
+      var pageFilter   = document.getElementById('pdf-page-filter');
+      var singleWrap   = document.getElementById('pdf-single-page-input');
+      var rangeWrap    = document.getElementById('pdf-range-inputs');
+      var singlePageEl = document.getElementById('pdf-single-page');
+      var rangeStartEl = document.getElementById('pdf-range-start');
+      var rangeEndEl   = document.getElementById('pdf-range-end');
+      var errorBanner  = document.getElementById('pdf-error-banner');
+      var errorText    = document.getElementById('pdf-error-text');
+      var loadingEl    = document.getElementById('pdf-loading-overlay');
+      var mdOutput     = document.getElementById('pdf-md-output');
+      var wordCountEl  = document.getElementById('pdf-word-count');
+      var charCountEl  = document.getElementById('pdf-char-count');
+      var copyBtn      = document.getElementById('pdf-copy-btn');
+      var copyLabel    = document.getElementById('pdf-copy-label');
+      var downloadBtn  = document.getElementById('pdf-download-btn');
+
+      function showError(msg) {
+        if (errorBanner) errorBanner.classList.remove('hidden');
+        if (errorText)   errorText.textContent = msg;
+      }
+      function hideError()    { if (errorBanner) errorBanner.classList.add('hidden'); }
+      function setLoading(on) { if (loadingEl) loadingEl.classList.toggle('hidden', !on); }
+      function updateStats(tx) {
+        var w = tx.trim() ? tx.trim().split(/\s+/).length : 0;
+        if (wordCountEl) wordCountEl.textContent = w + ' Words';
+        if (charCountEl) charCountEl.textContent = tx.length + ' Chars';
+      }
+
+      // ════════════════════════════════════════════════════════════════════════
+      // X/Y-AWARE EXTRACTION WITH SELECTIVE TABLE & KEY-VALUE DETECTION
+      //
+      // 1. Pass 1: Parse cells with (x, y, fontSize, text)
+      // 2. Pass 2: Cluster into rows by Y-proximity (ytol = 55% of median font size)
+      // 3. Selective Classification:
+      //    - Key-Value Metadata: Rows containing colons or metadata labels
+      //      (e.g., Registration ID, Student Name, Father Name) -> **Label:** Value
+      //    - Selective Table Blocks: Consecutive rows (≥2) with ≥2 cells
+      //      sharing multi-column X alignments (not key-values or titles) -> Markdown table
+      //    - Headings / Lists / Paragraphs: Standard clean prose rendering
+      // ════════════════════════════════════════════════════════════════════════
+      async function processPdf(doc, filter, singleP, rStart, rEnd) {
+        setLoading(true);
+        hideError();
+        try {
+          var numPages = doc.numPages;
+          var pages = [];
+          if (filter === 'single') {
+            pages.push(Math.max(1, Math.min(singleP, numPages)));
+          } else if (filter === 'range') {
+            var s0 = Math.max(1, Math.min(rStart, numPages));
+            var e0 = Math.max(s0, Math.min(rEnd, numPages));
+            for (var i = s0; i <= e0; i++) pages.push(i);
+          } else {
+            for (var i = 1; i <= numPages; i++) pages.push(i);
+          }
+
+          var fullMd = '';
+
+          // Key-value label pattern helper
+          var kvPattern = /^(?:Registration|Roll|Student|Candidate|Father'?s?|Mother'?s?|DOB|Date of Birth|Gender|Branch|Course|Degree|Semester|Category|Center|Venue|Exam|Status|ID|No\.|Number|Code|Address|Email|Phone|Mobile|Signature)\b/i;
+
+          function isKeyValueRow(cells) {
+            var text = cells.map(function(c){ return c.text; }).join(' ');
+            if (text.includes(':')) return true;
+            for (var k = 0; k < cells.length; k++) {
+              if (kvPattern.test(cells[k].text.trim())) return true;
+            }
+            return false;
+          }
+
+          function renderKeyValueRow(cells) {
+            var items = [];
+            var i = 0;
+            while (i < cells.length) {
+              var txt = cells[i].text.trim();
+              if (!txt) { i++; continue; }
+
+              if (txt.includes(':')) {
+                var parts = txt.split(':');
+                var label = parts[0].trim();
+                var val   = parts.slice(1).join(':').trim();
+                if (val) {
+                  items.push({ label: label, value: val });
+                  i++;
+                } else {
+                  var nextVal = (i + 1 < cells.length) ? cells[i + 1].text.trim() : '';
+                  if (nextVal && !nextVal.includes(':')) {
+                    items.push({ label: label, value: nextVal });
+                    i += 2;
+                  } else {
+                    items.push({ label: label, value: '' });
+                    i++;
+                  }
+                }
+              } else if (kvPattern.test(txt) && i + 1 < cells.length && !cells[i + 1].text.trim().includes(':')) {
+                items.push({ label: txt, value: cells[i + 1].text.trim() });
+                i += 2;
+              } else {
+                items.push({ label: '', value: txt });
+                i++;
+              }
+            }
+
+            var lines = [];
+            for (var k = 0; k < items.length; k++) {
+              var it = items[k];
+              if (it.label && it.value) {
+                lines.push('**' + it.label.replace(/:$/, '').trim() + ':** ' + it.value);
+              } else if (it.label) {
+                lines.push('**' + it.label.replace(/:$/, '').trim() + ':**');
+              } else if (it.value) {
+                lines.push(it.value);
+              }
+            }
+            if (items.some(function(it){ return it.label && it.value; })) {
+              return lines.map(function(l){ return '- ' + l; }).join('\n');
+            }
+            return lines.join(' ');
+          }
+
+          for (var pi = 0; pi < pages.length; pi++) {
+            var pageNo = pages[pi];
+            var page   = await doc.getPage(pageNo);
+            var tc     = await page.getTextContent();
+
+            if (pages.length > 1) fullMd += '<!-- Page ' + pageNo + ' -->\n\n';
+
+            var rawItems = tc.items || [];
+            if (!rawItems.length) continue;
+
+            // ── Pass 1: Parse coordinates & font sizes ─────────────────────────
+            var cells = [];
+            for (var ii = 0; ii < rawItems.length; ii++) {
+              var it = rawItems[ii];
+              if (typeof it.str !== 'string' || !it.str.trim()) continue;
+              var tf = it.transform || [1,0,0,1,0,0];
+              var fs = Math.abs(tf[3] || tf[0] || 12);
+              cells.push({ x: tf[4] || 0, y: tf[5] || 0, fontSize: fs, text: it.str });
+            }
+            if (!cells.length) continue;
+
+            // Median font size
+            var fArr  = cells.map(function(c){ return c.fontSize; }).sort(function(a,b){ return a-b; });
+            var medFs = fArr[Math.floor(fArr.length / 2)] || 12;
+            var ytol  = medFs * 0.55;
+
+            // ── Pass 2: Cluster into rows, sort left → right ───────────────────
+            var rows = [];
+            cells.sort(function(a,b){ return b.y - a.y; });
+            for (var ci = 0; ci < cells.length; ci++) {
+              var c = cells[ci];
+              var placed = false;
+              for (var ri = 0; ri < rows.length; ri++) {
+                if (Math.abs(rows[ri].y - c.y) <= ytol) {
+                  var n = rows[ri].cells.length;
+                  rows[ri].y = (rows[ri].y * n + c.y) / (n + 1);
+                  rows[ri].cells.push(c);
+                  placed = true; break;
+                }
+              }
+              if (!placed) rows.push({ y: c.y, cells: [c] });
+            }
+            rows.sort(function(a,b){ return b.y - a.y; });
+            for (var ri = 0; ri < rows.length; ri++) {
+              rows[ri].cells.sort(function(a,b){ return a.x - b.x; });
+            }
+
+            // ── Pass 3: Process rows with Selective Block Classification ──────
+            var pageMd = '';
+            var rIndex = 0;
+
+            while (rIndex < rows.length) {
+              var row = rows[rIndex];
+              var rowMaxFs = 0;
+              for (var cc = 0; cc < row.cells.length; cc++) {
+                if (row.cells[cc].fontSize > rowMaxFs) rowMaxFs = row.cells[cc].fontSize;
+              }
+
+              // Check if row is a candidate for a table (multiple cells, not key-value, not large heading)
+              var isTableCandidate = (row.cells.length >= 2) &&
+                                     !isKeyValueRow(row.cells) &&
+                                     (rowMaxFs / medFs <= 1.2);
+
+              if (isTableCandidate) {
+                // Look ahead for consecutive table candidate rows
+                var tableSeq = [row];
+                var nextIndex = rIndex + 1;
+                while (nextIndex < rows.length) {
+                  var nextRow = rows[nextIndex];
+                  var nextFs = 0;
+                  for (var nci = 0; nci < nextRow.cells.length; nci++) {
+                    if (nextRow.cells[nci].fontSize > nextFs) nextFs = nextRow.cells[nci].fontSize;
+                  }
+                  var nextIsCandidate = (nextRow.cells.length >= 2) &&
+                                        !isKeyValueRow(nextRow.cells) &&
+                                        (nextFs / medFs <= 1.2);
+                  if (nextIsCandidate) {
+                    tableSeq.push(nextRow);
+                    nextIndex++;
+                  } else {
+                    break;
+                  }
+                }
+
+                // A genuine table block requires at least 2 consecutive multi-column rows
+                if (tableSeq.length >= 2) {
+                  // Collect column X start bounds for this table block
+                  var blockX = [];
+                  for (var tri = 0; tri < tableSeq.length; tri++) {
+                    for (var tci = 0; tci < tableSeq[tri].cells.length; tci++) {
+                      blockX.push(Math.round(tableSeq[tri].cells[tci].x));
+                    }
+                  }
+                  blockX.sort(function(a,b){ return a-b; });
+
+                  var COL_GAP = 20;
+                  var colBounds = [blockX[0]];
+                  for (var bxi = 1; bxi < blockX.length; bxi++) {
+                    if (blockX[bxi] - blockX[bxi-1] > COL_GAP) colBounds.push(blockX[bxi]);
+                  }
+
+                  if (colBounds.length >= 2) {
+                    // Helper to map row cells into table columns
+                    var bucketTable = function(tRow) {
+                      var bkts = new Array(colBounds.length).fill('');
+                      for (var tci = 0; tci < tRow.cells.length; tci++) {
+                        var best = 0, bestD = Math.abs(tRow.cells[tci].x - colBounds[0]);
+                        for (var bi = 1; bi < colBounds.length; bi++) {
+                          var d = Math.abs(tRow.cells[tci].x - colBounds[bi]);
+                          if (d < bestD) { bestD = d; best = bi; }
+                        }
+                        bkts[best] += (bkts[best] ? ' ' : '') + tRow.cells[tci].text.trim();
+                      }
+                      return bkts;
+                    };
+
+                    var sep = '| ' + colBounds.map(function(){ return '---'; }).join(' | ') + ' |';
+                    // Header row
+                    var headBkts = bucketTable(tableSeq[0]);
+                    pageMd += '| ' + headBkts.join(' | ') + ' |\n' + sep + '\n';
+
+                    // Data rows
+                    for (var dri = 1; dri < tableSeq.length; dri++) {
+                      var dataBkts = bucketTable(tableSeq[dri]);
+                      pageMd += '| ' + dataBkts.join(' | ') + ' |\n';
+                    }
+                    pageMd += '\n';
+
+                    rIndex += tableSeq.length;
+                    continue;
+                  }
+                }
+              }
+
+              // Fallback / Non-Table Row Handling (Key-Value, Headings, Lists, Paragraphs)
+              if (isKeyValueRow(row.cells)) {
+                var kvOutput = renderKeyValueRow(row.cells);
+                pageMd += kvOutput + '\n\n';
+              } else {
+                var rowText = '';
+                for (var rci = 0; rci < row.cells.length; rci++) {
+                  var glue = (rowText && !rowText.endsWith(' ') && !row.cells[rci].text.startsWith(' ')) ? ' ' : '';
+                  rowText += glue + row.cells[rci].text;
+                }
+                var t = rowText.trim();
+                if (t) {
+                  var ratio = rowMaxFs / medFs;
+                  if (/^[\u2022\u25cf\u25cb\u25a0\-*]\s*/.test(t)) {
+                    pageMd += '- ' + t.replace(/^[\u2022\u25cf\u25cb\u25a0\-*]\s*/, '') + '\n';
+                  } else if (/^\d+[.)]\s+/.test(t)) {
+                    pageMd += t + '\n';
+                  } else if (ratio > 1.6) {
+                    pageMd += '\n# ' + t + '\n\n';
+                  } else if (ratio > 1.3) {
+                    pageMd += '\n## ' + t + '\n\n';
+                  } else if (ratio > 1.15) {
+                    pageMd += '\n### ' + t + '\n\n';
+                  } else {
+                    pageMd += t + '\n\n';
+                  }
+                }
+              }
+
+              rIndex++;
+            }
+
+            fullMd += pageMd.trim() + '\n\n';
+          }
+
+          var result = fullMd.trim() || 'No readable text found in the selected page(s).';
+          if (mdOutput) mdOutput.value = result;
+          updateStats(result);
+        } catch (err) {
+          console.error('[PDF] Extraction error:', err);
+          showError('Failed to extract text: ' + (err && err.message ? err.message : 'Unknown error'));
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      // ── File handling ─────────────────────────────────────────────────────────
+      async function handleFile(file) {
+        if (!file) return;
+        var okMime = !file.type || file.type === 'application/pdf'
+          || file.type.includes('pdf') || file.type === 'application/octet-stream';
+        var okExt = file.name.toLowerCase().endsWith('.pdf');
+        if (!okMime && !okExt) { showError('Please select a valid PDF file (.pdf).'); return; }
+
+        pdfFile = file;
+        hideError();
+        setLoading(true);
+        try {
+          var buf = await file.arrayBuffer();
+          if (!buf || buf.byteLength === 0) throw new Error('File buffer is empty.');
+          var pdfjs = await getPdfJs();
+          var data  = new Uint8Array(buf.slice(0)); // detached copy for pdfjs
+          var doc   = await pdfjs.getDocument({ data: data }).promise;
+
+          pdfDoc = doc; totalPages = doc.numPages;
+
+          if (fileNameEl) fileNameEl.textContent = file.name;
+          if (fileMetaEl) fileMetaEl.textContent =
+            (file.size / 1024).toFixed(1) + ' KB \u2022 ' +
+            totalPages + ' ' + (totalPages === 1 ? 'Page' : 'Pages');
+
+          if (rangeEndEl)   { rangeEndEl.value  = String(totalPages); rangeEndEl.max  = String(totalPages); }
+          if (singlePageEl)   singlePageEl.max  = String(totalPages);
+          if (rangeStartEl)   rangeStartEl.max  = String(totalPages);
+
+          dropZone.classList.add('hidden');
+          if (fileHeader) fileHeader.classList.remove('hidden');
+
+          var allOpt = pageFilter && pageFilter.querySelector('option[value="all"]');
+          if (allOpt) allOpt.textContent = 'All Pages (1 \u2013 ' + totalPages + ')';
+
+          await processPdf(doc, 'all', 1, 1, totalPages);
+        } catch (err) {
+          console.error('[PDF] Load error:', err);
+          showError('Unable to parse PDF: ' + (err && err.message
+            ? err.message : 'File may be password-protected or corrupted.'));
+          setLoading(false);
+        }
+      }
+
+      function clearAll() {
+        pdfDoc = null; pdfFile = null; totalPages = 0;
+        dropZone.classList.remove('hidden');
+        if (fileHeader)  fileHeader.classList.add('hidden');
+        if (mdOutput)    mdOutput.value = '';
+        fileInput.value = '';
+        hideError();
+        if (wordCountEl) wordCountEl.textContent = '0 Words';
+        if (charCountEl) charCountEl.textContent = '0 Chars';
+      }
+
+      // ── Events ────────────────────────────────────────────────────────────────
+      dropZone.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        dropZone.style.setProperty('border-color', '#a855f7', 'important');
+        dropZone.style.setProperty('background',   'rgba(88,28,135,0.12)', 'important');
+      });
+      dropZone.addEventListener('dragleave', function() {
+        dropZone.style.removeProperty('border-color');
+        dropZone.style.removeProperty('background');
+      });
+      dropZone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        dropZone.style.removeProperty('border-color');
+        dropZone.style.removeProperty('background');
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        handleFile(f || null);
+      });
+
+      fileInput.addEventListener('change', function() {
+        var f = fileInput.files && fileInput.files[0];
+        if (f) { handleFile(f); setTimeout(function(){ fileInput.value = ''; }, 1000); }
+      });
+
+      if (removeBtn) removeBtn.addEventListener('click', clearAll);
+
+      if (pageFilter) pageFilter.addEventListener('change', function() {
+        var v = pageFilter.value;
+        if (singleWrap) singleWrap.style.display = v === 'single' ? 'flex' : 'none';
+        if (rangeWrap)  rangeWrap.style.display  = v === 'range'  ? 'flex' : 'none';
+        if (pdfDoc) processPdf(pdfDoc, v,
+          parseInt(singlePageEl ? singlePageEl.value : '1') || 1,
+          parseInt(rangeStartEl ? rangeStartEl.value : '1') || 1,
+          parseInt(rangeEndEl   ? rangeEndEl.value   : String(totalPages)) || totalPages);
+      });
+
+      function reprocess() {
+        if (!pdfDoc) return;
+        processPdf(pdfDoc, pageFilter ? pageFilter.value : 'all',
+          parseInt(singlePageEl ? singlePageEl.value : '1') || 1,
+          parseInt(rangeStartEl ? rangeStartEl.value : '1') || 1,
+          parseInt(rangeEndEl   ? rangeEndEl.value   : String(totalPages)) || totalPages);
+      }
+      if (singlePageEl) singlePageEl.addEventListener('change', reprocess);
+      if (rangeStartEl) rangeStartEl.addEventListener('change', reprocess);
+      if (rangeEndEl)   rangeEndEl.addEventListener('change',   reprocess);
+
+      if (mdOutput) mdOutput.addEventListener('input', function(){ updateStats(mdOutput.value); });
+
+      if (copyBtn) copyBtn.addEventListener('click', function() {
+        var val = mdOutput ? mdOutput.value : '';
+        if (!val) return;
+        navigator.clipboard.writeText(val).catch(function(){});
+        if (copyLabel) {
+          copyLabel.textContent = 'Copied!';
+          setTimeout(function(){ if (copyLabel) copyLabel.textContent = 'Copy Markdown'; }, 2000);
+        }
+      });
+
+      if (downloadBtn) downloadBtn.addEventListener('click', function() {
+        var val = mdOutput ? mdOutput.value : '';
+        if (!val) return;
+        var fname = pdfFile ? pdfFile.name.replace(/\.pdf$/i, '') + '.md' : 'converted.md';
+        var blob  = new Blob([val], { type: 'text/markdown;charset=utf-8' });
+        var url   = URL.createObjectURL(blob);
+        var a     = document.createElement('a');
+        a.href = url; a.download = fname;
+        document.body.appendChild(a); a.click();
+        document.body.removeChild(a); URL.revokeObjectURL(url);
+      });
+    }
+
+    // ── Bootstrap ─────────────────────────────────────────────────────────────
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPdfTool);
+    } else {
+      initPdfTool();
+    }
+    document.addEventListener('astro:page-load', initPdfTool);
+  })();
+</script>

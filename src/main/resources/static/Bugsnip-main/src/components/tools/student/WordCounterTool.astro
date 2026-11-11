@@ -1,0 +1,647 @@
+---
+/**
+ * Word, Line & Character Counter Tool Component
+ * 100% Client-Side execution — zero server requests.
+ */
+---
+
+<div id="word-counter-app" class="space-y-8 select-none-children">
+  
+  <!-- Control Bar: Mode Toggle, Target Goal & Quick Actions -->
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-colors duration-300" id="tool-header-card">
+    
+    <!-- Title & Status -->
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
+        </svg>
+      </div>
+      <div>
+        <h2 class="text-lg font-bold text-white tracking-tight flex items-center gap-2" id="tool-title">
+          Live Text & Word Counter
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-400 font-semibold uppercase">Real-Time</span>
+        </h2>
+        <p class="text-xs text-slate-400">Instant client-side word, sentence, and Unicode character statistics.</p>
+      </div>
+    </div>
+
+    <!-- Theme & Action Buttons -->
+    <div class="flex flex-wrap items-center gap-2">
+
+
+      <!-- Load Sample Text -->
+      <button 
+        id="sample-text-btn" 
+        type="button" 
+        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        <span>Sample Text</span>
+      </button>
+
+      <!-- Export Stats TXT -->
+      <button 
+        id="export-stats-btn" 
+        type="button" 
+        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+        title="Export text analysis report as TXT"
+      >
+        <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+        </svg>
+        <span>Export .txt</span>
+      </button>
+
+      <!-- Copy Text Button -->
+      <button 
+        id="copy-text-btn" 
+        type="button" 
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-xs font-bold text-emerald-400 transition-all cursor-pointer relative"
+      >
+        <svg id="copy-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+        </svg>
+        <svg id="check-icon" class="w-3.5 h-3.5 hidden text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="copy-btn-text">Copy Text</span>
+      </button>
+
+      <!-- Clear Text Button -->
+      <button 
+        id="clear-text-btn" 
+        type="button" 
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-xs font-semibold text-red-400 transition-all cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+        </svg>
+        <span>Clear</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Primary Real-Time Statistics Dashboard Grid -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" id="stats-grid">
+    
+    <!-- Card 1: Words (Featured) -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-[#091124] border border-emerald-500/30 bg-gradient-to-b from-emerald-500/5 to-transparent relative overflow-hidden transition-all hover:border-emerald-500/50 group" id="stat-card-words">
+      <div class="flex items-center justify-between text-slate-400 mb-2">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400">Words</span>
+        <svg class="w-4 h-4 text-emerald-400/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path>
+        </svg>
+      </div>
+      <div class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-mono transition-transform group-hover:scale-105" id="stat-words">0</div>
+      <p class="text-[11px] text-slate-400 mt-1 font-mono">Word count</p>
+    </div>
+
+    <!-- Card 2: Characters (with spaces) -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-[#091124] border border-white/10 relative overflow-hidden transition-all hover:border-white/20 group" id="stat-card-chars-with">
+      <div class="flex items-center justify-between text-slate-400 mb-2">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider">Chars (All)</span>
+        <svg class="w-4 h-4 text-blue-400/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path>
+        </svg>
+      </div>
+      <div class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-mono transition-transform group-hover:scale-105" id="stat-chars-with">0</div>
+      <p class="text-[11px] text-slate-400 mt-1 font-mono">Unicode length (with spaces)</p>
+    </div>
+
+    <!-- Card 3: Characters (no spaces) -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-[#091124] border border-white/10 relative overflow-hidden transition-all hover:border-white/20 group" id="stat-card-chars-no">
+      <div class="flex items-center justify-between text-slate-400 mb-2">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider">Chars (No space)</span>
+        <svg class="w-4 h-4 text-purple-400/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+      </div>
+      <div class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-mono transition-transform group-hover:scale-105" id="stat-chars-no">0</div>
+      <p class="text-[11px] text-slate-400 mt-1 font-mono">Excludes whitespace</p>
+    </div>
+
+    <!-- Card 4: Sentences -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-[#091124] border border-white/10 relative overflow-hidden transition-all hover:border-white/20 group" id="stat-card-sentences">
+      <div class="flex items-center justify-between text-slate-400 mb-2">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider">Sentences</span>
+        <svg class="w-4 h-4 text-amber-400/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+        </svg>
+      </div>
+      <div class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-mono transition-transform group-hover:scale-105" id="stat-sentences">0</div>
+      <p class="text-[11px] text-slate-400 mt-1 font-mono">Punctuated statements</p>
+    </div>
+
+    <!-- Card 5: Lines -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-[#091124] border border-white/10 relative overflow-hidden transition-all hover:border-white/20 group" id="stat-card-lines">
+      <div class="flex items-center justify-between text-slate-400 mb-2">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider">Lines</span>
+        <svg class="w-4 h-4 text-cyan-400/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+        </svg>
+      </div>
+      <div class="text-2xl sm:text-3xl font-bold text-white tracking-tight font-mono transition-transform group-hover:scale-105" id="stat-lines">0</div>
+      <p class="text-[11px] text-slate-400 mt-1 font-mono">Line breaks (\n)</p>
+    </div>
+
+    <!-- Card 6: Paragraphs -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-[#091124] border border-white/10 relative overflow-hidden transition-all hover:border-white/20 group" id="stat-card-paragraphs">
+      <div class="flex items-center justify-between text-slate-400 mb-2">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider">Paragraphs</span>
+        <svg class="w-4 h-4 text-teal-400/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+        </svg>
+      </div>
+      <div class="text-2xl sm:text-3xl font-bold text-white tracking-tight font-mono transition-transform group-hover:scale-105" id="stat-paragraphs">0</div>
+      <p class="text-[11px] text-slate-400 mt-1 font-mono">Text blocks</p>
+    </div>
+
+    <!-- Card 7: Reading Time -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-[#091124] border border-white/10 relative overflow-hidden transition-all hover:border-white/20 group" id="stat-card-reading">
+      <div class="flex items-center justify-between text-slate-400 mb-2">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider">Reading Time</span>
+        <svg class="w-4 h-4 text-pink-400/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </div>
+      <div class="text-xl sm:text-2xl font-bold text-white tracking-tight font-mono transition-transform group-hover:scale-105" id="stat-reading">0 sec</div>
+      <p class="text-[11px] text-slate-400 mt-1 font-mono">Avg 200 WPM</p>
+    </div>
+
+    <!-- Card 8: Speaking Time -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-[#091124] border border-white/10 relative overflow-hidden transition-all hover:border-white/20 group" id="stat-card-speaking">
+      <div class="flex items-center justify-between text-slate-400 mb-2">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider">Speaking Time</span>
+        <svg class="w-4 h-4 text-emerald-400/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+        </svg>
+      </div>
+      <div class="text-xl sm:text-2xl font-bold text-white tracking-tight font-mono transition-transform group-hover:scale-105" id="stat-speaking">0 sec</div>
+      <p class="text-[11px] text-slate-400 mt-1 font-mono">Avg 130 WPM</p>
+    </div>
+
+  </div>
+
+  <!-- Target Word Count Progress Tracker -->
+  <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-lg space-y-3" id="target-goal-card">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-200">Target Word Count Goal</span>
+      </div>
+
+      <!-- Target Input Box -->
+      <div class="flex items-center gap-2">
+        <label for="target-word-input" class="text-xs text-slate-400 font-mono">Goal words:</label>
+        <input 
+          id="target-word-input" 
+          type="number" 
+          min="0" 
+          step="50" 
+          placeholder="e.g. 500" 
+          class="w-28 px-3 py-1.5 rounded-lg bg-black/40 border border-white/15 text-xs text-white font-mono focus:outline-none focus:border-emerald-500 transition-colors"
+        />
+        <button 
+          id="reset-target-btn" 
+          type="button" 
+          class="text-[11px] font-mono text-slate-400 hover:text-white underline cursor-pointer"
+        >Reset</button>
+      </div>
+    </div>
+
+    <!-- Progress Bar & Status -->
+    <div class="space-y-1.5">
+      <div class="flex justify-between items-center text-xs font-mono">
+        <span id="target-progress-text" class="text-slate-300">Set a target goal above to track your essay limit progress.</span>
+        <span id="target-percent-text" class="font-bold text-emerald-400">0%</span>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden border border-white/5">
+        <div id="target-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300 w-0"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Interactive Textarea Editor -->
+  <div class="relative rounded-2xl bg-[#091124] border border-white/10 shadow-2xl overflow-hidden group transition-colors duration-300" id="editor-container">
+    
+    <!-- Textarea Label & Top Toolbar -->
+    <div class="flex items-center justify-between px-5 py-3 bg-black/30 border-b border-white/10 text-xs text-slate-400 font-mono">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="font-semibold text-slate-300">Input Editor</span>
+        <span class="text-[11px] text-slate-400 hidden sm:inline">(Type or paste your text below)</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span id="live-typing-status" class="text-[11px] text-emerald-400/80 hidden font-mono">Typing...</span>
+        <span class="text-[11px] text-slate-400">Shortcut: <kbd class="px-1.5 py-0.5 rounded bg-white/10 border border-white/10 text-slate-300">Ctrl+A</kbd></span>
+      </div>
+    </div>
+
+    <!-- Large Live Textarea -->
+    <textarea
+      id="text-input-area"
+      rows="12"
+      placeholder="Type or paste your text here to count words, characters, sentences, lines, and reading time in real-time..."
+      class="w-full p-5 bg-transparent text-slate-100 placeholder-slate-500 font-sans text-base leading-relaxed focus:outline-none resize-y min-h-[300px] transition-colors"
+      aria-label="Text input area for counting words and characters"
+      spellcheck="true"
+    ></textarea>
+
+    <!-- Bottom Status Bar inside Editor -->
+    <div class="flex flex-wrap items-center justify-between px-5 py-2.5 bg-black/40 border-t border-white/5 text-xs font-mono text-slate-400">
+      <div class="flex items-center gap-4">
+        <span>Cursor: <strong id="cursor-pos-indicator" class="text-slate-300">Line 1, Col 1</strong></span>
+        <span class="hidden sm:inline">•</span>
+        <span class="hidden sm:inline">Selected: <strong id="selection-length-indicator" class="text-slate-300">0 chars</strong></span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="text-emerald-400 flex items-center gap-1 text-[11px]">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          Client-Side Active
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Word Frequency Analysis & Stopwords Section -->
+  <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-6" id="frequency-card">
+    
+    <!-- Frequency Header & Case Toggle -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <div>
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <span>Top 5 Word Frequency & Keyword Density</span>
+          <span class="px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20 text-[10px] font-mono text-blue-400 font-semibold uppercase">Excludes Stopwords</span>
+        </h3>
+        <p class="text-xs text-slate-400 mt-0.5">Most repeated words excluding common fillers like "the", "is", "and".</p>
+      </div>
+
+      <!-- Case Sensitivity Toggle Switch -->
+      <label class="inline-flex items-center gap-2.5 cursor-pointer self-start sm:self-auto select-none">
+        <input type="checkbox" id="case-sensitivity-toggle" class="sr-only peer" />
+        <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500 relative border border-white/10"></div>
+        <span class="text-xs font-mono text-slate-300">Case-sensitive</span>
+      </label>
+    </div>
+
+    <!-- Frequency Bars Container -->
+    <div id="word-frequency-container" class="space-y-3">
+      <div class="py-8 text-center text-xs text-slate-400 font-mono border border-dashed border-white/10 rounded-xl">
+        Type text in the box above to generate word density and frequency analysis.
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts & Quick Info Bar -->
+  <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-400">
+    <div class="flex items-center gap-2">
+      <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <span>Keyboard Shortcuts:</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-4 text-[11px]">
+      <span><kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-white/15 text-slate-300">Ctrl + A</kbd> Select All</span>
+      <span><kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-white/15 text-slate-300">Ctrl + C</kbd> Copy Text</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Animated Toast Notification element -->
+<div id="toast-notification" class="fixed bottom-6 right-6 px-4 py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shadow-2xl flex items-center gap-2 translate-y-20 opacity-0 transition-all duration-300 z-50 pointer-events-none">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+  </svg>
+  <span id="toast-message">Text copied to clipboard!</span>
+</div>
+
+<script>
+  import { calculateAllStats, debounce } from '../../../utils/textStats';
+
+  // IIFE scoped client-side script execution
+  (() => {
+    // DOM Element references
+    const textInput = document.getElementById('text-input-area') as HTMLTextAreaElement | null;
+    const statWords = document.getElementById('stat-words');
+    const statCharsWith = document.getElementById('stat-chars-with');
+    const statCharsNo = document.getElementById('stat-chars-no');
+    const statLines = document.getElementById('stat-lines');
+    const statSentences = document.getElementById('stat-sentences');
+    const statParagraphs = document.getElementById('stat-paragraphs');
+    const statReading = document.getElementById('stat-reading');
+    const statSpeaking = document.getElementById('stat-speaking');
+    
+    const copyBtn = document.getElementById('copy-text-btn');
+    const copyIcon = document.getElementById('copy-icon');
+    const checkIcon = document.getElementById('check-icon');
+    const copyBtnText = document.getElementById('copy-btn-text');
+    const clearBtn = document.getElementById('clear-text-btn');
+    const sampleBtn = document.getElementById('sample-text-btn');
+    const exportBtn = document.getElementById('export-stats-btn');
+
+    const targetInput = document.getElementById('target-word-input') as HTMLInputElement | null;
+    const resetTargetBtn = document.getElementById('reset-target-btn');
+    const targetProgressText = document.getElementById('target-progress-text');
+    const targetPercentText = document.getElementById('target-percent-text');
+    const targetProgressBar = document.getElementById('target-progress-bar');
+
+    const caseToggle = document.getElementById('case-sensitivity-toggle') as HTMLInputElement | null;
+    const frequencyContainer = document.getElementById('word-frequency-container');
+    const liveStatus = document.getElementById('live-typing-status');
+    const cursorPosIndicator = document.getElementById('cursor-pos-indicator');
+    const selectionLengthIndicator = document.getElementById('selection-length-indicator');
+
+    const toast = document.getElementById('toast-notification');
+    const toastMsg = document.getElementById('toast-message');
+
+    if (!textInput) return;
+
+    // Toast Notification helper
+    function showToast(msg: string) {
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    // Sample text snippet
+    const SAMPLE_TEXT = `Artificial Intelligence (AI) and WebAssembly (WASM) are fundamentally transforming modern web development. By executing complex algorithms 100% inside client-side web browsers, modern applications achieve unprecedented performance without relying on expensive backend servers or compromising user data privacy.
+
+Why is client-side processing crucial?
+1. Privacy First: Data never leaves your device or local memory.
+2. Zero Latency: Instant updates without waiting for network roundtrips.
+3. Offline Capabilities: Functionality remains active even without an internet connection.
+
+"The best request is the request that never leaves the user's browser." This paradigm shift enables developers to build high-performance utilities, document editors, and text analytics platforms directly in HTML5 and WebAssembly!`;
+
+    // Main Update Function
+    function updateStats() {
+      if (!textInput) return;
+      const text = textInput.value;
+      const isCaseSensitive = caseToggle ? caseToggle.checked : false;
+
+      // Calculate statistics via separate utility module
+      const { stats, frequencies } = calculateAllStats(text, isCaseSensitive);
+
+      // Update stat card DOM text smoothly
+      if (statWords) statWords.textContent = stats.words.toLocaleString();
+      if (statCharsWith) statCharsWith.textContent = stats.charsWithSpaces.toLocaleString();
+      if (statCharsNo) statCharsNo.textContent = stats.charsNoSpaces.toLocaleString();
+      if (statLines) statLines.textContent = stats.lines.toLocaleString();
+      if (statSentences) statSentences.textContent = stats.sentences.toLocaleString();
+      if (statParagraphs) statParagraphs.textContent = stats.paragraphs.toLocaleString();
+      if (statReading) statReading.textContent = stats.readingTimeFormatted;
+      if (statSpeaking) statSpeaking.textContent = stats.speakingTimeFormatted;
+
+      // Update Target Goal Progress Bar
+      updateTargetProgress(stats.words);
+
+      // Render Word Frequency list
+      renderWordFrequencies(frequencies, stats.words);
+    }
+
+    // Debounced version for high-performance typing on 10,000+ words
+    const debouncedUpdate = debounce(() => {
+      updateStats();
+      if (liveStatus) liveStatus.classList.add('hidden');
+    }, 150);
+
+    // Update target goal UI
+    function updateTargetProgress(currentWords: number) {
+      if (!targetInput || !targetProgressText || !targetPercentText || !targetProgressBar) return;
+      const targetGoal = parseInt(targetInput.value, 10);
+      
+      if (isNaN(targetGoal) || targetGoal <= 0) {
+        targetProgressText.textContent = 'Set a target goal above to track essay word limits.';
+        targetPercentText.textContent = '0%';
+        targetProgressBar.style.width = '0%';
+        targetProgressBar.className = 'h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300 w-0';
+        return;
+      }
+
+      const percent = Math.min(Math.round((currentWords / targetGoal) * 100), 100);
+      targetPercentText.textContent = `${percent}%`;
+      targetProgressBar.style.width = `${percent}%`;
+
+      if (currentWords >= targetGoal) {
+        targetProgressText.innerHTML = `<span class="text-emerald-400 font-bold">Goal Achieved!</span> ${currentWords.toLocaleString()} / ${targetGoal.toLocaleString()} words`;
+        targetProgressBar.className = 'h-full bg-emerald-400 shadow-md shadow-emerald-500/50 rounded-full transition-all duration-300';
+      } else {
+        const remaining = targetGoal - currentWords;
+        targetProgressText.textContent = `${currentWords.toLocaleString()} / ${targetGoal.toLocaleString()} words (${remaining.toLocaleString()} remaining)`;
+        targetProgressBar.className = 'h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300';
+      }
+    }
+
+    // Render word frequency breakdown
+    function renderWordFrequencies(frequencies: Array<{ word: string; count: number; percentage: number }>, totalWords: number) {
+      if (!frequencyContainer) return;
+
+      if (frequencies.length === 0 || totalWords === 0) {
+        frequencyContainer.innerHTML = `
+          <div class="py-8 text-center text-xs text-slate-400 font-mono border border-dashed border-white/10 rounded-xl">
+            Type or paste text to generate word density and frequency analysis.
+          </div>
+        `;
+        return;
+      }
+
+      const maxCount = Math.max(...frequencies.map(f => f.count), 1);
+
+      frequencyContainer.innerHTML = frequencies.map((item, index) => {
+        const relativeBarWidth = Math.round((item.count / maxCount) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between items-center text-xs font-mono">
+              <span class="flex items-center gap-2">
+                <span class="w-4 text-slate-500 text-[10px]">#${index + 1}</span>
+                <span class="font-bold text-slate-200">'${escapeHtml(item.word)}'</span>
+              </span>
+              <span class="text-slate-400 text-[11px]">
+                <strong class="text-emerald-400">${item.count}</strong> ${item.count === 1 ? 'time' : 'times'} (${item.percentage}%)
+              </span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden border border-white/5">
+              <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${relativeBarWidth}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str: string) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    // Update cursor position and text selection indicator
+    function updateCursorInfo() {
+      if (!textInput || !cursorPosIndicator || !selectionLengthIndicator) return;
+      const text = textInput.value;
+      const selStart = textInput.selectionStart;
+      const selEnd = textInput.selectionEnd;
+
+      // Calculate line number & column number
+      const textBeforeCursor = text.substring(0, selStart);
+      const lines = textBeforeCursor.split('\n');
+      const lineNum = lines.length;
+      const colNum = lines[lines.length - 1].length + 1;
+
+      cursorPosIndicator.textContent = `Line ${lineNum}, Col ${colNum}`;
+
+      const selectedLength = [...text.substring(selStart, selEnd)].length;
+      selectionLengthIndicator.textContent = `${selectedLength} ${selectedLength === 1 ? 'char' : 'chars'}`;
+    }
+
+    // Event Listeners
+    textInput.addEventListener('input', () => {
+      if (liveStatus) liveStatus.classList.remove('hidden');
+      debouncedUpdate();
+      updateCursorInfo();
+    });
+
+    textInput.addEventListener('keyup', updateCursorInfo);
+    textInput.addEventListener('click', updateCursorInfo);
+    textInput.addEventListener('select', updateCursorInfo);
+
+    // Target goal input change
+    if (targetInput) {
+      targetInput.addEventListener('input', updateStats);
+    }
+    if (resetTargetBtn) {
+      resetTargetBtn.addEventListener('click', () => {
+        if (targetInput) targetInput.value = '';
+        updateStats();
+      });
+    }
+
+    // Case sensitivity toggle change
+    if (caseToggle) {
+      caseToggle.addEventListener('change', updateStats);
+    }
+
+    // Sample Text button
+    if (sampleBtn) {
+      sampleBtn.addEventListener('click', () => {
+        textInput.value = SAMPLE_TEXT;
+        updateStats();
+        updateCursorInfo();
+        showToast('Loaded sample text!');
+      });
+    }
+
+    // Clear Text button
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        if (!textInput.value) return;
+        textInput.value = '';
+        updateStats();
+        updateCursorInfo();
+        showToast('Text cleared');
+      });
+    }
+
+    // Copy Text button with toast and animation feedback
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        if (!textInput.value) {
+          showToast('Textarea is empty!');
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(textInput.value);
+          
+          if (copyIcon && checkIcon && copyBtnText) {
+            copyIcon.classList.add('hidden');
+            checkIcon.classList.remove('hidden');
+            copyBtnText.textContent = 'Copied!';
+            
+            setTimeout(() => {
+              copyIcon.classList.remove('hidden');
+              checkIcon.classList.add('hidden');
+              copyBtnText.textContent = 'Copy Text';
+            }, 2000);
+          }
+          showToast('Text copied to clipboard!');
+        } catch (err) {
+          showToast('Failed to copy text.');
+        }
+      });
+    }
+
+    // Export Stats as .txt report
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        if (!textInput.value) {
+          showToast('Nothing to export! Type some text first.');
+          return;
+        }
+        const text = textInput.value;
+        const isCaseSensitive = caseToggle ? caseToggle.checked : false;
+        const { stats, frequencies } = calculateAllStats(text, isCaseSensitive);
+
+        const now = new Date().toLocaleString();
+        const topWordsReport = frequencies.map((f, i) => `  ${i + 1}. "${f.word}": ${f.count} times (${f.percentage}%)`).join('\n');
+
+        const report = `================================================
+BUGSNIP WORD, LINE & CHARACTER COUNT REPORT
+Generated: ${now}
+================================================
+
+SUMMARY STATISTICS:
+------------------------------------------------
+• Word Count: ${stats.words.toLocaleString()}
+• Total Characters (with spaces): ${stats.charsWithSpaces.toLocaleString()}
+• Characters (without spaces): ${stats.charsNoSpaces.toLocaleString()}
+• Total Sentences: ${stats.sentences.toLocaleString()}
+• Total Lines: ${stats.lines.toLocaleString()}
+• Total Paragraphs: ${stats.paragraphs.toLocaleString()}
+
+READING & SPEAKING TIME:
+------------------------------------------------
+• Estimated Reading Time (200 WPM): ${stats.readingTimeFormatted}
+• Estimated Speaking Time (130 WPM): ${stats.speakingTimeFormatted}
+
+TOP WORD FREQUENCY (Excluding Stopwords):
+------------------------------------------------
+${topWordsReport || '  No word frequency available.'}
+
+================================================
+RAW TEXT CONTENT:
+================================================
+${text}
+`;
+
+        const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `word-count-report-${Date.now()}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported stats report as TXT!');
+      });
+    }
+
+
+
+    // Initial Stats calculation on load
+    updateStats();
+    updateCursorInfo();
+  })();
+</script>

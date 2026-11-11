@@ -1,0 +1,662 @@
+---
+import { 
+  FileCode, 
+  Upload, 
+  Download, 
+  Copy, 
+  Trash2, 
+  Sparkles, 
+  Check, 
+  ShieldCheck, 
+  AlertTriangle,
+  Code2,
+  Info,
+  Loader2
+} from 'lucide-react';
+
+export interface Props {
+  hideSeoSection?: boolean;
+}
+
+const { hideSeoSection = false } = Astro.props;
+---
+
+<div class="space-y-8 min-h-[500px]">
+  <!-- Main Tool Container -->
+  <div class="rounded-2xl bg-[#091124] border border-white/10 p-4 sm:p-6 shadow-2xl space-y-6">
+    
+    <!-- Top Action & Controls Header -->
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+      
+      <!-- Tool Title -->
+      <div class="flex items-center gap-2 text-white font-bold text-sm shrink-0">
+        <Code2 className="text-[#FF5722]" size={20} />
+        <span>JSON to XML Converter</span>
+      </div>
+
+      <!-- Settings & Controls Toolbar -->
+      <div class="flex flex-wrap items-center gap-3 text-xs font-mono w-full lg:w-auto justify-start lg:justify-end">
+        
+        <!-- Indent Size Selector -->
+        <div class="flex items-center gap-2 bg-[#060b17] border border-white/10 px-3 py-1.5 rounded-lg text-slate-300">
+          <label for="indent-select-json2xml" class="text-slate-400 font-semibold">Indent:</label>
+          <select id="indent-select-json2xml" class="bg-slate-900 text-slate-100 focus:outline-none cursor-pointer border border-slate-800 rounded px-1.5 py-0.5">
+            <option value="2" selected class="bg-slate-900 text-slate-100">2 Spaces</option>
+            <option value="4" class="bg-slate-900 text-slate-100">4 Spaces</option>
+            <option value="minified" class="bg-slate-900 text-slate-100">Minified (1 Line)</option>
+          </select>
+        </div>
+
+        <!-- Sample JSON Button -->
+        <button
+          type="button"
+          id="btn-sample-json2xml"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 transition-colors cursor-pointer"
+        >
+          <Sparkles size={13} className="text-amber-400" />
+          <span>Sample JSON</span>
+        </button>
+
+        <!-- Upload File Button -->
+        <button
+          type="button"
+          id="btn-upload-json2xml"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 transition-colors cursor-pointer"
+        >
+          <Upload size={13} className="text-blue-400" />
+          <span>Upload JSON</span>
+        </button>
+        <input type="file" id="file-input-json2xml" accept=".json,.txt" class="hidden" />
+
+        <!-- Clear Button -->
+        <button
+          type="button"
+          id="btn-clear-json2xml"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-red-400 hover:border-red-500/30 transition-colors cursor-pointer"
+        >
+          <Trash2 size={13} />
+          <span>Clear</span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Error Alert Banner -->
+    <div id="alert-error-json2xml" class="hidden p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-xs font-mono flex items-start gap-3">
+      <AlertTriangle size={18} className="shrink-0 mt-0.5 text-red-400" />
+      <div id="alert-error-msg-json2xml" class="leading-relaxed"></div>
+    </div>
+
+    <!-- Soft Warning Banner for Large Datasets -->
+    <div id="alert-warn-json2xml" class="hidden p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-300 text-xs font-mono flex items-start gap-3">
+      <Info size={18} className="shrink-0 mt-0.5 text-amber-400" />
+      <div id="alert-warn-msg-json2xml" class="leading-relaxed"></div>
+    </div>
+
+    <!-- Auto Root Wrapper Notice Banner -->
+    <div id="alert-auto-root-json2xml" class="hidden p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-300 text-xs font-mono flex items-start gap-2.5">
+      <Info size={16} className="shrink-0 mt-0.5 text-amber-400" />
+      <div class="leading-relaxed">
+        <strong class="text-amber-200 font-bold block">Auto-added XML Root Notice:</strong>
+        <span id="alert-auto-root-msg-json2xml">XML requires a single top-level root element. The input JSON was automatically wrapped inside a <code class="text-amber-200 font-bold">&lt;root&gt;</code> tag.</span>
+      </div>
+    </div>
+
+    <!-- Info Note on JSON → XML Conversion Conventions -->
+    <div class="p-3.5 bg-blue-500/10 border border-blue-500/20 rounded-xl text-blue-300 text-xs font-mono flex items-start gap-2.5">
+      <Info size={16} className="shrink-0 mt-0.5 text-blue-400" />
+      <div class="leading-relaxed space-y-1">
+        <strong class="text-blue-200 font-bold block">JSON to XML Conversion Conventions & Rules:</strong>
+        <ul class="list-disc list-inside space-y-0.5 text-slate-300">
+          <li><strong>Element Tags:</strong> Standard JSON object keys become XML tag names (e.g. <code class="text-blue-300">&#123; "title": "Clean Code" &#125;</code> &rarr; <code class="text-blue-300">&lt;title&gt;Clean Code&lt;/title&gt;</code>)</li>
+          <li><strong>XML Attributes:</strong> Keys prefixed with <code class="text-blue-300 font-bold">@_</code> become attributes on the parent element (e.g. <code class="text-blue-300">&#123; "@_id": "b101" &#125;</code> &rarr; <code class="text-blue-300">id="b101"</code>)</li>
+          <li><strong>Text Content:</strong> A <code class="text-blue-300 font-bold">#text</code> property represents the element's direct inner text content</li>
+          <li><strong>Arrays:</strong> Array items repeat their parent tag key as sibling elements (e.g. <code class="text-blue-300">&#123; "item": [1, 2] &#125;</code> &rarr; <code class="text-blue-300">&lt;item&gt;1&lt;/item&gt;&lt;item&gt;2&lt;/item&gt;</code>)</li>
+          <li><strong>Single Root Requirement:</strong> Requires a single top-level JSON key. Payloads with multiple keys or arrays are wrapped in <code class="text-blue-300 font-bold">&lt;root&gt;</code></li>
+          <li><strong>Tag Sanitization:</strong> Spaces and invalid XML characters are converted to underscores (<code class="text-blue-300">_</code>), and numeric start characters are prefixed</li>
+          <li><strong>Null Values:</strong> Converted to empty XML elements (e.g. <code class="text-blue-300">&lt;key/&gt;</code>)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Dual Pane Editor & Result Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- Left Pane: Input JSON Textarea & Drag-and-Drop Dropzone -->
+      <div class="flex flex-col space-y-3">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+          <span class="flex items-center gap-1.5 font-bold text-slate-200">
+            <Code2 size={14} className="text-[#FF5722]" />
+            Input JSON Payload
+          </span>
+          <span id="char-count-json2xml">0 chars • 0 lines</span>
+        </div>
+
+        <div id="dropzone-json2xml" class="relative flex-1 group min-h-[360px] lg:min-h-[420px] flex flex-col rounded-xl border border-white/10 bg-[#060b17] overflow-hidden focus-within:border-[#FF5722]/60 transition-all">
+          <textarea
+            id="json-input-area"
+            class="w-full h-full p-4 bg-transparent text-slate-200 font-mono text-xs leading-relaxed focus:outline-none resize-none overflow-y-auto"
+            placeholder='Paste your JSON payload here, or drag & drop a .json file... (Attributes use @_prefix, text content uses #text)'
+            spellcheck="false"
+          ></textarea>
+
+          <!-- Drag & Drop Overlay -->
+          <div id="drop-overlay-json2xml" class="absolute inset-0 bg-[#FF5722]/20 backdrop-blur-sm border-2 border-dashed border-[#FF5722] rounded-xl flex items-center justify-center pointer-events-none opacity-0 transition-opacity">
+            <div class="text-center space-y-2">
+              <Upload size={32} className="text-white mx-auto animate-bounce" />
+              <p class="text-sm font-mono font-bold text-white">Drop JSON File to Convert</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Pane: Formatted XML Output with Syntax Highlighting -->
+      <div class="flex flex-col space-y-3">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+          <span class="flex items-center gap-1.5 font-bold text-slate-200">
+            <FileCode size={14} className="text-emerald-400" />
+            Syntax-Highlighted XML Result
+          </span>
+          <div class="flex items-center gap-2">
+            <span id="processing-indicator-json2xml" class="hidden items-center gap-1 text-amber-400">
+              <Loader2 size={12} className="animate-spin" />
+              <span>Processing...</span>
+            </span>
+            <span id="xml-size-json2xml" class="text-emerald-400 font-semibold">0 bytes</span>
+          </div>
+        </div>
+
+        <div class="relative flex-1 bg-[#060b17] border border-white/10 rounded-xl overflow-hidden min-h-[360px] lg:min-h-[420px] flex flex-col">
+          <pre 
+            id="xml-output-area" 
+            class="flex-1 w-full h-full p-4 overflow-auto text-slate-200 font-mono text-xs leading-relaxed whitespace-pre-wrap select-text"
+          ><span class="text-slate-600 italic">Formatted XML will appear here...</span></pre>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Action Bar -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-5">
+      <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+        <ShieldCheck size={16} className="text-emerald-400" />
+        <span>100% Private Client-Side Conversion • Fast XML Builder Engine</span>
+      </div>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto">
+        <button
+          type="button"
+          id="btn-copy-xml-json2xml"
+          disabled
+          class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 text-slate-200 font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <Copy size={15} id="icon-copy-json2xml" />
+          <Check size={15} id="icon-check-json2xml" class="hidden text-emerald-400" />
+          <span id="text-copy-json2xml">Copy XML</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-download-xml-json2xml"
+          disabled
+          class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-[#FF5722] hover:bg-[#ff6c3b] text-white font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-lg hover:shadow-orange-500/20 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <Download size={15} />
+          <span id="text-download-json2xml">Download as .xml</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  import { XMLBuilder } from 'fast-xml-parser';
+
+  const defaultSampleJson = `{
+  "bookstore": {
+    "@_name": "Tech Reads",
+    "@_location": "San Francisco",
+    "book": [
+      {
+        "@_category": "programming",
+        "@_id": "b101",
+        "title": "Clean Code",
+        "author": "Robert C. Martin",
+        "year": 2008,
+        "price": {
+          "@_currency": "USD",
+          "#text": 42.50
+        },
+        "inStock": true,
+        "notes": null
+      },
+      {
+        "@_category": "design",
+        "@_id": "b102",
+        "title": "Design Patterns",
+        "author": [
+          "Erich Gamma",
+          "Richard Helm"
+        ],
+        "year": 1994,
+        "price": {
+          "@_currency": "USD",
+          "#text": 54.99
+        },
+        "inStock": true
+      }
+    ]
+  }
+}`;
+
+  function initJsonToXmlTool() {
+    const jsonInput = document.getElementById('json-input-area') as HTMLTextAreaElement | null;
+    const xmlOutput = document.getElementById('xml-output-area');
+    const indentSelect = document.getElementById('indent-select-json2xml') as HTMLSelectElement | null;
+
+    const dropzone = document.getElementById('dropzone-json2xml');
+    const dropOverlay = document.getElementById('drop-overlay-json2xml');
+
+    const btnSample = document.getElementById('btn-sample-json2xml');
+    const btnUpload = document.getElementById('btn-upload-json2xml');
+    const fileInput = document.getElementById('file-input-json2xml') as HTMLInputElement | null;
+    const btnClear = document.getElementById('btn-clear-json2xml');
+
+    const alertError = document.getElementById('alert-error-json2xml');
+    const alertErrorMsg = document.getElementById('alert-error-msg-json2xml');
+    const alertWarn = document.getElementById('alert-warn-json2xml');
+    const alertWarnMsg = document.getElementById('alert-warn-msg-json2xml');
+    const alertAutoRoot = document.getElementById('alert-auto-root-json2xml');
+    
+    const charCountEl = document.getElementById('char-count-json2xml');
+    const xmlSizeEl = document.getElementById('xml-size-json2xml');
+    const processingIndicator = document.getElementById('processing-indicator-json2xml');
+
+    const btnCopy = document.getElementById('btn-copy-xml-json2xml') as HTMLButtonElement | null;
+    const iconCopy = document.getElementById('icon-copy-json2xml');
+    const iconCheck = document.getElementById('icon-check-json2xml');
+    const textCopy = document.getElementById('text-copy-json2xml');
+
+    const btnDownload = document.getElementById('btn-download-xml-json2xml') as HTMLButtonElement | null;
+    const textDownload = document.getElementById('text-download-json2xml');
+
+    let currentXmlString = '';
+    let currentUploadedFileName: string | null = null;
+    let currentParsedJson: any = null;
+
+    function showError(msg: string) {
+      if (alertError && alertErrorMsg) {
+        alertErrorMsg.textContent = msg;
+        alertError.classList.remove('hidden');
+      }
+    }
+
+    function clearError() {
+      if (alertError) alertError.classList.add('hidden');
+    }
+
+    function showWarn(msg: string) {
+      if (alertWarn && alertWarnMsg) {
+        alertWarnMsg.textContent = msg;
+        alertWarn.classList.remove('hidden');
+      }
+    }
+
+    function clearWarn() {
+      if (alertWarn) alertWarn.classList.add('hidden');
+    }
+
+    function showAutoRootNotice(show: boolean) {
+      if (alertAutoRoot) {
+        if (show) {
+          alertAutoRoot.classList.remove('hidden');
+        } else {
+          alertAutoRoot.classList.add('hidden');
+        }
+      }
+    }
+
+    function setButtonsEnabled(enabled: boolean) {
+      if (btnCopy) btnCopy.disabled = !enabled;
+      if (btnDownload) btnDownload.disabled = !enabled;
+    }
+
+    function sanitizeKeys(obj: any): any {
+      if (obj === null || typeof obj !== 'object') return obj;
+      if (Array.isArray(obj)) return obj.map(sanitizeKeys);
+
+      const result: Record<string, any> = {};
+      for (const key of Object.keys(obj)) {
+        let cleanKey = key;
+        if (key.startsWith('@_')) {
+          const attrName = key.slice(2);
+          let cleanAttr = attrName.trim().replace(/[^\w-.:]/g, '_');
+          if (!cleanAttr || /^[^a-zA-Z_]/.test(cleanAttr)) {
+            cleanAttr = '_' + cleanAttr;
+          }
+          cleanKey = '@_' + cleanAttr;
+        } else if (key === '#text') {
+          cleanKey = '#text';
+        } else {
+          let cleanTag = key.trim().replace(/[^\w-.:]/g, '_');
+          if (!cleanTag || /^[^a-zA-Z_]/.test(cleanTag) || /^xml/i.test(cleanTag)) {
+            cleanTag = '_' + cleanTag;
+          }
+          cleanKey = cleanTag;
+        }
+        result[cleanKey] = sanitizeKeys(obj[key]);
+      }
+      return result;
+    }
+
+    function syntaxHighlightXml(xmlStr: string): string {
+      if (!xmlStr) return '';
+      
+      const escaped = xmlStr
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      return escaped.replace(
+        /(&lt;\?xml.*?\?&gt;)|(&lt;!--.*?--&gt;)|(&lt;\/?[\w-.:]+)|(\/?&gt;)|([\w-.:]+)=(&quot;.*?&quot;|&#39;.*?&#39;)/g,
+        (match, decl, comment, tag, closeTag, attrName, attrVal) => {
+          if (decl) {
+            return `<span class="text-purple-400 font-semibold">${decl}</span>`;
+          }
+          if (comment) {
+            return `<span class="text-slate-500 italic">${comment}</span>`;
+          }
+          if (tag) {
+            const isClosing = tag.startsWith('&lt;/');
+            const tagName = tag.replace(/^&lt;\/?/, '');
+            const bracket = isClosing ? '&lt;/' : '&lt;';
+            return `<span class="text-slate-500">${bracket}</span><span class="text-sky-400 font-bold">${tagName}</span>`;
+          }
+          if (closeTag) {
+            return `<span class="text-slate-500">${closeTag}</span>`;
+          }
+          if (attrName && attrVal) {
+            return `<span class="text-amber-400 font-semibold">${attrName}</span><span class="text-slate-400">=</span><span class="text-emerald-400">${attrVal}</span>`;
+          }
+          return match;
+        }
+      );
+    }
+
+    function renderFormattedXml() {
+      if (currentParsedJson === null || !xmlOutput) return;
+
+      const indentVal = indentSelect ? indentSelect.value : '2';
+      const isMinified = indentVal === 'minified';
+      const indentBy = indentVal === '4' ? '    ' : '  ';
+
+      const builder = new XMLBuilder({
+        ignoreAttributes: false,
+        attributeNamePrefix: "@_",
+        textNodeName: "#text",
+        format: !isMinified,
+        indentBy: isMinified ? '' : indentBy,
+        suppressEmptyNode: false
+      });
+
+      const sanitizedData = sanitizeKeys(currentParsedJson);
+      
+      let xmlObjectToBuild: any;
+      let isAutoWrapped = false;
+
+      if (Array.isArray(sanitizedData)) {
+        xmlObjectToBuild = { root: { item: sanitizedData } };
+        isAutoWrapped = true;
+      } else if (typeof sanitizedData === 'object' && sanitizedData !== null) {
+        const keys = Object.keys(sanitizedData);
+        // XML root must be a single non-attribute element tag
+        const nonAttrKeys = keys.filter(k => !k.startsWith('@_'));
+        if (nonAttrKeys.length === 1 && keys.length === 1) {
+          xmlObjectToBuild = sanitizedData;
+        } else {
+          xmlObjectToBuild = { root: sanitizedData };
+          isAutoWrapped = true;
+        }
+      } else {
+        xmlObjectToBuild = { root: sanitizedData };
+        isAutoWrapped = true;
+      }
+
+      showAutoRootNotice(isAutoWrapped);
+
+      const builtBody = builder.build(xmlObjectToBuild);
+      const declaration = `<?xml version="1.0" encoding="UTF-8"?>`;
+      
+      if (isMinified) {
+        currentXmlString = declaration + builtBody;
+      } else {
+        currentXmlString = declaration + '\n' + builtBody;
+      }
+
+      xmlOutput.innerHTML = syntaxHighlightXml(currentXmlString);
+
+      if (xmlSizeEl) {
+        const bytes = new Blob([currentXmlString]).size;
+        let sizeStr = `${bytes.toLocaleString()} bytes`;
+        if (bytes > 1024 * 1024) {
+          sizeStr = `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        } else if (bytes > 1024) {
+          sizeStr = `${(bytes / 1024).toFixed(1)} KB`;
+        }
+        xmlSizeEl.textContent = sizeStr;
+      }
+    }
+
+    function processJson() {
+      clearError();
+      clearWarn();
+
+      if (!jsonInput || !xmlOutput) return;
+
+      const rawText = jsonInput.value;
+      const lines = rawText ? rawText.split('\n').length : 0;
+      if (charCountEl) {
+        charCountEl.textContent = `${rawText.length.toLocaleString()} chars • ${lines.toLocaleString()} lines`;
+      }
+
+      if (!rawText.trim()) {
+        xmlOutput.innerHTML = '<span class="text-slate-600 italic">Formatted XML will appear here...</span>';
+        currentXmlString = '';
+        currentParsedJson = null;
+        showAutoRootNotice(false);
+        if (xmlSizeEl) xmlSizeEl.textContent = '0 bytes';
+        setButtonsEnabled(false);
+        return;
+      }
+
+      // Check soft warning for large files (> 2MB or > 5,000 lines)
+      const byteSize = new Blob([rawText]).size;
+      const sizeMB = byteSize / (1024 * 1024);
+      if (lines > 5000 || sizeMB > 2) {
+        showWarn(`Large JSON payload detected (${lines.toLocaleString()} lines, ${sizeMB.toFixed(2)} MB). Processing in browser memory.`);
+      }
+
+      if (processingIndicator) processingIndicator.classList.remove('hidden');
+
+      setTimeout(() => {
+        try {
+          currentParsedJson = JSON.parse(rawText);
+          renderFormattedXml();
+          setButtonsEnabled(true);
+
+          // Update download button text with filename
+          if (textDownload) {
+            if (currentUploadedFileName) {
+              const baseName = currentUploadedFileName.replace(/\.[^/.]+$/, '');
+              textDownload.textContent = `Download as ${baseName}.xml`;
+            } else {
+              textDownload.textContent = 'Download as .xml';
+            }
+          }
+
+        } catch (err: any) {
+          showError(`Invalid JSON Syntax: ${err?.message || err}`);
+          xmlOutput.innerHTML = '<span class="text-red-400/70 italic">Conversion failed due to invalid JSON syntax.</span>';
+          currentXmlString = '';
+          currentParsedJson = null;
+          showAutoRootNotice(false);
+          if (xmlSizeEl) xmlSizeEl.textContent = 'Invalid JSON';
+          setButtonsEnabled(false);
+        } finally {
+          if (processingIndicator) processingIndicator.classList.add('hidden');
+        }
+      }, 10);
+    }
+
+    // Drag & Drop File Handling
+    if (dropzone && jsonInput && dropOverlay) {
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropOverlay.classList.remove('opacity-0');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropOverlay.classList.add('opacity-0');
+        });
+      });
+
+      dropzone.addEventListener('drop', (e: DragEvent) => {
+        const file = e.dataTransfer?.files?.[0];
+        if (!file) return;
+
+        currentUploadedFileName = file.name;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          jsonInput.value = evt.target?.result as string || '';
+          processJson();
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    // Input Text Event Listeners
+    if (jsonInput) {
+      jsonInput.addEventListener('input', () => {
+        currentUploadedFileName = null; // reset filename when typing
+        processJson();
+      });
+    }
+
+    // Indent Selector Change
+    if (indentSelect) {
+      indentSelect.addEventListener('change', () => {
+        if (currentParsedJson !== null) {
+          renderFormattedXml();
+        }
+      });
+    }
+
+    // Sample Button Listener
+    if (btnSample && jsonInput) {
+      btnSample.addEventListener('click', () => {
+        currentUploadedFileName = null;
+        jsonInput.value = defaultSampleJson;
+        processJson();
+      });
+    }
+
+    // Upload Button Listener
+    if (btnUpload && fileInput) {
+      btnUpload.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e: Event) => {
+        const target = e.target as HTMLInputElement;
+        const file = target.files?.[0];
+        if (!file || !jsonInput) return;
+
+        currentUploadedFileName = file.name;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          jsonInput.value = evt.target?.result as string || '';
+          processJson();
+        };
+        reader.readAsText(file);
+        target.value = '';
+      });
+    }
+
+    // Clear Button Listener
+    if (btnClear && jsonInput) {
+      btnClear.addEventListener('click', () => {
+        jsonInput.value = '';
+        currentUploadedFileName = null;
+        currentXmlString = '';
+        currentParsedJson = null;
+        clearError();
+        clearWarn();
+        showAutoRootNotice(false);
+        processJson();
+      });
+    }
+
+    // Copy XML Button Listener
+    if (btnCopy) {
+      btnCopy.addEventListener('click', () => {
+        if (!currentXmlString) return;
+        navigator.clipboard.writeText(currentXmlString).then(() => {
+          if (iconCopy && iconCheck && textCopy) {
+            iconCopy.classList.add('hidden');
+            iconCheck.classList.remove('hidden');
+            textCopy.textContent = 'Copied!';
+            setTimeout(() => {
+              iconCopy.classList.remove('hidden');
+              iconCheck.classList.add('hidden');
+              textCopy.textContent = 'Copy XML';
+            }, 2000);
+          }
+        });
+      });
+    }
+
+    // Download XML Button Listener
+    if (btnDownload) {
+      btnDownload.addEventListener('click', () => {
+        if (!currentXmlString) return;
+
+        let downloadFileName = 'converted-data.xml';
+        if (currentUploadedFileName) {
+          const baseName = currentUploadedFileName.replace(/\.[^/.]+$/, '');
+          if (baseName.trim().length > 0) {
+            downloadFileName = `${baseName.trim()}.xml`;
+          }
+        }
+
+        const blob = new Blob([currentXmlString], { type: 'application/xml;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = downloadFileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    // Initial pre-fill with sample JSON if input is currently empty
+    if (jsonInput && !jsonInput.value.trim()) {
+      jsonInput.value = defaultSampleJson;
+      processJson();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initJsonToXmlTool);
+  } else {
+    initJsonToXmlTool();
+  }
+  document.addEventListener('astro:page-load', initJsonToXmlTool);
+</script>
+

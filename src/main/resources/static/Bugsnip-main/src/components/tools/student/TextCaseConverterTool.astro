@@ -1,0 +1,521 @@
+---
+import { 
+  Type, 
+  Copy, 
+  Download, 
+  Trash2, 
+  Check, 
+  Sparkles, 
+  ShieldCheck, 
+  HelpCircle,
+  ArrowLeftRight,
+  FileText,
+  Zap,
+  AlignLeft
+} from 'lucide-react';
+import { CASE_CONVERTERS, type CaseType } from '../../../utils/caseConverters';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  headingTitle?: string;
+  seoParagraph1?: string;
+  seoParagraph2?: string;
+  faqs?: FaqItem[];
+}
+
+const defaultFaqs: FaqItem[] = [
+  {
+    question: "Is my text uploaded or sent to any server?",
+    answer: "No. 100% of the case conversion processing happens locally in your web browser memory. Your text never leaves your device."
+  },
+  {
+    question: "What is the difference between Title Case and Capitalized Case?",
+    answer: "Title Case capitalizes major words while keeping minor words (like 'a', 'an', 'the', 'of', 'in') lowercase unless they start or end a sentence. Capitalized Case (Start Case) capitalizes every single word without exception."
+  },
+  {
+    question: "Does this tool work with emojis, numbers, and non-English text?",
+    answer: "Yes! Our engine uses Unicode-aware regex matching (\\p{L} and \\p{N}). Symbols, numbers, non-English letters, and emojis pass through untouched without throwing errors."
+  },
+  {
+    question: "Can I convert existing camelCase or snake_case back into plain words?",
+    answer: "Yes! Our intelligent tokenizer automatically detects camelCase, PascalCase, snake_case, and kebab-case boundaries, allowing seamless conversion between any format."
+  }
+];
+
+const {
+  headingTitle = "Professional Client-Side Text Case Converter",
+  seoParagraph1 = "Bugsnip's Text Case Converter is an ultra-fast, privacy-first online tool for developers, writers, editors, and students. Instantly convert text into UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, and more with zero server uploads.",
+  seoParagraph2 = "Built with a lightweight client-side engine, all text transformations, word counting, and character analysis execute 100% locally in your browser. Handles Unicode characters, emojis, multi-line code, and massive blocks of text smoothly with debounced real-time previewing.",
+  faqs = defaultFaqs
+} = Astro.props;
+
+const caseList = Object.values(CASE_CONVERTERS);
+---
+
+<div id="case-converter-tool-container" class="space-y-8 text-slate-100 transition-colors duration-200">
+  <!-- Toast Notification -->
+  <div 
+    id="toast-notification" 
+    class="fixed bottom-6 right-6 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 px-4 py-3 rounded-xl bg-emerald-500 text-slate-950 font-mono text-xs font-bold shadow-2xl"
+  >
+    <Check size={16} />
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Main Container Card -->
+  <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-6 shadow-2xl space-y-6">
+    
+    <!-- Header Control Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      <div>
+        <div class="flex items-center gap-2">
+          <Type class="text-emerald-400 w-5 h-5" />
+          <h2 class="text-xl font-bold font-sans text-white tracking-tight" id="tool-title">{headingTitle}</h2>
+        </div>
+        <p class="text-xs text-slate-400 font-mono mt-1">Live client-side text transformations • 12 case styles supported</p>
+      </div>
+
+      <!-- Action Buttons Top Right -->
+      <div class="flex items-center gap-2 text-xs font-mono">
+        <button
+          type="button"
+          id="btn-load-sample"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+          title="Load sample text"
+        >
+          <Sparkles size={13} class="text-amber-400" />
+          <span class="hidden sm:inline">Sample Text</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-clear-all"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-red-500/10 text-slate-300 hover:text-red-400 border border-slate-800 hover:border-red-500/30 transition-colors cursor-pointer"
+          title="Clear input and output"
+        >
+          <Trash2 size={13} />
+          <span>Clear</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Case Option Buttons Grid (12 Cases) -->
+    <div>
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">Select Case Format</span>
+        <span id="active-case-indicator" class="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full font-medium">
+          Active: Title Case
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+        {caseList.map((item) => (
+          <button
+            type="button"
+            data-case={item.id}
+            class="case-btn text-left p-2.5 rounded-xl border border-slate-800 bg-slate-950/70 hover:bg-slate-800/80 hover:border-slate-700 transition-all cursor-pointer group flex flex-col justify-between"
+          >
+            <div>
+              <div class="text-xs font-bold font-mono text-slate-200 group-hover:text-emerald-400 transition-colors flex items-center justify-between">
+                <span>{item.label}</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 opacity-0 group-data-[active=true]:opacity-100 transition-opacity"></span>
+              </div>
+              <div class="text-[10px] font-mono text-slate-400 truncate mt-1 bg-slate-900/90 px-1.5 py-0.5 rounded border border-slate-800/60">
+                {item.example}
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Two Panel Editor Layout: Input vs Output -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+      
+      <!-- Input Panel -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <label for="input-text" class="text-xs font-mono font-semibold text-slate-300 flex items-center gap-1.5">
+            <AlignLeft size={14} class="text-slate-400" />
+            <span>Input Text</span>
+          </label>
+          <div class="flex items-center gap-3 text-xs font-mono text-slate-400">
+            <span>Words: <strong id="stat-words" class="text-slate-200">0</strong></span>
+            <span>Chars: <strong id="stat-chars" class="text-slate-200">0</strong></span>
+          </div>
+        </div>
+
+        <div class="relative">
+          <textarea
+            id="input-text"
+            rows="10"
+            class="w-full rounded-xl bg-slate-950 border border-slate-800 p-4 text-sm font-mono text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all resize-y min-h-[260px] leading-relaxed"
+            placeholder="Type or paste your text here..."
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-between text-xs font-mono text-slate-500 px-1 pt-1">
+          <span class="flex items-center gap-1">
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] text-slate-300">Ctrl</kbd>
+            <span>+</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] text-slate-300">A</kbd>
+            <span class="ml-1 text-slate-400">Select All</span>
+          </span>
+
+          <button
+            type="button"
+            id="btn-copy-input"
+            class="flex items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+          >
+            <Copy size={12} />
+            <span>Copy Input</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Output Panel -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <label for="output-text" class="text-xs font-mono font-semibold text-slate-300 flex items-center gap-1.5">
+            <Zap size={14} class="text-emerald-400" />
+            <span>Converted Output</span>
+          </label>
+          <span id="output-char-count" class="text-xs font-mono text-slate-400">
+            0 chars
+          </span>
+        </div>
+
+        <div class="relative">
+          <textarea
+            id="output-text"
+            readonly
+            rows="10"
+            class="w-full rounded-xl bg-slate-950/90 border border-slate-800 p-4 text-sm font-mono text-emerald-300 placeholder-slate-700 focus:outline-none transition-all resize-y min-h-[260px] leading-relaxed select-all"
+            placeholder="Converted text will appear here instantly..."
+          ></textarea>
+
+          <!-- Floating quick swap icon inside output top-right -->
+          <button
+            type="button"
+            id="btn-swap-text"
+            class="absolute top-3 right-3 p-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white transition-all cursor-pointer shadow-lg flex items-center gap-1.5 text-xs font-mono"
+            title="Swap Output into Input for chained conversion"
+          >
+            <ArrowLeftRight size={13} class="text-emerald-400" />
+            <span class="hidden sm:inline">Swap</span>
+          </button>
+        </div>
+
+        <!-- Output Action Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="btn-copy-result"
+              class="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-bold transition-all shadow-lg hover:shadow-emerald-500/20 cursor-pointer"
+            >
+              <Copy size={14} />
+              <span>Copy Result</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-export-txt"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-mono transition-colors cursor-pointer"
+            >
+              <Download size={13} />
+              <span>Export .txt</span>
+            </button>
+          </div>
+
+          <span class="text-[11px] font-mono text-slate-500 hidden sm:inline">
+            100% Client-Side Engine
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Privacy Security Feature Card -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-4 flex items-start gap-3">
+      <div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
+        <ShieldCheck size={18} />
+      </div>
+      <div>
+        <h3 class="text-xs font-bold font-mono text-slate-200">100% Local & Private</h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">No data is sent to external servers. Your text remains isolated in your browser environment.</p>
+      </div>
+    </div>
+
+    <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-4 flex items-start gap-3">
+      <div class="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 shrink-0">
+        <Zap size={18} />
+      </div>
+      <div>
+        <h3 class="text-xs font-bold font-mono text-slate-200">Debounced & High Speed</h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">Handles 10,000+ words seamlessly without freezing or lag during live input typing.</p>
+      </div>
+    </div>
+
+    <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-4 flex items-start gap-3">
+      <div class="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 shrink-0">
+        <FileText size={18} />
+      </div>
+      <div>
+        <h3 class="text-xs font-bold font-mono text-slate-200">Unicode & Emoji Safe</h3>
+        <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">Fully compatible with international alphabets, math symbols, and multi-byte emojis.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Branding -->
+  <div class="text-center pt-2 pb-4">
+    <p class="text-xs font-mono text-slate-500">
+      Bugsnip Text Case Converter • Built for Developers, Editors & Content Creators
+    </p>
+  </div>
+</div>
+
+<script>
+  import { CASE_CONVERTERS, convertTextCase, type CaseType } from '../../../utils/caseConverters';
+  import { getWordCount, getCharacterCount, debounce } from '../../../utils/textStats';
+
+  // Sample texts for quick demonstration
+  const SAMPLE_TEXTS = [
+    "Welcome to Bugsnip! Convert your text into camelCase, PascalCase, snake_case, Title Case, and more instantly inside your browser.",
+    "THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG. 1234567890! Special symbols & emojis 🚀 work perfectly.",
+    "function processUserData(userId, userEmail) {\n  const formattedName = 'john_doe';\n  return { id: userId, email: userEmail, username: formattedName };\n}"
+  ];
+
+  let sampleIndex = 0;
+  let activeCase: CaseType = 'title';
+
+  // DOM Element References
+  const inputEl = document.getElementById('input-text') as HTMLTextAreaElement | null;
+  const outputEl = document.getElementById('output-text') as HTMLTextAreaElement | null;
+  const statWordsEl = document.getElementById('stat-words');
+  const statCharsEl = document.getElementById('stat-chars');
+  const outputCharCountEl = document.getElementById('output-char-count');
+  const activeCaseIndicatorEl = document.getElementById('active-case-indicator');
+  const caseBtns = document.querySelectorAll('.case-btn');
+
+  const btnLoadSample = document.getElementById('btn-load-sample');
+  const btnClearAll = document.getElementById('btn-clear-all');
+  const btnCopyResult = document.getElementById('btn-copy-result');
+  const btnCopyInput = document.getElementById('btn-copy-input');
+  const btnSwapText = document.getElementById('btn-swap-text');
+  const btnExportTxt = document.getElementById('btn-export-txt');
+  const toastEl = document.getElementById('toast-notification');
+  const toastMsgEl = document.getElementById('toast-message');
+
+  let toastTimeout: ReturnType<typeof setTimeout> | null = null;
+
+  // Show Toast Confirmation
+  function showToast(message: string) {
+    if (!toastEl || !toastMsgEl) return;
+    toastMsgEl.textContent = message;
+    toastEl.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+    toastEl.classList.add('translate-y-0', 'opacity-100');
+
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toastEl.classList.remove('translate-y-0', 'opacity-100');
+      toastEl.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+    }, 2500);
+  }
+
+  // Update Active Button Styling
+  function updateCaseButtonsUI() {
+    caseBtns.forEach(btn => {
+      const caseAttr = btn.getAttribute('data-case') as CaseType;
+      if (caseAttr === activeCase) {
+        btn.setAttribute('data-active', 'true');
+        btn.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-500/10', 'border-emerald-500/40');
+        btn.classList.remove('bg-slate-950/70', 'border-slate-800');
+      } else {
+        btn.removeAttribute('data-active');
+        btn.classList.remove('ring-2', 'ring-emerald-500', 'bg-emerald-500/10', 'border-emerald-500/40');
+        btn.classList.add('bg-slate-950/70', 'border-slate-800');
+      }
+    });
+
+    const info = CASE_CONVERTERS[activeCase];
+    if (activeCaseIndicatorEl && info) {
+      activeCaseIndicatorEl.textContent = `Active: ${info.label}`;
+    }
+  }
+
+  // Core Conversion & UI Refresh
+  function runConversion() {
+    if (!inputEl || !outputEl) return;
+
+    const rawText = inputEl.value;
+
+    // Update Input Stats
+    const words = getWordCount(rawText);
+    const chars = getCharacterCount(rawText);
+
+    if (statWordsEl) statWordsEl.textContent = words.toLocaleString();
+    if (statCharsEl) statCharsEl.textContent = chars.toLocaleString();
+
+    // Convert Text
+    if (!rawText) {
+      outputEl.value = '';
+      if (outputCharCountEl) outputCharCountEl.textContent = '0 chars';
+      return;
+    }
+
+    const converted = convertTextCase(rawText, activeCase);
+    outputEl.value = converted;
+
+    const outChars = getCharacterCount(converted);
+    if (outputCharCountEl) outputCharCountEl.textContent = `${outChars.toLocaleString()} chars`;
+  }
+
+  // Debounced live converter for typing (150ms delay)
+  const debouncedRunConversion = debounce(runConversion, 150);
+
+  // Set Active Case and Run
+  function setActiveCase(caseType: CaseType) {
+    activeCase = caseType;
+    updateCaseButtonsUI();
+    runConversion();
+  }
+
+  // Attach Event Listeners
+  function init() {
+    updateCaseButtonsUI();
+
+    // Load initial sample text if input is empty
+    if (inputEl && !inputEl.value) {
+      inputEl.value = SAMPLE_TEXTS[0];
+      runConversion();
+    }
+
+    // Click on Case Buttons
+    caseBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const caseType = btn.getAttribute('data-case') as CaseType;
+        if (caseType) {
+          setActiveCase(caseType);
+        }
+      });
+    });
+
+    // Input Typing Live Refresh
+    if (inputEl) {
+      inputEl.addEventListener('input', () => {
+        debouncedRunConversion();
+      });
+    }
+
+    // Load Sample Button
+    if (btnLoadSample) {
+      btnLoadSample.addEventListener('click', () => {
+        if (!inputEl) return;
+        sampleIndex = (sampleIndex + 1) % SAMPLE_TEXTS.length;
+        inputEl.value = SAMPLE_TEXTS[sampleIndex];
+        runConversion();
+        showToast('Sample text loaded!');
+      });
+    }
+
+    // Clear Button
+    if (btnClearAll) {
+      btnClearAll.addEventListener('click', () => {
+        if (inputEl) inputEl.value = '';
+        if (outputEl) outputEl.value = '';
+        runConversion();
+        showToast('Input & output cleared!');
+      });
+    }
+
+    // Copy Result Button
+    if (btnCopyResult && outputEl) {
+      btnCopyResult.addEventListener('click', async () => {
+        const val = outputEl.value;
+        if (!val) {
+          showToast('Nothing to copy!');
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(val);
+          showToast('Result copied to clipboard!');
+        } catch {
+          outputEl.select();
+          document.execCommand('copy');
+          showToast('Result copied!');
+        }
+      });
+    }
+
+    // Copy Input Button
+    if (btnCopyInput && inputEl) {
+      btnCopyInput.addEventListener('click', async () => {
+        const val = inputEl.value;
+        if (!val) {
+          showToast('Nothing to copy!');
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(val);
+          showToast('Input copied to clipboard!');
+        } catch {
+          inputEl.select();
+          document.execCommand('copy');
+          showToast('Input copied!');
+        }
+      });
+    }
+
+    // Swap Text Button (Move output to input)
+    if (btnSwapText) {
+      btnSwapText.addEventListener('click', () => {
+        if (!inputEl || !outputEl) return;
+        const outVal = outputEl.value;
+        if (!outVal) {
+          showToast('No output to swap!');
+          return;
+        }
+        inputEl.value = outVal;
+        runConversion();
+        showToast('Swapped result into input!');
+      });
+    }
+
+    // Export .txt file
+    if (btnExportTxt && outputEl) {
+      btnExportTxt.addEventListener('click', () => {
+        const text = outputEl.value;
+        if (!text) {
+          showToast('No output to export!');
+          return;
+        }
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `converted-${activeCase}-text.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported .txt file!');
+      });
+    }
+  }
+
+  // Run on DOM load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+</script>

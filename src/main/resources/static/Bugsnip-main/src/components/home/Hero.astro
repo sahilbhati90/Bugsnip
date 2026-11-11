@@ -1,0 +1,83 @@
+---
+import { Bug, Search, Command, Code2, Image, FileType2, KeyRound, Zap } from 'lucide-react';
+---
+
+<section class="relative pt-20 pb-28 md:pt-28 md:pb-36 overflow-hidden bg-grid-hero border-b border-white/5">
+  <!-- Radial Glow Spotlight -->
+  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#FF5722]/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+    
+    <!-- Top Pill Badge -->
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d162b]/90 border border-white/10 text-xs text-slate-300 font-medium tracking-wide shadow-lg mb-8 hover:border-[#FF5722]/40 transition-colors cursor-default">
+      <Bug size={16} strokeWidth={2} className="text-orange-500" />
+      <span>62 utilities · zero servers</span>
+    </div>
+
+    <!-- H1 Main Heading -->
+    <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-6 max-w-4xl mx-auto">
+      Every Web Utility Tool You Need. <span class="text-white">Blazing Fast</span> & Client-Side.
+    </h1>
+
+    <!-- Subheading (Orange Accented) -->
+    <p class="text-lg sm:text-xl text-[#FF5722] max-w-2xl mx-auto font-medium leading-relaxed mb-10">
+      Format, compress, and edit instantly. 100% free, private, and powered by browser-level processing.
+    </p>
+
+    <!-- Hero Search Bar (Central Interactive Search Input) -->
+    <div class="max-w-2xl mx-auto mb-8">
+      <button 
+        id="hero-search-btn"
+        class="w-full flex items-center justify-between px-5 py-4 rounded-xl bg-[#0b1328]/90 hover:bg-[#0e1833] border border-white/15 hover:border-[#FF5722]/60 text-left transition-all duration-200 group shadow-2xl hover:shadow-[0_0_30px_rgba(255,87,34,0.15)] cursor-pointer"
+      >
+        <div class="flex items-center gap-3.5 text-slate-400 group-hover:text-slate-200 text-sm sm:text-base">
+          <Search size={20} strokeWidth={1.75} className="text-slate-400 group-hover:text-[#FF5722] transition-colors" />
+          <span class="font-normal">Search all utilities — try &ldquo;<span class="text-slate-300">compress image</span>&rdquo;</span>
+        </div>
+        <kbd class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-medium text-slate-300 bg-white/10 border border-white/15 rounded-md shadow-inner group-hover:border-white/30 transition-colors">
+          <Command size={12} strokeWidth={1.75} /> K
+        </kbd>
+      </button>
+    </div>
+
+    <!-- Quick Filter Tag Pills -->
+    <div class="flex flex-wrap items-center justify-center gap-2.5 max-w-3xl mx-auto text-xs sm:text-sm">
+      <button 
+        data-open-tool="json-formatter"
+        class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d162a] border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 hover:bg-[#121f3d] transition-all cursor-pointer"
+      >
+        <Code2 size={16} strokeWidth={1.75} className="text-[#FF5722]" />
+        <span>JSON Formatter</span>
+      </button>
+      <button 
+        data-open-tool="image-compressor"
+        class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d162a] border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 hover:bg-[#121f3d] transition-all cursor-pointer"
+      >
+        <Image size={16} strokeWidth={1.75} className="text-[#EAB308]" />
+        <span>Image Compressor</span>
+      </button>
+      <button 
+        data-open-tool="pdf-merger"
+        class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d162a] border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 hover:bg-[#121f3d] transition-all cursor-pointer"
+      >
+        <FileType2 size={16} strokeWidth={1.75} className="text-[#22C55E]" />
+        <span>PDF to Word</span>
+      </button>
+      <button 
+        data-open-tool="jwt-decoder"
+        class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d162a] border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 hover:bg-[#121f3d] transition-all cursor-pointer"
+      >
+        <KeyRound size={16} strokeWidth={1.75} className="text-[#FF5722]" />
+        <span>JWT Decoder</span>
+      </button>
+      <button 
+        data-open-tool="color-converter"
+        class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d162a] border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 hover:bg-[#121f3d] transition-all cursor-pointer"
+      >
+        <Zap size={16} strokeWidth={1.75} className="text-purple-400" />
+        <span>CSS Gradient</span>
+      </button>
+    </div>
+
+  </div>
+</section>

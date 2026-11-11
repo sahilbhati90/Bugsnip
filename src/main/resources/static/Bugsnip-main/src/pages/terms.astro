@@ -1,0 +1,111 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const pageTitle = "Terms & Conditions — Bugsnip | Free Online Developer Tools";
+const pageDescription = "Terms and conditions of use for Bugsnip's free online developer tools and client-side web applications.";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl="https://bugsnip.com/terms"
+>
+  <!-- Hero Banner -->
+  <section class="py-16 bg-[#060b17] border-b border-white/5 relative overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-blue-500/10 blur-[140px] rounded-full pointer-events-none"></div>
+    
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono font-semibold text-blue-400 uppercase tracking-wider">
+        <span>📜</span>
+        <span>LEGAL & TERMS OF SERVICE</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        Terms & Conditions
+      </h1>
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Please read these terms and conditions carefully before using Bugsnip web utilities.
+      </p>
+      <div class="text-xs font-mono text-slate-400 pt-2">
+        Effective Date: July 2026
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-16 bg-[#060b17] min-h-screen">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-slate-300 leading-relaxed text-sm sm:text-base">
+      
+      <!-- Section 1 -->
+      <article class="p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-3">
+          <span class="text-blue-400 font-mono text-base">01.</span>
+          Acceptance of Terms
+        </h2>
+        <p class="text-slate-400">
+          By accessing and using Bugsnip ("we", "us", or "our"), you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, you must discontinue using our website and services immediately.
+        </p>
+      </article>
+
+      <!-- Section 2 -->
+      <article class="p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-3">
+          <span class="text-blue-400 font-mono text-base">02.</span>
+          Description of Service
+        </h2>
+        <p class="text-slate-400">
+          Bugsnip provides 100% client-side web utilities (including JSON formatting, JWT decoding, PDF processing, image compression, and video trimming). All processing logic is executed directly inside your web browser. The service is provided 100% free of charge without mandatory user registration or paywalls.
+        </p>
+      </article>
+
+      <!-- Section 3 -->
+      <article class="p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-3">
+          <span class="text-blue-400 font-mono text-base">03.</span>
+          User Conduct & Acceptable Use
+        </h2>
+        <p class="text-slate-400">
+          You agree to use Bugsnip only for lawful purposes. You shall not:
+        </p>
+        <ul class="list-disc list-inside space-y-2 text-slate-300 pl-2">
+          <li>Attempt to interfere with or disrupt the website's operation or scripts.</li>
+          <li>Use automated bots or scrapers in a manner that degrades performance for other users.</li>
+          <li>Incorporate our web applications into malicious software or harmful distribution tools.</li>
+        </ul>
+      </article>
+
+      <!-- Section 4 -->
+      <article class="p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-3">
+          <span class="text-blue-400 font-mono text-base">04.</span>
+          Intellectual Property
+        </h2>
+        <p class="text-slate-400">
+          All original source code, UI designs, logos, graphics, and brand assets associated with Bugsnip are the property of Bugsnip and are protected by applicable copyright and trademark laws. Your input data processed via our client-side tools remains entirely your property.
+        </p>
+      </article>
+
+      <!-- Section 5 -->
+      <article class="p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-3">
+          <span class="text-blue-400 font-mono text-base">05.</span>
+          Disclaimer of Warranties
+        </h2>
+        <p class="text-slate-400">
+          Bugsnip is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, whether express or implied. While we strive to ensure that all client-side tools work accurately, we do not guarantee uninterrupted availability, zero software bugs, or suitability for any specific commercial or legal purpose.
+        </p>
+      </article>
+
+      <!-- Section 6 -->
+      <article class="p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-3">
+          <span class="text-blue-400 font-mono text-base">06.</span>
+          Limitation of Liability
+        </h2>
+        <p class="text-slate-400">
+          In no event shall Bugsnip or its creators be liable for any direct, indirect, incidental, or consequential damages resulting from the use or inability to use our client-side utilities or tools.
+        </p>
+      </article>
+
+    </div>
+  </section>
+</Layout>

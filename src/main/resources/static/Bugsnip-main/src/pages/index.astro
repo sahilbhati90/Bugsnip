@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/home/Hero.astro';
+import PopularTools from '../components/home/PopularTools.astro';
+import ToolsDirectory from '../components/home/ToolsDirectory.astro';
+import PrivacySection from '../components/home/PrivacySection.astro';
+import FaqSection from '../components/home/FaqSection.astro';
+import SeoContentSection from '../components/home/SeoContentSection.astro';
+---
+
+<Layout
+  title="Free Online Developer Tools — Bugsnip | 100% Private & Client-Side"
+  description="Free online developer tools and client-side web utilities. Format JSON, decode JWT, test regex, merge PDF, compress images, and edit audio/video offline with zero server uploads."
+>
+  <!-- Hero Section with Grid background & Search Input -->
+  <Hero />
+
+  <!-- Popular Micro-Tools Grid (8 cards) -->
+  <PopularTools />
+
+  <!-- Tools Directory (3 Suites: Dev, Student, Media) -->
+  <ToolsDirectory />
+
+  <!-- Privacy & WebAssembly Section -->
+  <PrivacySection />
+
+  <!-- Home Page Accordion FAQ Section with JSON-LD -->
+  <FaqSection />
+
+  <!-- Detailed SEO Content Section (Before Footer) -->
+  <section class="py-16 bg-[#060b17] border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SeoContentSection />
+    </div>
+  </section>
+</Layout>

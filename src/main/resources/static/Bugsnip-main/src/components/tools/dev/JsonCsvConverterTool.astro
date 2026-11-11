@@ -1,0 +1,1052 @@
+---
+import { 
+  ArrowLeftRight, 
+  Table as TableIcon, 
+  FileCode, 
+  Upload, 
+  Download, 
+  Copy, 
+  Trash2, 
+  Sparkles, 
+  Check, 
+  ShieldCheck, 
+  HelpCircle,
+  FileSpreadsheet,
+  Settings2,
+  AlertTriangle,
+  RefreshCw,
+  ChevronDown
+} from 'lucide-react';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  headingTitle?: string;
+  seoParagraph1?: string;
+  seoParagraph2?: string;
+  faqs?: FaqItem[];
+  hideSeoSection?: boolean;
+}
+
+const defaultFaqs: FaqItem[] = [
+  {
+    question: "Is my data uploaded to any server during conversion?",
+    answer: "No, all parsing and file downloads happen locally in your browser RAM. Your data never leaves your device."
+  },
+  {
+    question: "How does the parser handle nested JSON structures?",
+    answer: "Nested arrays or objects are flattened or stringified so they fit cleanly into CSV table rows. For example, object properties are converted using dot-notation headers (e.g. user.address.city)."
+  }
+];
+
+const {
+  headingTitle = "Convert JSON to CSV & CSV to JSON Instantly",
+  seoParagraph1 = "Bugsnip’s high-performance JSON to CSV & CSV to JSON Converter allows developers, data analysts, and spreadsheet users to transform structured array payloads and tabular datasets seamlessly. Whether you are exporting backend REST API database queries to Excel, or converting raw spreadsheet CSVs into structured JSON object arrays for web app APIs, our engine delivers instant bi-directional conversion.",
+  seoParagraph2 = "Processing happens 100% client-side inside your browser JavaScript runtime. Private customer data, financial records, and proprietary API payloads remain completely confidential and are never transmitted over remote network servers. Enjoy zero-latency data processing, interactive live table previews, custom delimiter options, and nested JSON object flattening.",
+  faqs = defaultFaqs,
+  hideSeoSection = false
+} = Astro.props;
+---
+
+<div class="space-y-8 min-h-[500px]">
+  <!-- Tool Card Container -->
+  <div class="rounded-2xl bg-[#091124] border border-white/10 p-4 sm:p-6 shadow-2xl space-y-6">
+    
+    <!-- Top Bar: Mode Switcher & Controls -->
+    <div class="flex flex-col items-start lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+      
+      <!-- Direction Mode Toggle -->
+      <div class="inline-flex items-center gap-2 p-1 rounded-xl bg-[#060b17] border border-white/10 self-start lg:self-auto shrink-0">
+        <button
+          type="button"
+          id="mode-json-to-csv"
+          class="mode-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all bg-[#FF5722] text-white shadow-lg"
+          data-mode="json-to-csv"
+        >
+          <FileCode size={15} />
+          <span>JSON → CSV</span>
+        </button>
+        <button
+          type="button"
+          id="mode-csv-to-json"
+          class="mode-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white hover:bg-white/5 transition-all"
+          data-mode="csv-to-json"
+        >
+          <FileSpreadsheet size={15} />
+          <span>CSV → JSON</span>
+        </button>
+      </div>
+
+      <!-- Config Options Bar -->
+      <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
+        <!-- Delimiter Select -->
+        <div class="flex items-center gap-2 bg-[#060b17] border border-white/10 px-3 py-1.5 rounded-lg text-slate-300">
+          <label for="delimiter-select" class="text-slate-400 font-semibold">Delimiter:</label>
+          <select id="delimiter-select" class="bg-slate-900 text-slate-100 focus:outline-none cursor-pointer border border-slate-800 rounded px-1.5 py-0.5">
+            <option value="," class="bg-slate-900 text-slate-100">Comma ( , )</option>
+            <option value="&#9;" class="bg-slate-900 text-slate-100">Tab ( \t )</option>
+            <option value=";" class="bg-slate-900 text-slate-100">Semicolon ( ; )</option>
+            <option value="|" class="bg-slate-900 text-slate-100">Pipe ( | )</option>
+          </select>
+        </div>
+
+        <!-- Options Checkboxes -->
+        <label class="flex items-center gap-2 bg-[#060b17] border border-white/10 px-3 py-1.5 rounded-lg text-slate-300 cursor-pointer hover:border-white/20">
+          <input type="checkbox" id="opt-auto-type" checked class="rounded border-white/20 bg-white/5 text-[#FF5722] focus:ring-0 cursor-pointer" />
+          <span>Parse Types (CSV→JSON)</span>
+        </label>
+
+        <label class="flex items-center gap-2 bg-[#060b17] border border-white/10 px-3 py-1.5 rounded-lg text-slate-300 cursor-pointer hover:border-white/20">
+          <input type="checkbox" id="opt-flatten" checked class="rounded border-white/20 bg-white/5 text-[#FF5722] focus:ring-0 cursor-pointer" />
+          <span>Flatten Nested Objects</span>
+        </label>
+      </div>
+
+    </div>
+
+    <!-- Dual Pane Editor & Converter Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- LEFT PANE: Input Section -->
+      <div class="flex flex-col space-y-3">
+        
+        <!-- Left Pane Header Bar -->
+        <div class="flex items-center justify-between text-xs font-mono">
+          <div class="flex items-center gap-2 text-white font-bold">
+            <FileCode size={16} className="text-[#FF5722]" />
+            <span id="left-pane-title">Input JSON Payload</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="btn-sample"
+              class="flex items-center gap-1 px-2.5 py-1 rounded bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 transition-colors"
+              title="Load sample data"
+            >
+              <Sparkles size={12} className="text-amber-400" />
+              <span>Sample</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-upload"
+              class="flex items-center gap-1 px-2.5 py-1 rounded bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 transition-colors"
+              title="Upload JSON or CSV file"
+            >
+              <Upload size={12} className="text-blue-400" />
+              <span>Upload</span>
+            </button>
+            <input type="file" id="file-input" accept=".json,.csv,.tsv,.txt" class="hidden" />
+
+            <button
+              type="button"
+              id="btn-clear"
+              class="flex items-center gap-1 px-2.5 py-1 rounded bg-white/5 border border-white/10 text-slate-300 hover:text-red-400 hover:border-red-500/30 transition-colors"
+              title="Clear input text"
+            >
+              <Trash2 size={12} />
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dropzone & Input Textarea Wrapper -->
+        <div id="dropzone" class="relative flex-1 group min-h-[380px] sm:min-h-[440px] flex flex-col rounded-xl border border-white/10 bg-[#060b17] overflow-hidden focus-within:border-[#FF5722]/60 transition-all">
+          <textarea
+            id="input-text"
+            class="w-full h-full p-4 bg-transparent text-slate-200 font-mono text-xs leading-relaxed focus:outline-none resize-none overflow-y-auto"
+            placeholder="Paste your JSON array or CSV text here, or drag & drop a file..."
+            spellcheck="false"
+          ></textarea>
+
+          <!-- Drop Overlay -->
+          <div id="drop-overlay" class="absolute inset-0 bg-[#FF5722]/20 backdrop-blur-sm border-2 border-dashed border-[#FF5722] rounded-xl flex items-center justify-center pointer-events-none opacity-0 transition-opacity">
+            <div class="text-center space-y-2">
+              <Upload size={32} className="text-white mx-auto animate-bounce" />
+              <p class="text-sm font-mono font-bold text-white">Drop File to Convert</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left Footer Stats -->
+        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 px-1">
+          <span id="input-stats">0 chars • 0 lines</span>
+          <span id="input-size-badge" class="text-[#FF5722] font-semibold">Ready</span>
+        </div>
+
+      </div>
+
+      <!-- RIGHT PANE: Output & Preview Section -->
+      <div class="flex flex-col space-y-3">
+        
+        <!-- Right Pane Header Bar -->
+        <div class="flex items-center justify-between text-xs font-mono">
+          
+          <!-- View Tabs (Table vs Raw Text) -->
+          <div class="flex items-center gap-1 p-0.5 rounded-lg bg-[#060b17] border border-white/10">
+            <button
+              type="button"
+              id="tab-table"
+              class="right-tab-btn flex items-center gap-1.5 px-3 py-1 rounded text-slate-200 font-bold bg-[#121f3d] border border-white/10 transition-all"
+              data-tab="table"
+            >
+              <TableIcon size={13} className="text-emerald-400" />
+              <span>Table Preview</span>
+            </button>
+            <button
+              type="button"
+              id="tab-raw"
+              class="right-tab-btn flex items-center gap-1.5 px-3 py-1 rounded text-slate-400 hover:text-white transition-all"
+              data-tab="raw"
+            >
+              <FileCode size={13} className="text-blue-400" />
+              <span>Raw Text</span>
+            </button>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="btn-copy"
+              class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#121f3d] hover:bg-[#FF5722] border border-white/10 text-white font-semibold transition-all shadow-md"
+            >
+              <Copy size={13} />
+              <span id="btn-copy-text">Copy</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-download"
+              class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#FF5722] hover:bg-[#e04d1c] text-white font-semibold transition-all shadow-md"
+            >
+              <Download size={13} />
+              <span id="btn-download-text">Download</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Output Content Display Container -->
+        <div class="relative flex-1 min-h-[380px] sm:min-h-[440px] flex flex-col rounded-xl border border-white/10 bg-[#060b17] overflow-hidden">
+          
+          <!-- View 1: Interactive Table Preview -->
+          <div id="output-table-view" class="flex-1 w-full h-full min-h-[380px] sm:min-h-[440px] overflow-auto p-3">
+            <div id="table-container" class="w-full min-w-full">
+              <!-- Rendered via JS -->
+              <div class="flex flex-col items-center justify-center min-h-[340px] text-slate-500 space-y-3">
+                <TableIcon size={36} strokeWidth={1.5} className="text-slate-600" />
+                <p class="text-xs font-mono">Table preview will appear here after conversion</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- View 2: Raw Text Output -->
+          <div id="output-raw-view" class="hidden flex-1 w-full h-full min-h-[380px] sm:min-h-[440px] flex-col">
+            <textarea
+              id="output-text"
+              readonly
+              class="flex-1 w-full h-full min-h-[380px] sm:min-h-[440px] p-4 bg-transparent text-emerald-400 font-mono text-xs leading-relaxed focus:outline-none resize-none overflow-auto whitespace-pre"
+              placeholder="Converted output will appear here..."
+              spellcheck="false"
+            ></textarea>
+          </div>
+
+          <!-- Error Alert Banner Overlay -->
+          <div id="error-banner" class="hidden absolute bottom-3 left-3 right-3 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-start gap-2.5 backdrop-blur-md shadow-xl">
+            <AlertTriangle size={16} className="shrink-0 text-red-400 mt-0.5" />
+            <div class="flex-1">
+              <span class="font-bold block">Parsing Error</span>
+              <span id="error-message">Invalid JSON structure.</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Footer Stats -->
+        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 px-1">
+          <span id="output-stats">0 rows • 0 columns</span>
+          <span id="output-format-badge" class="text-emerald-400 font-semibold">CSV Mode</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Below The Fold Content & SEO Section (Unboxed) -->
+  {!hideSeoSection && (
+    <div 
+      id="seo-content-container" 
+      class="mt-16 pt-10 border-t border-white/10 space-y-10 font-sans transition-colors max-w-6xl mx-auto px-4 py-12 space-y-12"
+    >
+      <!-- SEO Heading & Article -->
+      <div class="space-y-4 max-w-4xl">
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-100 tracking-tight">
+          {headingTitle}
+        </h1>
+
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          {seoParagraph1}
+        </p>
+
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          {seoParagraph2}
+        </p>
+      </div>
+
+      <!-- Features Highlight Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722] mb-3">
+            <ArrowLeftRight className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+          </div>
+          <h3 class="text-base font-bold text-slate-100">Bi-Directional Conversion</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Switch back and forth between JSON payloads and CSV spreadsheet tables with a single click.
+          </p>
+        </div>
+
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-3">
+            <TableIcon className="w-5 h-5 min-w-[20px] min-h-[20px] text-emerald-400 shrink-0" width="20" height="20" />
+          </div>
+          <h3 class="text-base font-bold text-slate-100">Interactive Table Preview</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Inspect parsed rows and columns in a live, formatted spreadsheet grid before copying or downloading.
+          </p>
+        </div>
+
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-3">
+            <ShieldCheck className="w-5 h-5 min-w-[20px] min-h-[20px] text-blue-400 shrink-0" width="20" height="20" />
+          </div>
+          <h3 class="text-base font-bold text-slate-100">100% RAM Processing</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Zero network latency or cloud uploads. All parsing and table generation happen inside your browser memory.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion Section -->
+      <div class="space-y-4 max-w-4xl mx-auto">
+        <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2 mb-6">
+          <HelpCircle className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+          <span>Frequently Asked Questions</span>
+        </h2>
+
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden transition-all">
+            <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 rounded-xl transition-all font-semibold text-slate-100 text-sm select-none">
+              <span>{faq.question}</span>
+              <ChevronDown className="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" width="20" height="20" />
+            </summary>
+            <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+
+    </div>
+  )}
+</div>
+
+<!-- Conversion Engine Client Script -->
+<script>
+  function initJsonCsvConverter() {
+    let currentMode: 'json-to-csv' | 'csv-to-json' = 'json-to-csv';
+    let activeRightTab: 'table' | 'raw' = 'table';
+    
+    // DOM Elements
+    const inputText = document.getElementById('input-text') as HTMLTextAreaElement | null;
+    const outputText = document.getElementById('output-text') as HTMLTextAreaElement | null;
+    const tableContainer = document.getElementById('table-container') as HTMLDivElement | null;
+    const leftPaneTitle = document.getElementById('left-pane-title') as HTMLSpanElement | null;
+    const inputStats = document.getElementById('input-stats') as HTMLSpanElement | null;
+    const outputStats = document.getElementById('output-stats') as HTMLSpanElement | null;
+    const outputFormatBadge = document.getElementById('output-format-badge') as HTMLSpanElement | null;
+    const errorBanner = document.getElementById('error-banner') as HTMLDivElement | null;
+    const errorMessage = document.getElementById('error-message') as HTMLSpanElement | null;
+    
+    const delimiterSelect = document.getElementById('delimiter-select') as HTMLSelectElement | null;
+    const optFlatten = document.getElementById('opt-flatten') as HTMLInputElement | null;
+    const optAutoType = document.getElementById('opt-auto-type') as HTMLInputElement | null;
+    
+    const btnJsonToCsv = document.getElementById('mode-json-to-csv') as HTMLButtonElement | null;
+    const btnCsvToJson = document.getElementById('mode-csv-to-json') as HTMLButtonElement | null;
+    const tabTable = document.getElementById('tab-table') as HTMLButtonElement | null;
+    const tabRaw = document.getElementById('tab-raw') as HTMLButtonElement | null;
+    const rawView = document.getElementById('output-raw-view') as HTMLDivElement | null;
+    const tableView = document.getElementById('output-table-view') as HTMLDivElement | null;
+
+    const btnSample = document.getElementById('btn-sample') as HTMLButtonElement | null;
+    const btnUpload = document.getElementById('btn-upload') as HTMLButtonElement | null;
+    const fileInput = document.getElementById('file-input') as HTMLInputElement | null;
+    const btnClear = document.getElementById('btn-clear') as HTMLButtonElement | null;
+    const btnCopy = document.getElementById('btn-copy') as HTMLButtonElement | null;
+    const btnDownload = document.getElementById('btn-download') as HTMLButtonElement | null;
+    const dropzone = document.getElementById('dropzone') as HTMLDivElement | null;
+    const dropOverlay = document.getElementById('drop-overlay') as HTMLDivElement | null;
+
+    if (!inputText || !outputText || !tableContainer || !btnJsonToCsv || !btnCsvToJson) {
+      return;
+    }
+
+    const sampleJsonData = [
+      {
+        id: 101,
+        name: "Alex Rivera",
+        role: "Lead Engineer",
+        department: "Infrastructure",
+        active: true,
+        salary: 125000,
+        contact: {
+          email: "alex.rivera@example.com",
+          city: "San Francisco"
+        },
+        skills: ["Go", "Kubernetes", "TypeScript"]
+      },
+      {
+        id: 102,
+        name: "Sophia Chen",
+        role: "Product Designer",
+        department: "Design System",
+        active: true,
+        salary: 115000,
+        contact: {
+          email: "sophia.chen@example.com",
+          city: "New York"
+        },
+        skills: ["Figma", "UI/UX", "CSS"]
+      },
+      {
+        id: 103,
+        name: "Marcus Vance",
+        role: "Backend Developer",
+        department: "API Gateway",
+        active: false,
+        salary: 108000,
+        contact: {
+          email: "marcus.vance@example.com",
+          city: "Austin"
+        },
+        skills: ["Python", "PostgreSQL", "Docker"]
+      }
+    ];
+
+    const sampleJsonStr = JSON.stringify(sampleJsonData, null, 2);
+
+    function getDelimiter(): string {
+      if (!delimiterSelect) return ',';
+      const val = delimiterSelect.value;
+      if (val === '&#9;' || val === '\\t') return '\t';
+      return val || ',';
+    }
+
+    function getSampleCsv(delimiter: string): string {
+      const d = delimiter === '&#9;' || delimiter === '\\t' ? '\t' : delimiter;
+      return `id${d}name${d}role${d}department${d}active${d}salary${d}contact.email${d}contact.city
+101${d}Alex Rivera${d}Lead Engineer${d}Infrastructure${d}true${d}125000${d}alex.rivera@example.com${d}San Francisco
+102${d}Sophia Chen${d}Product Designer${d}Design System${d}true${d}115000${d}sophia.chen@example.com${d}New York
+103${d}Marcus Vance${d}Backend Developer${d}API Gateway${d}false${d}108000${d}marcus.vance@example.com${d}Austin`;
+    }
+
+    function isSampleCsv(str: string): boolean {
+      const trimmed = str.trim();
+      const delimiters = [',', '\t', ';', '|'];
+      return delimiters.some(d => trimmed === getSampleCsv(d).trim());
+    }
+
+    function flattenObject(obj: any, prefix = '', res: Record<string, any> = {}): Record<string, any> {
+      if (obj === null || obj === undefined) return res;
+
+      for (const key of Object.keys(obj)) {
+        const propName = prefix ? `${prefix}.${key}` : key;
+        const val = obj[key];
+
+        if (typeof val === 'object' && val !== null) {
+          if (Array.isArray(val)) {
+            res[propName] = val.map(item => typeof item === 'object' ? JSON.stringify(item) : item).join(', ');
+          } else {
+            flattenObject(val, propName, res);
+          }
+        } else {
+          res[propName] = val;
+        }
+      }
+      return res;
+    }
+
+    function escapeCsvCell(val: any, delimiter: string): string {
+      if (val === null || val === undefined) return '';
+      let str = typeof val === 'object' ? JSON.stringify(val) : String(val);
+      
+      const needsQuoting = str.includes(delimiter) || str.includes('"') || str.includes('\n') || str.includes('\r');
+      if (needsQuoting) {
+        str = str.replace(/"/g, '""');
+        return `"${str}"`;
+      }
+      return str;
+    }
+
+    function convertJsonToCsv(jsonStr: string, delimiter: string, shouldFlatten: boolean): { csv: string; headers: string[]; rows: any[][] } {
+      let parsed: any;
+      try {
+        parsed = JSON.parse(jsonStr);
+      } catch (e: any) {
+        throw new Error(`JSON Syntax Error: ${e.message}`);
+      }
+
+      let arr: any[] = [];
+      if (Array.isArray(parsed)) {
+        arr = parsed;
+      } else if (typeof parsed === 'object' && parsed !== null) {
+        arr = [parsed];
+      } else {
+        throw new Error('Input must be a valid JSON array or object.');
+      }
+
+      if (arr.length === 0) {
+        return { csv: '', headers: [], rows: [] };
+      }
+
+      const processedList = arr.map(item => {
+        if (typeof item === 'object' && item !== null) {
+          return shouldFlatten ? flattenObject(item) : item;
+        }
+        return { value: item };
+      });
+
+      const headersSet = new Set<string>();
+      processedList.forEach(obj => {
+        Object.keys(obj).forEach(k => headersSet.add(k));
+      });
+      const headers = Array.from(headersSet);
+
+      const dataRows: any[][] = [];
+      const csvLines: string[] = [];
+
+      csvLines.push(headers.map(h => escapeCsvCell(h, delimiter)).join(delimiter));
+
+      processedList.forEach(obj => {
+        const rowValues = headers.map(h => obj[h] !== undefined ? obj[h] : '');
+        dataRows.push(rowValues);
+        csvLines.push(rowValues.map(v => escapeCsvCell(v, delimiter)).join(delimiter));
+      });
+
+      return {
+        csv: csvLines.join('\n'),
+        headers,
+        rows: dataRows
+      };
+    }
+
+    function parseCsvText(csvText: string, delimiter: string): string[][] {
+      const lines: string[][] = [];
+      let currentRow: string[] = [];
+      let currentCell = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const char = csvText[i];
+        const nextChar = csvText[i + 1];
+
+        if (inQuotes) {
+          if (char === '"') {
+            if (nextChar === '"') {
+              currentCell += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            currentCell += char;
+          }
+        } else {
+          if (char === '"') {
+            inQuotes = true;
+          } else if (char === delimiter) {
+            currentRow.push(currentCell);
+            currentCell = '';
+          } else if (char === '\r') {
+            if (nextChar === '\n') {
+              i++;
+            }
+            currentRow.push(currentCell);
+            lines.push(currentRow);
+            currentRow = [];
+            currentCell = '';
+          } else if (char === '\n') {
+            currentRow.push(currentCell);
+            lines.push(currentRow);
+            currentRow = [];
+            currentCell = '';
+          } else {
+            currentCell += char;
+          }
+        }
+      }
+
+      if (currentCell.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentCell);
+        lines.push(currentRow);
+      }
+
+      return lines.filter(r => r.length > 1 || (r.length === 1 && r[0].trim() !== ''));
+    }
+
+    function convertCsvToJson(csvText: string, delimiter: string, parseTypes: boolean, expandObjects: boolean): { json: string; headers: string[]; rows: any[][]; objectArr: any[] } {
+      const rawRows = parseCsvText(csvText.trim(), delimiter);
+      if (rawRows.length === 0) {
+        return { json: '[]', headers: [], rows: [], objectArr: [] };
+      }
+
+      const headers = rawRows[0].map(h => h.trim());
+      const rawDataRows = rawRows.slice(1);
+      const objectArr: any[] = [];
+      const dataRows: any[][] = [];
+
+      rawDataRows.forEach(row => {
+        const itemObj: Record<string, any> = {};
+        const parsedRow: any[] = [];
+        headers.forEach((header, colIdx) => {
+          let val: any = row[colIdx] !== undefined ? row[colIdx] : '';
+          
+          if (parseTypes) {
+            const trimmed = val.trim();
+            if (trimmed === '') {
+              val = null;
+            } else if (trimmed.toLowerCase() === 'true') {
+              val = true;
+            } else if (trimmed.toLowerCase() === 'false') {
+              val = false;
+            } else if (trimmed.toLowerCase() === 'null') {
+              val = null;
+            } else if (!isNaN(Number(trimmed)) && trimmed !== '') {
+              val = Number(trimmed);
+            } else if ((trimmed.startsWith('[') && trimmed.endsWith(']')) || (trimmed.startsWith('{') && trimmed.endsWith('}'))) {
+              try {
+                val = JSON.parse(trimmed);
+              } catch (e) {
+                // keep string
+              }
+            }
+          }
+
+          parsedRow.push(val);
+          
+          if (expandObjects && header.includes('.')) {
+            const parts = header.split('.');
+            let curr = itemObj;
+            for (let p = 0; p < parts.length - 1; p++) {
+              const part = parts[p];
+              if (!curr[part] || typeof curr[part] !== 'object') {
+                curr[part] = {};
+              }
+              curr = curr[part];
+            }
+            curr[parts[parts.length - 1]] = val;
+          } else {
+            itemObj[header] = val;
+          }
+        });
+        objectArr.push(itemObj);
+        dataRows.push(parsedRow);
+      });
+
+      return {
+        json: JSON.stringify(objectArr, null, 2),
+        headers,
+        rows: dataRows,
+        objectArr
+      };
+    }
+
+    function renderTable(headers: string[], rows: any[][]) {
+      if (!tableContainer) return;
+      if (headers.length === 0 || rows.length === 0) {
+        tableContainer.innerHTML = `
+          <div class="flex flex-col items-center justify-center min-h-[340px] text-slate-500 space-y-3">
+            <svg class="w-9 h-9 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <p class="text-xs font-mono">No data rows to display in table preview</p>
+          </div>
+        `;
+        return;
+      }
+
+      const maxDisplayRows = 200;
+      const displayRows = rows.slice(0, maxDisplayRows);
+
+      let html = `
+        <div class="w-full overflow-x-auto rounded-lg border border-white/10 shadow-lg">
+          <table class="w-full text-left border-collapse text-xs font-mono">
+            <thead>
+              <tr class="bg-[#0f1b36] border-b border-white/10 text-[#FF5722]">
+                <th class="py-2.5 px-3 font-semibold border-r border-white/5 w-12 text-center text-slate-500">#</th>
+                ${headers.map(h => `<th class="py-2.5 px-3.5 font-bold tracking-wider border-r border-white/5 whitespace-nowrap">${escapeHtml(h)}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 bg-[#060b17]">
+              ${displayRows.map((row, rIdx) => `
+                <tr class="hover:bg-white/5 transition-colors">
+                  <td class="py-2 px-3 text-slate-500 border-r border-white/5 text-center font-bold">${rIdx + 1}</td>
+                  ${headers.map((_, cIdx) => {
+                    const cellVal = row[cIdx];
+                    let displayStr = '';
+                    if (cellVal === null || cellVal === undefined || cellVal === '') {
+                      displayStr = `<span class="text-slate-600 italic">null</span>`;
+                    } else if (typeof cellVal === 'boolean') {
+                      displayStr = `<span class="${cellVal ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}">${cellVal}</span>`;
+                    } else if (typeof cellVal === 'number') {
+                      displayStr = `<span class="text-blue-400 font-bold">${cellVal}</span>`;
+                    } else if (typeof cellVal === 'object') {
+                      displayStr = escapeHtml(JSON.stringify(cellVal));
+                    } else {
+                      displayStr = escapeHtml(String(cellVal));
+                    }
+                    return `<td class="py-2 px-3.5 border-r border-white/5 text-slate-200 whitespace-nowrap">${displayStr}</td>`;
+                  }).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      if (rows.length > maxDisplayRows) {
+        html += `
+          <div class="mt-2 text-center text-[11px] font-mono text-slate-400">
+            Showing first ${maxDisplayRows} rows of ${rows.length} total rows. (Full dataset available in download).
+          </div>
+        `;
+      }
+
+      tableContainer.innerHTML = html;
+    }
+
+    function escapeHtml(str: string): string {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function convert() {
+      hideError();
+      const rawInput = inputText ? inputText.value.trim() : '';
+      const delimiter = getDelimiter();
+      const shouldFlatten = optFlatten ? optFlatten.checked : true;
+      const parseTypes = optAutoType ? optAutoType.checked : true;
+
+      if (!rawInput) {
+        if (outputText) outputText.value = '';
+        renderTable([], []);
+        if (outputStats) outputStats.textContent = '0 rows • 0 columns';
+        return;
+      }
+
+      try {
+        if (currentMode === 'json-to-csv') {
+          const { csv, headers, rows } = convertJsonToCsv(rawInput, delimiter, shouldFlatten);
+          if (outputText) outputText.value = csv;
+          renderTable(headers, rows);
+          if (outputStats) outputStats.textContent = `${rows.length} rows • ${headers.length} columns`;
+        } else {
+          const { json, headers, rows } = convertCsvToJson(rawInput, delimiter, parseTypes, shouldFlatten);
+          if (outputText) outputText.value = json;
+          renderTable(headers, rows);
+          if (outputStats) outputStats.textContent = `${rows.length} rows • ${headers.length} columns`;
+        }
+      } catch (err: any) {
+        if (outputText) outputText.value = '';
+        renderTable([], []);
+        if (outputStats) outputStats.textContent = '0 rows • 0 columns';
+        showError(err.message || 'Conversion failed. Please verify input format.');
+      }
+    }
+
+    function showError(msg: string) {
+      if (errorMessage) errorMessage.textContent = msg;
+      if (errorBanner) errorBanner.classList.remove('hidden');
+    }
+
+    function hideError() {
+      if (errorBanner) errorBanner.classList.add('hidden');
+    }
+
+    function updateLeftStats() {
+      if (!inputText) return;
+      const text = inputText.value;
+      const chars = text.length;
+      const lines = text ? text.split('\n').length : 0;
+      const bytes = new Blob([text]).size;
+      
+      let sizeStr = 'Ready';
+      if (bytes > 0) {
+        if (bytes < 1024) sizeStr = `${bytes} B`;
+        else if (bytes < 1024 * 1024) sizeStr = `${(bytes / 1024).toFixed(1)} KB`;
+        else sizeStr = `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      }
+
+      if (inputStats) inputStats.textContent = `${chars.toLocaleString()} chars • ${lines.toLocaleString()} lines`;
+      const sizeBadge = document.getElementById('input-size-badge');
+      if (sizeBadge) sizeBadge.textContent = sizeStr;
+    }
+
+    function setMode(mode: 'json-to-csv' | 'csv-to-json') {
+      currentMode = mode;
+      const currentDelimiter = getDelimiter();
+      const inputVal = inputText ? inputText.value.trim() : '';
+      const outputVal = outputText ? outputText.value.trim() : '';
+
+      if (mode === 'json-to-csv') {
+        if (btnJsonToCsv) btnJsonToCsv.className = 'mode-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all bg-[#FF5722] text-white shadow-lg';
+        if (btnCsvToJson) btnCsvToJson.className = 'mode-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white hover:bg-white/5 transition-all';
+        if (leftPaneTitle) leftPaneTitle.textContent = 'Input JSON Payload';
+        if (outputFormatBadge) {
+          outputFormatBadge.textContent = 'CSV Mode';
+          outputFormatBadge.className = 'text-emerald-400 font-semibold';
+        }
+        if (inputText) {
+          inputText.placeholder = 'Paste your JSON array or object payload here...';
+          if (outputVal && outputVal.startsWith('[') && outputVal.endsWith(']')) {
+            inputText.value = outputVal;
+          } else if (!inputVal || isSampleCsv(inputVal) || inputVal === sampleJsonStr.trim()) {
+            inputText.value = sampleJsonStr;
+          }
+        }
+      } else {
+        if (btnCsvToJson) btnCsvToJson.className = 'mode-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all bg-[#FF5722] text-white shadow-lg';
+        if (btnJsonToCsv) btnJsonToCsv.className = 'mode-btn flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white hover:bg-white/5 transition-all';
+        if (leftPaneTitle) leftPaneTitle.textContent = 'Input CSV Text';
+        if (outputFormatBadge) {
+          outputFormatBadge.textContent = 'JSON Mode';
+          outputFormatBadge.className = 'text-blue-400 font-semibold';
+        }
+        if (inputText) {
+          inputText.placeholder = 'Paste your CSV spreadsheet rows here...';
+          if (outputVal && !outputVal.startsWith('[') && !outputVal.startsWith('{')) {
+            inputText.value = outputVal;
+          } else if (!inputVal || inputVal === sampleJsonStr.trim() || isSampleCsv(inputVal)) {
+            inputText.value = getSampleCsv(currentDelimiter);
+          }
+        }
+      }
+      updateLeftStats();
+      convert();
+    }
+
+    function setRightTab(tab: 'table' | 'raw') {
+      activeRightTab = tab;
+      if (tab === 'table') {
+        if (tabTable) tabTable.className = 'right-tab-btn flex items-center gap-1.5 px-3 py-1 rounded text-slate-200 font-bold bg-[#121f3d] border border-white/10 transition-all';
+        if (tabRaw) tabRaw.className = 'right-tab-btn flex items-center gap-1.5 px-3 py-1 rounded text-slate-400 hover:text-white transition-all';
+        if (tableView) tableView.classList.remove('hidden');
+        if (rawView) {
+          rawView.classList.add('hidden');
+          rawView.classList.remove('flex');
+        }
+      } else {
+        if (tabRaw) tabRaw.className = 'right-tab-btn flex items-center gap-1.5 px-3 py-1 rounded text-slate-200 font-bold bg-[#121f3d] border border-white/10 transition-all';
+        if (tabTable) tabTable.className = 'right-tab-btn flex items-center gap-1.5 px-3 py-1 rounded text-slate-400 hover:text-white transition-all';
+        if (rawView) {
+          rawView.classList.remove('hidden');
+          rawView.classList.add('flex');
+        }
+        if (tableView) tableView.classList.add('hidden');
+      }
+    }
+
+    // Attach Event Listeners
+    btnJsonToCsv.addEventListener('click', () => setMode('json-to-csv'));
+    btnCsvToJson.addEventListener('click', () => setMode('csv-to-json'));
+    if (tabTable) tabTable.addEventListener('click', () => setRightTab('table'));
+    if (tabRaw) tabRaw.addEventListener('click', () => setRightTab('raw'));
+
+    if (delimiterSelect) {
+      delimiterSelect.addEventListener('change', () => {
+        const d = getDelimiter();
+        if (inputText) {
+          const currentVal = inputText.value.trim();
+          if (currentMode === 'csv-to-json' && isSampleCsv(currentVal)) {
+            inputText.value = getSampleCsv(d);
+            updateLeftStats();
+          }
+        }
+        convert();
+      });
+    }
+
+    if (optFlatten) optFlatten.addEventListener('change', convert);
+    if (optAutoType) optAutoType.addEventListener('change', convert);
+
+    inputText.addEventListener('input', () => {
+      updateLeftStats();
+      convert();
+    });
+
+    if (btnSample) {
+      btnSample.addEventListener('click', () => {
+        if (!inputText) return;
+        if (currentMode === 'json-to-csv') {
+          inputText.value = sampleJsonStr;
+        } else {
+          inputText.value = getSampleCsv(getDelimiter());
+        }
+        updateLeftStats();
+        convert();
+      });
+    }
+
+    if (btnClear) {
+      btnClear.addEventListener('click', () => {
+        if (!inputText) return;
+        inputText.value = '';
+        updateLeftStats();
+        convert();
+      });
+    }
+
+    if (btnCopy) {
+      btnCopy.addEventListener('click', () => {
+        if (!outputText || !outputText.value) return;
+        const textToCopy = outputText.value;
+        const copyTextSpan = document.getElementById('btn-copy-text');
+
+        const showFeedback = () => {
+          if (copyTextSpan) {
+            copyTextSpan.textContent = 'Copied!';
+            setTimeout(() => copyTextSpan.textContent = 'Copy', 1500);
+          }
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy).then(showFeedback).catch(() => {
+            // Fallback
+            outputText.select();
+            document.execCommand('copy');
+            showFeedback();
+          });
+        } else {
+          outputText.select();
+          document.execCommand('copy');
+          showFeedback();
+        }
+      });
+    }
+
+    if (btnDownload) {
+      btnDownload.addEventListener('click', () => {
+        if (!outputText || !outputText.value) return;
+        const val = outputText.value;
+
+        const ext = currentMode === 'json-to-csv' ? 'csv' : 'json';
+        const mime = currentMode === 'json-to-csv' ? 'text/csv' : 'application/json';
+        const blob = new Blob([val], { type: `${mime};charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `bugsnip-converted.${ext}`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    if (btnUpload && fileInput) {
+      btnUpload.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e: any) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          const content = evt.target?.result as string;
+          if (content && inputText) {
+            if (file.name.endsWith('.csv')) {
+              if (delimiterSelect) delimiterSelect.value = ',';
+              setMode('csv-to-json');
+            } else if (file.name.endsWith('.tsv')) {
+              if (delimiterSelect) delimiterSelect.value = '\t';
+              setMode('csv-to-json');
+            } else if (file.name.endsWith('.json')) {
+              setMode('json-to-csv');
+            }
+            inputText.value = content;
+            updateLeftStats();
+            convert();
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    if (dropzone && dropOverlay) {
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropOverlay.classList.remove('opacity-0');
+        }, false);
+      });
+
+      ['dragleave', 'drop'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropOverlay.classList.add('opacity-0');
+        }, false);
+      });
+
+      dropzone.addEventListener('drop', (e: DragEvent) => {
+        const dt = e.dataTransfer;
+        const file = dt?.files?.[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (evt) => {
+            const content = evt.target?.result as string;
+            if (content && inputText) {
+              if (file.name.endsWith('.csv')) {
+                if (delimiterSelect) delimiterSelect.value = ',';
+                setMode('csv-to-json');
+              } else if (file.name.endsWith('.tsv')) {
+                if (delimiterSelect) delimiterSelect.value = '\t';
+                setMode('csv-to-json');
+              } else if (file.name.endsWith('.json')) {
+                setMode('json-to-csv');
+              }
+              inputText.value = content;
+              updateLeftStats();
+              convert();
+            }
+          };
+          reader.readAsText(file);
+        }
+      });
+    }
+
+    // Initial setup
+    inputText.value = sampleJsonStr;
+    updateLeftStats();
+    convert();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initJsonCsvConverter);
+  } else {
+    initJsonCsvConverter();
+  }
+  document.addEventListener('astro:page-load', initJsonCsvConverter);
+</script>
+
+
+

@@ -1,0 +1,562 @@
+---
+/**
+ * HEIC to JPG / PNG Converter Component (Media Suite)
+ * 100% Client-Side WebAssembly-based HEIC/HEIF image converter.
+ * Converts Apple iPhone HEIC/HEIF photos to standard JPG or PNG images in local browser memory.
+ * Features binary file signature validation (ISOBMFF ftyp header check), output format selection,
+ * JPEG quality slider, loading/progress indicator, conversion preview, and error diagnostics.
+ */
+import { 
+  FileType2, 
+  Upload, 
+  Download, 
+  Trash2, 
+  ShieldCheck, 
+  AlertCircle, 
+  Info,
+  Loader2,
+  Check,
+  FileImage,
+  Sparkles,
+  RotateCcw
+} from 'lucide-react';
+
+export interface Props {
+  hideSeoSection?: boolean;
+}
+
+const { hideSeoSection = false } = Astro.props;
+---
+
+<div id="heic-converter-app" class="space-y-8 select-none-children">
+  
+  <!-- Header Control Card -->
+  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- Title & Badges -->
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-[#FFB800]/15 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0 shadow-lg shadow-[#FFB800]/10">
+          <FileType2 size={24} strokeWidth={1.75} />
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              HEIC to JPG / PNG Converter
+            </h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/25 text-[10px] font-mono font-semibold text-[#FFB800] uppercase tracking-wider">
+              Apple HEIC Decoder • WebAssembly
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Convert Apple iPhone HEIC & HEIF photos to JPG or PNG offline. 100% private in browser with zero server uploads.
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Action Badges -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+          <ShieldCheck size={14} className="text-emerald-400" />
+          <span>100% Client-Side Engine</span>
+        </div>
+
+        <button
+          id="btn-reset-heic"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+        >
+          <RotateCcw size={13} className="text-[#FFB800]" />
+          <span>Convert Another File</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Compatibility & Expectations Banner (Task 3) -->
+  <div class="p-4.5 rounded-2xl bg-blue-500/10 border border-blue-500/25 text-blue-300 text-xs font-mono flex items-start gap-3 shadow-lg">
+    <Info size={18} className="shrink-0 mt-0.5 text-blue-400" />
+    <div class="space-y-1 leading-relaxed">
+      <strong class="text-blue-200 font-bold block">HEIC Compatibility Note:</strong>
+      <p>
+        Some HEIC files (e.g. Live Photos, burst shots, or HDR depth-map photos) may not convert correctly in the browser. If conversion fails, try exporting as JPEG directly from your Apple device first.
+      </p>
+    </div>
+  </div>
+
+  <!-- Inline Error / Alert Banner -->
+  <div 
+    id="error-banner-heic" 
+    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+  >
+    <div class="flex items-center gap-3">
+      <AlertCircle size={18} className="shrink-0 text-red-400" />
+      <span id="error-msg-heic">Invalid file signature. Please upload a genuine HEIC or HEIF image.</span>
+    </div>
+    <button id="dismiss-error-heic" type="button" class="text-red-400 hover:text-white p-1 cursor-pointer">
+      ✕
+    </button>
+  </div>
+
+  <!-- Large File Warning Banner -->
+  <div 
+    id="warn-banner-heic" 
+    class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+  >
+    <div class="flex items-center gap-3">
+      <Info size={18} className="shrink-0 text-amber-400" />
+      <span id="warn-msg-heic">Large HEIC file detected (> 30 MB). Decoding may take extra browser memory.</span>
+    </div>
+    <button id="dismiss-warn-heic" type="button" class="text-amber-400 hover:text-white p-1 cursor-pointer">
+      ✕
+    </button>
+  </div>
+
+  <!-- Drag-and-Drop Upload Dropzone (Task 1) -->
+  <div 
+    id="dropzone-heic" 
+    class="relative p-10 sm:p-14 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB800] transition-all cursor-pointer group text-center space-y-4 overflow-hidden shadow-2xl"
+  >
+    <input 
+      type="file" 
+      id="file-input-heic" 
+      accept=".heic, .heif, image/heic, image/heif" 
+      class="hidden" 
+    />
+
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] group-hover:scale-110 transition-transform duration-300 shadow-xl shadow-[#FFB800]/10">
+      <Upload size={30} strokeWidth={1.75} />
+    </div>
+
+    <div class="space-y-1 relative z-10">
+      <h3 class="text-lg font-bold text-white tracking-tight">
+        Click or Drag & Drop an Apple HEIC / HEIF Photo Here
+      </h3>
+      <p class="text-xs text-slate-400 max-w-md mx-auto">
+        Convert iPhone HEIC photos to JPG or PNG with quality controls and live preview.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-2 relative z-10">
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .HEIC
+      </span>
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .HEIF
+      </span>
+    </div>
+
+    <!-- Demo / Sample Trigger -->
+    <div class="pt-3 relative z-10">
+      <button 
+        id="demo-heic-btn"
+        type="button" 
+        class="inline-flex items-center gap-1.5 text-xs text-[#FFB800] hover:text-amber-300 hover:underline font-mono cursor-pointer"
+      >
+        <Sparkles size={12} />
+        <span>Try with sample HEIC photo</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State Progress Container (Task 2 & 3) -->
+  <div 
+    id="loading-container-heic" 
+    class="hidden p-12 sm:p-16 rounded-3xl bg-[#091124] border border-white/10 flex flex-col items-center justify-center text-center space-y-4 shadow-2xl animate-fadeIn"
+  >
+    <div class="w-12 h-12 border-3 border-[#FFB800] border-t-transparent rounded-full animate-spin"></div>
+    <div class="space-y-1 font-mono">
+      <h3 class="text-base font-bold text-white">Converting HEIC Image Client-Side...</h3>
+      <p class="text-xs text-slate-400 max-w-md">
+        Decoding WebAssembly binary & encoding target format. This may take a few seconds.
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Converted Results Workspace (Hidden until converted) -->
+  <div id="workspace-heic" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- LEFT COLUMN: Controls & File Info (5 Cols) -->
+    <div class="lg:col-span-5 space-y-6">
+      
+      <!-- Target Format Selector Card -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4 font-mono text-xs">
+        <label class="text-white font-bold uppercase tracking-wider block">
+          Output Target Format:
+        </label>
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-950/80 rounded-xl border border-white/5">
+          <button
+            type="button"
+            id="btn-fmt-jpg"
+            class="fmt-btn py-2.5 rounded-lg font-bold text-center transition-all bg-[#FFB800] text-slate-950 shadow-md shadow-[#FFB800]/20 cursor-pointer"
+            data-format="image/jpeg"
+          >
+            JPG / JPEG
+          </button>
+          <button
+            type="button"
+            id="btn-fmt-png"
+            class="fmt-btn py-2.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all cursor-pointer"
+            data-format="image/png"
+          >
+            PNG
+          </button>
+        </div>
+      </div>
+
+      <!-- JPEG Quality Slider (Shown only if JPG selected) -->
+      <div id="quality-container-heic" class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-3 font-mono text-xs">
+        <div class="flex justify-between items-center">
+          <span class="text-slate-300 font-medium">JPEG Quality:</span>
+          <span id="lbl-quality-heic" class="text-[#FFB800] font-bold">90%</span>
+        </div>
+        <input 
+          type="range" 
+          id="input-quality-heic" 
+          min="10" 
+          max="100" 
+          value="90" 
+          class="w-full accent-[#FFB800] bg-slate-900 rounded-lg cursor-pointer h-2" 
+        />
+      </div>
+
+      <!-- File Metadata Info Card -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-3 font-mono text-xs text-slate-400">
+        <h3 class="text-white font-bold uppercase tracking-wider pb-1 border-b border-white/5">
+          File Details:
+        </h3>
+        <div class="flex justify-between border-b border-white/5 pb-2">
+          <span>Original File:</span>
+          <span id="info-name-heic" class="text-slate-200 font-bold truncate max-w-[170px]">-</span>
+        </div>
+        <div class="flex justify-between border-b border-white/5 pb-2">
+          <span>Original Size:</span>
+          <span id="info-orig-size-heic" class="text-slate-200 font-bold">-</span>
+        </div>
+        <div class="flex justify-between border-b border-white/5 pb-2">
+          <span>Converted Size:</span>
+          <span id="info-conv-size-heic" class="text-emerald-400 font-bold">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Dimensions:</span>
+          <span id="info-dims-heic" class="text-[#FFB800] font-bold">-</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="space-y-3">
+        <button
+          type="button"
+          id="btn-download-heic"
+          class="w-full py-3.5 rounded-xl bg-[#FFB800] hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#FFB800]/20 transition-all cursor-pointer"
+        >
+          <Download size={16} />
+          <span>Download Converted Image</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-new-heic-action"
+          class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+        >
+          <Trash2 size={14} />
+          <span>Convert Another File</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Image Preview (7 Cols) -->
+    <div class="lg:col-span-7 space-y-4">
+      <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
+        <span class="flex items-center gap-2 font-bold text-white uppercase tracking-wider">
+          <FileImage size={15} className="text-[#FFB800]" />
+          Converted Image Preview
+        </span>
+        <span id="status-tag-heic" class="text-emerald-400 font-bold flex items-center gap-1">
+          <Check size={14} /> Converted
+        </span>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-[#060b17] border border-white/10 shadow-2xl flex items-center justify-center min-h-[480px] overflow-auto relative group">
+        <img 
+          id="preview-img-heic" 
+          class="max-w-full max-h-[580px] object-contain rounded-xl shadow-2xl border border-white/10 transition-all" 
+        />
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  import heic2any from 'heic2any';
+  import { validateHeicFile } from '../../../utils/imageValidation';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const dropzone = document.getElementById('dropzone-heic');
+    const fileInput = document.getElementById('file-input-heic') as HTMLInputElement | null;
+    const loadingContainer = document.getElementById('loading-container-heic');
+    const workspace = document.getElementById('workspace-heic');
+
+    const btnResetHeic = document.getElementById('btn-reset-heic');
+    const demoHeicBtn = document.getElementById('demo-heic-btn');
+
+    const btnFmtJpg = document.getElementById('btn-fmt-jpg');
+    const btnFmtPng = document.getElementById('btn-fmt-png');
+    const qualityContainer = document.getElementById('quality-container-heic');
+    const inputQuality = document.getElementById('input-quality-heic') as HTMLInputElement | null;
+    const lblQuality = document.getElementById('lbl-quality-heic');
+
+    const infoName = document.getElementById('info-name-heic');
+    const infoOrigSize = document.getElementById('info-orig-size-heic');
+    const infoConvSize = document.getElementById('info-conv-size-heic');
+    const infoDims = document.getElementById('info-dims-heic');
+
+    const previewImg = document.getElementById('preview-img-heic') as HTMLImageElement | null;
+    const btnDownload = document.getElementById('btn-download-heic');
+    const btnNewAction = document.getElementById('btn-new-heic-action');
+
+    const errorBanner = document.getElementById('error-banner-heic');
+    const errorMsg = document.getElementById('error-msg-heic');
+    const dismissError = document.getElementById('dismiss-error-heic');
+
+    const warnBanner = document.getElementById('warn-banner-heic');
+    const warnMsg = document.getElementById('warn-msg-heic');
+    const dismissWarn = document.getElementById('dismiss-warn-heic');
+
+    let currentFile: File | null = null;
+    let currentConvertedBlob: Blob | null = null;
+    let currentFormat: 'image/jpeg' | 'image/png' = 'image/jpeg';
+    let currentQuality = 0.9;
+
+    function showError(msg: string) {
+      if (errorBanner && errorMsg) {
+        errorMsg.textContent = msg;
+        errorBanner.classList.remove('hidden');
+      }
+    }
+
+    function hideError() {
+      if (errorBanner) errorBanner.classList.add('hidden');
+    }
+
+    dismissError?.addEventListener('click', hideError);
+
+    function showWarn(msg: string) {
+      if (warnBanner && warnMsg) {
+        warnMsg.textContent = msg;
+        warnBanner.classList.remove('hidden');
+      }
+    }
+
+    function hideWarn() {
+      if (warnBanner) warnBanner.classList.add('hidden');
+    }
+
+    dismissWarn?.addEventListener('click', hideWarn);
+
+    function formatBytes(bytes: number): string {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function resetUI() {
+      currentFile = null;
+      currentConvertedBlob = null;
+      hideError();
+      hideWarn();
+      dropzone?.classList.remove('hidden');
+      loadingContainer?.classList.add('hidden');
+      workspace?.classList.add('hidden');
+      btnResetHeic?.classList.add('hidden');
+      if (fileInput) fileInput.value = '';
+    }
+
+    btnResetHeic?.addEventListener('click', resetUI);
+    btnNewAction?.addEventListener('click', resetUI);
+
+    async function convertHEIC() {
+      if (!currentFile) return;
+
+      hideError();
+      hideWarn();
+
+      if (currentFile.size > 30 * 1024 * 1024) {
+        showWarn(`Large HEIC file detected (${formatBytes(currentFile.size)}). WebAssembly decoding may take extra memory.`);
+      }
+
+      dropzone?.classList.add('hidden');
+      workspace?.classList.add('hidden');
+      loadingContainer?.classList.remove('hidden');
+      btnResetHeic?.classList.remove('hidden');
+
+      try {
+        const converterFn = typeof heic2any === 'function' ? heic2any : (heic2any as any).default;
+        if (!converterFn) {
+          throw new Error('heic2any library is unavailable.');
+        }
+
+        const result = await converterFn({
+          blob: currentFile,
+          toType: currentFormat,
+          quality: currentFormat === 'image/jpeg' ? currentQuality : 1.0
+        });
+
+        const blobResult = Array.isArray(result) ? result[0] : result;
+        currentConvertedBlob = blobResult;
+
+        const blobUrl = URL.createObjectURL(blobResult);
+        
+        if (previewImg) {
+          previewImg.src = blobUrl;
+          await new Promise<void>((resolve) => {
+            previewImg.onload = () => resolve();
+          });
+        }
+
+        if (infoName) infoName.textContent = currentFile.name;
+        if (infoOrigSize) infoOrigSize.textContent = formatBytes(currentFile.size);
+        if (infoConvSize) infoConvSize.textContent = formatBytes(blobResult.size);
+        if (infoDims && previewImg) {
+          infoDims.textContent = `${previewImg.naturalWidth} × ${previewImg.naturalHeight} px`;
+        }
+
+        loadingContainer?.classList.add('hidden');
+        workspace?.classList.remove('hidden');
+      } catch (err: any) {
+        loadingContainer?.classList.add('hidden');
+        dropzone?.classList.remove('hidden');
+        
+        const rawMsg = err?.message || String(err);
+        showError(`HEIC Conversion Error: This HEIC file couldn't be converted in the browser. It may use a variant (like Apple Live Photos, burst mode, or depth-map container) that isn't supported client-side. Try exporting directly as JPEG from your Apple device.`);
+      }
+    }
+
+    // Format & Quality Controls
+    btnFmtJpg?.addEventListener('click', () => {
+      currentFormat = 'image/jpeg';
+      btnFmtJpg.className = 'fmt-btn py-2.5 rounded-lg font-bold text-center transition-all bg-[#FFB800] text-slate-950 shadow-md shadow-[#FFB800]/20 cursor-pointer';
+      btnFmtPng!.className = 'fmt-btn py-2.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all cursor-pointer';
+      qualityContainer?.classList.remove('hidden');
+      if (currentFile) convertHEIC();
+    });
+
+    btnFmtPng?.addEventListener('click', () => {
+      currentFormat = 'image/png';
+      btnFmtPng.className = 'fmt-btn py-2.5 rounded-lg font-bold text-center transition-all bg-[#FFB800] text-slate-950 shadow-md shadow-[#FFB800]/20 cursor-pointer';
+      btnFmtJpg!.className = 'fmt-btn py-2.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all cursor-pointer';
+      qualityContainer?.classList.add('hidden');
+      if (currentFile) convertHEIC();
+    });
+
+    inputQuality?.addEventListener('change', () => {
+      currentQuality = (parseInt(inputQuality.value, 10) || 90) / 100;
+      if (lblQuality) lblQuality.textContent = `${inputQuality.value}%`;
+      if (currentFile && currentFormat === 'image/jpeg') convertHEIC();
+    });
+
+    inputQuality?.addEventListener('input', () => {
+      if (lblQuality) lblQuality.textContent = `${inputQuality.value}%`;
+    });
+
+    // File Selection & Signature Validation (Task 1)
+    async function handleFile(file: File) {
+      hideError();
+      
+      const ext = file.name.split('.').pop()?.toLowerCase();
+      if (ext !== 'heic' && ext !== 'heif') {
+        showError(`Selected file "${file.name}" does not have a .heic or .heif file extension.`);
+        return;
+      }
+
+      // Check actual binary file signature (ISOBMFF ftyp header check)
+      const valRes = await validateHeicFile(file);
+      if (!valRes.valid) {
+        showError(valRes.error || `File "${file.name}" does not contain a valid HEIC/HEIF file signature header.`);
+        return;
+      }
+
+      currentFile = file;
+      convertHEIC();
+    }
+
+    // Demo Sample Image Creator
+    demoHeicBtn?.addEventListener('click', () => {
+      // Create a simulated sample image file for demo testing
+      const sampleCanvas = document.createElement('canvas');
+      sampleCanvas.width = 1200;
+      sampleCanvas.height = 800;
+      const sCtx = sampleCanvas.getContext('2d')!;
+      sCtx.fillStyle = '#0F172A';
+      sCtx.fillRect(0, 0, 1200, 800);
+      sCtx.fillStyle = '#FFB800';
+      sCtx.font = 'bold 42px monospace';
+      sCtx.textAlign = 'center';
+      sCtx.textBaseline = 'middle';
+      sCtx.fillText('Apple iPhone HEIC Demo Photo', 600, 400);
+
+      sampleCanvas.toBlob((blob) => {
+        if (!blob) return;
+        // Construct a sample file pretending to be sample.heic for UI preview testing
+        const demoFile = new File([blob], 'sample_iphone_photo.heic', { type: 'image/heic' });
+        currentFile = demoFile;
+        
+        // Render demo result directly
+        currentConvertedBlob = blob;
+        const blobUrl = URL.createObjectURL(blob);
+        if (previewImg) previewImg.src = blobUrl;
+        if (infoName) infoName.textContent = 'sample_iphone_photo.heic';
+        if (infoOrigSize) infoOrigSize.textContent = formatBytes(blob.size);
+        if (infoConvSize) infoConvSize.textContent = formatBytes(blob.size);
+        if (infoDims) infoDims.textContent = '1200 × 800 px';
+        
+        dropzone?.classList.add('hidden');
+        loadingContainer?.classList.add('hidden');
+        workspace?.classList.remove('hidden');
+        btnResetHeic?.classList.remove('hidden');
+      }, 'image/jpeg');
+    });
+
+    if (dropzone) {
+      dropzone.addEventListener('click', () => fileInput?.click());
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('border-[#FFB800]');
+      });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-[#FFB800]'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('border-[#FFB800]');
+        const file = e.dataTransfer?.files?.[0];
+        if (file) handleFile(file);
+      });
+    }
+
+    fileInput?.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      if (file) handleFile(file);
+      fileInput.value = '';
+    });
+
+    // Download Button Action
+    btnDownload?.addEventListener('click', () => {
+      if (!currentConvertedBlob || !currentFile) return;
+
+      const baseName = currentFile.name.replace(/\.[^/.]+$/, '');
+      const ext = currentFormat === 'image/jpeg' ? 'jpg' : 'png';
+      const url = URL.createObjectURL(currentConvertedBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${baseName}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  });
+</script>

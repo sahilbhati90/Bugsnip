@@ -1,0 +1,420 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import VideoToGifComponent from '../../../server-tools/components/VideoToGif.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Film, 
+  Sparkles, 
+  ShieldCheck, 
+  Sliders, 
+  Clock, 
+  Download, 
+  Scissors, 
+  Image as ImageIcon, 
+  ArrowLeftRight, 
+  Crop, 
+  ArrowRight, 
+  ChevronRight, 
+  HelpCircle, 
+  ChevronDown,
+  Play,
+  Layers
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.id === 'video-to-gif') || {
+  id: 'video-to-gif',
+  slug: 'video-to-gif',
+  category: 'media' as const,
+  title: 'Video to GIF Converter',
+  shortDescription: 'Convert MP4 and WebM video clips into animated GIF files.',
+  fullDescription: 'Free online video to GIF converter. Convert MP4 and WebM videos into animated GIFs with custom FPS, resolution presets, and fast 2-step palette generation.',
+  keywords: [
+    'video to gif converter',
+    'video to gif',
+    'convert video to gif',
+    'mp4 to gif converter',
+    'mp4 to gif',
+    'video gif maker',
+    'create gif from video',
+    'webm to gif',
+    'video to animated gif',
+    'clip to gif online',
+    'free video to gif'
+  ],
+  icon: 'Film',
+  faqs: []
+};
+
+const title = "Video to GIF Converter Online — Bugsnip";
+const description = "Free online video to GIF converter. Convert MP4 and WebM videos into animated GIFs with custom FPS, resolution presets, and fast 2-step palette generation.";
+const canonicalUrl = "https://bugsnip.com/media/video-to-gif";
+const ogImage = "/favicon.svg";
+
+const faqs = tool.faqs && tool.faqs.length > 0 ? tool.faqs : [
+  {
+    question: "How do I convert a video into an animated GIF on Bugsnip?",
+    answer: "Drag and drop or browse your video file (MP4, WebM, MOV, or MKV up to 100MB). Once loaded, use the dual-handle timeline slider or type exact start and end timestamps to choose a clip up to 20 seconds. Select your preferred resolution (320px, 480px, or 720px) and frame rate (10, 12, 15, or 20 FPS), click 'Convert to GIF', and download your generated GIF."
+  },
+  {
+    question: "Is the Video to GIF Converter free to use?",
+    answer: "Yes, Bugsnip's Video to GIF Converter is 100% free with no registration, subscriptions, or watermarks. You can convert video clips into GIFs as often as you need."
+  },
+  {
+    question: "Which video formats are supported?",
+    answer: "You can upload MP4, WebM, MOV, and MKV video files up to 100MB in size."
+  },
+  {
+    question: "How does the 2-step palette generation engine work?",
+    answer: "Bugsnip utilizes a specialized two-step FFmpeg palette generation process (palettegen and paletteuse) that extracts an optimal custom color palette for each clip, producing crisp colors and smooth gradients without heavy dithering artifacts."
+  },
+  {
+    question: "Can I preview the source video and select an exact clip range?",
+    answer: "Yes! The tool includes an integrated HTML5 video player along with a 'Play Selected Clip' feature that auditions your exact start and end range before initiating conversion."
+  },
+  {
+    question: "Are there clip length or file size limitations?",
+    answer: "Uploaded video files can be up to 100MB, and converted GIF clips are capped at a maximum duration of 20 seconds to prevent oversized output files and guarantee fast rendering."
+  },
+  {
+    question: "How are video files processed?",
+    answer: "Video clips are processed securely using temporary in-memory processing buffers and are removed immediately after conversion. We do not store or retain your uploaded media."
+  }
+];
+
+// Structured Data (Schema.org JSON-LD @graph)
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Video to GIF Converter — Bugsnip",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and modern browser with HTML5 Video support",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Interactive dual-handle video timeline trimmer",
+        "Direct millisecond-precise start and end timestamp inputs",
+        "Customizable animated GIF frame rates (10, 12, 15, and 20 FPS)",
+        "Resolution scale presets including 320px, 480px, and 720px width",
+        "HQ two-pass FFmpeg palettegen and paletteuse color quantization",
+        "Live integrated HTML5 video player with clip audition preview",
+        "Supports MP4, WebM, MOV, and MKV video uploads up to 100MB",
+        "Animated GIF live preview with instant download"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Media Utilities",
+          "item": "https://bugsnip.com/media"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Video to GIF Converter",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      "mainEntity": faqs.map((faq) => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.answer
+        }
+      }))
+    }
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: 'Audio Trimmer & Cutter',
+    description: 'Trim, cut, and export MP3, WAV, and AAC audio tracks with waveform precision.',
+    href: '/media/audio-trimmer',
+    icon: Scissors,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Compressor',
+    description: 'Compress PNG, JPG, and WebP images with custom visual fidelity sliders.',
+    href: '/media/image-compressor',
+    icon: ImageIcon,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Format Converter',
+    description: 'Convert images across WebP, PNG, JPG, and AVIF formats in your browser.',
+    href: '/media/image-format-converter',
+    icon: ArrowLeftRight,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Crop & Resize Image',
+    description: 'Crop photo frames and resize pixel dimensions for web graphics and avatars.',
+    href: '/media/crop-resize-image',
+    icon: Crop,
+    badge: 'Media Suite'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-[#EAB308] transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/media" class="hover:text-[#EAB308] transition-colors">
+              <span>Media Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#EAB308] font-semibold" aria-current="page">Video to GIF Converter</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAB308]/10 border border-[#EAB308]/20 text-xs font-mono font-semibold text-[#EAB308] uppercase tracking-wider">
+          <Film size={14} strokeWidth={2} aria-hidden="true" />
+          <span>Media Utilities • High-Fidelity GIF Engine</span>
+        </div>
+      </nav>
+
+      <!-- Main Interactive Tool Workspace Component (Contains single h1 for Video to GIF Converter Online) -->
+      <VideoToGifComponent />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip Video to GIF Converter?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            A fast, high-quality, and free browser-based video converter designed to create animated GIFs from MP4, WebM, and MOV clips without watermarks or software installation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#EAB308]/10 border border-[#EAB308]/20 flex items-center justify-center text-[#EAB308]">
+              <Sparkles size={20} aria-hidden="true" />
+            </div>
+            <h3 class="text-base font-bold text-white">2-Pass Palette Optimization</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Generates custom color palettes per video clip using advanced quantization to ensure vibrant colors, smooth gradients, and minimal banding.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Sliders size={20} aria-hidden="true" />
+            </div>
+            <h3 class="text-base font-bold text-white">Custom FPS & Dimensions</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Tailor frame rates (10, 12, 15, or 20 FPS) and scale dimensions (320px, 480px, or 720px) to balance animated smoothness and compact file size.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Play size={20} aria-hidden="true" />
+            </div>
+            <h3 class="text-base font-bold text-white">Interactive Clip Preview</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Audition your selected video clip in real time using dual-handle timeline sliders or timestamp controls before converting to animated GIF.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <ShieldCheck size={20} aria-hidden="true" />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Free & No Watermarks</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Export unlimited clean GIF animations without registration, subscriptions, or intrusive brand watermarks stamped onto your content.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How to Convert Video to Animated GIF Online
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Follow this simple three-step process to transform video clips into lightweight, animated GIFs ready for messaging, social media, and documentation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Upload Your Video File</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Drag and drop any MP4, WebM, MOV, or MKV file into the dropzone or click to browse. We support video uploads up to 100MB.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Select Clip Range & Quality</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Drag the timeline handles to choose a clip up to 20 seconds, and select your preferred output resolution (320px, 480px, or 720px) and frame rate.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Convert & Download GIF</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Click &quot;Convert to GIF&quot; to run our 2-step palette quantization engine, view your finished animation, and download your GIF file instantly.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Media & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-3xl leading-relaxed">
+              Explore more media utilities on Bugsnip. If you need to extract audio or trim clips, use our <a href="/media/audio-trimmer" class="text-[#EAB308] hover:underline font-medium">Audio Trimmer &amp; Cutter</a>. To optimize visual assets, try Bugsnip&apos;s <a href="/media/image-compressor" class="text-[#EAB308] hover:underline font-medium">Image Compressor</a> or <a href="/media/image-format-converter" class="text-[#EAB308] hover:underline font-medium">Image Format Converter</a>, and customize photo dimensions with <a href="/media/crop-resize-image" class="text-[#EAB308] hover:underline font-medium">Crop &amp; Resize Image</a>.
+            </p>
+          </div>
+          <a
+            href="/media"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#EAB308] hover:underline shrink-0"
+          >
+            <span>View all media tools</span>
+            <ChevronRight size={14} aria-hidden="true" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#EAB308]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#EAB308]/10 border border-[#EAB308]/20 flex items-center justify-center text-[#EAB308] group-hover:scale-105 transition-transform">
+                      <Icon size={18} aria-hidden="true" />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#EAB308] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#EAB308] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} aria-hidden="true" />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Frequently Asked Questions (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
+            <HelpCircle class="w-6 h-6 text-[#EAB308] shrink-0" aria-hidden="true" />
+            <span>Frequently Asked Questions about Video to GIF Converter</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Find answers to common questions about converting video clips into animated GIFs, frame rates, color quality, and file limitations.
+          </p>
+        </div>
+
+        <div class="space-y-3 max-w-4xl pt-2">
+          {faqs.map((faq, index) => (
+            <details class="group rounded-2xl border border-white/10 bg-[#091124] overflow-hidden transition-all">
+              <summary class="flex items-center justify-between cursor-pointer p-5 bg-[#091124] hover:bg-[#0c1630] transition-colors font-semibold text-white text-sm select-none">
+                <span class="flex items-center gap-3 pr-4 text-left">
+                  <span class="text-xs font-mono text-[#EAB308] font-bold bg-[#EAB308]/10 px-2.5 py-1 rounded-md border border-[#EAB308]/20 shrink-0">
+                    Q{index + 1}
+                  </span>
+                  <span>{faq.question}</span>
+                </span>
+                <ChevronDown class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" aria-hidden="true" />
+              </summary>
+              <div class="text-slate-300 font-normal leading-relaxed px-5 pb-5 pt-1 text-xs sm:text-sm border-t border-white/5">
+                {faq.answer}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </section>
+</Layout>

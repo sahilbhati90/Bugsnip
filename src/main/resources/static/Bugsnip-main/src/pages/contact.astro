@@ -1,0 +1,174 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const pageTitle = "Contact Us — Bugsnip | Developer Support & Feedback";
+const pageDescription = "Get in touch with the Bugsnip team for tool requests, feedback, bug reports, or general developer inquiries.";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl="https://bugsnip.com/contact"
+>
+  <!-- Hero Banner -->
+  <section class="py-16 bg-[#060b17] border-b border-white/5 relative overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-purple-500/10 blur-[140px] rounded-full pointer-events-none"></div>
+    
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-mono font-semibold text-purple-400 uppercase tracking-wider">
+        <span>💬</span>
+        <span>GET IN TOUCH</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        Contact Us
+      </h1>
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Have a feature request, bug report, or idea for a new client-side tool? We'd love to hear from you.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Form & Info Grid -->
+  <section class="py-16 bg-[#060b17] min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Left Info Column -->
+        <div class="lg:col-span-5 space-y-8">
+          <div class="space-y-4">
+            <h2 class="text-2xl font-extrabold text-white tracking-tight">
+              Let's Connect
+            </h2>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Bugsnip is continuously evolving. Whether you need a specific developer utility, discovered an issue, or want to contribute, drop us a line below.
+            </p>
+          </div>
+
+          <!-- Contact Cards -->
+          <div class="space-y-4 text-sm">
+            <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] shrink-0 font-bold">
+                ✉️
+              </div>
+              <div>
+                <div class="font-bold text-white">Direct Email</div>
+                <div class="text-xs text-slate-400">support@bugsnip.com</div>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0 font-bold">
+                ⚡
+              </div>
+              <div>
+                <div class="font-bold text-white">Response Time</div>
+                <div class="text-xs text-slate-400">We typically reply within 24 hours</div>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0 font-bold">
+                📖
+              </div>
+              <div>
+                <div class="font-bold text-white">Documentation</div>
+                <div class="text-xs text-slate-400">Check our <a href="/docs" class="text-cyan-400 hover:underline">Official Docs</a> or <a href="/#faq-section" class="text-cyan-400 hover:underline">FAQs</a></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Form Column -->
+        <div class="lg:col-span-7">
+          <div class="p-8 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-6">
+            
+            <div id="contact-success-alert" class="hidden p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-sm space-y-1">
+              <div class="font-bold flex items-center gap-2">
+                <span>✓</span> Message Received!
+              </div>
+              <div>Thank you for reaching out to Bugsnip. We will review your submission shortly.</div>
+            </div>
+
+            <form id="contact-form" class="space-y-4 text-xs sm:text-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="contact-name" class="block font-medium text-slate-300">Your Name</label>
+                  <input 
+                    type="text" 
+                    id="contact-name" 
+                    required 
+                    placeholder="Jane Doe"
+                    class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-[#FF5722] transition-colors"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="contact-email" class="block font-medium text-slate-300">Your Email</label>
+                  <input 
+                    type="email" 
+                    id="contact-email" 
+                    required 
+                    placeholder="jane@example.com"
+                    class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-[#FF5722] transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="contact-topic" class="block font-medium text-slate-300">Topic / Category</label>
+                <select 
+                  id="contact-topic"
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 focus:outline-none focus:border-[#FF5722] transition-colors cursor-pointer"
+                >
+                  <option value="tool-request" class="bg-slate-900 text-slate-100">Request a New Tool</option>
+                  <option value="bug-report" class="bg-slate-900 text-slate-100">Report a Bug</option>
+                  <option value="feedback" class="bg-slate-900 text-slate-100">General Feedback</option>
+                  <option value="other" class="bg-slate-900 text-slate-100">Other Inquiry</option>
+                </select>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="contact-message" class="block font-medium text-slate-300">Message</label>
+                <textarea 
+                  id="contact-message" 
+                  rows="5" 
+                  required 
+                  placeholder="Describe your suggestion or feedback in detail..."
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-[#FF5722] transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <button 
+                type="submit"
+                class="w-full py-3.5 rounded-xl bg-[#FF5722] text-white font-bold text-sm hover:bg-[#ff6c3b] transition-all cursor-pointer shadow-lg shadow-[#FF5722]/20"
+              >
+                Send Message &rarr;
+              </button>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  (function initContactForm() {
+    const form = document.getElementById('contact-form');
+    const alertBox = document.getElementById('contact-success-alert');
+
+    if (form && alertBox) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alertBox.classList.remove('hidden');
+        form.reset();
+        window.scrollTo({ top: form.offsetTop - 100, behavior: 'smooth' });
+      });
+    }
+  })();
+</script>

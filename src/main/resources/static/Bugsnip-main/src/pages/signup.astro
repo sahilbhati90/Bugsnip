@@ -1,0 +1,570 @@
+---
+import AuthLayout from '../layouts/AuthLayout.astro';
+import FormField from '../components/auth/FormField.astro';
+import PasswordInput from '../components/auth/PasswordInput.astro';
+import Divider from '../components/auth/Divider.astro';
+import OAuthButtons from '../components/auth/OAuthButtons.astro';
+---
+
+<AuthLayout
+  title="Create your account — Bugsnip"
+  description="Sign up for Bugsnip to start solving coding problems, tracking submissions, and sharing snippets."
+>
+  <div class="auth-page-container">
+    <div class="auth-title-section">
+      <h1 class="auth-title">Create your account</h1>
+      <p class="auth-subtitle">Join thousands of developers solving problems on Bugsnip</p>
+    </div>
+
+    <!-- Form-Level Error Alert Banner -->
+    <div id="signup-error-banner" class="alert-banner alert-error" style="display: none;" role="alert" aria-live="assertive">
+      <div class="alert-banner-content">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <span id="signup-error-message">Email already registered</span>
+      </div>
+      <button type="button" class="alert-dismiss-btn" id="dismiss-signup-error" aria-label="Dismiss error">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Signup Form -->
+    <form id="signup-form" method="POST" novalidate>
+      <FormField
+        label="Full name"
+        name="name"
+        type="text"
+        id="signup-name"
+        placeholder="Alex Morgan"
+        required={true}
+        autocomplete="name"
+      />
+
+      <FormField
+        label="Email address"
+        name="email"
+        type="email"
+        id="signup-email"
+        placeholder="alex@example.com"
+        required={true}
+        autocomplete="email"
+      />
+
+      <PasswordInput
+        label="Password"
+        name="password"
+        id="signup-password"
+        required={true}
+        autocomplete="new-password"
+        strengthHint={true}
+      />
+
+      <PasswordInput
+        label="Confirm password"
+        name="confirmPassword"
+        id="signup-confirm-password"
+        placeholder="Re-enter password"
+        required={true}
+        autocomplete="new-password"
+      />
+
+      <!-- Terms and Conditions Checkbox -->
+      <div class="terms-group">
+        <label class="checkbox-container">
+          <input
+            type="checkbox"
+            name="terms"
+            id="signup-terms"
+            class="custom-checkbox"
+            required
+            aria-required="true"
+            aria-invalid="false"
+            aria-describedby="signup-terms-error"
+          />
+          <span class="checkbox-label">
+            I agree to the <a href="/terms" class="legal-link" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy" class="legal-link" target="_blank" rel="noopener">Privacy Policy</a>
+          </span>
+        </label>
+        <div id="signup-terms-error" class="field-error" role="alert" aria-live="polite"></div>
+      </div>
+
+      <button
+        type="submit"
+        id="signup-submit-btn"
+        class="auth-submit-btn"
+      >
+        <span id="btn-text">Create account</span>
+        <span id="btn-spinner" class="spinner" style="display: none;" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <Divider text="or continue with" />
+
+    <OAuthButtons mode="signup" />
+
+    <div class="auth-card-footer">
+      <span class="footer-prompt">Already have an account?</span>
+      <a href="/login" class="footer-action-link">Log in</a>
+    </div>
+  </div>
+</AuthLayout>
+
+<style>
+  .auth-page-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .auth-title-section {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .auth-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-primary, #f8fafc);
+    letter-spacing: -0.025em;
+    margin: 0 0 0.375rem 0;
+  }
+
+  .auth-subtitle {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary, #94a3b8);
+    margin: 0;
+  }
+
+  .terms-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    gap: 0.25rem;
+  }
+
+  .checkbox-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .custom-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.125rem;
+    border: 1px solid var(--color-input-border, rgba(255, 255, 255, 0.15));
+    border-radius: var(--radius-xs, 4px);
+    background-color: var(--color-bg-input, rgba(10, 16, 30, 0.85));
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: var(--transition, all 0.2s ease);
+    outline: none;
+  }
+
+  .custom-checkbox:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .custom-checkbox:checked {
+    background-color: var(--color-brand-primary, #ff5722);
+    border-color: var(--color-brand-primary, #ff5722);
+  }
+
+  .custom-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    left: 4.5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .custom-checkbox:focus-visible {
+    box-shadow: 0 0 0 2px var(--color-input-focus-ring, rgba(255, 87, 34, 0.35));
+  }
+
+  .custom-checkbox[aria-invalid="true"] {
+    border-color: var(--color-error, #ef4444);
+  }
+
+  .checkbox-label {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary, #94a3b8);
+    line-height: 1.4;
+  }
+
+  .legal-link {
+    color: var(--color-brand-primary, #ff5722);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .legal-link:hover {
+    color: var(--color-brand-hover, #ff7043);
+    text-decoration: underline;
+  }
+
+  .legal-link:focus-visible {
+    outline: 2px solid var(--color-brand-primary, #ff5722);
+    outline-offset: 1px;
+    border-radius: 2px;
+  }
+
+  .field-error {
+    font-size: 0.8125rem;
+    color: var(--color-error-text, #fca5a5);
+    margin: 0;
+    min-height: 1.125rem;
+    line-height: 1.25;
+  }
+
+  .field-error:empty {
+    min-height: 0;
+  }
+
+  .auth-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  .footer-prompt {
+    color: var(--color-text-secondary, #94a3b8);
+  }
+
+  .footer-action-link {
+    color: var(--color-brand-primary, #ff5722);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .footer-action-link:hover {
+    color: var(--color-brand-hover, #ff7043);
+    text-decoration: underline;
+  }
+
+  .footer-action-link:focus-visible {
+    outline: 2px solid var(--color-brand-primary, #ff5722);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+</style>
+
+<script>
+  import { signup } from '../lib/auth';
+  import { ApiError } from '../lib/api';
+  import { redirectIfAuthenticated, sanitizeNextUrl } from '../lib/guard';
+
+  function initSignupPage() {
+    // 1. If already logged in, redirect to ?next or /problems
+    redirectIfAuthenticated();
+
+    const form = document.getElementById('signup-form') as HTMLFormElement | null;
+    const nameInput = document.getElementById('signup-name') as HTMLInputElement | null;
+    const emailInput = document.getElementById('signup-email') as HTMLInputElement | null;
+    const passwordInput = document.getElementById('signup-password') as HTMLInputElement | null;
+    const confirmPasswordInput = document.getElementById('signup-confirm-password') as HTMLInputElement | null;
+    const termsCheckbox = document.getElementById('signup-terms') as HTMLInputElement | null;
+    const submitBtn = document.getElementById('signup-submit-btn') as HTMLButtonElement | null;
+
+    const btnText = document.getElementById('btn-text');
+    const btnSpinner = document.getElementById('btn-spinner');
+
+    const errorBanner = document.getElementById('signup-error-banner');
+    const errorMessage = document.getElementById('signup-error-message');
+    const dismissErrorBtn = document.getElementById('dismiss-signup-error');
+
+    const nameError = document.getElementById('signup-name-error');
+    const emailError = document.getElementById('signup-email-error');
+    const passwordError = document.getElementById('signup-password-error');
+    const confirmPasswordError = document.getElementById('signup-confirm-password-error');
+    const termsError = document.getElementById('signup-terms-error');
+
+    const strengthContainer = document.getElementById('signup-password-strength');
+    const strengthTextEl = strengthContainer?.querySelector('[data-strength-text]');
+
+    if (!form || !nameInput || !emailInput || !passwordInput || !confirmPasswordInput || !termsCheckbox || !submitBtn) {
+      return;
+    }
+
+    if (dismissErrorBtn && errorBanner) {
+      dismissErrorBtn.addEventListener('click', () => {
+        errorBanner.style.display = 'none';
+      });
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // Password strength computation
+    function calculateStrength(pwd: string): { score: number; label: string } {
+      if (!pwd) return { score: 0, label: 'Too weak' };
+      let score = 0;
+
+      if (pwd.length >= 8) score++;
+      if (pwd.length >= 12) score++;
+      if (/[A-Z]/.test(pwd) && /[a-z]/.test(pwd)) score++;
+      if (/[0-9]/.test(pwd)) score++;
+      if (/[^A-Za-z0-9]/.test(pwd)) score++;
+
+      // Map to 1-4
+      if (score <= 1) return { score: 1, label: 'Too weak' };
+      if (score === 2) return { score: 2, label: 'Fair' };
+      if (score === 3 || score === 4) return { score: 3, label: 'Good' };
+      return { score: 4, label: 'Strong' };
+    }
+
+    function updateStrengthIndicator() {
+      if (!strengthContainer || !strengthTextEl || !passwordInput) return;
+      const pwd = passwordInput.value;
+      if (!pwd) {
+        strengthContainer.removeAttribute('data-score');
+        strengthTextEl.textContent = 'Too weak';
+        return;
+      }
+      const { score, label } = calculateStrength(pwd);
+      strengthContainer.setAttribute('data-score', score.toString());
+      strengthTextEl.textContent = label;
+    }
+
+    function validateName(): boolean {
+      if (!nameInput) return false;
+      const val = nameInput.value.trim();
+      if (!val) {
+        setFieldError(nameInput, nameError, 'Full name is required.');
+        return false;
+      }
+      if (val.length < 2) {
+        setFieldError(nameInput, nameError, 'Full name must be at least 2 characters.');
+        return false;
+      }
+      clearFieldError(nameInput, nameError);
+      return true;
+    }
+
+    function validateEmail(): boolean {
+      if (!emailInput) return false;
+      const val = emailInput.value.trim();
+      if (!val) {
+        setFieldError(emailInput, emailError, 'Email address is required.');
+        return false;
+      }
+      if (!emailRegex.test(val)) {
+        setFieldError(emailInput, emailError, 'Please enter a valid email address.');
+        return false;
+      }
+      clearFieldError(emailInput, emailError);
+      return true;
+    }
+
+    function validatePassword(): boolean {
+      if (!passwordInput) return false;
+      const val = passwordInput.value;
+      if (!val) {
+        setFieldError(passwordInput, passwordError, 'Password is required.');
+        return false;
+      }
+      if (val.length < 8) {
+        setFieldError(passwordInput, passwordError, 'Password must be at least 8 characters.');
+        return false;
+      }
+      clearFieldError(passwordInput, passwordError);
+      return true;
+    }
+
+    function validateConfirmPassword(): boolean {
+      if (!confirmPasswordInput || !passwordInput) return false;
+      const val = confirmPasswordInput.value;
+      if (!val) {
+        setFieldError(confirmPasswordInput, confirmPasswordError, 'Please confirm your password.');
+        return false;
+      }
+      if (val !== passwordInput.value) {
+        setFieldError(confirmPasswordInput, confirmPasswordError, 'Passwords do not match.');
+        return false;
+      }
+      clearFieldError(confirmPasswordInput, confirmPasswordError);
+      return true;
+    }
+
+    function validateTerms(): boolean {
+      if (!termsCheckbox) return false;
+      if (!termsCheckbox.checked) {
+        termsCheckbox.setAttribute('aria-invalid', 'true');
+        if (termsError) termsError.textContent = 'You must accept the terms to continue.';
+        return false;
+      }
+      termsCheckbox.setAttribute('aria-invalid', 'false');
+      if (termsError) termsError.textContent = '';
+      return true;
+    }
+
+    function setFieldError(input: HTMLElement, errorEl: HTMLElement | null, message: string) {
+      input.setAttribute('aria-invalid', 'true');
+      if (errorEl) errorEl.textContent = message;
+    }
+
+    function clearFieldError(input: HTMLElement, errorEl: HTMLElement | null) {
+      input.setAttribute('aria-invalid', 'false');
+      if (errorEl) errorEl.textContent = '';
+    }
+
+    function hideFormError() {
+      if (errorBanner) errorBanner.style.display = 'none';
+    }
+
+    function showFormError(msg: string) {
+      if (errorBanner && errorMessage) {
+        errorMessage.textContent = msg;
+        errorBanner.style.display = 'flex';
+      }
+    }
+
+    function updateSubmitState() {
+      const isNameValid = nameInput?.getAttribute('aria-invalid') !== 'true';
+      const isEmailValid = emailInput?.getAttribute('aria-invalid') !== 'true';
+      const isPasswordValid = passwordInput?.getAttribute('aria-invalid') !== 'true';
+      const isConfirmValid = confirmPasswordInput?.getAttribute('aria-invalid') !== 'true';
+      const isTermsValid = termsCheckbox?.checked;
+
+      const isInvalid = !isNameValid || !isEmailValid || !isPasswordValid || !isConfirmValid || !isTermsValid;
+      if (isInvalid) {
+        submitBtn?.setAttribute('disabled', 'true');
+      } else {
+        submitBtn?.removeAttribute('disabled');
+      }
+    }
+
+    // Blur listeners
+    nameInput.addEventListener('blur', () => {
+      validateName();
+      updateSubmitState();
+    });
+
+    emailInput.addEventListener('blur', () => {
+      validateEmail();
+      updateSubmitState();
+    });
+
+    passwordInput.addEventListener('blur', () => {
+      validatePassword();
+      if (confirmPasswordInput.value) validateConfirmPassword();
+      updateSubmitState();
+    });
+
+    confirmPasswordInput.addEventListener('blur', () => {
+      validateConfirmPassword();
+      updateSubmitState();
+    });
+
+    termsCheckbox.addEventListener('change', () => {
+      validateTerms();
+      updateSubmitState();
+    });
+
+    // Input listeners (live strength & clearing errors)
+    nameInput.addEventListener('input', () => {
+      if (nameInput.getAttribute('aria-invalid') === 'true') validateName();
+      hideFormError();
+      updateSubmitState();
+    });
+
+    emailInput.addEventListener('input', () => {
+      if (emailInput.getAttribute('aria-invalid') === 'true') validateEmail();
+      hideFormError();
+      updateSubmitState();
+    });
+
+    passwordInput.addEventListener('input', () => {
+      updateStrengthIndicator();
+      if (passwordInput.getAttribute('aria-invalid') === 'true') validatePassword();
+      if (confirmPasswordInput.value) validateConfirmPassword();
+      hideFormError();
+      updateSubmitState();
+    });
+
+    confirmPasswordInput.addEventListener('input', () => {
+      if (confirmPasswordInput.getAttribute('aria-invalid') === 'true') validateConfirmPassword();
+      hideFormError();
+      updateSubmitState();
+    });
+
+    // Form submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideFormError();
+
+      const isNameValid = validateName();
+      const isEmailValid = validateEmail();
+      const isPasswordValid = validatePassword();
+      const isConfirmValid = validateConfirmPassword();
+      const isTermsValid = validateTerms();
+
+      updateSubmitState();
+
+      if (!isNameValid || !isEmailValid || !isPasswordValid || !isConfirmValid || !isTermsValid) {
+        return;
+      }
+
+      // Enter loading state
+      submitBtn.setAttribute('disabled', 'true');
+      if (btnText) btnText.textContent = 'Creating account...';
+      if (btnSpinner) btnSpinner.style.display = 'inline-block';
+      nameInput.setAttribute('disabled', 'true');
+      emailInput.setAttribute('disabled', 'true');
+      passwordInput.setAttribute('disabled', 'true');
+      confirmPasswordInput.setAttribute('disabled', 'true');
+      termsCheckbox.setAttribute('disabled', 'true');
+
+      try {
+        const registeredEmail = emailInput.value.trim();
+        await signup(nameInput.value.trim(), registeredEmail, passwordInput.value);
+
+        // Redirect to /verify-email with email prefilled
+        window.location.replace(`/verify-email?email=${encodeURIComponent(registeredEmail)}`);
+      } catch (err: any) {
+        // Reset loading state
+        submitBtn.removeAttribute('disabled');
+        if (btnText) btnText.textContent = 'Create account';
+        if (btnSpinner) btnSpinner.style.display = 'none';
+        nameInput.removeAttribute('disabled');
+        emailInput.removeAttribute('disabled');
+        passwordInput.removeAttribute('disabled');
+        confirmPasswordInput.removeAttribute('disabled');
+        termsCheckbox.removeAttribute('disabled');
+
+        if (err instanceof ApiError) {
+          if (err.status === 409) {
+            showFormError('Email already registered');
+            setFieldError(emailInput, emailError, 'This email is already in use.');
+            emailInput.focus();
+          } else {
+            showFormError(err.message || 'Signup failed. Please try again.');
+          }
+        } else {
+          showFormError('Network error. Please check your connection and try again.');
+        }
+      }
+    });
+  }
+
+  initSignupPage();
+  document.addEventListener('astro:page-load', initSignupPage);
+</script>

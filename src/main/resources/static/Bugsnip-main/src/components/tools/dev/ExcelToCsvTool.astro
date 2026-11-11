@@ -1,0 +1,631 @@
+---
+import { 
+  FileSpreadsheet, 
+  Upload, 
+  Download, 
+  Copy, 
+  Trash2, 
+  Sparkles,
+  Check, 
+  ShieldCheck, 
+  Table as TableIcon,
+  AlertTriangle,
+  FileCode,
+  Layers,
+  Info,
+  Loader2
+} from 'lucide-react';
+
+export interface Props {
+  hideSeoSection?: boolean;
+}
+
+const { hideSeoSection = false } = Astro.props;
+---
+
+<div class="space-y-8 min-h-[500px]">
+  <div class="rounded-2xl bg-[#091124] border border-white/10 p-4 sm:p-6 shadow-2xl space-y-6">
+    
+    <!-- Top Action Bar & Control Options -->
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+      
+      <!-- Tool Title & Header Info -->
+      <div class="flex items-center gap-2 text-white font-bold text-sm shrink-0">
+        <FileSpreadsheet className="text-emerald-400" size={20} />
+        <span>Excel (.xlsx / .xls) to CSV Converter</span>
+      </div>
+
+      <!-- Controls: Sheet Selector, Delimiter, Sample, Upload, Clear -->
+      <div class="flex flex-wrap items-center gap-3 text-xs font-mono w-full lg:w-auto justify-start lg:justify-end">
+        
+        <!-- Multi-Sheet Selection Dropdown (Shown if > 1 sheets) -->
+        <div id="sheet-select-wrapper-excel2csv" class="hidden flex items-center gap-2 bg-[#060b17] border border-white/10 px-3 py-1.5 rounded-lg text-slate-300">
+          <Layers size={14} className="text-amber-400 shrink-0" />
+          <label for="sheet-select-excel2csv" class="text-slate-400 font-semibold shrink-0">Sheet:</label>
+          <select id="sheet-select-excel2csv" class="bg-slate-900 text-slate-100 focus:outline-none cursor-pointer border border-slate-800 rounded px-2 py-0.5 max-w-[180px] truncate"></select>
+        </div>
+
+        <!-- Delimiter Options Dropdown -->
+        <div id="delimiter-select-wrapper-excel2csv" class="flex items-center gap-2 bg-[#060b17] border border-white/10 px-3 py-1.5 rounded-lg text-slate-300">
+          <label for="delimiter-select-excel2csv" class="text-slate-400 font-semibold shrink-0">Delimiter:</label>
+          <select id="delimiter-select-excel2csv" class="bg-slate-900 text-slate-100 focus:outline-none cursor-pointer border border-slate-800 rounded px-2 py-0.5">
+            <option value="," class="bg-slate-900 text-slate-100">Comma ( , )</option>
+            <option value=";" class="bg-slate-900 text-slate-100">Semicolon ( ; )</option>
+            <option value="&#9;" class="bg-slate-900 text-slate-100">Tab ( \t )</option>
+          </select>
+        </div>
+
+        <!-- Sample Workbook Button -->
+        <button
+          type="button"
+          id="btn-sample-excel2csv"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 transition-colors cursor-pointer"
+        >
+          <Sparkles size={13} className="text-amber-400" />
+          <span>Sample</span>
+        </button>
+
+        <!-- Upload File Button -->
+        <button
+          type="button"
+          id="btn-upload-excel2csv"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#FF5722] hover:bg-[#ff6c3b] text-white font-bold transition-all cursor-pointer shadow-lg"
+        >
+          <Upload size={13} />
+          <span>Upload Excel</span>
+        </button>
+        <input type="file" id="file-input-excel2csv" accept=".xlsx,.xls,.csv,.ods" class="hidden" />
+
+        <!-- Clear Button -->
+        <button
+          type="button"
+          id="btn-clear-excel2csv"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-red-400 hover:border-red-500/30 transition-colors cursor-pointer"
+        >
+          <Trash2 size={13} />
+          <span>Clear</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Error Alert Banner -->
+    <div id="alert-error-excel2csv" class="hidden p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-xs font-mono flex items-start gap-3">
+      <AlertTriangle size={18} className="shrink-0 mt-0.5 text-red-400" />
+      <div id="alert-error-msg-excel2csv" class="leading-relaxed"></div>
+    </div>
+
+    <!-- Warning / Soft Info Banner -->
+    <div id="alert-warn-excel2csv" class="hidden p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-300 text-xs font-mono flex items-start gap-3">
+      <Info size={18} className="shrink-0 mt-0.5 text-amber-400" />
+      <div id="alert-warn-msg-excel2csv" class="leading-relaxed"></div>
+    </div>
+
+    <!-- Loading Spinner Indicator -->
+    <div id="loader-excel2csv" class="hidden p-8 border border-white/10 rounded-2xl bg-[#060b17] flex flex-col items-center justify-center space-y-3">
+      <Loader2 size={32} className="animate-spin text-[#FF5722]" />
+      <p class="text-xs font-mono text-slate-300 font-semibold">Processing Excel workbook in browser RAM...</p>
+    </div>
+
+    <!-- Drag & Drop Upload Zone (Shown when no file is loaded) -->
+    <div id="dropzone-excel2csv" class="p-8 sm:p-14 border-2 border-dashed border-white/15 hover:border-[#FF5722]/50 rounded-2xl bg-[#060b17] flex flex-col items-center justify-center text-center space-y-4 transition-all cursor-pointer">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+        <FileSpreadsheet size={34} />
+      </div>
+      <div class="space-y-1">
+        <p class="text-sm font-bold text-slate-200">Click or drag & drop Excel workbook (.xlsx, .xls) here</p>
+        <p class="text-xs text-slate-400 font-mono">Multi-sheet detection, custom delimiters, live preview & 100% private in-browser conversion</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-mono text-slate-400 pt-1">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">
+          <ShieldCheck size={14} className="text-emerald-400" />
+          <span>Zero Server Uploads</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Output Preview Grid (Hidden until file is loaded) -->
+    <div id="preview-container-excel2csv" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- Left Pane: Generated CSV Code View -->
+      <div class="flex flex-col space-y-3">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+          <span class="flex items-center gap-1.5 font-bold text-slate-200">
+            <FileCode size={14} className="text-[#FF5722]" />
+            Generated CSV Text
+          </span>
+          <span id="char-count-excel2csv" class="text-slate-400">0 chars</span>
+        </div>
+
+        <div class="relative flex-1">
+          <textarea
+            id="csv-output-area-excel2csv"
+            readonly
+            class="w-full h-80 lg:h-96 p-4 rounded-xl bg-[#060b17] border border-white/10 text-slate-200 font-mono text-xs focus:outline-none resize-none leading-relaxed overflow-y-auto"
+            placeholder="Generated CSV plain text will appear here..."
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Right Pane: Table Preview Grid -->
+      <div class="flex flex-col space-y-3">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+          <span class="flex items-center gap-1.5 font-bold text-slate-200">
+            <TableIcon size={14} className="text-emerald-400" />
+            Live Table Preview (First 20 Rows)
+          </span>
+          <span id="stats-excel2csv" class="text-emerald-400 font-semibold">0 rows</span>
+        </div>
+
+        <div class="flex-1 bg-[#060b17] border border-white/10 rounded-xl overflow-hidden flex flex-col h-80 lg:h-96">
+          <div class="flex-1 overflow-auto p-2">
+            <table id="preview-table-excel2csv" class="w-full text-left border-collapse font-mono text-xs">
+              <thead id="preview-thead-excel2csv" class="bg-slate-900/90 text-slate-300 border-b border-white/10 sticky top-0"></thead>
+              <tbody id="preview-tbody-excel2csv" class="divide-y divide-white/5 text-slate-300"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Action Bar: Copy & Download -->
+    <div id="action-bar-excel2csv" class="hidden flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-5">
+      <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+        <ShieldCheck size={16} className="text-emerald-400" />
+        <span>100% Private Client-Side Conversion</span>
+      </div>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto">
+        <button
+          type="button"
+          id="btn-copy-csv-excel2csv"
+          class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 text-slate-200 font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+        >
+          <Copy size={15} id="icon-copy-excel2csv" />
+          <Check size={15} id="icon-check-excel2csv" class="hidden text-emerald-400" />
+          <span id="text-copy-excel2csv">Copy CSV</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-download-csv-excel2csv"
+          class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-[#FF5722] hover:bg-[#ff6c3b] text-white font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-lg hover:shadow-orange-500/20 transition-all cursor-pointer"
+        >
+          <Download size={15} />
+          <span>Download as .csv</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  import * as XLSX from 'xlsx';
+  import Papa from 'papaparse';
+
+  function initExcelToCsvTool() {
+    const dropzone = document.getElementById('dropzone-excel2csv');
+    const btnUpload = document.getElementById('btn-upload-excel2csv');
+    const fileInput = document.getElementById('file-input-excel2csv') as HTMLInputElement | null;
+    const btnSample = document.getElementById('btn-sample-excel2csv');
+    const btnClear = document.getElementById('btn-clear-excel2csv');
+
+    const sheetSelectWrapper = document.getElementById('sheet-select-wrapper-excel2csv');
+    const sheetSelect = document.getElementById('sheet-select-excel2csv') as HTMLSelectElement | null;
+    const delimiterSelect = document.getElementById('delimiter-select-excel2csv') as HTMLSelectElement | null;
+
+    const alertError = document.getElementById('alert-error-excel2csv');
+    const alertErrorMsg = document.getElementById('alert-error-msg-excel2csv');
+    const alertWarn = document.getElementById('alert-warn-excel2csv');
+    const alertWarnMsg = document.getElementById('alert-warn-msg-excel2csv');
+    const loaderEl = document.getElementById('loader-excel2csv');
+
+    const previewContainer = document.getElementById('preview-container-excel2csv');
+    const actionBar = document.getElementById('action-bar-excel2csv');
+
+    const csvOutputArea = document.getElementById('csv-output-area-excel2csv') as HTMLTextAreaElement | null;
+    const charCountEl = document.getElementById('char-count-excel2csv');
+    const statsEl = document.getElementById('stats-excel2csv');
+
+    const previewThead = document.getElementById('preview-thead-excel2csv');
+    const previewTbody = document.getElementById('preview-tbody-excel2csv');
+
+    const btnCopy = document.getElementById('btn-copy-csv-excel2csv');
+    const iconCopy = document.getElementById('icon-copy-excel2csv');
+    const iconCheck = document.getElementById('icon-check-excel2csv');
+    const textCopy = document.getElementById('text-copy-excel2csv');
+    const btnDownload = document.getElementById('btn-download-csv-excel2csv');
+
+    let currentWorkbook: XLSX.WorkBook | null = null;
+    let rawBaseFileName = 'converted';
+    let currentSheetName = '';
+    let currentDelimiter = ',';
+    let currentCsvText = '';
+
+    function showError(msg: string) {
+      if (alertError && alertErrorMsg) {
+        alertErrorMsg.textContent = msg;
+        alertError.classList.remove('hidden');
+      }
+    }
+
+    function clearError() {
+      if (alertError) alertError.classList.add('hidden');
+    }
+
+    function showWarn(msg: string) {
+      if (alertWarn && alertWarnMsg) {
+        alertWarnMsg.textContent = msg;
+        alertWarn.classList.remove('hidden');
+      }
+    }
+
+    function clearWarn() {
+      if (alertWarn) alertWarn.classList.add('hidden');
+    }
+
+    function showLoader() {
+      if (loaderEl) loaderEl.classList.remove('hidden');
+    }
+
+    function hideLoader() {
+      if (loaderEl) loaderEl.classList.add('hidden');
+    }
+
+    function escapeHtml(str: string): string {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function sanitizeSheetName(name: string): string {
+      return name.replace(/[/\\?%*:|"<>]/g, '-').trim();
+    }
+
+    function resetUI() {
+      currentWorkbook = null;
+      currentCsvText = '';
+      currentSheetName = '';
+      rawBaseFileName = 'converted';
+      clearError();
+      clearWarn();
+      hideLoader();
+      if (dropzone) dropzone.classList.remove('hidden');
+      if (previewContainer) previewContainer.classList.add('hidden');
+      if (actionBar) actionBar.classList.add('hidden');
+      if (sheetSelectWrapper) sheetSelectWrapper.classList.add('hidden');
+      if (sheetSelect) sheetSelect.innerHTML = '';
+      if (csvOutputArea) csvOutputArea.value = '';
+      if (fileInput) fileInput.value = '';
+    }
+
+    function getDownloadFileName(): string {
+      if (!currentWorkbook) return 'converted.csv';
+      const isMultiSheet = currentWorkbook.SheetNames.length > 1;
+      if (isMultiSheet && currentSheetName) {
+        const sanitized = sanitizeSheetName(currentSheetName);
+        return `${rawBaseFileName}-${sanitized}.csv`;
+      }
+      return `${rawBaseFileName}.csv`;
+    }
+
+    function loadSheet(sheetName: string) {
+      if (!currentWorkbook) return;
+      clearError();
+      clearWarn();
+      currentSheetName = sheetName;
+
+      const ws = currentWorkbook.Sheets[sheetName];
+      if (!ws) {
+        showError(`Worksheet "${sheetName}" was not found in workbook.`);
+        return;
+      }
+
+      // Check if empty sheet
+      const hasRef = !!ws['!ref'];
+      if (!hasRef) {
+        showWarn('This sheet appears to be empty.');
+        currentCsvText = '';
+        if (csvOutputArea) csvOutputArea.value = '';
+        if (charCountEl) charCountEl.textContent = '0 chars';
+        if (statsEl) statsEl.textContent = '0 rows • 0 cols (Empty Sheet)';
+        if (previewThead) previewThead.innerHTML = '<tr><th class="p-4 text-center text-slate-500 font-mono italic">This sheet appears to be empty</th></tr>';
+        if (previewTbody) previewTbody.innerHTML = '';
+        return;
+      }
+
+      // TASK 4: SheetJS sheet_to_csv with specified delimiter
+      try {
+        currentCsvText = XLSX.utils.sheet_to_csv(ws, { FS: currentDelimiter });
+      } catch (err: any) {
+        showError(`Failed to convert sheet to CSV: ${err?.message || err}`);
+        return;
+      }
+
+      if (!currentCsvText || !currentCsvText.trim()) {
+        showWarn('This sheet appears to be empty.');
+        if (csvOutputArea) csvOutputArea.value = '';
+        if (charCountEl) charCountEl.textContent = '0 chars';
+        if (statsEl) statsEl.textContent = '0 rows • 0 cols (Empty Sheet)';
+        if (previewThead) previewThead.innerHTML = '<tr><th class="p-4 text-center text-slate-500 font-mono italic">This sheet appears to be empty</th></tr>';
+        if (previewTbody) previewTbody.innerHTML = '';
+        return;
+      }
+
+      if (csvOutputArea) {
+        csvOutputArea.value = currentCsvText;
+      }
+      if (charCountEl) {
+        charCountEl.textContent = `${currentCsvText.length.toLocaleString()} chars`;
+      }
+
+      // Parse generated CSV for table preview using PapaParse
+      const parsed = Papa.parse<string[]>(currentCsvText, { delimiter: currentDelimiter, skipEmptyLines: false });
+      const rows = parsed.data || [];
+
+      // Check for large sheets edge case
+      const rowCount = rows.length;
+      const colCount = Math.max(...rows.map(r => r.length), 0);
+      if (rowCount > 10000 || colCount > 100) {
+        showWarn(`Large dataset detected (${rowCount.toLocaleString()} rows, ${colCount.toLocaleString()} columns). Live table preview is limited to the first 20 rows for fast browser performance.`);
+      }
+
+      renderTablePreview(rows);
+    }
+
+    function renderTablePreview(rows: string[][]) {
+      if (!previewThead || !previewTbody || !statsEl) return;
+
+      if (rows.length === 0) {
+        statsEl.textContent = '0 rows (Empty Sheet)';
+        previewThead.innerHTML = '<tr><th class="p-4 text-center text-slate-500 font-mono italic">This sheet appears to be empty</th></tr>';
+        previewTbody.innerHTML = '';
+        return;
+      }
+
+      const headers = rows[0] || [];
+      const dataRows = rows.slice(1);
+      const colCount = Math.max(...rows.map(r => r.length), 0);
+
+      statsEl.textContent = `${rows.length.toLocaleString()} total rows • ${colCount} cols`;
+
+      // Render Table Header
+      let headerHtml = '<tr><th class="p-2.5 border-b border-white/10 bg-slate-900 text-slate-400 w-12 text-center text-[11px] font-mono">#</th>';
+      for (let i = 0; i < colCount; i++) {
+        const title = headers[i] !== undefined && headers[i] !== '' ? headers[i] : `Col ${i + 1}`;
+        headerHtml += `<th class="p-2.5 border-b border-white/10 font-bold text-slate-200 truncate max-w-[220px] text-xs font-mono">${escapeHtml(title)}</th>`;
+      }
+      headerHtml += '</tr>';
+      previewThead.innerHTML = headerHtml;
+
+      // Render Table Body (first ~20 rows)
+      const previewRows = dataRows.slice(0, 20);
+      if (previewRows.length === 0) {
+        previewTbody.innerHTML = '<tr><td colspan="' + (colCount + 1) + '" class="p-4 text-center text-slate-500 font-mono italic text-xs">Header row only (0 data rows)</td></tr>';
+        return;
+      }
+
+      let bodyHtml = '';
+      previewRows.forEach((row, rIdx) => {
+        bodyHtml += `<tr class="hover:bg-white/5 transition-colors"><td class="p-2 text-slate-500 font-mono text-center text-[11px] bg-slate-900/40">${rIdx + 1}</td>`;
+        for (let cIdx = 0; cIdx < colCount; cIdx++) {
+          const val = row[cIdx] !== undefined ? row[cIdx] : '';
+          bodyHtml += `<td class="p-2 text-slate-300 font-mono truncate max-w-[220px] text-xs">${escapeHtml(val)}</td>`;
+        }
+        bodyHtml += '</tr>';
+      });
+      previewTbody.innerHTML = bodyHtml;
+    }
+
+    function handleWorkbook(workbook: XLSX.WorkBook, baseName: string) {
+      currentWorkbook = workbook;
+      rawBaseFileName = baseName;
+
+      if (!workbook.SheetNames || workbook.SheetNames.length === 0) {
+        showError('The uploaded Excel workbook contains no valid worksheets.');
+        return;
+      }
+
+      // TASK 2: Multi-sheet handling
+      if (sheetSelect && sheetSelectWrapper) {
+        sheetSelect.innerHTML = '';
+        workbook.SheetNames.forEach((sName) => {
+          const opt = document.createElement('option');
+          opt.value = sName;
+          opt.textContent = sName;
+          sheetSelect.appendChild(opt);
+        });
+
+        if (workbook.SheetNames.length > 1) {
+          sheetSelectWrapper.classList.remove('hidden');
+        } else {
+          sheetSelectWrapper.classList.add('hidden');
+        }
+      }
+
+      if (dropzone) dropzone.classList.add('hidden');
+      if (previewContainer) previewContainer.classList.remove('hidden');
+      if (actionBar) actionBar.classList.remove('hidden');
+
+      // TASK 2: Default to first sheet
+      loadSheet(workbook.SheetNames[0]);
+    }
+
+    function handleFile(file: File) {
+      clearError();
+      clearWarn();
+      showLoader();
+
+      rawBaseFileName = file.name.replace(/\.[^/.]+$/, '');
+      if (!rawBaseFileName) rawBaseFileName = 'converted';
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = new Uint8Array(e.target?.result as ArrayBuffer);
+          const workbook = XLSX.read(data, { type: 'array' });
+          hideLoader();
+          handleWorkbook(workbook, rawBaseFileName);
+        } catch (err: any) {
+          hideLoader();
+          const msg = err?.message || String(err);
+          // Password protection edge case detection
+          if (/password|encrypted|protected|cfb/i.test(msg)) {
+            showError('This Excel file is password-protected and cannot be processed client-side. Please remove password protection before uploading.');
+          } else {
+            showError(`Failed to parse Excel file: ${msg}. Please ensure it is a valid .xlsx or .xls file.`);
+          }
+        }
+      };
+
+      reader.onerror = () => {
+        hideLoader();
+        showError('Failed to read the file from your local disk.');
+      };
+
+      reader.readAsArrayBuffer(file);
+    }
+
+    // Drag and Drop Listeners
+    if (dropzone) {
+      dropzone.addEventListener('click', () => fileInput?.click());
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('border-[#FF5722]', 'bg-[#FF5722]/5');
+      });
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('border-[#FF5722]', 'bg-[#FF5722]/5');
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('border-[#FF5722]', 'bg-[#FF5722]/5');
+        const file = e.dataTransfer?.files?.[0];
+        if (file) handleFile(file);
+      });
+    }
+
+    if (btnUpload && fileInput) {
+      btnUpload.addEventListener('click', (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+      fileInput.addEventListener('change', (e: Event) => {
+        const target = e.target as HTMLInputElement;
+        const file = target.files?.[0];
+        if (file) handleFile(file);
+        target.value = '';
+      });
+    }
+
+    if (btnSample) {
+      btnSample.addEventListener('click', () => {
+        clearError();
+        clearWarn();
+        showLoader();
+
+        setTimeout(() => {
+          try {
+            const wb = XLSX.utils.book_new();
+
+            const q1Data = [
+              { Region: "North America", Month: "January", SalesRep: "Alice Smith", UnitsSold: 1420, Revenue: "$142,000", Status: "Approved" },
+              { Region: "North America", Month: "February", SalesRep: "Bob Jones", UnitsSold: 1850, Revenue: "$185,000", Status: "Approved" },
+              { Region: "North America", Month: "March", SalesRep: "Charlie Brown", UnitsSold: 2100, Revenue: "$210,000", Status: "Approved" },
+              { Region: "Europe", Month: "January", SalesRep: "Diana Prince", UnitsSold: 980, Revenue: "€98,000", Status: "Approved" },
+              { Region: "Europe", Month: "February", SalesRep: "Evan Wright", UnitsSold: 1150, Revenue: "€115,000", Status: "Approved" },
+              { Region: "Asia-Pacific", Month: "March", SalesRep: "Fiona Gallagher", UnitsSold: 3400, Revenue: "¥3,400,000", Status: "Approved" }
+            ];
+
+            const q2Data = [
+              { Region: "North America", Month: "April", SalesRep: "Alice Smith", UnitsSold: 2300, Revenue: "$230,000", Status: "Pending" },
+              { Region: "North America", Month: "May", SalesRep: "Bob Jones", UnitsSold: 2550, Revenue: "$255,000", Status: "Pending" },
+              { Region: "Europe", Month: "April", SalesRep: "Diana Prince", UnitsSold: 1400, Revenue: "€140,000", Status: "Approved" },
+              { Region: "Asia-Pacific", Month: "May", SalesRep: "Fiona Gallagher", UnitsSold: 4100, Revenue: "¥4,100,000", Status: "Approved" }
+            ];
+
+            const ws1 = XLSX.utils.json_to_sheet(q1Data);
+            const ws2 = XLSX.utils.json_to_sheet(q2Data);
+
+            XLSX.utils.book_append_sheet(wb, ws1, "Q1 Sales Report");
+            XLSX.utils.book_append_sheet(wb, ws2, "Q2 Sales Report");
+
+            hideLoader();
+            handleWorkbook(wb, "Sample-Sales-Report");
+          } catch (err: any) {
+            hideLoader();
+            showError(`Failed to generate sample workbook: ${err?.message || err}`);
+          }
+        }, 50);
+      });
+    }
+
+    if (btnClear) {
+      btnClear.addEventListener('click', resetUI);
+    }
+
+    if (sheetSelect) {
+      sheetSelect.addEventListener('change', () => {
+        loadSheet(sheetSelect.value);
+      });
+    }
+
+    if (delimiterSelect) {
+      delimiterSelect.addEventListener('change', () => {
+        currentDelimiter = delimiterSelect.value;
+        if (currentWorkbook && currentSheetName) {
+          loadSheet(currentSheetName);
+        }
+      });
+    }
+
+    // TASK 4: Copy to Clipboard
+    if (btnCopy) {
+      btnCopy.addEventListener('click', () => {
+        if (!currentCsvText) return;
+        navigator.clipboard.writeText(currentCsvText).then(() => {
+          if (iconCopy && iconCheck && textCopy) {
+            iconCopy.classList.add('hidden');
+            iconCheck.classList.remove('hidden');
+            textCopy.textContent = 'Copied!';
+            setTimeout(() => {
+              iconCopy.classList.remove('hidden');
+              iconCheck.classList.add('hidden');
+              textCopy.textContent = 'Copy CSV';
+            }, 2000);
+          }
+        }).catch(() => {
+          showError('Clipboard access denied by browser.');
+        });
+      });
+    }
+
+    // TASK 4: Download as .csv with derived filename
+    if (btnDownload) {
+      btnDownload.addEventListener('click', () => {
+        if (!currentCsvText) return;
+        const downloadName = getDownloadFileName();
+        const blob = new Blob([currentCsvText], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = downloadName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initExcelToCsvTool);
+  } else {
+    initExcelToCsvTool();
+  }
+  document.addEventListener('astro:page-load', initExcelToCsvTool);
+</script>

@@ -1,0 +1,574 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ColorConverterTool from '../../components/tools/dev/ColorConverterTool.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  Palette, 
+  ShieldCheck, 
+  Zap, 
+  Sliders, 
+  Layers, 
+  Sparkles, 
+  CheckCircle2, 
+  XCircle, 
+  HelpCircle, 
+  ChevronDown, 
+  ChevronRight, 
+  ArrowRight,
+  FileCode,
+  Eye,
+  Type,
+  Code2,
+  FileText,
+  Lock,
+  ArrowLeftRight
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'color-converter' || t.id === 'color-converter') || {
+  id: 'color-converter',
+  slug: 'color-converter',
+  category: 'dev' as const,
+  title: 'Color Converter & WCAG Contrast Checker',
+  shortDescription: 'Convert HEX, RGB, HSL, HSV, and OKLCH colors instantly while checking WCAG 2.1 AA & AAA accessibility contrast ratios.',
+  fullDescription: 'Convert HEX, RGB, HSL, and HSB colors instantly while checking WCAG 2.1 AA & AAA accessibility contrast ratios. 100% free and client-side.',
+  keywords: [
+    'color converter',
+    'wcag contrast checker',
+    'hex to rgb converter',
+    'color accessibility checker',
+    'hsl to hex',
+    'rgb to hex converter',
+    'hex to hsl',
+    'hsv to hex converter',
+    'hsb color converter',
+    'oklch color converter',
+    'color contrast ratio calculator',
+    'wcag 2.1 accessibility checker',
+    'wcag aa aaa compliance tool',
+    'relative luminance calculator',
+    'online color converter'
+  ],
+  icon: 'Zap',
+  faqs: [
+    {
+      question: 'What contrast ratios are required for WCAG 2.1 Level AA and AAA compliance?',
+      answer: 'Under WCAG 2.1 guidelines, Level AA requires a minimum contrast ratio of 4.5:1 for normal body text (under 18pt regular or under 14pt bold) and 3.0:1 for large text (18pt / 24px regular, or 14pt / 18.5px bold) and user interface components. Level AAA requires enhanced contrast of 7.0:1 for normal text and 4.5:1 for large text.'
+    },
+    {
+      question: 'How is relative luminance calculated in the WCAG specification?',
+      answer: 'Relative luminance (L) measures the perceived brightness of any point in a color space, normalized between 0 for darkest black and 1 for lightest white. The sRGB color channels (R, G, B) are converted to linear values and weighted according to human spectral sensitivity: L = 0.2126 * R_lin + 0.7152 * G_lin + 0.0722 * B_lin. The contrast ratio between two colors is computed as (L1 + 0.05) / (L2 + 0.05), where L1 is the lighter color.'
+    },
+    {
+      question: 'Which color spaces can I convert between using Bugsnip?',
+      answer: 'You can convert bi-directionally between HEX (3-digit and 6-digit hex codes), RGB (red, green, blue 0-255 channels), HSL (hue, saturation, lightness), HSV/HSB (hue, saturation, value/brightness), and modern CSS OKLCH (perceptually uniform lightness, chroma, hue).'
+    },
+    {
+      question: 'What is OKLCH and why is it superior for accessible design systems?',
+      answer: 'OKLCH is a modern perceptually uniform color space supported natively in all major browsers. Unlike HEX, RGB, or HSL, changing hue in OKLCH keeps consistent visual brightness (lightness), eliminating sudden perceptual darkening or brightening and making palette generation much more predictable for accessibility.'
+    },
+    {
+      question: 'What counts as "Large Text" under WCAG accessibility rules?',
+      answer: 'WCAG defines large text as at least 18 points (typically 24 CSS pixels) for normal weight font, or at least 14 points (typically 18.66 CSS pixels) for bold font with a font-weight of 700 or higher.'
+    },
+    {
+      question: 'Why is color contrast important for color-blind users?',
+      answer: 'Users with color vision deficiencies (such as Protanopia, Deuteranopia, or Tritanopia) may perceive different hues as identical shades. High luminance contrast ensures that text, interactive buttons, and borders remain clearly legible regardless of hue perception.'
+    },
+    {
+      question: 'Is my color and palette data sent to any remote server?',
+      answer: 'No. Bugsnip is 100% client-side. All color math, format transformations, relative luminance calculations, and WCAG contrast evaluations execute entirely within your browser engine. Zero data is uploaded or logged.'
+    }
+  ]
+};
+
+const title = "Color Converter & WCAG Contrast Checker | Bugsnip";
+const description = "Convert HEX, RGB, HSL, and HSB colors instantly while checking WCAG 2.1 AA & AAA accessibility contrast ratios. 100% free and client-side.";
+const canonicalUrl = "https://bugsnip.com/dev/color-converter";
+const ogImage = "/favicon.svg";
+
+// Single unified JSON-LD schema graph passed to Layout
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Color Converter & WCAG Contrast Checker",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Bidirectional real-time conversion between HEX, RGB, HSL, HSV/HSB, and OKLCH color spaces",
+        "Automated WCAG 2.1 AA and AAA contrast ratio calculator for light and dark backgrounds",
+        "Pass/fail compliance badges for normal text (4.5:1 / 7:1) and large text (3:1 / 4.5:1)",
+        "Live interactive text contrast preview on white and dark backgrounds",
+        "One-click copy to clipboard for CSS custom properties, Tailwind CSS classes, and OKLCH strings",
+        "Visual color picker with hex input and RGB sliders/number controls",
+        "Curated one-click sample color presets",
+        "100% private in-browser client-side calculations with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Developer Tools",
+          "item": "https://bugsnip.com/dev"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Color Converter & WCAG Contrast Checker",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related design and developer utilities for internal linking
+const relatedTools = [
+  {
+    title: "Color Picker & Gradient Generator",
+    description: "Design multi-stop CSS linear and radial gradients, pick colors with screen eyedropper, and build harmonic palettes.",
+    href: "/media/color-picker-gradient-generator",
+    icon: Palette,
+    badge: "Design Suite"
+  },
+  {
+    title: "SVG to PNG Converter",
+    description: "Convert scalable vector graphics into crisp PNG raster bitmaps and vice versa with custom scaling and transparency.",
+    href: "/media/svg-png-converter",
+    icon: Layers,
+    badge: "Media Suite"
+  },
+  {
+    title: "Base64 Encoder & Decoder",
+    description: "Encode raw data, inline CSS color assets, or SVG strings to Base64 format and decode them back to plain text.",
+    href: "/dev/base64-encoder-decoder",
+    icon: Type,
+    badge: "Developer Suite"
+  },
+  {
+    title: "HTML to Markdown Converter",
+    description: "Transform formatted HTML web markup into clean, semantic Markdown typography with table and code block support.",
+    href: "/dev/html-to-markdown",
+    icon: Code2,
+    badge: "Developer Suite"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+        <a href="/" class="hover:text-[#FF5722] transition-colors flex items-center gap-1">
+          <span>Home</span>
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <a href="/dev" class="hover:text-[#FF5722] transition-colors">
+          Developer Tools
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <span class="text-[#FF5722] font-semibold truncate" aria-current="page">
+          Color Converter & WCAG Contrast Checker
+        </span>
+      </nav>
+
+      <!-- Primary Heading & Detailed Tool Intro -->
+      <div class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[#FF5722]" />
+          <span>Design & Frontend Suite • 100% Client-Side Engine</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+          Color Converter & WCAG Contrast Checker
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+          Convert HEX, RGB, HSL, and HSB colors instantly while checking WCAG 2.1 AA & AAA accessibility contrast ratios. 100% free and client-side. Inspect relative luminance, verify text legibility on light and dark surfaces, and export CSS custom properties with zero server latency.
+        </p>
+      </div>
+
+      <!-- Main Interactive Color Converter & Contrast Auditor Workspace -->
+      <ColorConverterTool />
+
+      <!-- Below-the-Fold SEO Content Sections -->
+      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+        
+        <!-- How-To Guide Section -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              How to Convert Colors & Test WCAG Accessibility Compliance
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Convert color formats and audit contrast ratios in four streamlined steps:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                1
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Choose or Enter Your Color</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Click the visual color swatch to open your browser’s native color picker, paste a <strong class="text-slate-300">HEX string</strong>, adjust individual <strong class="text-slate-300">R, G, B channels</strong> (0–255), or click any curated sample preset.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                2
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Read Multi-Format Values</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                The engine immediately translates your color across <strong class="text-slate-300">HEX</strong>, <strong class="text-slate-300">RGB</strong>, <strong class="text-slate-300">HSL</strong>, <strong class="text-slate-300">HSV/HSB</strong>, and modern <strong class="text-slate-300">OKLCH</strong> models in real time.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                3
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Inspect WCAG 2.1 Contrast Ratios</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Examine real-time pass/fail badges for <strong class="text-slate-300">AA Normal (4.5:1)</strong>, <strong class="text-slate-300">AA Large (3.0:1)</strong>, <strong class="text-slate-300">AAA Normal (7.0:1)</strong>, and <strong class="text-slate-300">AAA Large (4.5:1)</strong> against pure white and deep dark backgrounds.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+                4
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Export CSS & Framework Snippets</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Click any copy button to export standard <strong class="text-slate-300">CSS custom properties</strong>, <strong class="text-slate-300">Tailwind CSS arbitrary classes</strong>, or CSS <strong class="text-slate-300">OKLCH notations</strong> directly into your code editor.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supported Color Formats Breakdown Section -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Supported Color Formats & Conversions
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Modern frontend web development involves switching between diverse color specifications. Bugsnip handles lossless mathematical conversions between all major models:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] bg-[#FF5722]/10 px-3 py-1 rounded-md border border-[#FF5722]/20">
+                <FileCode size={14} />
+                <span>Hexadecimal</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">HEX (Hexadecimal Color Notation)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                HEX is the universal web standard representing red, green, and blue intensities as two-digit hexadecimal pairs (00 to FF). For example, <code class="text-[#FF5722] text-xs">#FF5722</code> encodes 255 Red, 87 Green, and 34 Blue.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-md border border-emerald-500/20">
+                <Sliders size={14} />
+                <span>Additive RGB</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">RGB (Red, Green, Blue Channels)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                RGB uses 8-bit integers from 0 to 255 for each optical color channel. Used directly in CSS with functional syntax like <code class="text-emerald-300 text-xs">rgb(255, 87, 34)</code> and canvas graphics processing.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-md border border-amber-500/20">
+                <Sparkles size={14} />
+                <span>Cylindrical HSL</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">HSL (Hue, Saturation, Lightness)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                HSL maps colors onto a cylindrical coordinate system: Hue (0°–360° color wheel angle), Saturation (0%–100%), and Lightness (0%–100%). Ideal for generating programmatic theme variations and shades.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-rose-400 bg-rose-500/10 px-3 py-1 rounded-md border border-rose-500/20">
+                <Palette size={14} />
+                <span>HSV / HSB</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">HSV / HSB (Hue, Saturation, Value / Brightness)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Widely utilized in design tools like Figma, Sketch, Photoshop, and Adobe XD. While HSL models lightness symmetrically around 50%, HSV/HSB models brightness from 0% (pure black) to 100% (full vibrant color).
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-3 md:col-span-2 lg:col-span-2">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] bg-[#FF5722]/10 px-3 py-1 rounded-md border border-[#FF5722]/20">
+                <Zap size={14} />
+                <span>Modern CSS Space</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">OKLCH (Perceptually Uniform Color Space)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                OKLCH is the newest W3C CSS Color Module Level 4 standard supported across all modern browsers. It defines Lightness (L: 0 to 1), Chroma (C: color intensity), and Hue (H: 0°–360°). Because human eyes perceive yellow as naturally brighter than blue at equal mathematical lightness in sRGB, OKLCH corrects this perceptual distortion, guaranteeing uniform perceived brightness across the entire color spectrum.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Educational WCAG 2.1 Contrast Standards Guide Section -->
+        <div class="space-y-6 bg-slate-900/40 border border-slate-800/80 rounded-3xl p-8 sm:p-10">
+          <div class="space-y-3 max-w-3xl">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Understanding WCAG 2.1 Contrast Ratios & Accessibility Standards
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              The Web Content Accessibility Guidelines (WCAG 2.1) establish contrast ratio benchmarks to guarantee that content is readable by people with moderately low vision or color vision deficiencies without assistive technology:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-md border border-emerald-500/20">
+                <CheckCircle2 size={14} />
+                <span>Level AA (Minimum Compliance)</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">WCAG Level AA Standards</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Level AA is the legal and industry baseline for most enterprise websites, government portals, and SaaS platforms:
+              </p>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside font-mono">
+                <li><strong class="text-slate-100">Normal Text:</strong> Minimum contrast ratio of <strong>4.5:1</strong>.</li>
+                <li><strong class="text-slate-100">Large Text (≥18pt / 24px regular or ≥14pt / 18.5px bold):</strong> Minimum contrast ratio of <strong>3.0:1</strong>.</li>
+                <li><strong class="text-slate-100">UI Components & Graphics:</strong> Minimum contrast ratio of <strong>3.0:1</strong> against adjacent colors.</li>
+              </ul>
+            </div>
+
+            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] bg-[#FF5722]/10 px-3 py-1 rounded-md border border-[#FF5722]/20">
+                <ShieldCheck size={14} />
+                <span>Level AAA (Enhanced Compliance)</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-100">WCAG Level AAA Standards</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Level AAA offers enhanced readability for users with severe visual impairments or high glare environments:
+              </p>
+              <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside font-mono">
+                <li><strong class="text-slate-100">Normal Text:</strong> Enhanced contrast ratio of <strong>7.0:1</strong>.</li>
+                <li><strong class="text-slate-100">Large Text (≥18pt or ≥14pt bold):</strong> Enhanced contrast ratio of <strong>4.5:1</strong>.</li>
+                <li><strong class="text-slate-100">Essential Visuals:</strong> High contrast text hierarchy for critical notifications and warnings.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Luminance & Contrast Formula Breakdown -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <div class="p-6 bg-slate-950/60 border border-slate-800/80 rounded-2xl space-y-3">
+              <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                <Code2 size={16} className="text-[#FF5722]" />
+                <span>Relative Luminance Calculation</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Relative luminance calculates the perceived brightness of a color relative to pure white (<code class="text-[#FF5722] text-xs">1.0</code>) and pure black (<code class="text-[#FF5722] text-xs">0.0</code>). Channels are linearized and weighted:
+              </p>
+              <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg text-xs font-mono text-[#FF5722]">
+                L = 0.2126 * R_lin + 0.7152 * G_lin + 0.0722 * B_lin
+              </div>
+            </div>
+
+            <div class="p-6 bg-slate-950/60 border border-slate-800/80 rounded-2xl space-y-3">
+              <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                <Eye size={16} className="text-emerald-400" />
+                <span>Color Blindness & UI Visual Cues</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Over 300 million people worldwide have some form of color vision deficiency (Protanopia, Deuteranopia, Tritanopia). Never rely on color alone to convey meaning (such as error states); always combine accessible contrast with text labels, icons, and distinct underlines.
+              </p>
+              <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg text-xs font-mono text-emerald-300">
+                Contrast Ratio = (L1 + 0.05) / (L2 + 0.05)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Features Grid -->
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+              Key Features of Bugsnip's Color Converter & Contrast Auditor
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Designed for frontend engineers, UI/UX designers, and accessibility auditors who need fast, accurate color workflows:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <Lock size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">100% Client-Side Privacy</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                All color calculations, format conversions, and WCAG luminance checks happen purely in your browser runtime. Zero color tokens or branding assets are ever uploaded to any external server.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+                <Zap size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Zero-Latency Multi-Format Sync</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Every slider adjustment, text keystroke, or color picker selection updates HEX, RGB, HSL, HSV, OKLCH, and contrast ratios instantly without page reloads or network requests.
+              </p>
+            </div>
+
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                <FileCode size={20} />
+              </div>
+              <h3 class="text-base font-bold text-slate-100">Ready-to-Use CSS & Tailwind Export</h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Export clean CSS custom properties (<code class="text-indigo-300 text-xs">--primary-color: #ff5722;</code>), Tailwind utility classes, or modern CSS OKLCH declarations with a single click.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Internal Linking: Related Tools -->
+        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-white tracking-tight">
+                Related Design & Developer Utilities
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Explore complementary utilities like our <a href="/media/color-picker-gradient-generator" class="text-[#FF5722] hover:underline">Color Picker & Gradient Generator</a>, <a href="/media/svg-png-converter" class="text-[#FF5722] hover:underline">SVG to PNG Converter</a>, and <a href="/dev/base64-encoder-decoder" class="text-[#FF5722] hover:underline">Base64 Encoder & Decoder</a>.
+              </p>
+            </div>
+            <a
+              href="/dev"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] hover:text-[#ff7043] transition-colors shrink-0"
+            >
+              <span>View all developer tools</span>
+              <ChevronRight size={14} />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {relatedTools.map((relTool) => {
+              const IconComponent = relTool.icon;
+              return (
+                <a
+                  href={relTool.href}
+                  class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FF5722]/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                >
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="w-9 h-9 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] group-hover:scale-105 transition-transform">
+                        <IconComponent size={18} />
+                      </div>
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                        {relTool.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-white group-hover:text-[#FF5722] transition-colors">
+                        {relTool.title}
+                      </h3>
+                      <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        {relTool.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] group-hover:translate-x-1 transition-transform">
+                    <span>Open tool</span>
+                    <ArrowRight size={12} />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- FAQ Accordion Section -->
+        <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
+              <HelpCircle size={28} className="text-[#FF5722]" />
+              <span>Frequently Asked Questions</span>
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Find clear answers to common questions about color conversion, WCAG 2.1 accessibility compliance, contrast ratio calculations, and color spaces.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            {tool.faqs?.map((faq, index) => (
+              <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+                  <span class="flex items-center gap-3 pr-4 text-left">
+                    <span class="text-xs font-mono text-[#FF5722] font-bold bg-[#FF5722]/10 px-2.5 py-1 rounded-md border border-[#FF5722]/20 shrink-0">
+                      Q{index + 1}
+                    </span>
+                    <span>{faq.question}</span>
+                  </span>
+                  <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                </summary>
+                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</Layout>

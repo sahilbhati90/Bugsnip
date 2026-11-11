@@ -1,0 +1,667 @@
+---
+/**
+ * AI Chatbot & SaaS Brand Name Generator Component (AI Suite)
+ * Production-ready client-side interactive tool for Bugsnip
+ * Pure algorithmic client-side generation using internal linguistic matrices.
+ */
+import { 
+  Sparkles, 
+  ShieldCheck, 
+  Bot, 
+  Globe, 
+  Copy, 
+  CheckCircle2, 
+  RefreshCw, 
+  Star,
+  Bookmark,
+  AlertCircle,
+  Zap,
+  Sliders,
+  Check,
+  Trash2,
+  Share2,
+  FileCode,
+  Tag
+} from 'lucide-react';
+---
+
+<div id="ai-name-generator-app" class="space-y-8 select-none-children">
+  
+  <!-- Header Control Card -->
+  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- Title & Badges -->
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-[#A855F7]/15 border border-[#A855F7]/30 flex items-center justify-center text-[#A855F7] shrink-0 shadow-lg shadow-[#A855F7]/10">
+          <Sparkles size={24} strokeWidth={1.75} />
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              AI Chatbot & SaaS Brand Name Generator
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#A855F7]/10 border border-[#A855F7]/25 text-[10px] font-mono font-semibold text-[#A855F7] uppercase tracking-wider flex items-center gap-1">
+              <Bot size={10} /> Brand Engine
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Brainstorm creative, brandable names for AI chatbots, virtual assistants, SaaS products, & tech startups.
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Badges -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-emerald-400 font-mono">
+          <ShieldCheck size={14} />
+          <span>100% Client-Side Engine</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="ang-toast-banner" class="hidden p-4 rounded-2xl transition-all duration-300 flex items-center justify-between gap-4 font-mono text-xs shadow-lg bg-emerald-950/80 border border-emerald-500/40 text-emerald-300">
+    <div class="flex items-center gap-3">
+      <span>✅</span>
+      <span id="ang-toast-msg" class="font-medium">Name copied to clipboard!</span>
+    </div>
+    <button id="ang-toast-close" type="button" class="text-current opacity-70 hover:opacity-100 text-sm font-bold cursor-pointer">&times;</button>
+  </div>
+
+  <!-- Workspace Grid: 2 Columns -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- Left Column: Generator Controls (5 Cols) -->
+    <div class="lg:col-span-5 space-y-6">
+      
+      <!-- Input Controls Panel -->
+      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-5">
+        
+        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2 border-b border-white/10 pb-3">
+          <Sliders size={15} className="text-[#A855F7]" />
+          <span>Brand Preferences & Criteria</span>
+        </h2>
+
+        <div class="space-y-4">
+          
+          <!-- Control 1: Seed Keyword (Optional) -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center text-xs font-mono">
+              <label for="ang-input-keyword" class="text-slate-300">
+                Seed Keyword / Topic <span class="text-slate-500 font-normal">(Optional)</span>
+              </label>
+              <span class="text-[10px] text-slate-500">e.g. support, sales, dev</span>
+            </div>
+            <div class="relative">
+              <input id="ang-input-keyword" type="text" maxlength="30" placeholder="e.g. support, finance, health..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#030712] border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+            </div>
+
+            <!-- Quick Keyword Preset Chips -->
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" data-chip="support" class="ang-chip px-2 py-1 rounded-lg bg-white/5 hover:bg-[#A855F7]/20 border border-white/10 text-[10px] font-mono text-slate-300 hover:text-[#A855F7] transition-colors cursor-pointer">+ support</button>
+              <button type="button" data-chip="sales" class="ang-chip px-2 py-1 rounded-lg bg-white/5 hover:bg-[#A855F7]/20 border border-white/10 text-[10px] font-mono text-slate-300 hover:text-[#A855F7] transition-colors cursor-pointer">+ sales</button>
+              <button type="button" data-chip="finance" class="ang-chip px-2 py-1 rounded-lg bg-white/5 hover:bg-[#A855F7]/20 border border-white/10 text-[10px] font-mono text-slate-300 hover:text-[#A855F7] transition-colors cursor-pointer">+ finance</button>
+              <button type="button" data-chip="code" class="ang-chip px-2 py-1 rounded-lg bg-white/5 hover:bg-[#A855F7]/20 border border-white/10 text-[10px] font-mono text-slate-300 hover:text-[#A855F7] transition-colors cursor-pointer">+ code</button>
+              <button type="button" data-chip="health" class="ang-chip px-2 py-1 rounded-lg bg-white/5 hover:bg-[#A855F7]/20 border border-white/10 text-[10px] font-mono text-slate-300 hover:text-[#A855F7] transition-colors cursor-pointer">+ health</button>
+            </div>
+          </div>
+
+          <!-- Control 2: Target Product Type -->
+          <div class="space-y-2">
+            <label class="block text-xs font-mono text-slate-300">Target Product Type</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-target="chatbot" class="ang-target-btn active p-3 rounded-xl border bg-white/5 text-left transition-all cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-mono font-bold text-white flex items-center gap-1.5"><Bot size={13} className="text-[#A855F7]" /> AI Chatbot</span>
+                  <span class="ang-target-check w-3.5 h-3.5 rounded-full bg-[#A855F7] text-white flex items-center justify-center text-[9px]"><Check size={9} /></span>
+                </div>
+                <p class="text-[10px] text-slate-400 font-sans">Assistant, Voice, Bot, Agent</p>
+              </button>
+
+              <button type="button" data-target="saas" class="ang-target-btn p-3 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-mono font-bold text-white flex items-center gap-1.5"><Globe size={13} className="text-blue-400" /> SaaS Startup</span>
+                  <span class="ang-target-check hidden w-3.5 h-3.5 rounded-full bg-[#A855F7] text-white flex items-center justify-center text-[9px]"><Check size={9} /></span>
+                </div>
+                <p class="text-[10px] text-slate-400 font-sans">Platform, Engine, App, HQ</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Control 3: Brand Style / Vibe -->
+          <div class="space-y-2">
+            <label class="block text-xs font-mono text-slate-300">Style & Brand Vibe</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-style="modern" class="ang-style-btn active p-2.5 rounded-xl border bg-white/5 text-left transition-all cursor-pointer">
+                <div class="text-xs font-mono font-bold text-white">Modern & Minimal</div>
+                <div class="text-[10px] text-slate-400 font-sans">Sleek, short, clean</div>
+              </button>
+              <button type="button" data-style="playful" class="ang-style-btn p-2.5 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer">
+                <div class="text-xs font-mono font-bold text-white">Playful & Fun</div>
+                <div class="text-[10px] text-slate-400 font-sans">Catchy, friendly, pop</div>
+              </button>
+              <button type="button" data-style="corporate" class="ang-style-btn p-2.5 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer">
+                <div class="text-xs font-mono font-bold text-white">Corporate</div>
+                <div class="text-[10px] text-slate-400 font-sans">Trustworthy, enterprise</div>
+              </button>
+              <button type="button" data-style="techy" class="ang-style-btn p-2.5 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer">
+                <div class="text-xs font-mono font-bold text-white">Techy & Cyber</div>
+                <div class="text-[10px] text-slate-400 font-sans">Futuristic, AI-focused</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Control 4: Name Length Preference -->
+          <div class="space-y-2">
+            <label class="block text-xs font-mono text-slate-300">Name Length Preference</label>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <button type="button" data-length="any" class="ang-length-btn active py-1.5 rounded-xl border bg-white/5 text-xs font-mono text-white transition-all cursor-pointer">Any</button>
+              <button type="button" data-length="short" class="ang-length-btn py-1.5 rounded-xl border border-white/10 bg-slate-900/50 text-xs font-mono text-slate-300 hover:text-white transition-all cursor-pointer">Short (4-8)</button>
+              <button type="button" data-length="medium" class="ang-length-btn py-1.5 rounded-xl border border-white/10 bg-slate-900/50 text-xs font-mono text-slate-300 hover:text-white transition-all cursor-pointer">Medium (8-14)</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Generation Trigger Buttons -->
+        <div class="space-y-2 pt-2">
+          <button id="ang-btn-generate" type="button" class="w-full py-3.5 rounded-2xl bg-[#A855F7] hover:bg-[#9333ea] text-white font-bold text-xs font-mono uppercase tracking-wider transition-all shadow-lg shadow-[#A855F7]/25 cursor-pointer flex items-center justify-center gap-2">
+            <Sparkles size={16} />
+            <span>Generate Brand Names</span>
+          </button>
+
+          <button id="ang-btn-shuffle" type="button" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors">
+            <RefreshCw size={14} className="text-[#A855F7]" />
+            <span>Shuffle / Generate Fresh Batch</span>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Right Column: Results & Favorites (7 Cols) -->
+    <div class="lg:col-span-7 space-y-6 lg:sticky lg:top-6">
+      
+      <!-- Primary Generated Names Card -->
+      <div class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-5">
+        
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <div class="flex items-center gap-2">
+            <Sparkles size={18} className="text-[#A855F7]" />
+            <h2 class="text-sm font-mono font-bold text-white uppercase tracking-wider">
+              Name Ideas Batch
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="ang-batch-tag" class="px-2.5 py-1 rounded-full bg-[#A855F7]/10 border border-[#A855F7]/30 text-[#A855F7] font-mono text-[10px] font-semibold">
+              14 Results
+            </span>
+          </div>
+        </div>
+
+        <!-- Disclaimer Banner -->
+        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-slate-400 font-mono flex items-center gap-2">
+          <AlertCircle size={14} className="shrink-0 text-amber-400" />
+          <span>Domain & trademark availability not checked — verify independently before official use.</span>
+        </div>
+
+        <!-- Results Name Grid -->
+        <div id="ang-results-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-h-[300px]">
+          <!-- Rendered dynamically via JS -->
+        </div>
+
+      </div>
+
+      <!-- Favorites / Starred Names Drawer Card -->
+      <div id="ang-favorites-card" class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
+        
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div class="flex items-center gap-2">
+            <Star size={17} className="text-amber-400 fill-amber-400" />
+            <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider">
+              Saved Favorites <span id="ang-fav-count" class="text-amber-400">(0)</span>
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="ang-btn-copy-favs" type="button" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-white transition-colors cursor-pointer flex items-center gap-1">
+              <Copy size={12} />
+              <span>Copy All</span>
+            </button>
+            <button id="ang-btn-clear-favs" type="button" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-500/20 border border-white/10 text-xs font-mono text-slate-400 hover:text-rose-400 transition-colors cursor-pointer">
+              <Trash2 size={12} />
+            </button>
+          </div>
+        </div>
+
+        <div id="ang-favs-empty" class="p-6 text-center text-slate-500 font-mono text-xs rounded-2xl bg-[#030712] border border-white/5">
+          ⭐ Star your favorite name ideas above to save them here for comparison.
+        </div>
+
+        <div id="ang-favs-list" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs">
+          <!-- Rendered dynamically via JS -->
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Client-Side Engine Script -->
+<script>
+  // Generator Engine Interfaces
+  interface GeneratorOptions {
+    keyword: string;
+    targetType: 'chatbot' | 'saas';
+    style: 'modern' | 'playful' | 'corporate' | 'techy';
+    lengthPref: 'any' | 'short' | 'medium';
+  }
+
+  interface NameResult {
+    name: string;
+    pattern: string;
+  }
+
+  // Active Options State
+  const options: GeneratorOptions = {
+    keyword: '',
+    targetType: 'chatbot',
+    style: 'modern',
+    lengthPref: 'any'
+  };
+
+  // Favorites List (Session Memory)
+  const favorites: Set<string> = new Set();
+
+  // Curated Linguistic Word Matrices
+  const WORD_MATRICES = {
+    prefixes: {
+      general: ['Nova', 'Byte', 'Sync', 'Flux', 'Loop', 'Pulse', 'Mind', 'Sense', 'Omni', 'Aero', 'Hyper', 'Astro', 'Meta', 'Alpha', 'Cyber', 'Neural', 'Quantum', 'Echo', 'Opti', 'Strato', 'Verti', 'Crest', 'Core', 'Prime', 'Apex', 'Vibe', 'Zen', 'Kora', 'Aether', 'Nexa', 'Orion', 'Sol', 'Vero'],
+      chatbot: ['Chat', 'Convo', 'Ask', 'Talk', 'Bot', 'Voice', 'Prompt', 'Agent', 'Dial', 'Reply', 'Speak', 'Echo', 'Scout', 'Nudge', 'Cogni', 'Synthet'],
+      saas: ['Stack', 'Cloud', 'SaaS', 'App', 'Flow', 'Hub', 'Base', 'Grid', 'Link', 'Forge', 'Craft', 'Shift', 'Scale', 'Metric', 'Engine', 'Vantage', 'Aegis'],
+      modern: ['Nova', 'Flux', 'Kora', 'Vibe', 'Zen', 'Pulse', 'Echo', 'Apex', 'Aero', 'Strato'],
+      playful: ['Sparky', 'Yip', 'Nudge', 'Zap', 'Bop', 'Hop', 'Pop', 'Pippin', 'Whiz', 'Flip'],
+      corporate: ['Vantage', 'Benchmark', 'Aegis', 'Insight', 'Vanguard', 'Crest', 'Core', 'Prime', 'Apex'],
+      techy: ['Cyber', 'Neural', 'Quantum', 'Matrix', 'Nexus', 'Cortex', 'Synthetix', 'Aether', 'Opti']
+    },
+    suffixes: {
+      general: ['iq', 'ify', 'ly', 'io', 'ex', 'is', 'os', 'us', 'ix', 'ra', 'va', 'on', 'al', 'ic', 'hub', 'lab', 'desk', 'flow', 'scape', 'spot', 'port', 'point', 'craft', 'smith', 'ware', 'verse'],
+      chatbot: ['bot', 'mind', 'wise', 'sense', 'spark', 'gpt', 'ai', 'talk', 'chat', 'companion', 'pal', 'mate', 'agent', 'desk', 'helper', 'pulse', 'flow'],
+      saas: ['hq', 'stack', 'suite', 'layer', 'work', 'base', 'grid', 'ops', 'forge', 'pulse', 'scale', 'vault', 'box', 'room', 'zone', 'io', 'ly', 'ify'],
+      modern: ['iq', 'ly', 'io', 'is', 'os', 'ex', 'ra', 'va'],
+      playful: ['ly', 'y', 'pop', 'pal', 'mate', 'bot', 'zap', 'bop'],
+      corporate: ['hq', 'suite', 'Corp', 'System', 'Lab', 'Group', 'Point', 'Vault'],
+      techy: ['bot', 'gpt', 'ai', 'OS', 'verse', 'net', 'craft', 'engine', 'ix']
+    },
+    keywordCategories: {
+      support: ['help', 'assist', 'care', 'desk', 'solve', 'guide', 'reply', 'resolve', 'path', 'convo'],
+      sales: ['deal', 'lead', 'pitch', 'pipeline', 'close', 'scale', 'convert', 'growth', 'reach', 'deal'],
+      finance: ['pay', 'mint', 'coin', 'vault', 'capital', 'yield', 'cash', 'ledger', 'balance', 'fin'],
+      health: ['pulse', 'health', 'vital', 'care', 'cure', 'life', 'well', 'mind', 'body', 'doc'],
+      education: ['learn', 'study', 'mind', 'tutor', 'brain', 'skill', 'wise', 'scholar', 'know', 'ed'],
+      code: ['dev', 'code', 'stack', 'script', 'compile', 'forge', 'git', 'build', 'node', 'repo'],
+      marketing: ['brand', 'rank', 'reach', 'boost', 'viral', 'hype', 'pulse', 'buzz', 'scope', 'ad'],
+      design: ['canvas', 'sketch', 'pixel', 'draft', 'palette', 'frame', 'vector', 'craft', 'art'],
+      hr: ['people', 'talent', 'hire', 'team', 'crew', 'scout', 'staff', 'vibe', 'work'],
+      analytics: ['data', 'metric', 'chart', 'insight', 'query', 'vector', 'count', 'probe', 'num']
+    }
+  };
+
+  // Helper: Capitalize String
+  function capitalize(str: string): string {
+    if (!str) return '';
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+  }
+
+  // Helper: Get random item from array
+  function getRandom<T>(arr: T[]): T {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  // Core Algorithmic Generation Function
+  function generateNameBatch(opts: GeneratorOptions): NameResult[] {
+    const results: NameResult[] = [];
+    const usedNames = new Set<string>();
+
+    const rawKw = opts.keyword.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+    let relatedWords: string[] = [];
+
+    if (rawKw) {
+      // Find category match
+      for (const [cat, words] of Object.entries(WORD_MATRICES.keywordCategories)) {
+        if (rawKw.includes(cat) || cat.includes(rawKw)) {
+          relatedWords = words;
+          break;
+        }
+      }
+      if (relatedWords.length === 0) {
+        relatedWords = [rawKw];
+      }
+    }
+
+    // Pool selections based on options
+    const targetPrefixes = opts.targetType === 'chatbot' ? WORD_MATRICES.prefixes.chatbot : WORD_MATRICES.prefixes.saas;
+    const stylePrefixes = WORD_MATRICES.prefixes[opts.style] || WORD_MATRICES.prefixes.modern;
+    const allPrefixes = [...new Set([...targetPrefixes, ...stylePrefixes, ...WORD_MATRICES.prefixes.general])];
+
+    const targetSuffixes = opts.targetType === 'chatbot' ? WORD_MATRICES.suffixes.chatbot : WORD_MATRICES.suffixes.saas;
+    const styleSuffixes = WORD_MATRICES.suffixes[opts.style] || WORD_MATRICES.suffixes.modern;
+    const allSuffixes = [...new Set([...targetSuffixes, ...styleSuffixes, ...WORD_MATRICES.suffixes.general])];
+
+    let attempts = 0;
+    while (results.length < 14 && attempts < 200) {
+      attempts++;
+
+      const patternType = Math.floor(Math.random() * 5);
+      let candidate = '';
+      let patternLabel = '';
+
+      if (patternType === 0 && relatedWords.length > 0) {
+        // Keyword + Suffix
+        const kw = getRandom(relatedWords);
+        const suf = getRandom(allSuffixes);
+        candidate = capitalize(kw) + (suf.toLowerCase() === kw.toLowerCase() ? '' : suf);
+        patternLabel = 'Keyword Blend';
+      } else if (patternType === 1 && relatedWords.length > 0) {
+        // Prefix + Keyword
+        const pre = getRandom(allPrefixes);
+        const kw = getRandom(relatedWords);
+        candidate = capitalize(pre) + capitalize(kw);
+        patternLabel = 'Prefix Blend';
+      } else if (patternType === 2) {
+        // Prefix + Suffix
+        const pre = getRandom(allPrefixes);
+        const suf = getRandom(allSuffixes);
+        candidate = capitalize(pre) + suf;
+        patternLabel = 'Blend';
+      } else if (patternType === 3) {
+        // Portmanteau / Blended
+        const pre = getRandom(allPrefixes);
+        const suf = getRandom(allSuffixes);
+        // Trim overlap vowel
+        const preClean = pre.replace(/[aeiou]+$/i, '');
+        candidate = capitalize(preClean + suf);
+        patternLabel = 'Portmanteau';
+      } else {
+        // Compound Two-Word
+        const word1 = getRandom(allPrefixes);
+        const word2 = opts.targetType === 'chatbot' ? getRandom(['AI', 'Bot', 'Mind', 'Agent', 'Pulse']) : getRandom(['SaaS', 'HQ', 'Stack', 'Lab', 'Hub']);
+        candidate = `${capitalize(word1)} ${word2}`;
+        patternLabel = 'Compound';
+      }
+
+      // Format clean string
+      candidate = candidate.trim();
+
+      // Apply length filter
+      const len = candidate.replace(/\s+/g, '').length;
+      if (opts.lengthPref === 'short' && (len < 4 || len > 8)) continue;
+      if (opts.lengthPref === 'medium' && (len < 8 || len > 14)) continue;
+
+      if (!usedNames.has(candidate.toLowerCase()) && candidate.length >= 3) {
+        usedNames.add(candidate.toLowerCase());
+        results.push({
+          name: candidate,
+          pattern: patternLabel
+        });
+      }
+    }
+
+    return results;
+  }
+
+  // DOM Elements
+  const keywordInput = document.getElementById('ang-input-keyword') as HTMLInputElement;
+  const chipBtns = document.querySelectorAll('.ang-chip');
+  const targetBtns = document.querySelectorAll('.ang-target-btn');
+  const styleBtns = document.querySelectorAll('.ang-style-btn');
+  const lengthBtns = document.querySelectorAll('.ang-length-btn');
+
+  const btnGenerate = document.getElementById('ang-btn-generate');
+  const btnShuffle = document.getElementById('ang-btn-shuffle');
+
+  const resultsGrid = document.getElementById('ang-results-grid');
+  const batchTag = document.getElementById('ang-batch-tag');
+
+  const favsCard = document.getElementById('ang-favorites-card');
+  const favsEmpty = document.getElementById('ang-favs-empty');
+  const favsList = document.getElementById('ang-favs-list');
+  const favCountEl = document.getElementById('ang-fav-count');
+  const btnCopyFavs = document.getElementById('ang-btn-copy-favs');
+  const btnClearFavs = document.getElementById('ang-btn-clear-favs');
+
+  const toastBanner = document.getElementById('ang-toast-banner');
+  const toastMsg = document.getElementById('ang-toast-msg');
+  const toastClose = document.getElementById('ang-toast-close');
+
+  // Helper Toast Notifications
+  function showToast(msg: string) {
+    if (!toastBanner || !toastMsg) return;
+    toastMsg.textContent = msg;
+    toastBanner.classList.remove('hidden');
+    setTimeout(() => {
+      toastBanner.classList.add('hidden');
+    }, 4000);
+  }
+
+  if (toastClose) {
+    toastClose.addEventListener('click', () => toastBanner?.classList.add('hidden'));
+  }
+
+  // Copy text to clipboard
+  async function copyToClipboard(text: string, label: string = 'Name') {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(`Copied "${text}" to clipboard!`);
+    } catch (err) {
+      showToast(`Failed to copy to clipboard.`);
+    }
+  }
+
+  // Render Favorites Drawer
+  function renderFavorites() {
+    if (!favCountEl || !favsEmpty || !favsList) return;
+    favCountEl.textContent = `(${favorites.size})`;
+
+    if (favorites.size === 0) {
+      favsEmpty.classList.remove('hidden');
+      favsList.classList.add('hidden');
+    } else {
+      favsEmpty.classList.add('hidden');
+      favsList.classList.remove('hidden');
+
+      favsList.innerHTML = '';
+      favorites.forEach(name => {
+        const item = document.createElement('div');
+        item.className = 'p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between group';
+        item.innerHTML = `
+          <span class="font-bold text-white font-mono text-xs">${name}</span>
+          <div class="flex items-center gap-1">
+            <button type="button" class="ang-fav-copy-btn p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer" title="Copy">
+              📋
+            </button>
+            <button type="button" class="ang-fav-del-btn p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-colors cursor-pointer" title="Remove">
+              ✕
+            </button>
+          </div>
+        `;
+
+        const copyBtn = item.querySelector('.ang-fav-copy-btn');
+        copyBtn?.addEventListener('click', () => copyToClipboard(name));
+
+        const delBtn = item.querySelector('.ang-fav-del-btn');
+        delBtn?.addEventListener('click', () => {
+          favorites.delete(name);
+          renderFavorites();
+          renderResultsBatch(currentBatch); // update star icons in grid
+        });
+
+        favsList.appendChild(item);
+      });
+    }
+  }
+
+  let currentBatch: NameResult[] = [];
+
+  // Render Results Grid
+  function renderResultsBatch(batch: NameResult[]) {
+    currentBatch = batch;
+    if (!resultsGrid) return;
+    resultsGrid.innerHTML = '';
+
+    if (batchTag) {
+      batchTag.textContent = `${batch.length} Suggestions`;
+    }
+
+    batch.forEach(item => {
+      const card = document.createElement('div');
+      const isFav = favorites.has(item.name);
+      card.className = `p-4 rounded-2xl bg-white/5 border transition-all duration-200 flex flex-col justify-between space-y-3 group hover:border-[#A855F7]/50 ${isFav ? 'border-[#A855F7]/40 bg-[#A855F7]/5' : 'border-white/10'}`;
+
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="text-base font-bold text-white font-mono tracking-tight group-hover:text-[#A855F7] transition-colors">${item.name}</div>
+            <span class="inline-block text-[9px] font-mono text-slate-400 bg-white/5 px-2 py-0.5 rounded border border-white/5 mt-1">${item.pattern}</span>
+          </div>
+
+          <button type="button" class="ang-card-star-btn p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer" title="${isFav ? 'Remove Favorite' : 'Save Favorite'}">
+            <span class="${isFav ? 'text-amber-400' : 'text-slate-500'}">★</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-white/5 pt-2 text-xs font-mono">
+          <span class="text-[10px] text-slate-500">Instant Brand Idea</span>
+          <button type="button" class="ang-card-copy-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-[#A855F7]/20 border border-white/10 hover:border-[#A855F7]/40 text-slate-300 hover:text-white transition-all cursor-pointer flex items-center gap-1 text-[11px]">
+            <span>Copy</span>
+          </button>
+        </div>
+      `;
+
+      const copyBtn = card.querySelector('.ang-card-copy-btn');
+      copyBtn?.addEventListener('click', () => copyToClipboard(item.name));
+
+      const starBtn = card.querySelector('.ang-card-star-btn');
+      starBtn?.addEventListener('click', () => {
+        if (favorites.has(item.name)) {
+          favorites.delete(item.name);
+        } else {
+          favorites.add(item.name);
+        }
+        renderFavorites();
+        renderResultsBatch(currentBatch);
+      });
+
+      resultsGrid.appendChild(card);
+    });
+  }
+
+  // Trigger Generation
+  function runGenerator() {
+    options.keyword = keywordInput?.value || '';
+    const batch = generateNameBatch(options);
+    renderResultsBatch(batch);
+  }
+
+  // Bind Control Events
+  keywordInput?.addEventListener('input', () => {
+    options.keyword = keywordInput.value;
+  });
+
+  chipBtns.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const val = chip.getAttribute('data-chip');
+      if (val && keywordInput) {
+        keywordInput.value = val;
+        options.keyword = val;
+        runGenerator();
+      }
+    });
+  });
+
+  targetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-target') as 'chatbot' | 'saas';
+      options.targetType = target;
+
+      targetBtns.forEach(b => {
+        const check = b.querySelector('.ang-target-check');
+        if (b === btn) {
+          b.classList.add('active', 'bg-white/5');
+          b.classList.remove('bg-slate-900/50');
+          if (check) check.classList.remove('hidden');
+        } else {
+          b.classList.remove('active', 'bg-white/5');
+          b.classList.add('bg-slate-900/50');
+          if (check) check.classList.add('hidden');
+        }
+      });
+
+      runGenerator();
+    });
+  });
+
+  styleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const style = btn.getAttribute('data-style') as any;
+      options.style = style;
+
+      styleBtns.forEach(b => {
+        if (b === btn) {
+          b.classList.add('active', 'bg-white/5');
+          b.classList.remove('bg-slate-900/50');
+        } else {
+          b.classList.remove('active', 'bg-white/5');
+          b.classList.add('bg-slate-900/50');
+        }
+      });
+
+      runGenerator();
+    });
+  });
+
+  lengthBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const len = btn.getAttribute('data-length') as any;
+      options.lengthPref = len;
+
+      lengthBtns.forEach(b => {
+        if (b === btn) {
+          b.classList.add('active', 'bg-white/5', 'text-white');
+          b.classList.remove('bg-slate-900/50', 'text-slate-300');
+        } else {
+          b.classList.remove('active', 'bg-white/5', 'text-white');
+          b.classList.add('bg-slate-900/50', 'text-slate-300');
+        }
+      });
+
+      runGenerator();
+    });
+  });
+
+  btnGenerate?.addEventListener('click', runGenerator);
+  btnShuffle?.addEventListener('click', runGenerator);
+
+  btnCopyFavs?.addEventListener('click', () => {
+    if (favorites.size === 0) return;
+    const text = Array.from(favorites).join(', ');
+    copyToClipboard(text, 'All Favorites');
+  });
+
+  btnClearFavs?.addEventListener('click', () => {
+    favorites.clear();
+    renderFavorites();
+    renderResultsBatch(currentBatch);
+  });
+
+  // Initial Run on Load
+  runGenerator();
+</script>

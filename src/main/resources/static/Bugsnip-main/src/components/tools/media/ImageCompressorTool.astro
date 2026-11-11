@@ -1,0 +1,1651 @@
+---
+/**
+ * Image Compressor Tool Component (Media Suite)
+ * 100% Client-Side execution using HTML5 Canvas API, Web APIs, and JSZip.
+ * Supports PNG, JPG/JPEG, and WebP compression with real-time live preview,
+ * multi-file batch queue processing (up to 20 images), bulk ZIP download,
+ * format conversion (Original / PNG / JPG / WebP), and quality slider presets.
+ */
+import {
+  Upload,
+  Download,
+  RotateCcw,
+  Image as ImageIcon,
+  AlertCircle,
+  ShieldCheck,
+  Zap,
+  Sliders,
+  Sparkles,
+  FileImage,
+  ArrowRight,
+  Maximize2,
+  CheckCircle2,
+  FileType,
+  Layers,
+  HelpCircle,
+  Eye,
+  Info,
+  Archive,
+  Trash2,
+  Loader2,
+  Check,
+  X,
+} from "lucide-react";
+---
+
+<div id="image-compressor-app" class="space-y-8 select-none-children">
+  <!-- Header Control Card -->
+  <div
+    class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all"
+  >
+    <div
+      class="flex flex-col md:flex-row md:items-center justify-between gap-4"
+    >
+      <!-- Title & Badges -->
+      <div class="flex items-center gap-4">
+        <div
+          class="w-12 h-12 rounded-2xl bg-[#FFB800]/15 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0 shadow-lg shadow-[#FFB800]/10"
+        >
+          <ImageIcon size={24} strokeWidth={1.75} />
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Image Compressor
+            </h1>
+            <span
+              class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/25 text-[10px] font-mono font-semibold text-[#FFB800] uppercase tracking-wider"
+            >
+              PNG • JPG • WEBP • BATCH
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Compress single images or batches of up to 20 files locally using HTML5 Canvas. Zero server uploads.
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Action / Info Badges -->
+      <div class="flex items-center gap-2">
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono"
+        >
+          <ShieldCheck size={14} className="text-emerald-400" />
+          <span>100% Client-Side</span>
+        </div>
+        <button
+          id="new-upload-btn"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+        >
+          <RotateCcw size={13} className="text-[#FFB800]" />
+          <span>New Upload</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Notification / Error Banner -->
+  <div
+    id="error-banner"
+    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+  >
+    <div class="flex items-center gap-3">
+      <AlertCircle size={18} className="shrink-0 text-red-400" />
+      <span id="error-message"
+        >Invalid file type. Please upload valid PNG, JPG, JPEG, or WebP images.</span
+      >
+    </div>
+    <button id="dismiss-error-btn" type="button" class="text-red-400 hover:text-white p-1 cursor-pointer">
+      <X size={14} />
+    </button>
+  </div>
+
+  <!-- Drag-and-Drop Upload Dropzone -->
+  <div
+    id="dropzone"
+    class="relative p-10 sm:p-14 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB800] transition-all cursor-pointer group text-center space-y-4 overflow-hidden"
+  >
+    <!-- Background Ambient Glow -->
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#FFB800]/5 blur-[100px] rounded-full pointer-events-none group-hover:bg-[#FFB800]/10 transition-colors"
+    >
+    </div>
+
+    <input
+      type="file"
+      id="file-input"
+      accept="image/png, image/jpeg, image/jpg, image/webp"
+      multiple
+      class="hidden"
+    />
+
+    <div
+      class="w-16 h-16 mx-auto rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] group-hover:scale-110 transition-transform duration-300 shadow-xl shadow-[#FFB800]/10"
+    >
+      <Upload size={30} strokeWidth={1.75} />
+    </div>
+
+    <div class="space-y-1 relative z-10">
+      <h3
+        class="text-lg font-bold text-white group-hover:text-[#FFB800] transition-colors"
+      >
+        Drop your images here, or <span
+          class="text-[#FFB800] underline underline-offset-4">browse files</span
+        >
+      </h3>
+      <p class="text-xs text-slate-400">
+        Supports PNG, JPG, JPEG, and WebP — up to 20 files per batch (max 100 MB total)
+      </p>
+    </div>
+
+    <div
+      class="pt-2 flex flex-wrap justify-center gap-2 text-[11px] font-mono text-slate-400 relative z-10"
+    >
+      <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/5"
+        >Offline Processing</span
+      >
+      <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/5"
+        >⚡ Real-Time Compression</span
+      >
+      <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/5"
+        >📦 Multi-File Batch ZIP</span
+      >
+    </div>
+  </div>
+
+  <!-- Main Compression Workspace (Hidden until images uploaded) -->
+  <div id="workspace" class="hidden space-y-6">
+    <!-- Main Grid: Left Column (Single Preview OR Batch Queue) vs Right Controls -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left Column: Single-File Preview OR Batch Table (7 Cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- MODE 1: Single Image Live Preview Panel (Shown when 1 file uploaded) -->
+        <div id="single-view-panel" class="space-y-6">
+          <div
+            class="p-4 rounded-3xl bg-[#091124] border border-white/10 shadow-xl space-y-4"
+          >
+            <div class="flex items-center justify-between">
+              <div
+                class="flex items-center gap-2 text-xs font-mono font-semibold text-slate-300 uppercase tracking-wider"
+              >
+                <Eye size={16} className="text-[#FFB800]" />
+                <span>Live Image Preview</span>
+              </div>
+
+              <!-- View Mode Switcher -->
+              <div
+                class="inline-flex p-1 rounded-xl bg-white/5 border border-white/10"
+                id="view-mode-group"
+              >
+                <button
+                  type="button"
+                  data-view="side"
+                  class="view-btn active px-3 py-1.5 rounded-lg bg-[#FFB800] text-black text-xs font-mono font-bold transition-all cursor-pointer"
+                >
+                  Side-by-Side
+                </button>
+                <button
+                  type="button"
+                  data-view="compressed"
+                  class="view-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white text-xs font-mono font-medium transition-all cursor-pointer"
+                >
+                  Compressed Only
+                </button>
+                <button
+                  type="button"
+                  data-view="original"
+                  class="view-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white text-xs font-mono font-medium transition-all cursor-pointer"
+                >
+                  Original Only
+                </button>
+              </div>
+            </div>
+
+            <!-- Preview Containers -->
+            <div
+              id="preview-container-side"
+              class="grid grid-cols-1 sm:grid-cols-2 gap-4"
+            >
+              <!-- Original Image Box -->
+              <div class="space-y-2">
+                <div
+                  class="flex items-center justify-between text-xs font-mono text-slate-400"
+                >
+                  <span class="font-bold text-slate-300">Original Image</span>
+                  <span id="card-orig-size" class="text-slate-400">0 KB</span>
+                </div>
+                <div
+                  class="relative rounded-2xl bg-[#050a14] border border-white/10 p-3 min-h-[220px] flex items-center justify-center overflow-hidden group"
+                >
+                  <!-- Checkered background for transparency -->
+                  <div
+                    class="absolute inset-0 bg-checkered opacity-20 pointer-events-none"
+                  >
+                  </div>
+                  <img
+                    id="preview-original-img"
+                    src=""
+                    alt="Original Image Preview"
+                    class="max-h-[280px] w-auto object-contain rounded-lg relative z-10 shadow-lg"
+                  />
+                </div>
+              </div>
+
+              <!-- Compressed Image Box -->
+              <div class="space-y-2">
+                <div
+                  class="flex items-center justify-between text-xs font-mono text-slate-400"
+                >
+                  <span
+                    class="font-bold text-emerald-400 flex items-center gap-1"
+                  >
+                    <CheckCircle2 size={13} />
+                    Compressed Output
+                  </span>
+                  <span id="card-comp-size" class="text-emerald-400 font-bold"
+                    >0 KB</span
+                  >
+                </div>
+                <div
+                  class="relative rounded-2xl bg-[#050a14] border border-emerald-500/30 p-3 min-h-[220px] flex items-center justify-center overflow-hidden group"
+                >
+                  <!-- Checkered background for transparency -->
+                  <div
+                    class="absolute inset-0 bg-checkered opacity-20 pointer-events-none"
+                  >
+                  </div>
+
+                  <!-- Loading Overlay Spinner -->
+                  <div
+                    id="compressing-spinner"
+                    class="hidden absolute inset-0 bg-[#050a14]/80 backdrop-blur-sm z-20 flex flex-col items-center justify-center space-y-2"
+                  >
+                    <div
+                      class="w-8 h-8 border-2 border-[#FFB800] border-t-transparent rounded-full animate-spin"
+                    >
+                    </div>
+                    <span class="text-[11px] font-mono text-slate-300"
+                      >Compressing...</span
+                    >
+                  </div>
+
+                  <img
+                    id="preview-compressed-img"
+                    src=""
+                    alt="Compressed Live Output"
+                    class="max-h-[280px] w-auto object-contain rounded-lg relative z-10 shadow-lg transition-all duration-200"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Single Mode Container (Hidden by default) -->
+            <div id="preview-container-single" class="hidden space-y-2">
+              <div
+                class="flex items-center justify-between text-xs font-mono text-slate-400"
+              >
+                <span id="single-preview-title" class="font-bold text-white"
+                  >Compressed Output</span
+                >
+                <span id="single-preview-stats" class="text-slate-400">0 KB</span>
+              </div>
+              <div
+                class="relative rounded-2xl bg-[#050a14] border border-white/10 p-4 min-h-[320px] flex items-center justify-center overflow-hidden"
+              >
+                <div
+                  class="absolute inset-0 bg-checkered opacity-20 pointer-events-none"
+                >
+                </div>
+                <img
+                  id="preview-single-img"
+                  src=""
+                  alt="Full Preview"
+                  class="max-h-[400px] w-auto object-contain rounded-lg relative z-10 shadow-xl"
+                />
+              </div>
+            </div>
+
+            <!-- Technical Image Properties Footer Bar -->
+            <div
+              class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-white/5"
+            >
+              <div class="p-2.5 rounded-xl bg-white/5 text-center">
+                <span class="block text-[10px] font-mono text-slate-400 uppercase"
+                  >Input Format</span
+                >
+                <span
+                  id="prop-input-format"
+                  class="text-xs font-mono font-bold text-white mt-0.5 block"
+                  >PNG</span
+                >
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5 text-center">
+                <span class="block text-[10px] font-mono text-slate-400 uppercase"
+                  >Output Format</span
+                >
+                <span
+                  id="prop-output-format"
+                  class="text-xs font-mono font-bold text-[#FFB800] mt-0.5 block"
+                  >JPEG</span
+                >
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5 text-center">
+                <span class="block text-[10px] font-mono text-slate-400 uppercase"
+                  >Dimensions</span
+                >
+                <span
+                  id="prop-dimensions"
+                  class="text-xs font-mono font-bold text-white mt-0.5 block"
+                  >0 × 0 px</span
+                >
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5 text-center">
+                <span class="block text-[10px] font-mono text-slate-400 uppercase"
+                  >Compression Time</span
+                >
+                <span
+                  id="prop-time"
+                  class="text-xs font-mono font-bold text-emerald-400 mt-0.5 block"
+                  >~12 ms</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 2: Batch Image Queue Panel (Shown when multiple files uploaded) -->
+        <div id="batch-view-panel" class="hidden space-y-6">
+          
+          <!-- Batch Aggregate Header Card -->
+          <div class="p-5 rounded-3xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0">
+                  <Layers size={20} />
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-sm font-bold text-white tracking-tight">Batch Compression Queue</h3>
+                    <span id="batch-count-badge" class="px-2 py-0.5 rounded-full bg-[#FFB800]/15 border border-[#FFB800]/30 text-[10px] font-mono font-bold text-[#FFB800]">
+                      0 Files
+                    </span>
+                  </div>
+                  <p class="text-[11px] font-mono text-slate-400 mt-0.5">
+                    Individual progress and bulk download
+                  </p>
+                </div>
+              </div>
+
+              <!-- Top Batch Action Buttons -->
+              <div class="flex items-center gap-2">
+                <button
+                  id="btn-clear-batch"
+                  type="button"
+                  class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-white transition-all flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Trash2 size={13} className="text-red-400" />
+                  <span>Clear Queue</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Batch Summary Metrics Strip -->
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/5">
+              <div class="p-3 rounded-2xl bg-white/5 text-center">
+                <span class="block text-[10px] font-mono text-slate-400 uppercase">Total Original</span>
+                <span id="batch-total-orig-size" class="text-xs sm:text-sm font-mono font-bold text-white mt-0.5 block">0 KB</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/5 text-center">
+                <span class="block text-[10px] font-mono text-slate-400 uppercase">Total Compressed</span>
+                <span id="batch-total-comp-size" class="text-xs sm:text-sm font-mono font-bold text-emerald-400 mt-0.5 block">0 KB</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/5 text-center flex flex-col items-center justify-center">
+                <span class="block text-[10px] font-mono text-slate-400 uppercase">Total Savings</span>
+                <span id="batch-total-savings-badge" class="text-xs sm:text-sm font-mono font-bold text-emerald-400 mt-0.5 block">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Batch Queue Items List Container -->
+          <div id="batch-items-list" class="space-y-3">
+            <!-- Dynamically populated via JS -->
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Right Column: Settings & Controls Sidebar (5 Cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        <div
+          class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-6"
+        >
+          <!-- Target Export Output Format Selection -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <label
+                class="text-xs font-mono font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5"
+              >
+                <FileType size={14} className="text-[#FFB800]" />
+                <span>Output Format</span>
+              </label>
+              <span
+                id="active-format-badge"
+                class="text-xs font-mono font-bold text-[#FFB800] px-2.5 py-0.5 rounded-md bg-[#FFB800]/10 border border-[#FFB800]/20"
+              >
+                Original
+              </span>
+            </div>
+
+            <!-- Segmented Format Buttons: Keep Original, PNG, JPG, WebP -->
+            <div
+              class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1 rounded-2xl bg-white/5 border border-white/10"
+              id="format-selector-group"
+            >
+              <button
+                id="btn-format-original"
+                type="button"
+                data-format="original"
+                class="format-btn active px-2.5 py-2.5 rounded-xl bg-[#FFB800] text-black font-mono text-xs font-bold transition-all flex flex-col items-center gap-0.5 cursor-pointer shadow-lg shadow-[#FFB800]/20"
+              >
+                <span class="font-bold pointer-events-none">Original</span>
+                <span
+                  id="btn-format-original-sub"
+                  class="text-[10px] text-black/80 pointer-events-none"
+                  >Keep Format</span
+                >
+              </button>
+              <button
+                id="btn-format-png"
+                type="button"
+                data-format="png"
+                class="format-btn px-2.5 py-2.5 rounded-xl text-slate-300 hover:text-white font-mono text-xs font-medium transition-all flex flex-col items-center gap-0.5 cursor-pointer"
+              >
+                <span class="font-bold pointer-events-none">PNG</span>
+                <span class="text-[10px] text-slate-400 pointer-events-none"
+                  >Lossless</span
+                >
+              </button>
+              <button
+                id="btn-format-jpeg"
+                type="button"
+                data-format="jpeg"
+                class="format-btn px-2.5 py-2.5 rounded-xl text-slate-300 hover:text-white font-mono text-xs font-medium transition-all flex flex-col items-center gap-0.5 cursor-pointer"
+              >
+                <span class="font-bold pointer-events-none">JPG</span>
+                <span class="text-[10px] text-slate-400 pointer-events-none"
+                  >Universal</span
+                >
+              </button>
+              <button
+                id="btn-format-webp"
+                type="button"
+                data-format="webp"
+                class="format-btn px-2.5 py-2.5 rounded-xl text-slate-300 hover:text-white font-mono text-xs font-medium transition-all flex flex-col items-center gap-0.5 cursor-pointer"
+              >
+                <span class="font-bold pointer-events-none">WebP</span>
+                <span class="text-[10px] text-slate-400 pointer-events-none"
+                  >Modern Web</span
+                >
+              </button>
+            </div>
+
+            <!-- JPG Transparency Notice Banner -->
+            <div
+              id="jpg-transparency-warning"
+              class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-mono flex items-start gap-2.5 animate-fadeIn"
+            >
+              <AlertCircle size={15} className="shrink-0 text-amber-400 mt-0.5" />
+              <span class="text-[11px] leading-relaxed">
+                <strong>JPG Note:</strong> JPG doesn't support transparency — transparent areas will become white.
+              </span>
+            </div>
+
+            <!-- PNG Lossless Notice Banner -->
+            <div
+              id="png-lossless-note"
+              class="hidden p-3 rounded-xl bg-blue-500/10 border border-blue-500/25 text-blue-300 text-xs font-mono flex items-start gap-2.5 animate-fadeIn"
+            >
+              <Info size={15} className="shrink-0 text-blue-400 mt-0.5" />
+              <span class="text-[11px] leading-relaxed">
+                <strong>PNG Note:</strong> PNG is a lossless format (quality slider does not reduce visual fidelity).
+              </span>
+            </div>
+          </div>
+
+          <div class="h-px bg-white/10"></div>
+
+          <!-- Compression Level Quality Controls -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <label
+                class="text-xs font-mono font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5"
+              >
+                <Zap size={14} className="text-[#FFB800]" />
+                <span>Compression Quality</span>
+              </label>
+              <span
+                id="quality-indicator-badge"
+                class="text-xs font-mono font-bold text-[#FFB800] px-2.5 py-0.5 rounded-md bg-[#FFB800]/10 border border-[#FFB800]/20"
+              >
+                70% Quality
+              </span>
+            </div>
+
+            <!-- Preset Level Buttons (Low, Medium, High) -->
+            <div
+              class="grid grid-cols-3 gap-2 p-1 rounded-2xl bg-white/5 border border-white/10"
+              id="compression-level-group"
+            >
+              <button
+                id="btn-level-low"
+                type="button"
+                data-level="low"
+                data-quality="90"
+                class="level-btn px-3 py-2.5 rounded-xl text-slate-300 hover:text-white font-mono text-xs font-medium transition-all flex flex-col items-center gap-0.5 cursor-pointer"
+              >
+                <span class="font-bold pointer-events-none">Low</span>
+                <span class="text-[10px] text-slate-400 pointer-events-none"
+                  >~90% Quality</span
+                >
+              </button>
+              <button
+                id="btn-level-medium"
+                type="button"
+                data-level="medium"
+                data-quality="70"
+                class="level-btn active px-3 py-2.5 rounded-xl bg-[#FFB800] text-black font-mono text-xs font-bold transition-all flex flex-col items-center gap-0.5 cursor-pointer shadow-lg shadow-[#FFB800]/20"
+              >
+                <span class="font-bold pointer-events-none">Medium</span>
+                <span class="text-[10px] text-black/80 pointer-events-none"
+                  >~70% Quality</span
+                >
+              </button>
+              <button
+                id="btn-level-high"
+                type="button"
+                data-level="high"
+                data-quality="40"
+                class="level-btn px-3 py-2.5 rounded-xl text-slate-300 hover:text-white font-mono text-xs font-medium transition-all flex flex-col items-center gap-0.5 cursor-pointer"
+              >
+                <span class="font-bold pointer-events-none">High</span>
+                <span class="text-[10px] text-slate-400 pointer-events-none"
+                  >~40% Quality</span
+                >
+              </button>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <input
+                type="range"
+                id="quality-slider"
+                min="10"
+                max="100"
+                value="70"
+                step="1"
+                class="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#FFB800]"
+              />
+              <div class="flex justify-between text-[11px] font-mono">
+                <span class="text-amber-400 font-semibold"
+                  >10% (Maximum Compression)</span
+                >
+                <span class="text-emerald-400 font-semibold"
+                  >100% (Minimum Compression)</span
+                >
+              </div>
+            </div>
+
+            <!-- Inline Size Warning Banner (shown when output > original in single mode) -->
+            <div
+              id="size-warning-banner"
+              class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono space-y-2.5 animate-fadeIn"
+            >
+              <div class="flex items-center gap-2 font-bold text-amber-400">
+                <AlertCircle size={16} className="shrink-0 text-amber-400" />
+                <span>Compression Didn't Reduce Size</span>
+              </div>
+              <p
+                id="size-warning-text"
+                class="text-[11px] text-amber-200/90 leading-relaxed"
+              >
+                Re-encoding at this quality setting increases file size because
+                your source image is already compressed.
+              </p>
+              <button
+                id="btn-autofix-quality"
+                type="button"
+                class="w-full py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-xs font-bold text-amber-200 transition-all cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                <Zap size={13} />
+                <span>Switch to Medium (70%) Quality</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="h-px bg-white/10"></div>
+
+          <!-- Bottom Action Buttons: Single Download vs Batch ZIP Download -->
+          <div>
+            <!-- Single Mode Primary Action Button -->
+            <button
+              id="download-btn-sidebar"
+              type="button"
+              class="w-full py-4 rounded-2xl bg-[#FFB800] hover:bg-[#e5a900] text-black font-bold text-sm transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 shadow-xl shadow-[#FFB800]/25 hover:scale-[1.01] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+            >
+              <div
+                id="download-btn-spinner"
+                class="hidden w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"
+              >
+              </div>
+              <span
+                id="download-btn-icon-wrapper"
+                class="flex items-center gap-2"
+              >
+                <Download size={18} strokeWidth={2.2} />
+              </span>
+              <span id="download-btn-text">Download Compressed File</span>
+            </button>
+
+            <!-- Batch Mode Primary Action Button: Download All as ZIP -->
+            <button
+              id="batch-zip-btn-sidebar"
+              type="button"
+              class="hidden w-full py-4 rounded-2xl bg-[#FFB800] hover:bg-[#e5a900] text-black font-bold text-sm transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 shadow-xl shadow-[#FFB800]/25 hover:scale-[1.01] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+            >
+              <div
+                id="batch-zip-spinner"
+                class="hidden w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"
+              >
+              </div>
+              <span
+                id="batch-zip-icon-wrapper"
+                class="flex items-center gap-2"
+              >
+                <Archive size={18} strokeWidth={2.2} />
+              </span>
+              <span id="batch-zip-btn-text">Download All as ZIP</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CSS Styles for Checkered Image Background -->
+<style>
+  .bg-checkered {
+    background-image:
+      linear-gradient(45deg, #1e293b 25%, transparent 25%),
+      linear-gradient(-45deg, #1e293b 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #1e293b 75%),
+      linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+    background-size: 16px 16px;
+    background-position:
+      0 0,
+      0 8px,
+      8px -8px,
+      -8px 0px;
+  }
+</style>
+
+<script>
+  import JSZip from "jszip";
+  import { validateImageFile, validateCanvasImageData } from "../../../utils/imageValidation";
+
+  interface BatchItem {
+    id: string;
+    file: File;
+    name: string;
+    originalSize: number;
+    originalMimeType: string;
+    originalWidth: number;
+    originalHeight: number;
+    previewUrl: string;
+    cleanOrigFormat: string;
+    status: 'queued' | 'compressing' | 'success' | 'error';
+    errorMessage?: string;
+    compressedBlob?: Blob;
+    compressedSize?: number;
+    compressedUrl?: string;
+    effectiveMime?: string;
+    savingsPercent?: number;
+    increasePercent?: number;
+  }
+
+  function initImageCompressor() {
+    const MAX_BATCH_FILES = 20;
+    const MAX_BATCH_SIZE_BYTES = 100 * 1024 * 1024; // 100 MB
+
+    // DOM Elements
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("file-input") as HTMLInputElement;
+    const workspace = document.getElementById("workspace");
+    const errorBanner = document.getElementById("error-banner");
+    const errorMessage = document.getElementById("error-message");
+    const dismissErrorBtn = document.getElementById("dismiss-error-btn");
+    const newUploadBtn = document.getElementById("new-upload-btn");
+
+    // Single vs Batch View Panels
+    const singleViewPanel = document.getElementById("single-view-panel");
+    const batchViewPanel = document.getElementById("batch-view-panel");
+
+    // Batch Elements
+    const batchCountBadge = document.getElementById("batch-count-badge");
+    const batchTotalOrigSize = document.getElementById("batch-total-orig-size");
+    const batchTotalCompSize = document.getElementById("batch-total-comp-size");
+    const batchTotalSavingsBadge = document.getElementById("batch-total-savings-badge");
+    const batchItemsList = document.getElementById("batch-items-list");
+    const btnClearBatch = document.getElementById("btn-clear-batch");
+    const batchZipBtnSidebar = document.getElementById("batch-zip-btn-sidebar") as HTMLButtonElement;
+    const batchZipSpinner = document.getElementById("batch-zip-spinner");
+    const batchZipIconWrapper = document.getElementById("batch-zip-icon-wrapper");
+    const batchZipBtnText = document.getElementById("batch-zip-btn-text");
+
+    // Single Preview Elements
+    const previewOrigImg = document.getElementById("preview-original-img") as HTMLImageElement;
+    const previewCompImg = document.getElementById("preview-compressed-img") as HTMLImageElement;
+    const previewSingleImg = document.getElementById("preview-single-img") as HTMLImageElement;
+    const cardOrigSize = document.getElementById("card-orig-size");
+    const cardCompSize = document.getElementById("card-comp-size");
+    const compressingSpinner = document.getElementById("compressing-spinner");
+
+    // View mode containers
+    const previewContainerSide = document.getElementById("preview-container-side");
+    const previewContainerSingle = document.getElementById("preview-container-single");
+    const singlePreviewTitle = document.getElementById("single-preview-title");
+    const singlePreviewStats = document.getElementById("single-preview-stats");
+    const viewBtns = document.querySelectorAll(".view-btn");
+
+    // Technical Property Footer
+    const propInputFormat = document.getElementById("prop-input-format");
+    const propOutputFormat = document.getElementById("prop-output-format");
+    const propDimensions = document.getElementById("prop-dimensions");
+    const propTime = document.getElementById("prop-time");
+
+    // Format Selector Controls
+    const activeFormatBadge = document.getElementById("active-format-badge");
+    const btnFormatOriginal = document.getElementById("btn-format-original");
+    const btnFormatOriginalSub = document.getElementById("btn-format-original-sub");
+    const btnFormatPng = document.getElementById("btn-format-png");
+    const btnFormatJpeg = document.getElementById("btn-format-jpeg");
+    const btnFormatWebp = document.getElementById("btn-format-webp");
+    const jpgTransparencyWarning = document.getElementById("jpg-transparency-warning");
+    const pngLosslessNote = document.getElementById("png-lossless-note");
+
+    // Quality Controls
+    const btnLow = document.getElementById("btn-level-low");
+    const btnMedium = document.getElementById("btn-level-medium");
+    const btnHigh = document.getElementById("btn-level-high");
+    const qualitySlider = document.getElementById("quality-slider") as HTMLInputElement;
+    const qualityIndicatorBadge = document.getElementById("quality-indicator-badge");
+
+    // Action Buttons, Warning & Spinner
+    const downloadBtnSidebar = document.getElementById("download-btn-sidebar") as HTMLButtonElement;
+    const downloadBtnSpinner = document.getElementById("download-btn-spinner");
+    const downloadBtnIconWrapper = document.getElementById("download-btn-icon-wrapper");
+    const downloadBtnText = document.getElementById("download-btn-text");
+    const sizeWarningBanner = document.getElementById("size-warning-banner");
+    const sizeWarningText = document.getElementById("size-warning-text");
+    const btnAutofixQuality = document.getElementById("btn-autofix-quality");
+
+    // State Variables
+    let queue: BatchItem[] = [];
+    let isBatchMode = false;
+    let isProcessing = false;
+    let selectedFormat = "original"; // 'original' | 'png' | 'jpeg' | 'webp'
+    let currentQuality = 70; // 10 - 100
+    let currentViewMode = "side";
+    let compressDebounceTimer: any = null;
+
+    // Utility: Format bytes into readable string
+    function formatBytes(bytes?: number, decimals = 1): string {
+      if (!bytes || bytes === 0) return "0 B";
+      const k = 1024;
+      const dm = decimals < 0 ? 0 : decimals;
+      const sizes = ["B", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + " " + sizes[i];
+    }
+
+    // Utility: Extract clean format name
+    function getCleanFormatName(mimeType?: string): string {
+      if (!mimeType) return "JPEG";
+      const lower = mimeType.toLowerCase();
+      if (lower.includes("png")) return "PNG";
+      if (lower.includes("jpeg") || lower.includes("jpg")) return "JPEG";
+      if (lower.includes("webp")) return "WebP";
+      return mimeType.split("/")[1]?.toUpperCase() || "IMAGE";
+    }
+
+    // Utility: Resolve effective output MIME type for a given input MIME
+    function resolveEffectiveMime(itemOrigMime: string): string {
+      if (selectedFormat === "png") return "image/png";
+      if (selectedFormat === "jpeg") return "image/jpeg";
+      if (selectedFormat === "webp") return "image/webp";
+
+      // 'original' mode: preserve this specific item's original format
+      const lower = (itemOrigMime || "").toLowerCase();
+      if (lower.includes("png")) return "image/png";
+      if (lower.includes("webp")) return "image/webp";
+      if (lower.includes("jpeg") || lower.includes("jpg")) return "image/jpeg";
+      return itemOrigMime || "image/jpeg";
+    }
+
+    // Utility: Resolve file extension from MIME
+    function getFormatExtension(mimeType?: string): string {
+      const lower = (mimeType || "").toLowerCase();
+      if (lower.includes("png")) return "png";
+      if (lower.includes("webp")) return "webp";
+      return "jpg";
+    }
+
+    // Utility: Show Error Banner
+    function showError(msg: string) {
+      if (errorMessage) errorMessage.textContent = msg;
+      if (errorBanner) {
+        errorBanner.classList.remove("hidden");
+        setTimeout(() => {
+          errorBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 100);
+      }
+    }
+
+    function hideError() {
+      if (errorBanner) errorBanner.classList.add("hidden");
+    }
+
+    if (dismissErrorBtn) {
+      dismissErrorBtn.addEventListener("click", hideError);
+    }
+
+    // Clean up all object URLs to prevent memory leaks
+    function cleanupQueueUrls() {
+      queue.forEach((item) => {
+        if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+        if (item.compressedUrl) URL.revokeObjectURL(item.compressedUrl);
+      });
+      queue = [];
+    }
+
+    // Update Output Format UI Controls
+    function updateFormatUI() {
+      const firstOrigMime = queue.length > 0 ? queue[0].originalMimeType : "image/jpeg";
+      const sampleEffectiveMime = resolveEffectiveMime(firstOrigMime);
+      const effectiveName = getCleanFormatName(sampleEffectiveMime);
+      const origName = getCleanFormatName(firstOrigMime);
+
+      // Update active badge in format section
+      if (activeFormatBadge) {
+        if (selectedFormat === "original") {
+          activeFormatBadge.textContent = isBatchMode ? "Keep Original Formats" : `Original (${origName})`;
+        } else {
+          activeFormatBadge.textContent = effectiveName;
+        }
+      }
+
+      // Update subtext on "Original" button
+      if (btnFormatOriginalSub) {
+        btnFormatOriginalSub.textContent = isBatchMode ? "Keep Format" : `Keep ${origName}`;
+      }
+
+      // Update format buttons active state
+      const formatButtons = [
+        { btn: btnFormatOriginal, id: "original" },
+        { btn: btnFormatPng, id: "png" },
+        { btn: btnFormatJpeg, id: "jpeg" },
+        { btn: btnFormatWebp, id: "webp" },
+      ];
+
+      formatButtons.forEach(({ btn, id }) => {
+        if (!btn) return;
+        const subText = btn.querySelector(".text-\\[10px\\]") || btn.querySelectorAll("span")[1];
+
+        if (id === selectedFormat) {
+          btn.className =
+            "format-btn active px-2.5 py-2.5 rounded-xl bg-[#FFB800] text-black font-mono text-xs font-bold transition-all flex flex-col items-center gap-0.5 cursor-pointer shadow-lg shadow-[#FFB800]/20";
+          if (subText) subText.className = "text-[10px] text-black/80 pointer-events-none";
+        } else {
+          btn.className =
+            "format-btn px-2.5 py-2.5 rounded-xl text-slate-300 hover:text-white font-mono text-xs font-medium transition-all flex flex-col items-center gap-0.5 cursor-pointer";
+          if (subText) subText.className = "text-[10px] text-slate-400 pointer-events-none";
+        }
+      });
+
+      // Transparency Notice: Show if any image in queue converting to JPG has PNG format
+      const hasPngInput = queue.some((q) => q.originalMimeType.includes("png") || q.name.toLowerCase().endsWith(".png"));
+      if (jpgTransparencyWarning) {
+        if (selectedFormat === "jpeg" && hasPngInput) {
+          jpgTransparencyWarning.classList.remove("hidden");
+        } else {
+          jpgTransparencyWarning.classList.add("hidden");
+        }
+      }
+
+      // Lossless Notice: Show if format is PNG
+      if (pngLosslessNote) {
+        if (selectedFormat === "png" || (selectedFormat === "original" && hasPngInput)) {
+          pngLosslessNote.classList.remove("hidden");
+        } else {
+          pngLosslessNote.classList.add("hidden");
+        }
+      }
+
+      // Technical footer property output format display
+      if (propOutputFormat) {
+        propOutputFormat.textContent = effectiveName;
+      }
+    }
+
+    // Set Format Handler
+    function setFormat(newFormat: string) {
+      if (selectedFormat === newFormat) return;
+      selectedFormat = newFormat;
+      updateFormatUI();
+      scheduleProcessing();
+    }
+
+    // Format Button Event Listeners
+    if (btnFormatOriginal) btnFormatOriginal.addEventListener("click", () => setFormat("original"));
+    if (btnFormatPng) btnFormatPng.addEventListener("click", () => setFormat("png"));
+    if (btnFormatJpeg) btnFormatJpeg.addEventListener("click", () => setFormat("jpeg"));
+    if (btnFormatWebp) btnFormatWebp.addEventListener("click", () => setFormat("webp"));
+
+    // Synchronize Quality State across UI controls
+    function updateQualityState(newQuality: number, triggerCompression = true) {
+      currentQuality = Math.min(100, Math.max(10, Math.round(newQuality)));
+
+      if (qualitySlider && parseInt(qualitySlider.value, 10) !== currentQuality) {
+        qualitySlider.value = String(currentQuality);
+      }
+
+      if (qualityIndicatorBadge) {
+        qualityIndicatorBadge.textContent = `${currentQuality}% Quality`;
+      }
+
+      let activeLevel = "medium";
+      if (currentQuality >= 80) {
+        activeLevel = "low";
+      } else if (currentQuality >= 55) {
+        activeLevel = "medium";
+      } else {
+        activeLevel = "high";
+      }
+
+      const levelButtons = [
+        { btn: btnLow, name: "low" },
+        { btn: btnMedium, name: "medium" },
+        { btn: btnHigh, name: "high" },
+      ];
+
+      levelButtons.forEach(({ btn, name }) => {
+        if (!btn) return;
+        const subText = btn.querySelector(".text-\\[10px\\]") || btn.querySelectorAll("span")[1];
+
+        if (name === activeLevel) {
+          btn.className =
+            "level-btn active px-3 py-2.5 rounded-xl bg-[#FFB800] text-black font-mono text-xs font-bold transition-all flex flex-col items-center gap-0.5 cursor-pointer shadow-lg shadow-[#FFB800]/20";
+          if (subText) subText.className = "text-[10px] text-black/80 pointer-events-none";
+        } else {
+          btn.className =
+            "level-btn px-3 py-2.5 rounded-xl text-slate-300 hover:text-white font-mono text-xs font-medium transition-all flex flex-col items-center gap-0.5 cursor-pointer";
+          if (subText) subText.className = "text-[10px] text-slate-400 pointer-events-none";
+        }
+      });
+
+      if (triggerCompression) {
+        scheduleProcessing();
+      }
+    }
+
+    if (btnLow) btnLow.addEventListener("click", () => updateQualityState(90));
+    if (btnMedium) btnMedium.addEventListener("click", () => updateQualityState(70));
+    if (btnHigh) btnHigh.addEventListener("click", () => updateQualityState(40));
+
+    if (qualitySlider) {
+      qualitySlider.addEventListener("input", (e: any) => {
+        const val = parseInt(e.target.value, 10);
+        updateQualityState(val);
+      });
+    }
+
+    if (btnAutofixQuality) {
+      btnAutofixQuality.addEventListener("click", () => {
+        if (currentQuality > 70) {
+          updateQualityState(70);
+        } else {
+          updateQualityState(40);
+        }
+      });
+    }
+
+    // Drag and Drop Listeners
+    ["dragenter", "dragover"].forEach((eventName) => {
+      dropzone?.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.add("border-[#FF5722]", "bg-[#FF5722]/5");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((eventName) => {
+      dropzone?.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.remove("border-[#FF5722]", "bg-[#FF5722]/5");
+      });
+    });
+
+    dropzone?.addEventListener("drop", (e: DragEvent) => {
+      const dt = e.dataTransfer;
+      const files = dt?.files;
+      if (files && files.length > 0) {
+        handleFileSelect(Array.from(files));
+      }
+    });
+
+    dropzone?.addEventListener("click", () => {
+      fileInput?.click();
+    });
+
+    fileInput?.addEventListener("change", (e: any) => {
+      if (e.target.files && e.target.files.length > 0) {
+        handleFileSelect(Array.from(e.target.files));
+      }
+    });
+
+    // Reset / New Upload handler
+    function resetTool() {
+      if (fileInput) fileInput.value = "";
+      cleanupQueueUrls();
+      if (workspace) workspace.classList.add("hidden");
+      if (dropzone) dropzone.classList.remove("hidden");
+      if (newUploadBtn) newUploadBtn.classList.add("hidden");
+      selectedFormat = "original";
+      hideError();
+    }
+
+    if (newUploadBtn) newUploadBtn.addEventListener("click", resetTool);
+    if (btnClearBatch) btnClearBatch.addEventListener("click", resetTool);
+
+    // Main file selection handler
+    async function handleFileSelect(files: File[]) {
+      hideError();
+      if (!files || files.length === 0) return;
+
+      // 1. Check Batch Count Limit
+      if (files.length > MAX_BATCH_FILES) {
+        showError(`Max ${MAX_BATCH_FILES} files per batch — please upload in smaller batches.`);
+        if (fileInput) fileInput.value = "";
+        return;
+      }
+
+      // 2. Check Total Batch Size Limit
+      const totalBatchSize = files.reduce((acc, f) => acc + f.size, 0);
+      if (totalBatchSize > MAX_BATCH_SIZE_BYTES) {
+        showError("Total batch size exceeds 100 MB limit. Please select fewer or smaller images.");
+        if (fileInput) fileInput.value = "";
+        return;
+      }
+
+      // 3. Filter valid image extensions/types
+      const validTypes = ["image/png", "image/jpeg", "image/jpg", "image/webp"];
+      const candidateFiles = files.filter(
+        (f) => validTypes.includes(f.type.toLowerCase()) || f.name.match(/\.(png|jpe?g|webp)$/i)
+      );
+
+      if (candidateFiles.length === 0) {
+        showError("Invalid file type. Please upload valid PNG, JPG, JPEG, or WebP images.");
+        if (fileInput) fileInput.value = "";
+        return;
+      }
+
+      // Clean up previous URLs
+      cleanupQueueUrls();
+
+      // Initialize queue items
+      queue = candidateFiles.map((file) => {
+        let mime = file.type || "image/jpeg";
+        if (file.name.match(/\.png$/i)) mime = "image/png";
+        else if (file.name.match(/\.webp$/i)) mime = "image/webp";
+        else if (file.name.match(/\.jpe?g$/i)) mime = "image/jpeg";
+
+        return {
+          id: Math.random().toString(36).substring(2, 9),
+          file,
+          name: file.name,
+          originalSize: file.size,
+          originalMimeType: mime,
+          originalWidth: 0,
+          originalHeight: 0,
+          previewUrl: URL.createObjectURL(file),
+          cleanOrigFormat: getCleanFormatName(mime),
+          status: 'queued',
+        };
+      });
+
+      isBatchMode = queue.length > 1;
+
+      // Toggle UI Modes
+      if (isBatchMode) {
+        if (singleViewPanel) singleViewPanel.classList.add("hidden");
+        if (batchViewPanel) batchViewPanel.classList.remove("hidden");
+        if (downloadBtnSidebar) downloadBtnSidebar.classList.add("hidden");
+        if (batchZipBtnSidebar) batchZipBtnSidebar.classList.remove("hidden");
+      } else {
+        if (singleViewPanel) singleViewPanel.classList.remove("hidden");
+        if (batchViewPanel) batchViewPanel.classList.add("hidden");
+        if (downloadBtnSidebar) downloadBtnSidebar.classList.remove("hidden");
+        if (batchZipBtnSidebar) batchZipBtnSidebar.classList.add("hidden");
+      }
+
+      // Show Workspace and Header Action
+      if (dropzone) dropzone.classList.add("hidden");
+      if (workspace) workspace.classList.remove("hidden");
+      if (newUploadBtn) newUploadBtn.classList.remove("hidden");
+
+      // Reset format & quality UI
+      selectedFormat = "original";
+      updateFormatUI();
+      updateQualityState(70, false);
+
+      // Start processing
+      if (isBatchMode) {
+        renderBatchList();
+        updateBatchAggregateStats();
+        await runBatchCompression();
+      } else {
+        await runSingleCompression();
+      }
+    }
+
+    // Core Canvas Compression Function for an Image File
+    function compressImageCanvas(
+      item: BatchItem,
+      effectiveMime: string,
+      qualityFloat: number
+    ): Promise<{ blob: Blob; size: number; width: number; height: number; duration: number }> {
+      return new Promise(async (resolve, reject) => {
+        const startTime = performance.now();
+
+        // 1. Byte-level deterministic header validation
+        const validation = await validateImageFile(item.file);
+        if (!validation.valid) {
+          return reject(new Error(validation.error || "Corrupted image file structure."));
+        }
+
+        // Update item original MIME if validated
+        if (validation.format === "PNG") item.originalMimeType = "image/png";
+        else if (validation.format === "JPEG") item.originalMimeType = "image/jpeg";
+        else if (validation.format === "WEBP") item.originalMimeType = "image/webp";
+
+        // 2. Decode Image element
+        const img = new Image();
+        img.src = item.previewUrl;
+
+        try {
+          await img.decode();
+          if (!img.naturalWidth || !img.naturalHeight || img.naturalWidth <= 0 || img.naturalHeight <= 0) {
+            return reject(new Error("Invalid image dimensions."));
+          }
+
+          const targetW = img.naturalWidth;
+          const targetH = img.naturalHeight;
+
+          // 3. Offscreen Canvas
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return reject(new Error("Could not initialize 2D canvas context."));
+
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+
+          // Flatten transparent areas onto clean white if output is JPEG
+          if (effectiveMime === "image/jpeg") {
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, targetW, targetH);
+          }
+
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+
+          // 4. Secondary Canvas Image Data Heuristic Validation
+          const canvasValidation = validateCanvasImageData(canvas);
+          if (!canvasValidation.valid) {
+            return reject(new Error(canvasValidation.error || "Incomplete image data."));
+          }
+
+          // 5. Canvas toBlob export
+          canvas.toBlob(
+            (blob) => {
+              const endTime = performance.now();
+              const duration = Math.round(endTime - startTime);
+
+              if (!blob) {
+                return reject(new Error("Failed to encode compressed image canvas."));
+              }
+
+              resolve({
+                blob,
+                size: blob.size,
+                width: targetW,
+                height: targetH,
+                duration,
+              });
+            },
+            effectiveMime,
+            qualityFloat
+          );
+        } catch (err: any) {
+          reject(new Error(err.message || "Failed to decode image."));
+        }
+      });
+    }
+
+    // Process Single Image Mode
+    async function runSingleCompression() {
+      if (queue.length === 0) return;
+      const item = queue[0];
+      const effectiveMime = resolveEffectiveMime(item.originalMimeType);
+      const qualityFloat = currentQuality / 100;
+
+      // Update loading UI
+      if (compressingSpinner) compressingSpinner.classList.remove("hidden");
+      if (downloadBtnSidebar) downloadBtnSidebar.disabled = true;
+      if (downloadBtnSpinner) downloadBtnSpinner.classList.remove("hidden");
+      if (downloadBtnIconWrapper) downloadBtnIconWrapper.classList.add("hidden");
+      if (downloadBtnText) downloadBtnText.textContent = "Compressing...";
+
+      try {
+        const result = await compressImageCanvas(item, effectiveMime, qualityFloat);
+
+        item.originalWidth = result.width;
+        item.originalHeight = result.height;
+        item.compressedBlob = result.blob;
+        item.compressedSize = result.size;
+        item.effectiveMime = effectiveMime;
+        item.status = "success";
+
+        if (item.compressedUrl) URL.revokeObjectURL(item.compressedUrl);
+        item.compressedUrl = URL.createObjectURL(result.blob);
+
+        // Update single preview elements
+        if (previewOrigImg) previewOrigImg.src = item.previewUrl;
+        if (previewCompImg) previewCompImg.src = item.compressedUrl;
+        if (previewSingleImg) previewSingleImg.src = item.compressedUrl;
+
+        if (cardOrigSize) cardOrigSize.textContent = formatBytes(item.originalSize);
+        if (cardCompSize) cardCompSize.textContent = formatBytes(item.compressedSize);
+
+        if (propInputFormat) propInputFormat.textContent = getCleanFormatName(item.originalMimeType);
+        if (propOutputFormat) propOutputFormat.textContent = getCleanFormatName(effectiveMime);
+        if (propDimensions) propDimensions.textContent = `${result.width} × ${result.height} px`;
+        if (propTime) propTime.textContent = `${result.duration} ms`;
+
+        // Update size warning
+        if (item.compressedSize >= item.originalSize) {
+          const increase = Math.round(((item.compressedSize - item.originalSize) / item.originalSize) * 100);
+          if (cardCompSize) cardCompSize.className = "text-amber-400 font-bold";
+          if (sizeWarningBanner && sizeWarningText) {
+            if (effectiveMime === "image/png") {
+              sizeWarningText.textContent = `PNG re-encoding is lossless and produced ${formatBytes(item.compressedSize)} (original is ${formatBytes(item.originalSize)}). Selecting WebP will provide significant file size reduction.`;
+            } else {
+              sizeWarningText.textContent = `Quality setting (${currentQuality}%) produced a file ${increase}% larger than original (${formatBytes(item.compressedSize)} vs ${formatBytes(item.originalSize)}) because the original is already compressed.`;
+            }
+            sizeWarningBanner.classList.remove("hidden");
+          }
+        } else {
+          if (cardCompSize) cardCompSize.className = "text-emerald-400 font-bold";
+          if (sizeWarningBanner) sizeWarningBanner.classList.add("hidden");
+        }
+
+        updateSingleViewStats(item.compressedSize, result.width, result.height);
+      } catch (err: any) {
+        showError(err.message || "Failed to process image.");
+        item.status = "error";
+        item.errorMessage = err.message;
+      } finally {
+        if (compressingSpinner) compressingSpinner.classList.add("hidden");
+        if (downloadBtnSidebar) downloadBtnSidebar.disabled = false;
+        if (downloadBtnSpinner) downloadBtnSpinner.classList.add("hidden");
+        if (downloadBtnIconWrapper) downloadBtnIconWrapper.classList.remove("hidden");
+        if (downloadBtnText) downloadBtnText.textContent = "Download Compressed File";
+      }
+    }
+
+    // Process Multi-File Batch Mode Sequentially
+    async function runBatchCompression() {
+      if (queue.length === 0 || isProcessing) return;
+      isProcessing = true;
+
+      if (batchZipBtnSidebar) {
+        batchZipBtnSidebar.disabled = true;
+        if (batchZipSpinner) batchZipSpinner.classList.remove("hidden");
+        if (batchZipIconWrapper) batchZipIconWrapper.classList.add("hidden");
+        if (batchZipBtnText) batchZipBtnText.textContent = "Processing Batch...";
+      }
+
+      const qualityFloat = currentQuality / 100;
+
+      for (let i = 0; i < queue.length; i++) {
+        const item = queue[i];
+        item.status = "compressing";
+        renderBatchList();
+
+        const effectiveMime = resolveEffectiveMime(item.originalMimeType);
+        item.effectiveMime = effectiveMime;
+
+        try {
+          const result = await compressImageCanvas(item, effectiveMime, qualityFloat);
+          item.originalWidth = result.width;
+          item.originalHeight = result.height;
+          item.compressedBlob = result.blob;
+          item.compressedSize = result.size;
+          item.status = "success";
+
+          if (item.compressedUrl) URL.revokeObjectURL(item.compressedUrl);
+          item.compressedUrl = URL.createObjectURL(result.blob);
+
+          if (item.compressedSize < item.originalSize) {
+            item.savingsPercent = Math.round(((item.originalSize - item.compressedSize) / item.originalSize) * 100);
+            item.increasePercent = undefined;
+          } else {
+            item.increasePercent = Math.round(((item.compressedSize - item.originalSize) / item.originalSize) * 100);
+            item.savingsPercent = undefined;
+          }
+        } catch (err: any) {
+          item.status = "error";
+          item.errorMessage = err.message || "Failed to process image.";
+        }
+
+        renderBatchList();
+        updateBatchAggregateStats();
+      }
+
+      isProcessing = false;
+      if (batchZipBtnSidebar) {
+        batchZipBtnSidebar.disabled = false;
+        if (batchZipSpinner) batchZipSpinner.classList.add("hidden");
+        if (batchZipIconWrapper) batchZipIconWrapper.classList.remove("hidden");
+        if (batchZipBtnText) batchZipBtnText.textContent = "Download All as ZIP";
+      }
+    }
+
+    // Render Batch Queue Items List
+    function renderBatchList() {
+      if (!batchItemsList) return;
+      batchItemsList.innerHTML = "";
+
+      queue.forEach((item) => {
+        const card = document.createElement("div");
+        card.className =
+          "p-3.5 sm:p-4 rounded-2xl bg-[#060b17] border border-white/10 hover:border-white/20 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md";
+
+        let statusBadgeHtml = "";
+        if (item.status === "queued") {
+          statusBadgeHtml = `
+            <span class="px-2.5 py-1 rounded-lg bg-slate-500/10 text-slate-400 border border-slate-500/20 text-[10px] font-mono">
+              Queued
+            </span>`;
+        } else if (item.status === "compressing") {
+          statusBadgeHtml = `
+            <span class="px-2.5 py-1 rounded-lg bg-[#FFB800]/15 text-[#FFB800] border border-[#FFB800]/30 text-[10px] font-mono flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 border-2 border-[#FFB800] border-t-transparent rounded-full animate-spin"></span>
+              <span>Compressing...</span>
+            </span>`;
+        } else if (item.status === "error") {
+          statusBadgeHtml = `
+            <span class="px-2.5 py-1 rounded-lg bg-red-500/15 text-red-400 border border-red-500/30 text-[10px] font-mono font-semibold truncate max-w-[160px]" title="${item.errorMessage || 'Error'}">
+              Failed
+            </span>`;
+        } else if (item.status === "success") {
+          if (item.savingsPercent !== undefined) {
+            statusBadgeHtml = `
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-mono font-bold">
+                -${item.savingsPercent}%
+              </span>`;
+          } else {
+            statusBadgeHtml = `
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-bold">
+                +${item.increasePercent || 0}%
+              </span>`;
+          }
+        }
+
+        const outFormatName = item.effectiveMime ? getCleanFormatName(item.effectiveMime) : item.cleanOrigFormat;
+
+        card.innerHTML = `
+          <!-- Left: Thumbnail & Info -->
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center relative">
+              <div class="absolute inset-0 bg-checkered opacity-20 pointer-events-none"></div>
+              <img src="${item.previewUrl}" alt="${item.name} preview thumbnail" class="w-full h-full object-cover relative z-10" />
+            </div>
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex items-center gap-2">
+                <h3 class="text-xs font-bold text-white truncate max-w-[170px] sm:max-w-[220px]" title="${item.name}">${item.name}</h3>
+                <span class="px-1.5 py-0.2 rounded text-[9px] font-mono uppercase bg-white/5 text-slate-400 border border-white/10">${outFormatName}</span>
+              </div>
+              <div class="text-[11px] font-mono text-slate-400 flex items-center gap-2">
+                <span>${formatBytes(item.originalSize)}</span>
+                ${item.status === 'success' && item.compressedSize !== undefined ? `<span class="text-slate-600">→</span><strong class="text-emerald-400">${formatBytes(item.compressedSize)}</strong>` : ''}
+                ${item.status === 'error' ? `<span class="text-red-400 text-[10px]">(${item.errorMessage || 'Invalid image'})</span>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Status / Savings & Download Button -->
+          <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+            ${statusBadgeHtml}
+            ${item.status === 'success' ? `
+              <button
+                type="button"
+                data-download-id="${item.id}"
+                class="btn-row-download px-3 py-1.5 rounded-xl bg-[#FFB800] hover:bg-[#e5a900] text-black text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer shadow-md shadow-[#FFB800]/10"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>Download</span>
+              </button>
+            ` : ''}
+          </div>
+        `;
+
+        batchItemsList.appendChild(card);
+      });
+
+      // Attach row download listeners
+      batchItemsList.querySelectorAll(".btn-row-download").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const id = (e.currentTarget as HTMLElement).getAttribute("data-download-id");
+          if (id) downloadSingleRowFile(id);
+        });
+      });
+    }
+
+    // Update Batch Aggregate Stats
+    function updateBatchAggregateStats() {
+      if (batchCountBadge) batchCountBadge.textContent = `${queue.length} Files`;
+
+      const totalOrig = queue.reduce((acc, q) => acc + q.originalSize, 0);
+      const successfulItems = queue.filter((q) => q.status === "success" && q.compressedSize !== undefined);
+      const totalComp = successfulItems.reduce((acc, q) => acc + (q.compressedSize || 0), 0);
+
+      if (batchTotalOrigSize) batchTotalOrigSize.textContent = formatBytes(totalOrig);
+      if (batchTotalCompSize) batchTotalCompSize.textContent = successfulItems.length > 0 ? formatBytes(totalComp) : "0 KB";
+
+      if (batchTotalSavingsBadge) {
+        if (successfulItems.length > 0) {
+          const successfulOrigTotal = successfulItems.reduce((acc, q) => acc + q.originalSize, 0);
+          if (totalComp < successfulOrigTotal) {
+            const pct = Math.round(((successfulOrigTotal - totalComp) / successfulOrigTotal) * 100);
+            batchTotalSavingsBadge.textContent = `-${pct}% Total Saved`;
+            batchTotalSavingsBadge.className = "text-xs sm:text-sm font-mono font-bold text-emerald-400 mt-0.5 block";
+          } else {
+            const pct = Math.round(((totalComp - successfulOrigTotal) / successfulOrigTotal) * 100);
+            batchTotalSavingsBadge.textContent = `+${pct}%`;
+            batchTotalSavingsBadge.className = "text-xs sm:text-sm font-mono font-bold text-amber-400 mt-0.5 block";
+          }
+        } else {
+          batchTotalSavingsBadge.textContent = "0%";
+          batchTotalSavingsBadge.className = "text-xs sm:text-sm font-mono font-bold text-slate-400 mt-0.5 block";
+        }
+      }
+    }
+
+    // Debounced schedule for re-compression when settings change
+    function scheduleProcessing() {
+      if (compressDebounceTimer) clearTimeout(compressDebounceTimer);
+      compressDebounceTimer = setTimeout(() => {
+        if (isBatchMode) {
+          runBatchCompression();
+        } else {
+          runSingleCompression();
+        }
+      }, 50);
+    }
+
+    // Single-view mode switcher
+    viewBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        viewBtns.forEach((b) => {
+          b.className =
+            "view-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white text-xs font-mono font-medium transition-all cursor-pointer";
+        });
+        btn.className =
+          "view-btn active px-3 py-1.5 rounded-lg bg-[#FFB800] text-black text-xs font-mono font-bold transition-all cursor-pointer";
+
+        currentViewMode = btn.getAttribute("data-view") || "side";
+
+        if (currentViewMode === "side") {
+          previewContainerSide?.classList.remove("hidden");
+          previewContainerSingle?.classList.add("hidden");
+        } else if (currentViewMode === "compressed") {
+          previewContainerSide?.classList.add("hidden");
+          previewContainerSingle?.classList.remove("hidden");
+          if (singlePreviewTitle) {
+            singlePreviewTitle.textContent = "Compressed Output";
+            singlePreviewTitle.className = "font-bold text-emerald-400";
+          }
+          if (queue[0]?.compressedUrl && previewSingleImg) previewSingleImg.src = queue[0].compressedUrl;
+          if (queue[0]?.compressedSize && singlePreviewStats) {
+            singlePreviewStats.textContent = formatBytes(queue[0].compressedSize);
+          }
+        } else if (currentViewMode === "original") {
+          previewContainerSide?.classList.add("hidden");
+          previewContainerSingle?.classList.remove("hidden");
+          if (singlePreviewTitle) {
+            singlePreviewTitle.textContent = "Original Input Image";
+            singlePreviewTitle.className = "font-bold text-slate-300";
+          }
+          if (previewOrigImg && previewSingleImg) previewSingleImg.src = previewOrigImg.src;
+          if (queue[0] && singlePreviewStats) {
+            singlePreviewStats.textContent = `${formatBytes(queue[0].originalSize)} (${queue[0].originalWidth}×${queue[0].originalHeight})`;
+          }
+        }
+      });
+    });
+
+    function updateSingleViewStats(compressedSize: number, targetW: number, targetH: number) {
+      if (currentViewMode === "compressed" && singlePreviewStats) {
+        singlePreviewStats.textContent = `${formatBytes(compressedSize)} (${targetW}×${targetH})`;
+      }
+    }
+
+    // Download a single file by ID
+    function downloadSingleRowFile(id: string) {
+      const item = queue.find((q) => q.id === id);
+      if (!item || !item.compressedBlob || !item.compressedUrl) {
+        showError("No compressed file available for download.");
+        return;
+      }
+
+      const ext = getFormatExtension(item.effectiveMime || "image/jpeg");
+      const baseName = item.name.substring(0, item.name.lastIndexOf(".")) || item.name;
+      const downloadFileName = `${baseName}-compressed.${ext}`;
+
+      const link = document.createElement("a");
+      link.href = item.compressedUrl;
+      link.download = downloadFileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Download Single File (from sidebar button in single mode)
+    function downloadSingleFile() {
+      if (queue.length === 0) return;
+      downloadSingleRowFile(queue[0].id);
+    }
+
+    // Download All Files as ZIP Archive
+    async function downloadBatchZip() {
+      const successfulItems = queue.filter((q) => q.status === "success" && q.compressedBlob);
+      if (successfulItems.length === 0) {
+        showError("No successfully compressed files available to download.");
+        return;
+      }
+
+      if (batchZipBtnSidebar) {
+        batchZipBtnSidebar.disabled = true;
+        if (batchZipSpinner) batchZipSpinner.classList.remove("hidden");
+        if (batchZipIconWrapper) batchZipIconWrapper.classList.add("hidden");
+        if (batchZipBtnText) batchZipBtnText.textContent = "Creating ZIP...";
+      }
+
+      try {
+        const zip = new JSZip();
+        const usedNames = new Map<string, number>();
+
+        successfulItems.forEach((item) => {
+          const ext = getFormatExtension(item.effectiveMime || "image/jpeg");
+          const baseName = item.name.substring(0, item.name.lastIndexOf(".")) || item.name;
+          let targetFileName = `${baseName}-compressed.${ext}`;
+
+          // Duplicate filename collision protection
+          if (usedNames.has(targetFileName)) {
+            const count = usedNames.get(targetFileName)!;
+            usedNames.set(targetFileName, count + 1);
+            targetFileName = `${baseName}(${count})-compressed.${ext}`;
+          } else {
+            usedNames.set(targetFileName, 1);
+          }
+
+          zip.file(targetFileName, item.compressedBlob!);
+        });
+
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        const zipUrl = URL.createObjectURL(zipBlob);
+        const link = document.createElement("a");
+        link.href = zipUrl;
+        link.download = "bugsnip_compressed_images.zip";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(zipUrl), 1000);
+      } catch (err: any) {
+        showError("Failed to generate ZIP archive: " + err.message);
+      } finally {
+        if (batchZipBtnSidebar) {
+          batchZipBtnSidebar.disabled = false;
+          if (batchZipSpinner) batchZipSpinner.classList.add("hidden");
+          if (batchZipIconWrapper) batchZipIconWrapper.classList.remove("hidden");
+          if (batchZipBtnText) batchZipBtnText.textContent = "Download All as ZIP";
+        }
+      }
+    }
+
+    if (downloadBtnSidebar) downloadBtnSidebar.addEventListener("click", downloadSingleFile);
+    if (batchZipBtnSidebar) batchZipBtnSidebar.addEventListener("click", downloadBatchZip);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initImageCompressor);
+  } else {
+    initImageCompressor();
+  }
+</script>

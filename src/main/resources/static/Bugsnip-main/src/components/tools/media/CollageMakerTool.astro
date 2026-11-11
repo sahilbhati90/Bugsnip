@@ -1,0 +1,1158 @@
+---
+/**
+ * Collage Maker Component (Media Suite)
+ * 100% Client-Side Canvas-based photo collage generator.
+ * Features 6 resolution-independent grid templates (2x2, 3 Across, 3 Down, 2x3, 1 Large + 2 Small, 1 Large + 3 Small),
+ * center-crop cover rendering, per-cell corner rounding, gap spacing, background color picker,
+ * slot assignment & click-to-swap controls, file validation, and PNG/JPEG export.
+ */
+import { 
+  LayoutGrid, 
+  Upload, 
+  Download, 
+  ShieldCheck, 
+  AlertCircle, 
+  Sliders, 
+  Palette,
+  Plus,
+  Info,
+  Sparkles,
+  RotateCcw,
+  Eye,
+  ArrowRightLeft,
+  Check,
+  FileImage
+} from 'lucide-react';
+
+export interface Props {
+  hideSeoSection?: boolean;
+}
+
+const { hideSeoSection = false } = Astro.props;
+---
+
+<div id="collage-maker-app" class="space-y-8 select-none-children">
+  
+  <!-- Top Header Control Card -->
+  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- Title & Badges -->
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-[#FFB800]/15 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0 shadow-lg shadow-[#FFB800]/10">
+          <LayoutGrid size={24} strokeWidth={1.75} />
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Photo Collage Maker
+            </h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/25 text-[10px] font-mono font-semibold text-[#FFB800] uppercase tracking-wider">
+              Grid Templates • Center-Crop • Rounding
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Build modern photo collages in your browser. Choose preset layout grids, cell gaps, rounded corners, & color borders. Zero server uploads.
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Action / Info Badges -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+          <ShieldCheck size={14} className="text-emerald-400" />
+          <span>100% Client-Side Engine</span>
+        </div>
+
+        <button
+          id="btn-reset-all-collage"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+        >
+          <RotateCcw size={13} className="text-[#FFB800]" />
+          <span>Clear & Start Over</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Inline Error / Alert Banner -->
+  <div 
+    id="error-banner-collage" 
+    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+  >
+    <div class="flex items-center gap-3">
+      <AlertCircle size={18} className="shrink-0 text-red-400" />
+      <span id="error-msg-collage">Please upload at least 2 photos for your collage.</span>
+    </div>
+    <button id="dismiss-error-collage" type="button" class="text-red-400 hover:text-white p-1 cursor-pointer">
+      ✕
+    </button>
+  </div>
+
+  <!-- Warning Banner for Unfilled Slots or Canvas Dimensions -->
+  <div 
+    id="warn-banner-collage" 
+    class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+  >
+    <div class="flex items-center gap-3">
+      <Info size={18} className="shrink-0 text-amber-400" />
+      <span id="warn-msg-collage">Some template slots are currently empty. Assign photos to all slots before downloading.</span>
+    </div>
+    <button id="dismiss-warn-collage" type="button" class="text-amber-400 hover:text-white p-1 cursor-pointer">
+      ✕
+    </button>
+  </div>
+
+  <!-- Drag-and-Drop Upload Dropzone -->
+  <div 
+    id="dropzone-collage" 
+    class="relative p-10 sm:p-14 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB800] transition-all cursor-pointer group text-center space-y-4 overflow-hidden shadow-2xl"
+  >
+    <input 
+      type="file" 
+      id="file-input-collage" 
+      accept="image/png, image/jpeg, image/jpg, image/webp" 
+      multiple 
+      class="hidden" 
+    />
+
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] group-hover:scale-110 transition-transform duration-300 shadow-xl shadow-[#FFB800]/10">
+      <Upload size={30} strokeWidth={1.75} />
+    </div>
+
+    <div class="space-y-1 relative z-10">
+      <h3 class="text-lg font-bold text-white tracking-tight">
+        Click or Drag & Drop 2+ Photos to Build a Collage
+      </h3>
+      <p class="text-xs text-slate-400 max-w-md mx-auto">
+        Choose grid templates, gap spacing, rounded cell corners, & center-cropping with instant live preview.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-2 relative z-10">
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .PNG
+      </span>
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .JPG / .JPEG
+      </span>
+      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+        .WEBP
+      </span>
+    </div>
+
+    <!-- Sample / Demo Trigger -->
+    <div class="pt-3 relative z-10">
+      <button 
+        id="demo-photo-btn-collage"
+        type="button" 
+        class="inline-flex items-center gap-1.5 text-xs text-[#FFB800] hover:text-amber-300 hover:underline font-mono cursor-pointer"
+      >
+        <Sparkles size={12} />
+        <span>Try with sample photos</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div id="loading-indicator-collage" class="hidden py-12 text-center space-y-3">
+    <div class="w-10 h-10 border-3 border-[#FFB800] border-t-transparent rounded-full animate-spin mx-auto"></div>
+    <p id="loading-text-collage" class="text-xs font-mono text-slate-400">Validating byte structures & decoding images...</p>
+  </div>
+
+  <!-- Main Collage Workspace (Hidden until images loaded) -->
+  <div id="workspace-collage" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- LEFT COLUMN: Controls, Template Picker & Slot Assignments (5 Cols) -->
+    <div class="lg:col-span-5 space-y-6">
+      
+      <!-- Visual Template Picker Card -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+        <label class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center justify-between">
+          <span class="flex items-center gap-2">
+            <LayoutGrid size={14} className="text-[#FFB800]" />
+            <span>Select Grid Template</span>
+          </span>
+        </label>
+        
+        <!-- Preset Templates Visual Cards (6 Presets) -->
+        <div class="grid grid-cols-3 gap-2.5" id="template-selector-grid">
+          
+          <!-- 1. 2x2 Grid -->
+          <button 
+            type="button" 
+            data-template="2x2" 
+            class="template-btn p-2.5 rounded-xl bg-slate-950 border-2 border-[#FFB800] text-center hover:border-[#FFB800] transition-all cursor-pointer group shadow-md"
+          >
+            <div class="w-full h-10 bg-slate-900 rounded-lg border border-white/10 grid grid-cols-2 grid-rows-2 gap-1 p-1 mb-1.5">
+              <div class="bg-[#FFB800]/40 rounded-sm"></div><div class="bg-[#FFB800]/40 rounded-sm"></div>
+              <div class="bg-[#FFB800]/40 rounded-sm"></div><div class="bg-[#FFB800]/40 rounded-sm"></div>
+            </div>
+            <span class="text-[11px] font-mono text-white font-bold block">2×2 Grid</span>
+            <span class="text-[9px] font-mono text-slate-500 block">4 slots</span>
+          </button>
+
+          <!-- 2. 3 Across -->
+          <button 
+            type="button" 
+            data-template="3x1" 
+            class="template-btn p-2.5 rounded-xl bg-slate-950 border border-white/10 text-center hover:border-[#FFB800] transition-all cursor-pointer group"
+          >
+            <div class="w-full h-10 bg-slate-900 rounded-lg border border-white/10 grid grid-cols-3 gap-1 p-1 mb-1.5">
+              <div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div>
+            </div>
+            <span class="text-[11px] font-mono text-slate-300 block">3 Across</span>
+            <span class="text-[9px] font-mono text-slate-500 block">3 slots</span>
+          </button>
+
+          <!-- 3. 3 Down -->
+          <button 
+            type="button" 
+            data-template="1x3" 
+            class="template-btn p-2.5 rounded-xl bg-slate-950 border border-white/10 text-center hover:border-[#FFB800] transition-all cursor-pointer group"
+          >
+            <div class="w-full h-10 bg-slate-900 rounded-lg border border-white/10 grid grid-rows-3 gap-1 p-1 mb-1.5">
+              <div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div>
+            </div>
+            <span class="text-[11px] font-mono text-slate-300 block">3 Down</span>
+            <span class="text-[9px] font-mono text-slate-500 block">3 slots</span>
+          </button>
+
+          <!-- 4. 2x3 Grid -->
+          <button 
+            type="button" 
+            data-template="2x3" 
+            class="template-btn p-2.5 rounded-xl bg-slate-950 border border-white/10 text-center hover:border-[#FFB800] transition-all cursor-pointer group"
+          >
+            <div class="w-full h-10 bg-slate-900 rounded-lg border border-white/10 grid grid-cols-3 grid-rows-2 gap-1 p-1 mb-1.5">
+              <div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div>
+              <div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div>
+            </div>
+            <span class="text-[11px] font-mono text-slate-300 block">2×3 Grid</span>
+            <span class="text-[9px] font-mono text-slate-500 block">6 slots</span>
+          </button>
+
+          <!-- 5. 1 Large + 2 Small -->
+          <button 
+            type="button" 
+            data-template="1left_2right" 
+            class="template-btn p-2.5 rounded-xl bg-slate-950 border border-white/10 text-center hover:border-[#FFB800] transition-all cursor-pointer group"
+          >
+            <div class="w-full h-10 bg-slate-900 rounded-lg border border-white/10 grid grid-cols-2 gap-1 p-1 mb-1.5">
+              <div class="bg-slate-700 rounded-sm"></div>
+              <div class="grid grid-rows-2 gap-1"><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div></div>
+            </div>
+            <span class="text-[11px] font-mono text-slate-300 block">1 Large + 2 Small</span>
+            <span class="text-[9px] font-mono text-slate-500 block">3 slots</span>
+          </button>
+
+          <!-- 6. 1 Large + 3 Small -->
+          <button 
+            type="button" 
+            data-template="1left_3right" 
+            class="template-btn p-2.5 rounded-xl bg-slate-950 border border-white/10 text-center hover:border-[#FFB800] transition-all cursor-pointer group"
+          >
+            <div class="w-full h-10 bg-slate-900 rounded-lg border border-white/10 grid grid-cols-2 gap-1 p-1 mb-1.5">
+              <div class="bg-slate-700 rounded-sm"></div>
+              <div class="grid grid-rows-3 gap-1"><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div></div>
+            </div>
+            <span class="text-[11px] font-mono text-slate-300 block">1 Large + 3 Small</span>
+            <span class="text-[9px] font-mono text-slate-500 block">4 slots</span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Spacing & Corner Controls Card -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-5">
+        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
+          <Sliders size={14} className="text-[#FFB800]" />
+          <span>Styling & Cell Controls</span>
+        </h2>
+
+        <!-- Cell Gap Slider -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-xs font-mono">
+            <span class="text-slate-300 font-medium">Cell Gap / Spacing:</span>
+            <span id="lbl-gap-collage" class="text-[#FFB800] font-bold">8 px</span>
+          </div>
+          <input 
+            type="range" 
+            id="input-gap-collage" 
+            min="0" 
+            max="50" 
+            value="8" 
+            class="w-full accent-[#FFB800] bg-slate-900 rounded-lg cursor-pointer h-2" 
+          />
+        </div>
+
+        <!-- Corner Radius Slider -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-xs font-mono">
+            <span class="text-slate-300 font-medium">Individual Cell Rounding:</span>
+            <span id="lbl-radius-collage" class="text-[#FFB800] font-bold">0 px</span>
+          </div>
+          <input 
+            type="range" 
+            id="input-radius-collage" 
+            min="0" 
+            max="50" 
+            value="0" 
+            class="w-full accent-[#FFB800] bg-slate-900 rounded-lg cursor-pointer h-2" 
+          />
+        </div>
+      </div>
+
+      <!-- Background & Gap Color Picker Card -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <label class="text-white font-bold uppercase tracking-wider flex items-center gap-2">
+            <Palette size={14} className="text-[#FFB800]" />
+            <span>Gap & Border Color</span>
+          </label>
+          <span id="color-hex-val-collage" class="text-slate-200 font-bold font-mono">#FFFFFF</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label class="relative w-11 h-11 rounded-xl border border-white/20 cursor-pointer overflow-hidden shrink-0 shadow-inner group">
+            <span id="color-swatch-bg-collage" class="absolute inset-0 bg-white transition-colors"></span>
+            <input 
+              type="color" 
+              id="color-picker-input-collage" 
+              value="#ffffff" 
+              class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" 
+            />
+          </label>
+          <div class="relative flex-1">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-mono text-xs">#</span>
+            <input 
+              type="text" 
+              id="color-hex-input-collage" 
+              value="FFFFFF" 
+              maxlength="6" 
+              class="w-full pl-7 pr-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white font-mono text-xs uppercase focus:outline-none focus:border-[#FFB800]" 
+            />
+          </div>
+        </div>
+
+        <!-- Color Preset Swatches including Transparent -->
+        <div class="flex flex-wrap items-center gap-2 pt-1" id="swatches-bar-collage">
+          <button 
+            type="button" 
+            data-color="transparent" 
+            class="swatch-btn px-2.5 py-1.5 rounded-lg border border-white/20 text-[11px] font-mono font-semibold text-slate-300 hover:text-white bg-slate-950/80 hover:bg-slate-900 transition-all cursor-pointer flex items-center gap-1.5"
+            title="Transparent gap fill"
+          >
+            <span class="w-3.5 h-3.5 rounded-full border border-white/30 bg-[linear-gradient(45deg,#ccc_25%,transparent_25%),linear-gradient(-45deg,#ccc_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#ccc_75%),linear-gradient(-45deg,transparent_75%,#ccc_75%)] bg-[length:6px_6px]"></span>
+            <span>Transparent</span>
+          </button>
+          <button type="button" data-color="#FFFFFF" class="swatch-btn w-7 h-7 rounded-lg bg-white border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="White"></button>
+          <button type="button" data-color="#000000" class="swatch-btn w-7 h-7 rounded-lg bg-black border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Black"></button>
+          <button type="button" data-color="#0F172A" class="swatch-btn w-7 h-7 rounded-lg bg-slate-900 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Dark Slate"></button>
+          <button type="button" data-color="#E2E8F0" class="swatch-btn w-7 h-7 rounded-lg bg-slate-200 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Light Gray"></button>
+          <button type="button" data-color="#EAB308" class="swatch-btn w-7 h-7 rounded-lg bg-amber-500 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Amber"></button>
+          <button type="button" data-color="#3B82F6" class="swatch-btn w-7 h-7 rounded-lg bg-blue-500 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Blue"></button>
+        </div>
+      </div>
+
+      <!-- Thumbnail Strip & Slot Image Assignment Panel Card -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-white font-bold uppercase tracking-wider">
+            Uploaded Photos & Slots:
+          </span>
+          <button 
+            type="button" 
+            id="btn-add-more-collage" 
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[#FFB800] hover:text-amber-300 transition-colors text-xs font-mono font-medium cursor-pointer"
+          >
+            <Plus size={13} />
+            <span>Add More</span>
+          </button>
+        </div>
+
+        <p class="text-[11px] text-slate-400 font-mono">
+          Assign photos to template slots or click "Swap" to interchange two slots.
+        </p>
+
+        <!-- Slot Assignment List -->
+        <div id="slot-assignment-container" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+
+        <!-- Thumbnail Strip of Uploaded Files -->
+        <div class="pt-2 border-t border-white/5 space-y-2">
+          <span class="text-[11px] font-mono text-slate-400 font-bold block">Uploaded Library (<span id="img-count-val-collage">0</span>):</span>
+          <div id="thumbnail-strip-collage" class="flex flex-wrap gap-2 max-h-36 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Format & Export Controls Card -->
+      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4 text-xs font-mono">
+        <div class="flex items-center justify-between">
+          <span class="text-white font-bold uppercase tracking-wider">Export Format:</span>
+          <select 
+            id="select-export-format-collage" 
+            class="bg-slate-950 text-slate-200 border border-white/10 rounded-xl px-3 py-2 focus:outline-none focus:border-[#FFB800] cursor-pointer"
+          >
+            <option value="image/png">PNG (Preserves Alpha / High Quality)</option>
+            <option value="image/jpeg">JPEG (Compressed)</option>
+          </select>
+        </div>
+
+        <div id="quality-wrapper-collage" class="hidden space-y-2 pt-3 border-t border-white/5">
+          <div class="flex justify-between items-center">
+            <span class="text-slate-300">JPEG Quality:</span>
+            <span id="lbl-quality-val-collage" class="text-[#FFB800] font-bold">90%</span>
+          </div>
+          <input 
+            type="range" 
+            id="input-quality-collage" 
+            min="10" 
+            max="100" 
+            value="90" 
+            class="w-full accent-[#FFB800] bg-slate-900 rounded-lg cursor-pointer h-2" 
+          />
+        </div>
+
+        <!-- Download Action Button -->
+        <button
+          type="button"
+          id="btn-download-collage"
+          class="w-full py-3.5 rounded-xl bg-[#FFB800] hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#FFB800]/20 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <Download size={16} />
+          <span>Download Collage</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Output Canvas Preview (7 Cols) -->
+    <div class="lg:col-span-7 space-y-4">
+      <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
+        <span class="flex items-center gap-2 font-bold text-white uppercase tracking-wider">
+          <Eye size={15} className="text-[#FFB800]" />
+          Live Collage Preview
+        </span>
+        <span id="collage-dims-val" class="text-[#FFB800] font-bold">1200 × 1200 px</span>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-[#060b17] border border-white/10 shadow-2xl flex items-center justify-center min-h-[480px] overflow-auto relative group">
+        <canvas 
+          id="collage-canvas" 
+          width="1200" 
+          height="1200" 
+          class="max-w-full max-h-[600px] object-contain shadow-2xl rounded-xl border border-white/10 transition-all"
+        ></canvas>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  import { validateImageFile } from '../../../utils/imageValidation';
+
+  interface ImageItem {
+    id: string;
+    file: File;
+    img: HTMLImageElement;
+    name: string;
+    width: number;
+    height: number;
+  }
+
+  // Fractional Cell Definition model (0.0 to 1.0)
+  interface FractionalCell {
+    fx: number;
+    fy: number;
+    fw: number;
+    fh: number;
+  }
+
+  type TemplateType = '2x2' | '3x1' | '1x3' | '2x3' | '1left_2right' | '1left_3right';
+
+  const TEMPLATE_DEFINITIONS: Record<TemplateType, { name: string; canvasAspect: { width: number; height: number }; cells: FractionalCell[] }> = {
+    '2x2': {
+      name: '2×2 Grid',
+      canvasAspect: { width: 1200, height: 1200 },
+      cells: [
+        { fx: 0, fy: 0, fw: 0.5, fh: 0.5 },
+        { fx: 0.5, fy: 0, fw: 0.5, fh: 0.5 },
+        { fx: 0, fy: 0.5, fw: 0.5, fh: 0.5 },
+        { fx: 0.5, fy: 0.5, fw: 0.5, fh: 0.5 }
+      ]
+    },
+    '3x1': {
+      name: '3 Across',
+      canvasAspect: { width: 1500, height: 600 },
+      cells: [
+        { fx: 0, fy: 0, fw: 1/3, fh: 1 },
+        { fx: 1/3, fy: 0, fw: 1/3, fh: 1 },
+        { fx: 2/3, fy: 0, fw: 1/3, fh: 1 }
+      ]
+    },
+    '1x3': {
+      name: '3 Down',
+      canvasAspect: { width: 600, height: 1500 },
+      cells: [
+        { fx: 0, fy: 0, fw: 1, fh: 1/3 },
+        { fx: 0, fy: 1/3, fw: 1, fh: 1/3 },
+        { fx: 0, fy: 2/3, fw: 1, fh: 1/3 }
+      ]
+    },
+    '2x3': {
+      name: '2×3 Grid',
+      canvasAspect: { width: 1200, height: 800 },
+      cells: [
+        { fx: 0, fy: 0, fw: 1/3, fh: 0.5 },
+        { fx: 1/3, fy: 0, fw: 1/3, fh: 0.5 },
+        { fx: 2/3, fy: 0, fw: 1/3, fh: 0.5 },
+        { fx: 0, fy: 0.5, fw: 1/3, fh: 0.5 },
+        { fx: 1/3, fy: 0.5, fw: 1/3, fh: 0.5 },
+        { fx: 2/3, fy: 0.5, fw: 1/3, fh: 0.5 }
+      ]
+    },
+    '1left_2right': {
+      name: '1 Large + 2 Small',
+      canvasAspect: { width: 1200, height: 1200 },
+      cells: [
+        { fx: 0, fy: 0, fw: 0.5, fh: 1 },
+        { fx: 0.5, fy: 0, fw: 0.5, fh: 0.5 },
+        { fx: 0.5, fy: 0.5, fw: 0.5, fh: 0.5 }
+      ]
+    },
+    '1left_3right': {
+      name: '1 Large + 3 Small',
+      canvasAspect: { width: 1200, height: 1200 },
+      cells: [
+        { fx: 0, fy: 0, fw: 0.5, fh: 1 },
+        { fx: 0.5, fy: 0, fw: 0.5, fh: 1/3 },
+        { fx: 0.5, fy: 1/3, fw: 0.5, fh: 1/3 },
+        { fx: 0.5, fy: 2/3, fw: 0.5, fh: 1/3 }
+      ]
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const dropzone = document.getElementById('dropzone-collage');
+    const fileInput = document.getElementById('file-input-collage') as HTMLInputElement | null;
+    const workspace = document.getElementById('workspace-collage');
+    const loadingIndicator = document.getElementById('loading-indicator-collage');
+
+    const btnResetAll = document.getElementById('btn-reset-all-collage');
+    const demoPhotoBtn = document.getElementById('demo-photo-btn-collage');
+
+    const templateContainer = document.getElementById('template-selector-grid');
+    const inputGap = document.getElementById('input-gap-collage') as HTMLInputElement | null;
+    const lblGap = document.getElementById('lbl-gap-collage');
+    const inputRadius = document.getElementById('input-radius-collage') as HTMLInputElement | null;
+    const lblRadius = document.getElementById('lbl-radius-collage');
+
+    const colorPickerInput = document.getElementById('color-picker-input-collage') as HTMLInputElement | null;
+    const colorHexInput = document.getElementById('color-hex-input-collage') as HTMLInputElement | null;
+    const colorHexVal = document.getElementById('color-hex-val-collage');
+    const colorSwatchBg = document.getElementById('color-swatch-bg-collage');
+    const swatchesBar = document.getElementById('swatches-bar-collage');
+
+    const slotContainer = document.getElementById('slot-assignment-container');
+    const thumbnailStrip = document.getElementById('thumbnail-strip-collage');
+    const imgCountVal = document.getElementById('img-count-val-collage');
+    const btnAddMore = document.getElementById('btn-add-more-collage');
+
+    const selectExportFormat = document.getElementById('select-export-format-collage') as HTMLSelectElement | null;
+    const qualityWrapper = document.getElementById('quality-wrapper-collage');
+    const inputQuality = document.getElementById('input-quality-collage') as HTMLInputElement | null;
+    const lblQualityVal = document.getElementById('lbl-quality-val-collage');
+    const btnDownload = document.getElementById('btn-download-collage') as HTMLButtonElement | null;
+
+    const canvas = document.getElementById('collage-canvas') as HTMLCanvasElement | null;
+    const ctx = canvas?.getContext('2d');
+    const collageDimsVal = document.getElementById('collage-dims-val');
+
+    const errorBanner = document.getElementById('error-banner-collage');
+    const errorMsg = document.getElementById('error-msg-collage');
+    const dismissError = document.getElementById('dismiss-error-collage');
+
+    const warnBanner = document.getElementById('warn-banner-collage');
+    const warnMsg = document.getElementById('warn-msg-collage');
+    const dismissWarn = document.getElementById('dismiss-warn-collage');
+
+    let loadedImages: ImageItem[] = [];
+    let currentTemplate: TemplateType = '2x2';
+    let slotAssignments: number[] = []; // index of loadedImages assigned to each slot
+    let swapFirstSlotIndex: number | null = null;
+    let currentGap = 8;
+    let currentRadius = 0;
+    let currentBgColor = '#FFFFFF'; // or 'transparent'
+
+    function showError(msg: string) {
+      if (errorBanner && errorMsg) {
+        errorMsg.textContent = msg;
+        errorBanner.classList.remove('hidden');
+      }
+    }
+
+    function hideError() {
+      if (errorBanner) errorBanner.classList.add('hidden');
+    }
+
+    dismissError?.addEventListener('click', hideError);
+
+    function showWarn(msg: string) {
+      if (warnBanner && warnMsg) {
+        warnMsg.textContent = msg;
+        warnBanner.classList.remove('hidden');
+      }
+    }
+
+    function hideWarn() {
+      if (warnBanner) warnBanner.classList.add('hidden');
+    }
+
+    dismissWarn?.addEventListener('click', hideWarn);
+
+    function setBgColor(color: string) {
+      if (color.toLowerCase() === 'transparent') {
+        currentBgColor = 'transparent';
+        if (colorHexVal) colorHexVal.textContent = 'TRANSPARENT';
+        if (colorHexInput) colorHexInput.value = 'TRANSPARENT';
+        if (colorSwatchBg) {
+          colorSwatchBg.style.backgroundColor = 'transparent';
+          colorSwatchBg.style.backgroundImage = 'linear-gradient(45deg,#ccc 25%,transparent 25%),linear-gradient(-45deg,#ccc 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ccc 75%),linear-gradient(-45deg,transparent 75%,#ccc 75%)';
+          colorSwatchBg.style.backgroundSize = '6px 6px';
+        }
+      } else {
+        const hex = color.startsWith('#') ? color.toUpperCase() : '#' + color.toUpperCase();
+        currentBgColor = hex;
+        if (colorHexVal) colorHexVal.textContent = currentBgColor;
+        if (colorHexInput) colorHexInput.value = currentBgColor.replace('#', '');
+        if (colorPickerInput) colorPickerInput.value = currentBgColor;
+        if (colorSwatchBg) {
+          colorSwatchBg.style.backgroundImage = 'none';
+          colorSwatchBg.style.backgroundColor = currentBgColor;
+        }
+      }
+      renderCollage();
+    }
+
+    colorPickerInput?.addEventListener('input', (e) => setBgColor((e.target as HTMLInputElement).value));
+
+    colorHexInput?.addEventListener('input', (e) => {
+      const val = (e.target as HTMLInputElement).value.trim();
+      if (val.toLowerCase() === 'transparent') {
+        setBgColor('transparent');
+      } else if (/^[0-9A-Fa-f]{6}$/.test(val)) {
+        setBgColor('#' + val);
+      }
+    });
+
+    swatchesBar?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('.swatch-btn') as HTMLButtonElement | null;
+      if (btn && btn.dataset.color) setBgColor(btn.dataset.color);
+    });
+
+    // Template Button Selection
+    templateContainer?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('.template-btn') as HTMLButtonElement | null;
+      if (!btn) return;
+
+      const tName = btn.dataset.template as TemplateType;
+      if (!tName || !TEMPLATE_DEFINITIONS[tName]) return;
+
+      currentTemplate = tName;
+      swapFirstSlotIndex = null;
+
+      templateContainer.querySelectorAll('.template-btn').forEach(b => {
+        b.className = 'template-btn p-2.5 rounded-xl bg-slate-950 border border-white/10 text-center hover:border-[#FFB800] transition-all cursor-pointer group';
+      });
+      btn.className = 'template-btn p-2.5 rounded-xl bg-slate-950 border-2 border-[#FFB800] text-center hover:border-[#FFB800] transition-all cursor-pointer group shadow-md';
+
+      reassignSlots();
+      renderSlotControls();
+      renderCollage();
+    });
+
+    inputGap?.addEventListener('input', () => {
+      currentGap = parseInt(inputGap.value, 10) || 0;
+      if (lblGap) lblGap.textContent = `${currentGap} px`;
+      renderCollage();
+    });
+
+    inputRadius?.addEventListener('input', () => {
+      currentRadius = parseInt(inputRadius.value, 10) || 0;
+      if (lblRadius) lblRadius.textContent = `${currentRadius} px`;
+      renderCollage();
+    });
+
+    selectExportFormat?.addEventListener('change', () => {
+      if (qualityWrapper) {
+        if (selectExportFormat.value === 'image/jpeg') {
+          qualityWrapper.classList.remove('hidden');
+        } else {
+          qualityWrapper.classList.add('hidden');
+        }
+      }
+    });
+
+    inputQuality?.addEventListener('input', () => {
+      if (lblQualityVal) lblQualityVal.textContent = `${inputQuality.value}%`;
+    });
+
+    btnResetAll?.addEventListener('click', () => {
+      loadedImages = [];
+      slotAssignments = [];
+      swapFirstSlotIndex = null;
+      updateUIState();
+    });
+
+    // File Processing & Validation
+    async function processFiles(files: FileList | File[]) {
+      hideError();
+      const fileArr = Array.from(files);
+      if (fileArr.length === 0) return;
+
+      if (loadingIndicator) loadingIndicator.classList.remove('hidden');
+      let hasAlphaDetected = false;
+
+      for (const file of fileArr) {
+        try {
+          const valRes = await validateImageFile(file);
+          if (!valRes.valid) {
+            showError(valRes.error || `File "${file.name}" is corrupted or invalid.`);
+            continue;
+          }
+
+          if (valRes.format === 'PNG' || valRes.format === 'WEBP') {
+            hasAlphaDetected = true;
+          }
+
+          const objectUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.src = objectUrl;
+
+          await new Promise<void>((resolve, reject) => {
+            img.onload = async () => {
+              try {
+                if ('decode' in img) await img.decode();
+                resolve();
+              } catch {
+                reject(new Error(`Failed to decode image data for "${file.name}".`));
+              }
+            };
+            img.onerror = () => reject(new Error(`Failed to load image "${file.name}".`));
+          });
+
+          loadedImages.push({
+            id: 'img_' + Math.random().toString(36).substring(2, 9),
+            file,
+            img,
+            name: file.name,
+            width: img.naturalWidth || img.width,
+            height: img.naturalHeight || img.height
+          });
+        } catch (err: any) {
+          showError(err.message || `Failed to read file "${file.name}"`);
+        }
+      }
+
+      if (loadingIndicator) loadingIndicator.classList.add('hidden');
+
+      if (hasAlphaDetected && selectExportFormat) {
+        selectExportFormat.value = 'image/png';
+        if (qualityWrapper) qualityWrapper.classList.add('hidden');
+      }
+
+      reassignSlots();
+      updateUIState();
+    }
+
+    // Demo Sample Images Creator
+    demoPhotoBtn?.addEventListener('click', () => {
+      if (loadingIndicator) loadingIndicator.classList.remove('hidden');
+
+      const createSampleBlob = (text: string, color: string, w: number, h: number): Promise<File> => {
+        return new Promise((resolve) => {
+          const sampleCanvas = document.createElement('canvas');
+          sampleCanvas.width = w;
+          sampleCanvas.height = h;
+          const sCtx = sampleCanvas.getContext('2d')!;
+          
+          sCtx.fillStyle = color;
+          sCtx.fillRect(0, 0, w, h);
+          
+          sCtx.fillStyle = '#FFFFFF';
+          sCtx.font = 'bold 28px sans-serif';
+          sCtx.textAlign = 'center';
+          sCtx.textBaseline = 'middle';
+          sCtx.fillText(text, w / 2, h / 2);
+
+          sampleCanvas.toBlob((blob) => {
+            const file = new File([blob!], `${text.toLowerCase().replace(/\s+/g, '-')}.png`, { type: 'image/png' });
+            resolve(file);
+          }, 'image/png');
+        });
+      };
+
+      Promise.all([
+        createSampleBlob('Photo 1', '#FF5722', 600, 600),
+        createSampleBlob('Photo 2', '#3B82F6', 600, 400),
+        createSampleBlob('Photo 3', '#22C55E', 400, 600),
+        createSampleBlob('Photo 4', '#A855F7', 600, 600)
+      ]).then((files) => {
+        processFiles(files);
+      });
+    });
+
+    function reassignSlots() {
+      const cellDefs = TEMPLATE_DEFINITIONS[currentTemplate].cells;
+      const count = cellDefs.length;
+      
+      // Preserve existing valid assignments where possible, fill remaining empty slots in order
+      const newAssignments: number[] = [];
+      for (let i = 0; i < count; i++) {
+        if (i < slotAssignments.length && slotAssignments[i] >= 0 && slotAssignments[i] < loadedImages.length) {
+          newAssignments[i] = slotAssignments[i];
+        } else if (i < loadedImages.length) {
+          newAssignments[i] = i;
+        } else {
+          newAssignments[i] = -1;
+        }
+      }
+      slotAssignments = newAssignments;
+    }
+
+    function updateUIState() {
+      if (imgCountVal) imgCountVal.textContent = loadedImages.length.toString();
+
+      if (loadedImages.length === 0) {
+        dropzone?.classList.remove('hidden');
+        workspace?.classList.add('hidden');
+        btnResetAll?.classList.add('hidden');
+        hideError();
+        hideWarn();
+        return;
+      }
+
+      dropzone?.classList.add('hidden');
+      workspace?.classList.remove('hidden');
+      btnResetAll?.classList.remove('hidden');
+
+      renderThumbnails();
+      renderSlotControls();
+      renderCollage();
+    }
+
+    function renderThumbnails() {
+      if (!thumbnailStrip) return;
+      thumbnailStrip.innerHTML = '';
+
+      loadedImages.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'relative group shrink-0';
+        div.innerHTML = `
+          <img src="${item.img.src}" class="w-12 h-12 object-cover rounded-lg border border-white/10 bg-slate-900 shadow" title="${escapeHtml(item.name)}" />
+          <button 
+            type="button" 
+            data-action="remove" 
+            data-index="${idx}" 
+            class="btn-thumb-remove absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 hover:bg-red-400 text-white font-bold text-[10px] flex items-center justify-center shadow opacity-90 group-hover:opacity-100 cursor-pointer"
+            title="Remove photo"
+          >✕</button>
+        `;
+        thumbnailStrip.appendChild(div);
+      });
+    }
+
+    thumbnailStrip?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('.btn-thumb-remove') as HTMLButtonElement | null;
+      if (!btn) return;
+
+      const idx = parseInt(btn.dataset.index || '-1', 10);
+      if (idx >= 0 && idx < loadedImages.length) {
+        loadedImages.splice(idx, 1);
+        
+        // Adjust slot assignments
+        slotAssignments = slotAssignments.map(val => {
+          if (val === idx) return -1;
+          if (val > idx) return val - 1;
+          return val;
+        });
+
+        reassignSlots();
+        updateUIState();
+      }
+    });
+
+    function renderSlotControls() {
+      if (!slotContainer) return;
+      slotContainer.innerHTML = '';
+
+      const cellDefs = TEMPLATE_DEFINITIONS[currentTemplate].cells;
+      let hasUnfilledSlot = false;
+
+      cellDefs.forEach((_, slotIdx) => {
+        const assignedImgIdx = slotAssignments[slotIdx] ?? -1;
+        if (assignedImgIdx === -1) hasUnfilledSlot = true;
+
+        const div = document.createElement('div');
+        const isSwapping = swapFirstSlotIndex === slotIdx;
+        
+        div.className = `flex items-center justify-between p-2.5 rounded-xl border text-xs font-mono transition-all ${
+          isSwapping ? 'bg-[#FFB800]/15 border-[#FFB800] shadow-md shadow-[#FFB800]/10' : 'bg-slate-950 border-white/10'
+        }`;
+        
+        let selectOptions = `<option value="-1">-- Empty Cell --</option>`;
+        loadedImages.forEach((imgItem, imgIdx) => {
+          const selected = assignedImgIdx === imgIdx ? 'selected' : '';
+          selectOptions += `<option value="${imgIdx}" ${selected}>Photo ${imgIdx + 1}: ${escapeHtml(imgItem.name)}</option>`;
+        });
+
+        div.innerHTML = `
+          <div class="flex items-center gap-2 truncate pr-2">
+            <span class="w-6 h-6 rounded-md bg-white/5 border border-white/10 text-[#FFB800] font-bold text-[11px] flex items-center justify-center shrink-0">
+              ${slotIdx + 1}
+            </span>
+            <select data-slot="${slotIdx}" class="select-slot bg-slate-900 text-slate-200 border border-white/10 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-[#FFB800] max-w-[170px] sm:max-w-[200px] truncate cursor-pointer">
+              ${selectOptions}
+            </select>
+          </div>
+
+          <button 
+            type="button" 
+            data-slot-swap="${slotIdx}" 
+            class="btn-slot-swap px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${
+              isSwapping 
+                ? 'bg-[#FFB800] text-slate-950 border-[#FFB800] font-bold animate-pulse' 
+                : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-300 hover:text-white'
+            }"
+          >
+            ${isSwapping ? 'Click Target Slot' : 'Swap'}
+          </button>
+        `;
+        slotContainer.appendChild(div);
+      });
+
+      // Handle Warning & Download Disable State for Edge Case: Fewer images than slots
+      if (hasUnfilledSlot || loadedImages.length < cellDefs.length) {
+        showWarn(`Selected template requires ${cellDefs.length} photos. Unfilled slots display placeholder gaps. Fill all slots to enable download.`);
+        if (btnDownload) btnDownload.disabled = true;
+      } else {
+        hideWarn();
+        if (btnDownload) btnDownload.disabled = false;
+      }
+    }
+
+    function escapeHtml(str: string): string {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    slotContainer?.addEventListener('change', (e) => {
+      const select = (e.target as HTMLElement).closest('.select-slot') as HTMLSelectElement | null;
+      if (!select) return;
+
+      const slotIdx = parseInt(select.dataset.slot || '-1', 10);
+      const imgIdx = parseInt(select.value, 10);
+      if (slotIdx >= 0) {
+        slotAssignments[slotIdx] = imgIdx;
+        renderSlotControls();
+        renderCollage();
+      }
+    });
+
+    slotContainer?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('.btn-slot-swap') as HTMLButtonElement | null;
+      if (!btn) return;
+
+      const slotIdx = parseInt(btn.dataset.slotSwap || '-1', 10);
+      if (slotIdx < 0) return;
+
+      if (swapFirstSlotIndex === null) {
+        swapFirstSlotIndex = slotIdx;
+      } else if (swapFirstSlotIndex === slotIdx) {
+        swapFirstSlotIndex = null;
+      } else {
+        // Swap slot assignments between swapFirstSlotIndex and slotIdx
+        const temp = slotAssignments[swapFirstSlotIndex];
+        slotAssignments[swapFirstSlotIndex] = slotAssignments[slotIdx];
+        slotAssignments[slotIdx] = temp;
+        swapFirstSlotIndex = null;
+      }
+
+      renderSlotControls();
+      renderCollage();
+    });
+
+    // Rounded Rectangle Path helper
+    function drawRoundRectPath(cCtx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+      const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+      cCtx.beginPath();
+      if ('roundRect' in cCtx) {
+        (cCtx as any).roundRect(x, y, w, h, radius);
+      } else {
+        cCtx.moveTo(x + radius, y);
+        cCtx.lineTo(x + w - radius, y);
+        cCtx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        cCtx.lineTo(x + w, y + h - radius);
+        cCtx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        cCtx.lineTo(x + radius, y + h);
+        cCtx.quadraticCurveTo(x, y + h, x, y + h - radius);
+        cCtx.lineTo(x, y + radius);
+        cCtx.quadraticCurveTo(x, y, x + radius, y);
+      }
+      cCtx.closePath();
+    }
+
+    // Center-Crop Cover Image Renderer (CSS object-fit: cover)
+    function drawCoverImage(cCtx: CanvasRenderingContext2D, img: HTMLImageElement, cellX: number, cellY: number, cellW: number, cellH: number) {
+      const imgW = img.naturalWidth || img.width;
+      const imgH = img.naturalHeight || img.height;
+
+      const imgAspect = imgW / imgH;
+      const cellAspect = cellW / cellH;
+
+      let srcX = 0;
+      let srcY = 0;
+      let srcW = imgW;
+      let srcH = imgH;
+
+      if (imgAspect > cellAspect) {
+        // Image wider than cell -> crop horizontally
+        srcW = imgH * cellAspect;
+        srcX = (imgW - srcW) / 2;
+      } else {
+        // Image taller than cell -> crop vertically
+        srcH = imgW / cellAspect;
+        srcY = (imgH - srcH) / 2;
+      }
+
+      cCtx.drawImage(img, srcX, srcY, srcW, srcH, cellX, cellY, cellW, cellH);
+    }
+
+    // Core Canvas Collage Rendering Engine
+    function renderCollage() {
+      if (!canvas || !ctx) return;
+
+      const templateDef = TEMPLATE_DEFINITIONS[currentTemplate];
+      const { width: W, height: H } = templateDef.canvasAspect;
+      const cells = templateDef.cells;
+
+      canvas.width = W;
+      canvas.height = H;
+
+      if (collageDimsVal) {
+        collageDimsVal.textContent = `${W} × ${H} px`;
+      }
+
+      // Clear canvas first
+      ctx.clearRect(0, 0, W, H);
+
+      // Render background / gap color if not transparent
+      const isSolidBg = currentBgColor !== 'transparent';
+      if (isSolidBg) {
+        ctx.fillStyle = currentBgColor;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      const G = currentGap;
+
+      cells.forEach((cell, idx) => {
+        const rawX = cell.fx * W;
+        const rawY = cell.fy * H;
+        const rawW = cell.fw * W;
+        const rawH = cell.fh * H;
+
+        // Apply pixel gap calculations cleanly around edges and inner boundaries
+        const padLeft = cell.fx === 0 ? G : G / 2;
+        const padRight = (cell.fx + cell.fw >= 0.99) ? G : G / 2;
+        const padTop = cell.fy === 0 ? G : G / 2;
+        const padBottom = (cell.fy + cell.fh >= 0.99) ? G : G / 2;
+
+        const cellX = rawX + padLeft;
+        const cellY = rawY + padTop;
+        const cellW = rawW - (padLeft + padRight);
+        const cellH = rawH - (padTop + padBottom);
+
+        const assignedImgIdx = slotAssignments[idx] ?? -1;
+        const assignedItem = assignedImgIdx >= 0 ? loadedImages[assignedImgIdx] : null;
+
+        ctx.save();
+        drawRoundRectPath(ctx, cellX, cellY, cellW, cellH, currentRadius);
+        ctx.clip();
+
+        if (assignedItem && assignedItem.img) {
+          drawCoverImage(ctx, assignedItem.img, cellX, cellY, cellW, cellH);
+        } else {
+          // Unfilled slot placeholder
+          ctx.fillStyle = '#0F172A';
+          ctx.fillRect(cellX, cellY, cellW, cellH);
+
+          // Subtle placeholder text
+          ctx.fillStyle = '#475569';
+          ctx.font = 'bold 24px monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`Slot ${idx + 1} (Empty)`, cellX + cellW / 2, cellY + cellH / 2);
+        }
+
+        ctx.restore();
+      });
+    }
+
+    // Dropzone Listeners
+    if (dropzone) {
+      dropzone.addEventListener('click', () => fileInput?.click());
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('border-[#FFB800]');
+      });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-[#FFB800]'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('border-[#FFB800]');
+        if (e.dataTransfer?.files) processFiles(e.dataTransfer.files);
+      });
+    }
+
+    fileInput?.addEventListener('change', () => {
+      if (fileInput.files) processFiles(fileInput.files);
+      fileInput.value = '';
+    });
+
+    btnAddMore?.addEventListener('click', () => fileInput?.click());
+
+    // Download Button Action
+    btnDownload?.addEventListener('click', () => {
+      const cellDefs = TEMPLATE_DEFINITIONS[currentTemplate].cells;
+      const hasUnfilled = slotAssignments.some((val, i) => i < cellDefs.length && (val === -1 || !loadedImages[val]));
+
+      if (!canvas || loadedImages.length === 0 || hasUnfilled) {
+        showError('Please ensure all template slots are filled before downloading your collage.');
+        return;
+      }
+
+      const format = selectExportFormat?.value || 'image/png';
+      const quality = format === 'image/jpeg' ? (parseInt(inputQuality?.value || '90', 10) / 100) : 0.92;
+      const ext = format === 'image/jpeg' ? 'jpg' : 'png';
+
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          showError('Failed to generate image download blob.');
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `photo_collage.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, format, quality);
+    });
+
+    // Initial slot setup
+    reassignSlots();
+  });
+</script>

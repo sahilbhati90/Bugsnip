@@ -1,0 +1,385 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FlipImageTool from '../../components/tools/media/FlipImageTool.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  FlipHorizontal, 
+  ChevronRight, 
+  ShieldCheck, 
+  Lock, 
+  FlipVertical, 
+  Sliders, 
+  Download,
+  Image as ImageIcon,
+  ArrowLeftRight,
+  Scissors,
+  LayoutGrid,
+  ArrowRight
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'flip-image' || t.id === 'flip-image') || {
+  id: 'flip-image',
+  slug: 'flip-image',
+  category: 'media' as const,
+  title: 'Flip Image',
+  shortDescription: 'Flip images horizontally or vertically instantly with high quality client-side canvas rendering.',
+  fullDescription: 'Mirror and flip photos, graphics, or logos horizontally or vertically with instant browser-based processing and format preservation.',
+  keywords: [
+    'flip image',
+    'flip image online',
+    'image flipper',
+    'flip photo',
+    'flip picture',
+    'flip image horizontally',
+    'flip image vertically',
+    'mirror image',
+    'image mirror online',
+    'free image flipper'
+  ],
+  icon: 'FlipHorizontal',
+  faqs: [
+    {
+      question: 'What does it mean to flip an image?',
+      answer: 'Flipping an image creates a mirrored version of the graphic along a specific axis. Flipping horizontally reverses the image from left to right (like looking in a mirror), while flipping vertically inverts the image upside down from top to bottom.'
+    },
+    {
+      question: 'How do I flip an image horizontally or vertically online?',
+      answer: 'Upload any PNG, JPG, JPEG, or WebP photo into the Flip Image tool dropzone. Click "Flip Horizontally" or "Flip Vertically" to apply instant transformation on the HTML5 canvas, preview the result, and click "Download Flipped Image".'
+    },
+    {
+      question: 'What is the difference between flipping and rotating an image?',
+      answer: 'Flipping mirrors the image along a vertical or horizontal plane, swapping left-to-right or top-to-bottom features. Rotating turns the image clockwise or counter-clockwise by 90° or 180° without mirroring the underlying content.'
+    },
+    {
+      question: 'Does flipping an image reduce its visual quality?',
+      answer: 'No. All image pixel transformations are calculated directly on high-precision HTML5 canvas elements in your browser, maintaining full resolution, sharpness, and color accuracy without degradation.'
+    },
+    {
+      question: 'Which image formats are supported for input and export?',
+      answer: 'You can upload PNG, JPG, JPEG, and WebP images. Flipped output files preserve your original file format (or export as crisp PNGs/JPEGs) with alpha transparency support.'
+    },
+    {
+      question: 'Are my uploaded photos kept private and secure?',
+      answer: 'Yes, 100% private. All image flipping, mirroring, and file rendering execute locally inside your web browser using client-side JavaScript. Your photos are never sent to external servers or cloud storage.'
+    }
+  ]
+};
+
+const title = "Flip Image Online — Free Image Flipper & Mirror | Bugsnip";
+const description = "Flip images online horizontally or vertically with this free image flipper. Mirror photos directly in your browser with 100% private client-side processing.";
+const canonicalUrl = "https://bugsnip.com/media/flip-image";
+const ogImage = "/favicon.svg";
+
+// Structured Data (Schema.org JSON-LD @graph)
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Flip Image — Bugsnip",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Horizontal left-to-right image mirroring",
+        "Vertical top-to-bottom image inversion",
+        "Combined horizontal and vertical 180° flip effect",
+        "Alpha transparency preservation for PNG/WebP graphics",
+        "Real-time HTML5 canvas pixel transformation preview",
+        "100% private client-side processing with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Media Utilities",
+          "item": "https://bugsnip.com/media"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Flip Image",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: 'Crop & Resize Image',
+    description: 'Crop photo regions, adjust pixel dimensions, and lock aspect ratios offline in your browser.',
+    href: '/media/crop-resize-image',
+    icon: Scissors,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Combine Images',
+    description: 'Stitch multiple photos sequentially into a single row or column without template slot constraints.',
+    href: '/media/combine-images',
+    icon: LayoutGrid,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Format Converter',
+    description: 'Convert images between PNG, JPG, WebP, and AVIF formats with live quality adjustments offline.',
+    href: '/media/image-format-converter',
+    icon: ArrowLeftRight,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Compressor',
+    description: 'Shrink PNG, JPG, and WebP image sizes up to 80% with live quality controls and batch ZIP download.',
+    href: '/media/image-compressor',
+    icon: ImageIcon,
+    badge: 'Media Suite'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-[#FFB900] transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/media" class="hover:text-[#FFB900] transition-colors">
+              <span>Media Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#FFB900] font-semibold" aria-current="page">Flip Image</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB900]/10 border border-[#FFB900]/20 text-xs font-mono font-semibold text-[#FFB900] uppercase tracking-wider">
+          <ShieldCheck size={14} strokeWidth={2} />
+          <span>Media Utilities • HTML5 Canvas Engine</span>
+        </div>
+      </nav>
+
+      <!-- Main Interactive Tool Component -->
+      <FlipImageTool hideSeoSection={true} />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip Flip Image?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and precise browser-based tool for mirroring and flipping images horizontally or vertically.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              All pixel transformations and HTML5 canvas renderings happen directly in your browser. Your images and documents are never uploaded to remote servers.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900]">
+              <FlipHorizontal size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Horizontal & Vertical Mirroring</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Flip photos horizontally (left-to-right mirror) or vertically (top-to-bottom invert) independently or combine both for full 180° orientation flips.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Sliders size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Live Before / After Canvas</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Preview pixel transformation state changes instantly on a responsive canvas with real-time original vs flipped image comparison.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Download size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Multi-Format Preservation</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Preserve your original image format (PNG, JPG, or WebP) and alpha transparency while exporting high-resolution flipped graphics.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How to Flip Images in Your Browser
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Easily mirror photo orientation horizontally or vertically in three simple steps.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Upload Image File</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Drag and drop any PNG, JPG, JPEG, or WebP graphic into the upload box or click "Try sample photo".
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Select Flip Axis</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Click "Flip Horizontally" to mirror left-to-right, or "Flip Vertically" to invert top-to-bottom in real-time.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Preview & Download</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Inspect the live flipped canvas preview and click "Download Flipped Image" to save the high-res result instantly.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Media & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing. If you need to crop after flipping, try Bugsnip's Crop & Resize tool.
+            </p>
+          </div>
+          <a
+            href="/media"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] hover:underline"
+          >
+            <span>View all media tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FFB900]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#FFB900] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="Flip Image" 
+        renderJsonLd={false} 
+      />
+
+    </div>
+  </section>
+</Layout>

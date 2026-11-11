@@ -1,0 +1,639 @@
+---
+import { 
+  Image as ImageIcon, 
+  Upload, 
+  Download, 
+  AlertCircle, 
+  Sparkles, 
+  ShieldCheck, 
+  CheckCircle2, 
+  Info, 
+  Sliders, 
+  Maximize2, 
+  Palette, 
+  Copy, 
+  Check, 
+  FileCode, 
+  FileType2 
+} from 'lucide-react';
+
+export interface Props {
+  defaultMode?: 'svg-to-png' | 'png-to-svg';
+}
+
+const { defaultMode = 'svg-to-png' } = Astro.props;
+---
+
+<div class="w-full max-w-5xl mx-auto space-y-8" data-default-mode={defaultMode}>
+  <!-- Tool Header Banner -->
+  <div class="p-8 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl relative overflow-hidden">
+    <div class="absolute -top-16 -right-16 w-44 h-44 bg-[#EAB308]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="flex items-start gap-4 mb-4 relative z-10">
+      <div class="w-12 h-12 rounded-2xl bg-[#EAB308]/20 border border-[#EAB308]/40 flex items-center justify-center text-[#EAB308] shrink-0">
+        <ImageIcon size={26} strokeWidth={1.75} />
+      </div>
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-[#EAB308]">
+            Server-Side SSR Utility
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono text-emerald-400 font-semibold flex items-center gap-1">
+            <ShieldCheck size={12} />
+            <span>Sharp & Potrace Engine</span>
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          SVG to PNG / PNG to SVG Converter
+        </h1>
+      </div>
+    </div>
+
+    <p class="text-slate-300 text-sm leading-relaxed max-w-3xl relative z-10">
+      Convert vector SVG graphics into high-resolution PNG raster images or trace bitmap PNG graphics into scalable SVG vectors.
+    </p>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <div class="bg-[#091124] border border-white/10 rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 space-y-6">
+
+    <!-- Mode Direction Tabs -->
+    <div class="flex items-center justify-center p-1 bg-[#060b17] rounded-xl border border-white/10 max-w-md mx-auto">
+      <button
+        id="tab-svg-to-png"
+        class="flex-1 py-2.5 px-4 rounded-lg text-xs font-bold font-mono transition-all flex items-center justify-center gap-2 cursor-pointer bg-[#EAB308] text-black shadow-lg shadow-[#EAB308]/20"
+      >
+        <FileType2 size={15} />
+        <span>SVG to PNG</span>
+      </button>
+
+      <button
+        id="tab-png-to-svg"
+        class="flex-1 py-2.5 px-4 rounded-lg text-xs font-bold font-mono transition-all flex items-center justify-center gap-2 cursor-pointer text-slate-400 hover:text-white"
+      >
+        <FileCode size={15} />
+        <span>PNG to SVG</span>
+      </button>
+    </div>
+
+    <!-- Drag and Drop File Upload Area -->
+    <div 
+      id="img-drop-zone"
+      class="border-2 border-dashed border-white/20 hover:border-[#EAB308]/60 bg-[#060b17]/60 hover:bg-[#060b17]/90 rounded-2xl p-8 sm:p-12 text-center transition-all cursor-pointer group relative"
+    >
+      <input 
+        type="file" 
+        id="img-file-input" 
+        accept="image/svg+xml,.svg" 
+        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
+      />
+
+      <div class="flex flex-col items-center justify-center space-y-4 relative z-10">
+        <div class="w-16 h-16 rounded-2xl bg-[#EAB308]/15 border border-[#EAB308]/30 flex items-center justify-center text-[#EAB308] group-hover:scale-110 transition-transform">
+          <Upload size={32} strokeWidth={1.75} />
+        </div>
+
+        <div class="space-y-1">
+          <p id="drop-prompt" class="text-base font-bold text-white group-hover:text-[#EAB308] transition-colors">
+            Drop your SVG file here, or <span class="text-[#EAB308] underline underline-offset-4">browse</span>
+          </p>
+          <p id="drop-accept-label" class="text-xs text-slate-400 font-mono">
+            Supports vector SVG files up to 15MB
+          </p>
+        </div>
+
+        <!-- Selected File Indicator -->
+        <div id="selected-file-info" class="hidden items-center gap-3 px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-slate-200">
+          <FileType2 size={16} className="text-[#EAB308]" />
+          <span id="selected-file-name" class="font-semibold truncate max-w-xs"></span>
+          <span id="selected-file-size" class="font-mono text-slate-400"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PNG-to-SVG Vector Tracing Disclaimer Callout (Visible only in PNG to SVG mode) -->
+    <div 
+      id="png-trace-disclaimer" 
+      class="hidden items-start gap-3 px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-slate-400 text-xs leading-relaxed"
+    >
+      <Info size={16} className="text-[#EAB308] shrink-0 mt-0.5" />
+      <p>
+        <span class="text-slate-300 font-semibold">Note:</span> Works best with simple graphics — logos, icons, line art, high-contrast images. Photos and complex/gradient images will not trace well and may produce poor results.
+      </p>
+    </div>
+
+    <!-- Mode Specific Option Settings Area -->
+    <div id="options-container" class="space-y-6 pt-2">
+      
+      <!-- SVG to PNG Options (Dimensions) -->
+      <div id="svg-options" class="p-6 rounded-2xl bg-[#060b17] border border-white/10 space-y-4">
+        <div class="flex items-center gap-2">
+          <Maximize2 size={16} className="text-[#EAB308]" />
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider font-mono">Output Dimensions (Optional)</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="text-xs font-mono text-slate-400">Width (px)</label>
+            <input 
+              type="number" 
+              id="svg-width-input" 
+              placeholder="Natural size (blank)" 
+              min="16" 
+              max="4096"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#EAB308]"
+            />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-mono text-slate-400">Height (px)</label>
+            <input 
+              type="number" 
+              id="svg-height-input" 
+              placeholder="Natural size (blank)" 
+              min="16" 
+              max="4096"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#EAB308]"
+            />
+          </div>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-[11px] font-mono text-slate-500">Presets:</span>
+          <button type="button" data-preset="" class="preset-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-slate-300 transition-all cursor-pointer">
+            Natural Size
+          </button>
+          <button type="button" data-preset="512" class="preset-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-slate-300 transition-all cursor-pointer">
+            512px
+          </button>
+          <button type="button" data-preset="1024" class="preset-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-slate-300 transition-all cursor-pointer">
+            1024px
+          </button>
+          <button type="button" data-preset="2048" class="preset-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-slate-300 transition-all cursor-pointer">
+            2048px (Hi-Res)
+          </button>
+        </div>
+      </div>
+
+      <!-- PNG to SVG Options (Threshold & Color) -->
+      <div id="png-options" class="hidden p-6 rounded-2xl bg-[#060b17] border border-white/10 space-y-6">
+        <div class="flex items-center gap-2">
+          <Sliders size={16} className="text-[#EAB308]" />
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider font-mono">Vector Tracing Parameters</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Threshold Slider -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-300">Luminance Threshold</span>
+              <span id="threshold-val-label" class="text-[#EAB308] font-bold">128 (Default)</span>
+            </div>
+            <input 
+              type="range" 
+              id="threshold-slider" 
+              min="0" 
+              max="255" 
+              value="128" 
+              class="w-full accent-[#EAB308] cursor-pointer"
+            />
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-500">
+              <span>0 (Light details)</span>
+              <span>255 (Dark details)</span>
+            </div>
+          </div>
+
+          <!-- Fill Color Picker -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-300">Fill Color</span>
+              <span id="color-hex-label" class="text-slate-400 font-mono">#000000</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <input 
+                type="color" 
+                id="color-picker-input" 
+                value="#000000" 
+                class="w-10 h-10 rounded-xl bg-transparent border-0 cursor-pointer"
+              />
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-color="#000000" class="color-swatch-btn w-6 h-6 rounded-lg bg-black border border-white/20 hover:scale-110 transition-transform cursor-pointer"></button>
+                <button type="button" data-color="#FFFFFF" class="color-swatch-btn w-6 h-6 rounded-lg bg-white border border-white/20 hover:scale-110 transition-transform cursor-pointer"></button>
+                <button type="button" data-color="#EAB308" class="color-swatch-btn w-6 h-6 rounded-lg bg-[#EAB308] border border-white/20 hover:scale-110 transition-transform cursor-pointer"></button>
+                <button type="button" data-color="#3B82F6" class="color-swatch-btn w-6 h-6 rounded-lg bg-[#3B82F6] border border-white/20 hover:scale-110 transition-transform cursor-pointer"></button>
+                <button type="button" data-color="#10B981" class="color-swatch-btn w-6 h-6 rounded-lg bg-[#10B981] border border-white/20 hover:scale-110 transition-transform cursor-pointer"></button>
+                <button type="button" data-color="#FF5722" class="color-swatch-btn w-6 h-6 rounded-lg bg-[#FF5722] border border-white/20 hover:scale-110 transition-transform cursor-pointer"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Actions & Error Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div id="error-banner" class="hidden flex-1 items-center gap-2.5 px-4 py-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-medium">
+        <AlertCircle size={16} className="text-red-400 shrink-0" />
+        <span id="error-message"></span>
+      </div>
+
+      <div class="flex items-center gap-3 ml-auto">
+        <button
+          id="convert-btn"
+          disabled
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#EAB308] text-black font-bold text-sm hover:bg-[#FACC15] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shadow-lg shadow-[#EAB308]/20"
+        >
+          <span id="convert-btn-icon"><Sparkles size={16} /></span>
+          <span id="convert-btn-text">Convert to PNG</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Display Section -->
+    <div id="results-container" class="hidden space-y-4 pt-6 border-t border-white/10">
+      
+      <div class="p-6 rounded-2xl bg-[#060b17] border border-white/10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+              <CheckCircle2 size={22} />
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white">Conversion Successful</h3>
+              <p id="result-filename-label" class="text-xs text-slate-400 font-mono mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="copy-svg-btn"
+              type="button"
+              class="hidden items-center gap-1.5 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-sm transition-all cursor-pointer"
+            >
+              <Copy size={15} />
+              <span id="copy-btn-text">Copy SVG</span>
+            </button>
+            <button
+              id="download-btn"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-600 transition-all cursor-pointer shadow-lg shadow-emerald-500/20 shrink-0"
+            >
+              <Download size={16} />
+              <span id="download-btn-label">Download Converted File</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Result Preview Frame -->
+        <div class="flex flex-col items-center justify-center p-6 rounded-xl bg-black/40 border border-white/10 min-h-[220px]">
+          <!-- PNG Output Preview -->
+          <img id="result-png-preview" class="max-w-full max-h-96 rounded-lg object-contain shadow-xl" alt="Converted PNG output preview" />
+          
+          <!-- SVG Output Preview Container -->
+          <div id="result-svg-preview" class="hidden w-full max-h-96 overflow-auto flex items-center justify-center p-4"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  import { svgToPng, pngToSvg } from '../lib/svgPngConvert.js';
+
+  let currentMode: 'svg-to-png' | 'png-to-svg' = 'svg-to-png';
+  let selectedFile: File | null = null;
+  let convertedResult: { blob: Blob; filename: string; svgText?: string } | null = null;
+
+  const container = document.querySelector('[data-default-mode]') as HTMLElement | null;
+  if (container?.dataset?.defaultMode === 'png-to-svg') {
+    currentMode = 'png-to-svg';
+  }
+
+  const tabSvgToPng = document.getElementById('tab-svg-to-png');
+  const tabPngToSvg = document.getElementById('tab-png-to-svg');
+
+  const fileInput = document.getElementById('img-file-input') as HTMLInputElement | null;
+  const dropZone = document.getElementById('img-drop-zone');
+  const dropPrompt = document.getElementById('drop-prompt');
+  const dropAcceptLabel = document.getElementById('drop-accept-label');
+
+  const selectedFileInfo = document.getElementById('selected-file-info');
+  const selectedFileName = document.getElementById('selected-file-name');
+  const selectedFileSize = document.getElementById('selected-file-size');
+
+  const pngTraceDisclaimer = document.getElementById('png-trace-disclaimer');
+  const svgOptions = document.getElementById('svg-options');
+  const pngOptions = document.getElementById('png-options');
+
+  const svgWidthInput = document.getElementById('svg-width-input') as HTMLInputElement | null;
+  const svgHeightInput = document.getElementById('svg-height-input') as HTMLInputElement | null;
+  const presetButtons = document.querySelectorAll('.preset-btn');
+
+  const thresholdSlider = document.getElementById('threshold-slider') as HTMLInputElement | null;
+  const thresholdValLabel = document.getElementById('threshold-val-label');
+  const colorPickerInput = document.getElementById('color-picker-input') as HTMLInputElement | null;
+  const colorHexLabel = document.getElementById('color-hex-label');
+  const colorSwatchButtons = document.querySelectorAll('.color-swatch-btn');
+
+  const convertBtn = document.getElementById('convert-btn') as HTMLButtonElement | null;
+  const convertBtnText = document.getElementById('convert-btn-text');
+  const convertBtnIcon = document.getElementById('convert-btn-icon');
+  const errorBanner = document.getElementById('error-banner');
+  const errorMessage = document.getElementById('error-message');
+
+  const resultsContainer = document.getElementById('results-container');
+  const resultFilenameLabel = document.getElementById('result-filename-label');
+  const resultPngPreview = document.getElementById('result-png-preview') as HTMLImageElement | null;
+  const resultSvgPreview = document.getElementById('result-svg-preview');
+  const copySvgBtn = document.getElementById('copy-svg-btn');
+  const copyBtnText = document.getElementById('copy-btn-text');
+  const downloadBtn = document.getElementById('download-btn');
+  const downloadBtnLabel = document.getElementById('download-btn-label');
+
+  function formatBytes(bytes: number): string {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  function showError(msg: string) {
+    if (errorMessage && errorBanner) {
+      errorMessage.textContent = msg;
+      errorBanner.classList.remove('hidden');
+      errorBanner.classList.add('flex');
+    }
+  }
+
+  function hideError() {
+    if (errorBanner) {
+      errorBanner.classList.add('hidden');
+      errorBanner.classList.remove('flex');
+    }
+  }
+
+  function updateModeUI() {
+    hideError();
+    selectedFile = null;
+    if (fileInput) fileInput.value = '';
+    if (selectedFileInfo) {
+      selectedFileInfo.classList.add('hidden');
+      selectedFileInfo.classList.remove('flex');
+    }
+    if (convertBtn) convertBtn.disabled = true;
+    if (resultsContainer) resultsContainer.classList.add('hidden');
+
+    if (currentMode === 'svg-to-png') {
+      tabSvgToPng?.classList.add('bg-[#EAB308]', 'text-black', 'shadow-lg', 'shadow-[#EAB308]/20');
+      tabSvgToPng?.classList.remove('text-slate-400');
+
+      tabPngToSvg?.classList.remove('bg-[#EAB308]', 'text-black', 'shadow-lg', 'shadow-[#EAB308]/20');
+      tabPngToSvg?.classList.add('text-slate-400');
+
+      if (fileInput) fileInput.accept = 'image/svg+xml,.svg';
+      if (dropPrompt) {
+        dropPrompt.innerHTML = `Drop your SVG file here, or <span class="text-[#EAB308] underline underline-offset-4">browse</span>`;
+      }
+      if (dropAcceptLabel) dropAcceptLabel.textContent = 'Supports vector SVG files up to 15MB';
+
+      if (pngTraceDisclaimer) {
+        pngTraceDisclaimer.classList.add('hidden');
+        pngTraceDisclaimer.classList.remove('flex');
+      }
+
+      svgOptions?.classList.remove('hidden');
+      pngOptions?.classList.add('hidden');
+
+      if (convertBtnText) convertBtnText.textContent = 'Convert to PNG';
+      if (downloadBtnLabel) downloadBtnLabel.textContent = 'Download PNG Image';
+    } else {
+      tabPngToSvg?.classList.add('bg-[#EAB308]', 'text-black', 'shadow-lg', 'shadow-[#EAB308]/20');
+      tabPngToSvg?.classList.remove('text-slate-400');
+
+      tabSvgToPng?.classList.remove('bg-[#EAB308]', 'text-black', 'shadow-lg', 'shadow-[#EAB308]/20');
+      tabSvgToPng?.classList.add('text-slate-400');
+
+      if (fileInput) fileInput.accept = 'image/png,.png';
+      if (dropPrompt) {
+        dropPrompt.innerHTML = `Drop your PNG image here, or <span class="text-[#EAB308] underline underline-offset-4">browse</span>`;
+      }
+      if (dropAcceptLabel) dropAcceptLabel.textContent = 'Supports PNG bitmap images up to 20MB';
+
+      if (pngTraceDisclaimer) {
+        pngTraceDisclaimer.classList.remove('hidden');
+        pngTraceDisclaimer.classList.add('flex');
+      }
+
+      svgOptions?.classList.add('hidden');
+      pngOptions?.classList.remove('hidden');
+
+      if (convertBtnText) convertBtnText.textContent = 'Trace to SVG';
+      if (downloadBtnLabel) downloadBtnLabel.textContent = 'Download Vector SVG';
+    }
+  }
+
+  tabSvgToPng?.addEventListener('click', () => {
+    if (currentMode !== 'svg-to-png') {
+      currentMode = 'svg-to-png';
+      updateModeUI();
+    }
+  });
+
+  tabPngToSvg?.addEventListener('click', () => {
+    if (currentMode !== 'png-to-svg') {
+      currentMode = 'png-to-svg';
+      updateModeUI();
+    }
+  });
+
+  // SVG Dimension Presets
+  presetButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const target = e.currentTarget as HTMLElement;
+      const val = target.dataset.preset || '';
+      if (svgWidthInput) svgWidthInput.value = val;
+      if (svgHeightInput) svgHeightInput.value = val;
+    });
+  });
+
+  // Threshold slider
+  thresholdSlider?.addEventListener('input', () => {
+    if (thresholdValLabel && thresholdSlider) {
+      thresholdValLabel.textContent = thresholdSlider.value;
+    }
+  });
+
+  // Color picker
+  colorPickerInput?.addEventListener('input', () => {
+    if (colorHexLabel && colorPickerInput) {
+      colorHexLabel.textContent = colorPickerInput.value.toUpperCase();
+    }
+  });
+
+  // Swatch buttons
+  colorSwatchButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const target = e.currentTarget as HTMLElement;
+      const hex = target.dataset.color || '#000000';
+      if (colorPickerInput) colorPickerInput.value = hex;
+      if (colorHexLabel) colorHexLabel.textContent = hex.toUpperCase();
+    });
+  });
+
+  function handleFileSelect(file: File | undefined) {
+    hideError();
+    if (!file) return;
+
+    const fileName = file.name.toLowerCase();
+    if (currentMode === 'svg-to-png' && !fileName.endsWith('.svg') && !file.type.includes('svg')) {
+      showError('Selected file is not an SVG. Please select a .svg vector document.');
+      selectedFile = null;
+      if (convertBtn) convertBtn.disabled = true;
+      if (selectedFileInfo) selectedFileInfo.classList.add('hidden');
+      return;
+    }
+
+    if (currentMode === 'png-to-svg' && !fileName.endsWith('.png') && file.type !== 'image/png') {
+      showError('Selected file is not a PNG. Please select a .png image document.');
+      selectedFile = null;
+      if (convertBtn) convertBtn.disabled = true;
+      if (selectedFileInfo) selectedFileInfo.classList.add('hidden');
+      return;
+    }
+
+    selectedFile = file;
+    if (selectedFileName) selectedFileName.textContent = file.name;
+    if (selectedFileSize) selectedFileSize.textContent = `(${formatBytes(file.size)})`;
+    if (selectedFileInfo) {
+      selectedFileInfo.classList.remove('hidden');
+      selectedFileInfo.classList.add('flex');
+    }
+    if (convertBtn) convertBtn.disabled = false;
+  }
+
+  fileInput?.addEventListener('change', (e: Event) => {
+    const target = e.target as HTMLInputElement;
+    const file = target.files?.[0];
+    handleFileSelect(file);
+  });
+
+  dropZone?.addEventListener('dragover', (e: DragEvent) => {
+    e.preventDefault();
+    dropZone.classList.add('border-[#EAB308]', 'bg-[#060b17]');
+  });
+
+  dropZone?.addEventListener('dragleave', () => {
+    dropZone.classList.remove('border-[#EAB308]', 'bg-[#060b17]');
+  });
+
+  dropZone?.addEventListener('drop', (e: DragEvent) => {
+    e.preventDefault();
+    dropZone.classList.remove('border-[#EAB308]', 'bg-[#060b17]');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) {
+      handleFileSelect(file);
+    }
+  });
+
+  // Convert Action Handler
+  convertBtn?.addEventListener('click', async () => {
+    if (!selectedFile) return;
+
+    hideError();
+    convertBtn.disabled = true;
+    if (convertBtnText) {
+      convertBtnText.textContent = currentMode === 'svg-to-png' ? 'Rendering PNG Image...' : 'Tracing Vector SVG...';
+    }
+    if (convertBtnIcon) {
+      convertBtnIcon.innerHTML = `<svg class="animate-spin h-4 w-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+    }
+
+    try {
+      if (currentMode === 'svg-to-png') {
+        const w = svgWidthInput?.value ? parseInt(svgWidthInput.value, 10) : undefined;
+        const h = svgHeightInput?.value ? parseInt(svgHeightInput.value, 10) : undefined;
+        const res = await svgToPng(selectedFile, w, h);
+        convertedResult = res;
+
+        if (resultFilenameLabel) {
+          resultFilenameLabel.textContent = `File ready: ${res.filename} (${formatBytes(res.blob.size)})`;
+        }
+
+        if (resultPngPreview) {
+          resultPngPreview.src = URL.createObjectURL(res.blob);
+          resultPngPreview.classList.remove('hidden');
+        }
+        if (resultSvgPreview) resultSvgPreview.classList.add('hidden');
+        if (copySvgBtn) copySvgBtn.classList.add('hidden');
+      } else {
+        const threshold = thresholdSlider ? parseInt(thresholdSlider.value, 10) : 128;
+        const color = colorPickerInput?.value || '#000000';
+        const res = await pngToSvg(selectedFile, threshold, color);
+        convertedResult = res;
+
+        if (resultFilenameLabel) {
+          resultFilenameLabel.textContent = `File ready: ${res.filename} (${formatBytes(res.blob.size)})`;
+        }
+
+        if (resultSvgPreview) {
+          resultSvgPreview.innerHTML = res.svgText;
+          resultSvgPreview.classList.remove('hidden');
+        }
+        if (resultPngPreview) resultPngPreview.classList.add('hidden');
+        if (copySvgBtn) {
+          copySvgBtn.classList.remove('hidden');
+          copySvgBtn.classList.add('inline-flex');
+        }
+      }
+
+      if (resultsContainer) {
+        resultsContainer.classList.remove('hidden');
+        resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    } catch (err: any) {
+      showError(err.message || 'Image conversion failed.');
+      if (resultsContainer) resultsContainer.classList.add('hidden');
+    } finally {
+      if (convertBtn) convertBtn.disabled = false;
+      if (convertBtnText) {
+        convertBtnText.textContent = currentMode === 'svg-to-png' ? 'Convert to PNG' : 'Trace to SVG';
+      }
+      if (convertBtnIcon) {
+        convertBtnIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`;
+      }
+    }
+  });
+
+  // Copy SVG Code
+  copySvgBtn?.addEventListener('click', async () => {
+    if (!convertedResult?.svgText) return;
+    try {
+      await navigator.clipboard.writeText(convertedResult.svgText);
+      if (copyBtnText) copyBtnText.textContent = 'Copied!';
+      setTimeout(() => {
+        if (copyBtnText) copyBtnText.textContent = 'Copy SVG';
+      }, 2000);
+    } catch (e) {
+      // Clipboard write failed
+    }
+  });
+
+  // Download Converted File
+  downloadBtn?.addEventListener('click', () => {
+    if (!convertedResult) return;
+    const url = URL.createObjectURL(convertedResult.blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = convertedResult.filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  // Initialize initial mode state
+  updateModeUI();
+</script>

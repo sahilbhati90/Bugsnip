@@ -1,0 +1,761 @@
+---
+import { 
+  Hash, 
+  Copy, 
+  Upload, 
+  Trash2, 
+  Check, 
+  Sparkles, 
+  ShieldCheck, 
+  HelpCircle,
+  ChevronDown,
+  FileText,
+  FileCode,
+  Key,
+  ToggleLeft
+} from 'lucide-react';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  headingTitle?: string;
+  seoParagraph1?: string;
+  seoParagraph2?: string;
+  faqs?: FaqItem[];
+  hideSeoSection?: boolean;
+}
+
+const defaultFaqs: FaqItem[] = [
+  {
+    question: "Are my files or text inputs uploaded to compute cryptographic hashes?",
+    answer: "No, all MD5, SHA-1, SHA-256, and SHA-512 checksum computations run 100% locally in your browser memory via Web Crypto API with zero network uploads."
+  },
+  {
+    question: "Does this tool support secret keys for HMAC hash generation?",
+    answer: "Yes, simply enter your HMAC secret key to generate HMAC-MD5, HMAC-SHA1, HMAC-SHA256, and HMAC-SHA512 keyed digests instantly."
+  }
+];
+
+const {
+  headingTitle = "Fast Client-Side Hash Generator (MD5, SHA-1, SHA-256, SHA-512)",
+  seoParagraph1 = "Bugsnip’s online Hash Generator enables developers, security engineers, and sysadmins to calculate cryptographic hash digests and file integrity checksums simultaneously. Support for MD5, SHA-1, SHA-256, and SHA-512 algorithms for text strings, secret credentials, and local binary files.",
+  seoParagraph2 = "Powered by 100% client-side Web Crypto API execution, your plain text strings, private keys, and uploaded binary files are hashed locally inside your browser memory. Features live typing calculation, drag-and-drop file checksum auditing, UPPERCASE/lowercase hex formatting, optional HMAC secret key hashing, individual hash copy buttons, and one-click bulk export.",
+  faqs = defaultFaqs,
+  hideSeoSection = false
+} = Astro.props;
+---
+
+<div class="space-y-8">
+  <!-- Main Tool Card Container -->
+  <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-6 shadow-2xl space-y-6 min-h-[500px]">
+    
+    <!-- Top Control Bar -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      
+      <!-- Input Mode Switcher: Text vs File -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono">
+          <button
+            type="button"
+            id="hash-mode-text-btn"
+            class="hash-mode-btn flex items-center gap-2 px-4 py-2 rounded-lg font-bold transition-all bg-[#FF5722] text-white shadow-lg cursor-pointer"
+            data-mode="text"
+          >
+            <FileText size={14} />
+            <span>Text Input</span>
+          </button>
+          <button
+            type="button"
+            id="hash-mode-file-btn"
+            class="hash-mode-btn flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all cursor-pointer"
+            data-mode="file"
+          >
+            <Upload size={14} />
+            <span>File Checksum</span>
+          </button>
+        </div>
+
+        <!-- Formatting Toggle: UPPERCASE vs Lowercase Hex -->
+        <label class="flex items-center gap-2 bg-slate-950 border border-slate-800 px-3 py-2 rounded-lg text-xs font-mono text-slate-300 cursor-pointer hover:border-slate-700 transition-all select-none">
+          <input 
+            type="checkbox" 
+            id="opt-uppercase-hex" 
+            class="rounded border-slate-700 bg-slate-900 text-[#FF5722] focus:ring-0 cursor-pointer w-3.5 h-3.5"
+          />
+          <span>UPPERCASE Hex Strings</span>
+        </label>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <button
+          type="button"
+          id="copy-all-hashes-btn"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-800 font-semibold transition-all cursor-pointer shadow-sm"
+        >
+          <Copy size={13} />
+          <span id="copy-all-label">Copy All Hashes</span>
+        </button>
+
+        <button
+          type="button"
+          id="hash-sample-btn"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+        >
+          <Sparkles size={13} className="text-amber-400" />
+          <span>Load Sample</span>
+        </button>
+
+        <button
+          type="button"
+          id="hash-clear-btn"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border border-slate-800 hover:border-rose-500/30 transition-colors cursor-pointer"
+        >
+          <Trash2 size={13} />
+          <span>Clear</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Inputs Section (Text vs File & Optional HMAC Secret) -->
+    <div class="space-y-4">
+      
+      <!-- Text Area Input -->
+      <div id="hash-text-input-container" class="space-y-2">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+          <span class="font-bold text-slate-200 flex items-center gap-1.5">
+            <FileText size={14} className="text-[#FF5722]" />
+            <span>Raw Text String Input</span>
+          </span>
+          <span id="hash-text-stats">0 chars</span>
+        </div>
+
+        <textarea
+          id="hash-text-input"
+          rows="4"
+          placeholder="Type or paste any string, password, or payload here to calculate hashes in real-time..."
+          class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#FF5722]/60 transition-colors resize-y leading-relaxed"
+        ></textarea>
+      </div>
+
+      <!-- File Dropzone Input (Hidden by default) -->
+      <div id="hash-file-input-container" class="hidden space-y-3">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+          <span class="font-bold text-slate-200 flex items-center gap-1.5">
+            <Upload size={14} className="text-[#FF5722]" />
+            <span>Select Local File for Checksum Audit</span>
+          </span>
+          <span id="hash-file-stats">No file selected</span>
+        </div>
+
+        <label class="flex flex-col items-center justify-center min-h-[140px] border-2 border-dashed border-slate-800 hover:border-[#FF5722]/50 rounded-xl bg-slate-950 p-6 text-center cursor-pointer transition-all group">
+          <input type="file" id="hash-file-input" class="hidden" />
+          <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] mb-2 group-hover:scale-110 transition-transform">
+            <Upload size={20} />
+          </div>
+          <span class="text-xs font-mono font-bold text-slate-100 group-hover:text-[#FF5722] transition-colors">
+            Drop file here or click to browse
+          </span>
+          <span class="text-[11px] font-mono text-slate-400 mt-1">
+            Computes MD5, SHA-1, SHA-256, SHA-512 checksums 100% locally in browser
+          </span>
+        </label>
+      </div>
+
+      <!-- Optional HMAC Secret Key Input -->
+      <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-300">
+          <label for="hmac-secret-input" class="font-semibold text-amber-300 flex items-center gap-1.5">
+            <Key size={14} />
+            <span>Optional HMAC Secret Key</span>
+          </label>
+          <span class="text-slate-500 text-[11px]">Leave empty for standard message digests</span>
+        </div>
+
+        <input
+          type="text"
+          id="hmac-secret-input"
+          placeholder="Enter secret key to compute keyed-hash message authentication codes (HMAC)..."
+          class="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-800 font-mono text-xs text-amber-200 placeholder-slate-500 focus:outline-none focus:border-amber-500/60 transition-colors"
+        />
+      </div>
+
+    </div>
+
+    <!-- Simultaneous Hashes Output Grid -->
+    <div class="space-y-4 pt-2">
+      <div class="flex items-center justify-between text-xs font-mono text-slate-300 border-b border-slate-800 pb-3">
+        <span class="font-bold text-slate-100 flex items-center gap-2">
+          <Hash size={16} className="text-[#FF5722]" />
+          <span>Simultaneous Cryptographic Hashes</span>
+        </span>
+        <span id="hmac-status-pill" class="px-2.5 py-0.5 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-400 text-[10px] font-mono">
+          Standard Digest
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 font-mono text-xs">
+        
+        <!-- MD5 Hash Box -->
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5 hover:border-slate-700 transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-orange-400">MD5</span>
+            <button
+              type="button"
+              class="copy-single-hash-btn flex items-center gap-1 text-[11px] text-slate-300 hover:text-white px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 transition-colors cursor-pointer"
+              data-target="hash-md5-val"
+            >
+              <Copy size={12} />
+              <span>Copy MD5</span>
+            </button>
+          </div>
+          <input
+            type="text"
+            id="hash-md5-val"
+            readonly
+            value=""
+            placeholder="MD5 hash digest..."
+            class="w-full bg-transparent font-mono text-xs text-slate-100 focus:outline-none select-all font-semibold tracking-wide"
+          />
+        </div>
+
+        <!-- SHA-1 Hash Box -->
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5 hover:border-slate-700 transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-yellow-400">SHA-1</span>
+            <button
+              type="button"
+              class="copy-single-hash-btn flex items-center gap-1 text-[11px] text-slate-300 hover:text-white px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 transition-colors cursor-pointer"
+              data-target="hash-sha1-val"
+            >
+              <Copy size={12} />
+              <span>Copy SHA-1</span>
+            </button>
+          </div>
+          <input
+            type="text"
+            id="hash-sha1-val"
+            readonly
+            value=""
+            placeholder="SHA-1 hash digest..."
+            class="w-full bg-transparent font-mono text-xs text-slate-100 focus:outline-none select-all font-semibold tracking-wide"
+          />
+        </div>
+
+        <!-- SHA-256 Hash Box -->
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5 hover:border-slate-700 transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-emerald-400">SHA-256</span>
+            <button
+              type="button"
+              class="copy-single-hash-btn flex items-center gap-1 text-[11px] text-slate-300 hover:text-white px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 transition-colors cursor-pointer"
+              data-target="hash-sha256-val"
+            >
+              <Copy size={12} />
+              <span>Copy SHA-256</span>
+            </button>
+          </div>
+          <input
+            type="text"
+            id="hash-sha256-val"
+            readonly
+            value=""
+            placeholder="SHA-256 hash digest..."
+            class="w-full bg-transparent font-mono text-xs text-slate-100 focus:outline-none select-all font-semibold tracking-wide"
+          />
+        </div>
+
+        <!-- SHA-512 Hash Box -->
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5 hover:border-slate-700 transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-blue-400">SHA-512</span>
+            <button
+              type="button"
+              class="copy-single-hash-btn flex items-center gap-1 text-[11px] text-slate-300 hover:text-white px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 transition-colors cursor-pointer"
+              data-target="hash-sha512-val"
+            >
+              <Copy size={12} />
+              <span>Copy SHA-512</span>
+            </button>
+          </div>
+          <input
+            type="text"
+            id="hash-sha512-val"
+            readonly
+            value=""
+            placeholder="SHA-512 hash digest..."
+            class="w-full bg-transparent font-mono text-xs text-slate-100 focus:outline-none select-all font-semibold tracking-wide break-all"
+          />
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Below-the-Fold Unboxed SEO Content & FAQ Section -->
+  {!hideSeoSection && (
+    <div id="seo-content-container" class="max-w-6xl mx-auto px-4 py-12 space-y-12 font-sans transition-colors">
+      
+      <!-- SEO Heading & Article -->
+      <div class="space-y-4 max-w-4xl">
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-100 tracking-tight">
+          {headingTitle}
+        </h1>
+
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          {seoParagraph1}
+        </p>
+
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          {seoParagraph2}
+        </p>
+      </div>
+
+      <!-- Privacy & Feature Highlights Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm mb-2">
+            <ShieldCheck className="w-5 h-5 min-w-[20px] min-h-[20px] text-emerald-400 shrink-0" width="20" height="20" />
+            <span>100% Client-Side Web Crypto</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Hashing routines execute natively via browser `window.crypto.subtle` APIs without ever transmitting files or plain text over network sockets.
+          </p>
+        </div>
+
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="flex items-center gap-2 text-[#FF5722] font-semibold text-sm mb-2">
+            <Hash className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+            <span>4 Hashes Calculated Live</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Generates MD5, SHA-1, SHA-256, and SHA-512 cryptographic digests simultaneously as you type or drop binary files into the browser.
+          </p>
+        </div>
+
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
+            <Key className="w-5 h-5 min-w-[20px] min-h-[20px] text-amber-400 shrink-0" width="20" height="20" />
+            <span>HMAC Secret Key Support</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Optionally specify an HMAC secret key to generate HMAC-MD5, HMAC-SHA1, HMAC-SHA256, and HMAC-SHA512 keyed authentication digests.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Interactive FAQ Accordion -->
+      <div class="space-y-4 max-w-4xl mx-auto">
+        <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2 mb-6">
+          <HelpCircle className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+          <span>Frequently Asked Questions</span>
+        </h2>
+
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden transition-all">
+            <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 rounded-xl transition-all font-semibold text-slate-100 text-sm select-none">
+              <span>{faq.question}</span>
+              <ChevronDown className="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" width="20" height="20" />
+            </summary>
+            <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+
+    </div>
+  )}
+</div>
+
+<style>
+  select, input, textarea {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #1e293b !important;
+  }
+  option {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+  }
+</style>
+
+<!-- Pure Client-Side MD5 & Web Crypto Hash Script -->
+<script is:inline>
+  (function () {
+    let currentInputMode = 'text';
+    let fileArrayBuffer = null;
+
+    // DOM Elements
+    const hashModeTextBtn = document.getElementById('hash-mode-text-btn');
+    const hashModeFileBtn = document.getElementById('hash-mode-file-btn');
+    const optUppercaseHex = document.getElementById('opt-uppercase-hex');
+    const copyAllHashesBtn = document.getElementById('copy-all-hashes-btn');
+    const copyAllLabel = document.getElementById('copy-all-label');
+    const hashSampleBtn = document.getElementById('hash-sample-btn');
+    const hashClearBtn = document.getElementById('hash-clear-btn');
+
+    const hashTextInputContainer = document.getElementById('hash-text-input-container');
+    const hashFileInputContainer = document.getElementById('hash-file-input-container');
+    const hashTextInput = document.getElementById('hash-text-input');
+    const hashFileInput = document.getElementById('hash-file-input');
+    const hashTextStats = document.getElementById('hash-text-stats');
+    const hashFileStats = document.getElementById('hash-file-stats');
+    const hmacSecretInput = document.getElementById('hmac-secret-input');
+    const hmacStatusPill = document.getElementById('hmac-status-pill');
+
+    const hashMd5Val = document.getElementById('hash-md5-val');
+    const hashSha1Val = document.getElementById('hash-sha1-val');
+    const hashSha256Val = document.getElementById('hash-sha256-val');
+    const hashSha512Val = document.getElementById('hash-sha512-val');
+
+    // --- Standard RFC 1321 Pure JS MD5 & HMAC-MD5 Implementation ---
+    function safeAdd(x, y) {
+      var lsw = (x & 0xFFFF) + (y & 0xFFFF);
+      var msw = (x >> 16) + (y >> 16) + (lsw >> 16);
+      return (msw << 16) | (lsw & 0xFFFF);
+    }
+    function bitROL(num, cnt) {
+      return (num << cnt) | (num >>> (32 - cnt));
+    }
+    function md5cmn(q, a, b, x, s, t) {
+      return safeAdd(bitROL(safeAdd(safeAdd(a, q), safeAdd(x, t)), s), b);
+    }
+    function md5ff(a, b, c, d, x, s, t) { return md5cmn((b & c) | (~b & d), a, b, x, s, t); }
+    function md5gg(a, b, c, d, x, s, t) { return md5cmn((b & d) | (c & ~d), a, b, x, s, t); }
+    function md5hh(a, b, c, d, x, s, t) { return md5cmn(b ^ c ^ d, a, b, x, s, t); }
+    function md5ii(a, b, c, d, x, s, t) { return md5cmn(c ^ (b | ~d), a, b, x, s, t); }
+
+    function rawMD5(bytes) {
+      var n = bytes.length;
+      var blocks = [];
+      for (var i = 0; i < n; i++) {
+        blocks[i >> 2] = (blocks[i >> 2] || 0) | ((bytes[i] & 0xff) << ((i % 4) * 8));
+      }
+      blocks[n >> 2] = (blocks[n >> 2] || 0) | (0x80 << ((n % 4) * 8));
+      var totalWords = (((n + 8) >> 6) + 1) * 16;
+      while (blocks.length < totalWords) blocks.push(0);
+      var bitLen = n * 8;
+      blocks[totalWords - 2] = bitLen & 0xffffffff;
+      blocks[totalWords - 1] = Math.floor(bitLen / 0x100000000) & 0xffffffff;
+
+      var a = 0x67452301, b = 0xefcdab89, c = 0x98badcfe, d = 0x10325476;
+
+      for (var i = 0; i < blocks.length; i += 16) {
+        var olda = a, oldb = b, oldc = c, oldd = d;
+        var x = blocks, o = i;
+
+        a=md5ff(a,b,c,d,x[o+0],7,0xd76aa478); d=md5ff(d,a,b,c,x[o+1],12,0xe8c7b756); c=md5ff(c,d,a,b,x[o+2],17,0x242070db); b=md5ff(b,c,d,a,x[o+3],22,0xc1bdceee);
+        a=md5ff(a,b,c,d,x[o+4],7,0xf57c0faf); d=md5ff(d,a,b,c,x[o+5],12,0x4787c62a); c=md5ff(c,d,a,b,x[o+6],17,0xa8304613); b=md5ff(b,c,d,a,x[o+7],22,0xfd469501);
+        a=md5ff(a,b,c,d,x[o+8],7,0x698098d8); d=md5ff(d,a,b,c,x[o+9],12,0x8b44f7af); c=md5ff(c,d,a,b,x[o+10],17,0xffff5bb1); b=md5ff(b,c,d,a,x[o+11],22,0x895cd7be);
+        a=md5ff(a,b,c,d,x[o+12],7,0x6b901122); d=md5ff(d,a,b,c,x[o+13],12,0xfd987193); c=md5ff(c,d,a,b,x[o+14],17,0xa679438e); b=md5ff(b,c,d,a,x[o+15],22,0x49b40821);
+
+        a=md5gg(a,b,c,d,x[o+1],5,0xf61e2562); d=md5gg(d,a,b,c,x[o+6],9,0xc040b340); c=md5gg(c,d,a,b,x[o+11],14,0x265e5a51); b=md5gg(b,c,d,a,x[o+0],20,0xe9b6c7aa);
+        a=md5gg(a,b,c,d,x[o+5],5,0xd62f105d); d=md5gg(d,a,b,c,x[o+10],9,0x02441453); c=md5gg(c,d,a,b,x[o+15],14,0xd8a1e681); b=md5gg(b,c,d,a,x[o+4],20,0xe7d3fbc8);
+        a=md5gg(a,b,c,d,x[o+9],5,0x21e1cde6); d=md5gg(d,a,b,c,x[o+14],9,0xc33707d6); c=md5gg(c,d,a,b,x[o+3],14,0xf4d50d87); b=md5gg(b,c,d,a,x[o+8],20,0x455a14ed);
+        a=md5gg(a,b,c,d,x[o+13],5,0xa9e3e905); d=md5gg(d,a,b,c,x[o+2],9,0xfcefa3f8); c=md5gg(c,d,a,b,x[o+7],14,0x676f02d9); b=md5gg(b,c,d,a,x[o+12],20,0x8d2a4c8a);
+
+        a=md5hh(a,b,c,d,x[o+5],4,0xfffa3942); d=md5hh(d,a,b,c,x[o+8],11,0x8771f681); c=md5hh(c,d,a,b,x[o+11],16,0x6d9d6122); b=md5hh(b,c,d,a,x[o+14],23,0xfde5380c);
+        a=md5hh(a,b,c,d,x[o+1],4,0xa4beea44); d=md5hh(d,a,b,c,x[o+4],11,0x4bdecfa9); c=md5hh(c,d,a,b,x[o+7],16,0xf6bb4b60); b=md5hh(b,c,d,a,x[o+10],23,0xbebfbc70);
+        a=md5hh(a,b,c,d,x[o+13],4,0x289b7ec6); d=md5hh(d,a,b,c,x[o+0],11,0xeaa127fa); c=md5hh(c,d,a,b,x[o+3],16,0xd4ef3085); b=md5hh(b,c,d,a,x[o+6],23,0x04881d05);
+        a=md5hh(a,b,c,d,x[o+9],4,0xd9d4d039); d=md5hh(d,a,b,c,x[o+12],11,0xe6db99e5); c=md5hh(c,d,a,b,x[o+15],16,0x1fa27cf8); b=md5hh(b,c,d,a,x[o+2],23,0xc4ac5665);
+
+        a=md5ii(a,b,c,d,x[o+0],6,0xf4292244); d=md5ii(d,a,b,c,x[o+7],10,0x432aff97); c=md5ii(c,d,a,b,x[o+14],15,0xab9423a7); b=md5ii(b,c,d,a,x[o+5],21,0xfc93a039);
+        a=md5ii(a,b,c,d,x[o+12],6,0x655b59c3); d=md5ii(d,a,b,c,x[o+3],10,0x8f0ccc92); c=md5ii(c,d,a,b,x[o+10],15,0xffeff47d); b=md5ii(b,c,d,a,x[o+1],21,0x85845dd1);
+        a=md5ii(a,b,c,d,x[o+8],6,0x6fa87e4f); d=md5ii(d,a,b,c,x[o+15],10,0xfe2ce6e0); c=md5ii(c,d,a,b,x[o+6],15,0xa3014314); b=md5ii(b,c,d,a,x[o+13],21,0x4e0811a1);
+        a=md5ii(a,b,c,d,x[o+4],6,0xf7537e82); d=md5ii(d,a,b,c,x[o+11],10,0xbd3af235); c=md5ii(c,d,a,b,x[o+2],15,0x2ad7d2bb); b=md5ii(b,c,d,a,x[o+9],21,0xeb86d391);
+
+        a = safeAdd(a, olda);
+        b = safeAdd(b, oldb);
+        c = safeAdd(c, oldc);
+        d = safeAdd(d, oldd);
+      }
+
+      function wordToHex(val) {
+        var hex = '';
+        for (var j = 0; j < 4; j++) {
+          hex += ((val >>> (j * 8)) & 0xff).toString(16).padStart(2, '0');
+        }
+        return hex;
+      }
+
+      function wordsToBytes(words) {
+        var bytes = new Uint8Array(16);
+        for (var i = 0; i < 4; i++) {
+          var w = words[i];
+          bytes[i*4] = w & 0xff;
+          bytes[i*4+1] = (w >>> 8) & 0xff;
+          bytes[i*4+2] = (w >>> 16) & 0xff;
+          bytes[i*4+3] = (w >>> 24) & 0xff;
+        }
+        return bytes;
+      }
+
+      return {
+        hex: wordToHex(a) + wordToHex(b) + wordToHex(c) + wordToHex(d),
+        bytes: wordsToBytes([a, b, c, d])
+      };
+    }
+
+    function computeMD5(uint8) {
+      return rawMD5(uint8).hex;
+    }
+
+    function computeHmacMD5(keyBytes, msgBytes) {
+      var block = new Uint8Array(64);
+      if (keyBytes.length > 64) {
+        block.set(rawMD5(keyBytes).bytes);
+      } else {
+        block.set(keyBytes);
+      }
+
+      var ipad = new Uint8Array(64);
+      var opad = new Uint8Array(64);
+      for (var i = 0; i < 64; i++) {
+        ipad[i] = block[i] ^ 0x36;
+        opad[i] = block[i] ^ 0x5c;
+      }
+
+      var innerMsg = new Uint8Array(64 + msgBytes.length);
+      innerMsg.set(ipad, 0);
+      innerMsg.set(msgBytes, 64);
+      var innerDigest = rawMD5(innerMsg).bytes;
+
+      var outerMsg = new Uint8Array(64 + 16);
+      outerMsg.set(opad, 0);
+      outerMsg.set(innerDigest, 64);
+
+      return rawMD5(outerMsg).hex;
+    }
+
+    // --- ArrayBuffer to Hex String Helper ---
+    function bufToHex(buffer, isUppercase) {
+      const bytes = new Uint8Array(buffer);
+      let hex = '';
+      for (let i = 0; i < bytes.length; i++) {
+        hex += bytes[i].toString(16).padStart(2, '0');
+      }
+      return isUppercase ? hex.toUpperCase() : hex.toLowerCase();
+    }
+
+    // --- Mode Switch (Text vs File) ---
+    function setInputMode(mode) {
+      currentInputMode = mode;
+      if (mode === 'text') {
+        hashModeTextBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+        hashModeTextBtn.classList.add('bg-[#FF5722]', 'text-white', 'shadow-lg');
+        hashModeFileBtn.classList.remove('bg-[#FF5722]', 'text-white', 'shadow-lg');
+        hashModeFileBtn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+
+        hashTextInputContainer.classList.remove('hidden');
+        hashFileInputContainer.classList.add('hidden');
+        processHashes();
+      } else {
+        hashModeFileBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+        hashModeFileBtn.classList.add('bg-[#FF5722]', 'text-white', 'shadow-lg');
+        hashModeTextBtn.classList.remove('bg-[#FF5722]', 'text-white', 'shadow-lg');
+        hashModeTextBtn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+
+        hashFileInputContainer.classList.remove('hidden');
+        hashTextInputContainer.classList.add('hidden');
+        processHashes();
+      }
+    }
+
+    hashModeTextBtn.addEventListener('click', () => setInputMode('text'));
+    hashModeFileBtn.addEventListener('click', () => setInputMode('file'));
+
+    // --- Process All 4 Hashes ---
+    async function processHashes() {
+      const isUppercase = optUppercaseHex.checked;
+      const secretStr = hmacSecretInput.value;
+      const hasSecret = secretStr.length > 0;
+
+      if (hasSecret) {
+        hmacStatusPill.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 font-bold font-mono text-[10px] uppercase';
+        hmacStatusPill.textContent = 'HMAC Keyed Digest';
+      } else {
+        hmacStatusPill.className = 'px-2.5 py-0.5 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-400 font-mono text-[10px]';
+        hmacStatusPill.textContent = 'Standard Digest';
+      }
+
+      let bytesData;
+      if (currentInputMode === 'file') {
+        if (!fileArrayBuffer) {
+          hashMd5Val.value = '';
+          hashSha1Val.value = '';
+          hashSha256Val.value = '';
+          hashSha512Val.value = '';
+          return;
+        }
+        bytesData = new Uint8Array(fileArrayBuffer);
+      } else {
+        const text = hashTextInput.value;
+        hashTextStats.textContent = `${text.length.toLocaleString()} chars`;
+        bytesData = new TextEncoder().encode(text);
+      }
+
+      if (bytesData.length === 0) {
+        hashMd5Val.value = '';
+        hashSha1Val.value = '';
+        hashSha256Val.value = '';
+        hashSha512Val.value = '';
+        return;
+      }
+
+      // 1. MD5 / HMAC-MD5
+      try {
+        let md5Hex = '';
+        if (hasSecret) {
+          const secretBytes = new TextEncoder().encode(secretStr);
+          md5Hex = computeHmacMD5(secretBytes, bytesData);
+        } else {
+          md5Hex = computeMD5(bytesData);
+        }
+        hashMd5Val.value = isUppercase ? md5Hex.toUpperCase() : md5Hex.toLowerCase();
+      } catch (e) {
+        hashMd5Val.value = 'ERROR';
+      }
+
+      // 2. SHA-1, SHA-256, SHA-512 via Web Crypto API
+      const algs = [
+        { name: 'SHA-1', elem: hashSha1Val },
+        { name: 'SHA-256', elem: hashSha256Val },
+        { name: 'SHA-512', elem: hashSha512Val }
+      ];
+
+      for (const item of algs) {
+        try {
+          let digestBuf;
+          if (hasSecret) {
+            const secretBytes = new TextEncoder().encode(secretStr);
+            const cryptoKey = await window.crypto.subtle.importKey(
+              'raw',
+              secretBytes,
+              { name: 'HMAC', hash: { name: item.name } },
+              false,
+              ['sign']
+            );
+            digestBuf = await window.crypto.subtle.sign('HMAC', cryptoKey, bytesData);
+          } else {
+            digestBuf = await window.crypto.subtle.digest(item.name, bytesData);
+          }
+          item.elem.value = bufToHex(digestBuf, isUppercase);
+        } catch (err) {
+          item.elem.value = 'ERROR';
+        }
+      }
+    }
+
+    // --- File Dropzone & Change Listeners ---
+    hashFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      hashFileStats.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        fileArrayBuffer = evt.target.result;
+        processHashes();
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    const dropLabel = hashFileInputContainer.querySelector('label');
+    if (dropLabel) {
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropLabel.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          dropLabel.classList.add('border-[#FF5722]', 'bg-[#FF5722]/5');
+        }, false);
+      });
+      ['dragleave', 'drop'].forEach(eventName => {
+        dropLabel.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          dropLabel.classList.remove('border-[#FF5722]', 'bg-[#FF5722]/5');
+        }, false);
+      });
+      dropLabel.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        if (dt.files && dt.files[0]) {
+          hashFileInput.files = dt.files;
+          hashFileInput.dispatchEvent(new Event('change'));
+        }
+      });
+    }
+
+    // Input Event Listeners
+    hashTextInput.addEventListener('input', processHashes);
+    hmacSecretInput.addEventListener('input', processHashes);
+    optUppercaseHex.addEventListener('change', processHashes);
+
+    // Copy Single Hash Buttons
+    document.querySelectorAll('.copy-single-hash-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        const targetElem = document.getElementById(targetId);
+        if (!targetElem || !targetElem.value) return;
+
+        navigator.clipboard.writeText(targetElem.value).then(() => {
+          const span = btn.querySelector('span');
+          const originalText = span.textContent;
+          span.textContent = 'Copied!';
+          setTimeout(() => { span.textContent = originalText; }, 1800);
+        });
+      });
+    });
+
+    // Copy All Hashes Button
+    copyAllHashesBtn.addEventListener('click', () => {
+      const isHmac = hmacSecretInput.value.length > 0;
+      const lines = [
+        `=== Bugsnip Cryptographic Hashes (${isHmac ? 'HMAC Keyed' : 'Standard Digest'}) ===`,
+        `MD5: ${hashMd5Val.value}`,
+        `SHA-1: ${hashSha1Val.value}`,
+        `SHA-256: ${hashSha256Val.value}`,
+        `SHA-512: ${hashSha512Val.value}`
+      ].join('\n');
+
+      navigator.clipboard.writeText(lines).then(() => {
+        copyAllLabel.textContent = 'All Hashes Copied!';
+        setTimeout(() => { copyAllLabel.textContent = 'Copy All Hashes'; }, 2000);
+      });
+    });
+
+    // Clear Button
+    hashClearBtn.addEventListener('click', () => {
+      hashTextInput.value = '';
+      hmacSecretInput.value = '';
+      hashFileInput.value = '';
+      fileArrayBuffer = null;
+      hashTextStats.textContent = '0 chars';
+      hashFileStats.textContent = 'No file selected';
+      processHashes();
+    });
+
+    // Sample Button
+    hashSampleBtn.addEventListener('click', () => {
+      if (currentInputMode === 'text') {
+        hashTextInput.value = "The quick brown fox jumps over the lazy dog";
+        hmacSecretInput.value = "";
+        processHashes();
+      } else {
+        setInputMode('text');
+        hashTextInput.value = "The quick brown fox jumps over the lazy dog";
+        hmacSecretInput.value = "";
+        processHashes();
+      }
+    });
+
+    // Load initial sample
+    hashSampleBtn.click();
+  })();
+</script>

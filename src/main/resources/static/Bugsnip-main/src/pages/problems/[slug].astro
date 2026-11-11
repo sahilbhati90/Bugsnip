@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ProblemWorkspace } from '../../components/problems/ProblemWorkspace';
+import { marked } from 'marked';
+
+const { slug } = Astro.params;
+
+const apiUrl =
+  import.meta.env.PUBLIC_API_URL ||
+  import.meta.env.PUBLIC_API_BASE_URL ||
+  'http://localhost:8080';
+
+let problem: any = null;
+let allProblems: any[] = [];
+let descriptionHtml = '';
+let fetchError = false;
+
+try {
+  const [problemRes, listRes] = await Promise.all([
+    fetch(`${apiUrl.replace(/\/+$/, '')}/api/problems/${slug}`, {
+      headers: { Accept: 'application/json' },
+    }),
+    fetch(`${apiUrl.replace(/\/+$/, '')}/api/problems`, {
+      headers: { Accept: 'application/json' },
+    }),
+  ]);
+
+  if (problemRes.status === 404) {
+    return Astro.redirect('/404');
+  }
+
+  if (problemRes.ok) {
+    problem = await problemRes.json();
+    if (problem && problem.description) {
+      descriptionHtml = await marked.parse(problem.description);
+    }
+  } else {
+    fetchError = true;
+  }
+
+  if (listRes.ok) {
+    allProblems = await listRes.json();
+  }
+} catch (err) {
+  fetchError = true;
+}
+
+const problemData = problem
+  ? {
+      ...problem,
+      descriptionHtml,
+    }
+  : null;
+
+const pageTitle = problem
+  ? `${problem.problemNumber ? `${problem.problemNumber}. ` : ''}${problem.title} — Bugsnip`
+  : 'Problem — Bugsnip';
+---
+
+{fetchError || !problemData ? (
+  <BaseLayout title="Problem Not Found — Bugsnip" maxWidth="1200px">
+    <div class="max-w-xl mx-auto py-16 text-center">
+      <div class="p-8 rounded-2xl bg-[#0f172a]/80 border border-white/10 shadow-xl backdrop-blur-md">
+        <div class="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 flex items-center justify-center mx-auto mb-4">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+        </div>
+        <h2 class="text-xl font-bold text-white mb-2">Unable to Load Problem</h2>
+        <p class="text-slate-400 text-sm mb-6">
+          We could not load this problem. The backend service may be starting up or the problem was moved.
+        </p>
+        <a
+          href="/problems"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ff5722] hover:bg-[#ff7043] text-white font-medium text-sm transition-all shadow-lg shadow-[#ff5722]/20"
+        >
+          ← Back to Problem List
+        </a>
+      </div>
+    </div>
+  </BaseLayout>
+) : (
+  <BaseLayout
+    title={pageTitle}
+    description={`Solve ${problem.title} on Bugsnip.`}
+    hideNavbar={true}
+    hideFooter={true}
+    fullHeight={true}
+  >
+    <ProblemWorkspace
+      client:only="react"
+      problem={problemData}
+      allProblems={allProblems}
+    />
+  </BaseLayout>
+)}
+
+<style is:global>
+  astro-dev-toolbar {
+    display: none !important;
+  }
+</style>

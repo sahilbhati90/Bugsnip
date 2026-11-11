@@ -1,0 +1,493 @@
+---
+import {
+  Zap,
+  Copy,
+  Sliders,
+  ShieldCheck,
+  CheckCircle2,
+  XCircle,
+  Palette,
+} from "lucide-react";
+
+const PRESET_PALETTES = [
+  { name: 'Bugsnip Orange', hex: '#FF5722' },
+  { name: 'Emerald Green', hex: '#10B981' },
+  { name: 'Indigo Web', hex: '#6366F1' },
+  { name: 'Amber Gold', hex: '#F59E0B' },
+  { name: 'Rose Pink', hex: '#F43F5E' },
+  { name: 'Cyan Sky', hex: '#06B6D4' },
+  { name: 'Slate Gray', hex: '#64748B' },
+  { name: 'Pure Dark', hex: '#080C14' },
+];
+---
+
+<div class="space-y-6 min-h-[500px]">
+
+  <!-- Top Main Swatch & Visual Color Picker -->
+  <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-6">
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+
+      <!-- Visual Swatch Card -->
+      <div class="flex items-center gap-5 w-full sm:w-auto">
+        <div class="relative group shrink-0">
+          <div
+            id="cc-swatch"
+            class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-slate-700 shadow-xl transition-transform duration-200 group-hover:scale-105"
+            style="background-color: #FF5722"
+            aria-label="Color preview swatch: Bugsnip Interactive Color Converter and WCAG Contrast Calculator"
+            role="img"
+          ></div>
+          <input
+            type="color"
+            id="cc-color-picker"
+            value="#ff5722"
+            class="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
+            title="Click to open visual browser color picker"
+            aria-label="Interactive visual color picker"
+          />
+        </div>
+        <div class="space-y-1">
+          <div class="text-xl sm:text-2xl font-bold font-mono text-slate-100 tracking-tight flex items-center gap-2">
+            <span id="cc-hex-display">#FF5722</span>
+          </div>
+          <p class="text-xs text-slate-400 font-mono">Click color swatch to launch visual browser picker</p>
+          <div class="flex flex-wrap gap-2 pt-1 text-[11px] font-mono text-slate-300">
+            <span id="cc-rgb-badge" class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800">rgb(255, 87, 34)</span>
+            <span id="cc-hsl-badge" class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800">hsl(14, 100%, 57%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Preset Palette Loaders -->
+      <div class="space-y-2 w-full sm:w-auto">
+        <label class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
+          <Palette class="w-4 h-4 min-w-[16px] min-h-[16px] text-[#FF5722] shrink-0" width="16" height="16" />
+          <span>Sample Color Presets</span>
+        </label>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Sample color presets">
+          {PRESET_PALETTES.map((p) => (
+            <button
+              type="button"
+              data-preset-hex={p.hex}
+              class="cc-preset-btn w-7 h-7 rounded-lg border border-slate-700 transition-transform hover:scale-110 cursor-pointer shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FF5722]"
+              style={`background-color: ${p.hex}`}
+              title={`${p.name} (${p.hex})`}
+              aria-label={`Load preset ${p.name} (${p.hex})`}
+            ></button>
+          ))}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Synced Inputs Grid (HEX, RGB, HSL, HSV/HSB, OKLCH) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 pt-4 border-t border-slate-800">
+
+      <!-- HEX Input -->
+      <div class="p-3.5 bg-slate-950 border border-slate-800 rounded-xl space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-slate-400 font-semibold">HEX Code</span>
+          <button id="cc-copy-hex" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy HEX value" aria-label="Copy HEX color code">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+        <input id="cc-hex-input" type="text" value="#FF5722" aria-label="HEX color value input"
+          class="w-full bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-3 py-1.5 rounded-lg focus:outline-none focus:border-[#FF5722] font-semibold" />
+      </div>
+
+      <!-- RGB Input -->
+      <div class="p-3.5 bg-slate-950 border border-slate-800 rounded-xl space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-slate-400 font-semibold">RGB Space</span>
+          <button id="cc-copy-rgb" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy RGB value" aria-label="Copy RGB color string">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+        <div class="grid grid-cols-3 gap-1">
+          <input id="cc-r" type="number" min="0" max="255" value="255" aria-label="Red channel 0 to 255" class="bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-1.5 py-1 rounded focus:outline-none focus:border-[#FF5722] text-center" title="Red (0-255)" />
+          <input id="cc-g" type="number" min="0" max="255" value="87" aria-label="Green channel 0 to 255" class="bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-1.5 py-1 rounded focus:outline-none focus:border-[#FF5722] text-center" title="Green (0-255)" />
+          <input id="cc-b" type="number" min="0" max="255" value="34" aria-label="Blue channel 0 to 255" class="bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-1.5 py-1 rounded focus:outline-none focus:border-[#FF5722] text-center" title="Blue (0-255)" />
+        </div>
+      </div>
+
+      <!-- HSL Input -->
+      <div class="p-3.5 bg-slate-950 border border-slate-800 rounded-xl space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-slate-400 font-semibold">HSL Space</span>
+          <button id="cc-copy-hsl" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy HSL value" aria-label="Copy HSL color string">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+        <input id="cc-hsl-input" type="text" readonly aria-label="HSL color representation"
+          class="w-full bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-3 py-1.5 rounded-lg select-all font-semibold" />
+      </div>
+
+      <!-- HSV / HSB Input -->
+      <div class="p-3.5 bg-slate-950 border border-slate-800 rounded-xl space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-slate-400 font-semibold">HSV / HSB</span>
+          <button id="cc-copy-hsv" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy HSV/HSB value" aria-label="Copy HSV / HSB color string">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+        <input id="cc-hsv-input" type="text" readonly aria-label="HSV and HSB color representation"
+          class="w-full bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-3 py-1.5 rounded-lg select-all font-semibold" />
+      </div>
+
+      <!-- OKLCH Input -->
+      <div class="p-3.5 bg-slate-950 border border-slate-800 rounded-xl space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-slate-400 font-semibold">OKLCH Space</span>
+          <button id="cc-copy-oklch" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy OKLCH value" aria-label="Copy OKLCH color string">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+        <input id="cc-oklch-input" type="text" readonly aria-label="OKLCH modern CSS color representation"
+          class="w-full bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-3 py-1.5 rounded-lg select-all font-semibold" />
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WCAG 2.1 Contrast Ratio Checker -->
+  <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-6">
+    <div class="flex items-center justify-between">
+      <div class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
+        <ShieldCheck class="w-4 h-4 min-w-[16px] min-h-[16px] text-[#FF5722] shrink-0" width="16" height="16" />
+        <span>WCAG 2.1 Accessibility Contrast Analyzer</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Contrast Against Light -->
+      <div class="p-5 bg-slate-950 border border-slate-800 rounded-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono font-bold text-slate-300">Light Background (#FFFFFF)</span>
+          <span id="cc-contrast-white-ratio" class="text-lg font-mono font-extrabold text-[#FF5722]">—</span>
+        </div>
+        <div class="p-4 rounded-xl bg-white space-y-1.5 shadow-inner">
+          <div id="cc-preview-white-h" class="text-sm font-bold">Sample Heading Text</div>
+          <p id="cc-preview-white-p" class="text-xs leading-relaxed font-normal">The quick brown fox jumps over the lazy dog. Web accessibility ensures equal access for all users.</p>
+        </div>
+        <div id="cc-wcag-white-badges" class="grid grid-cols-2 gap-2 text-xs font-mono pt-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Contrast Against Dark -->
+      <div class="p-5 bg-slate-950 border border-slate-800 rounded-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono font-bold text-slate-300">Dark Background (#080C14)</span>
+          <span id="cc-contrast-dark-ratio" class="text-lg font-mono font-extrabold text-[#FF5722]">—</span>
+        </div>
+        <div class="p-4 rounded-xl bg-[#080c14] border border-slate-800 space-y-1.5 shadow-inner">
+          <div id="cc-preview-dark-h" class="text-sm font-bold">Sample Heading Text</div>
+          <p id="cc-preview-dark-p" class="text-xs leading-relaxed font-normal">The quick brown fox jumps over the lazy dog. Web accessibility ensures equal access for all users.</p>
+        </div>
+        <div id="cc-wcag-dark-badges" class="grid grid-cols-2 gap-2 text-xs font-mono pt-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CSS Code Output Generator -->
+  <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
+    <div class="flex items-center justify-between">
+      <div class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
+        <Zap class="w-4 h-4 min-w-[16px] min-h-[16px] text-[#FF5722] shrink-0" width="16" height="16" />
+        <span>CSS & Framework Export Snippets</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 font-mono text-xs">
+
+      <!-- CSS Variable -->
+      <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400 text-[11px] font-semibold">CSS Custom Property</span>
+          <button id="cc-copy-css-var" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy CSS Variable" aria-label="Copy CSS custom property snippet">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+        <code id="cc-snippet-css-var" class="block p-2 bg-slate-900 border border-slate-800 rounded text-[#FF5722] break-all">--primary-color: #ff5722;</code>
+      </div>
+
+      <!-- Tailwind Class -->
+      <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400 text-[11px] font-semibold">Tailwind CSS Classes</span>
+          <button id="cc-copy-tw" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy Tailwind Classes" aria-label="Copy Tailwind CSS classes">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+        <code id="cc-snippet-tw" class="block p-2 bg-slate-900 border border-slate-800 rounded text-[#FF5722] break-all">bg-[#ff5722] text-[#ff5722]</code>
+      </div>
+
+      <!-- OKLCH String -->
+      <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400 text-[11px] font-semibold">Modern OKLCH String</span>
+          <button id="cc-copy-oklch-css" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy OKLCH String" aria-label="Copy OKLCH color string">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+        <code id="cc-snippet-oklch" class="block p-2 bg-slate-900 border border-slate-800 rounded text-[#FF5722] break-all">oklch(...)</code>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<style>
+  select, input, textarea {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #1e293b !important;
+  }
+  option {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+  }
+</style>
+
+<script>
+  function initColorConverterTool() {
+    if (!document.getElementById('cc-hex-input')) return;
+    let r = 255, g = 87, b = 34;
+
+    // ---- Color math helpers ----
+    function rgbToHex(r: number, g: number, b: number): string {
+      const h = (n: number) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+      return `#${h(r)}${h(g)}${h(b)}`;
+    }
+
+    function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
+      let c = hex.replace(/^#/, '').trim();
+      if (c.length === 3) c = c.split('').map(x => x + x).join('');
+      if (c.length !== 6) return null;
+      const n = parseInt(c, 16);
+      if (isNaN(n)) return null;
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function rgbToHsl(r: number, g: number, b: number): { h: number; s: number; l: number } {
+      const rN = r/255, gN = g/255, bN = b/255;
+      const max = Math.max(rN, gN, bN), min = Math.min(rN, gN, bN);
+      let h = 0, s = 0;
+      const l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case rN: h = (gN - bN) / d + (gN < bN ? 6 : 0); break;
+          case gN: h = (bN - rN) / d + 2; break;
+          case bN: h = (rN - gN) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    function rgbToHsv(r: number, g: number, b: number): { h: number; s: number; v: number } {
+      const rN = r / 255, gN = g / 255, bN = b / 255;
+      const max = Math.max(rN, gN, bN), min = Math.min(rN, gN, bN);
+      const d = max - min;
+      let h = 0;
+      const s = max === 0 ? 0 : d / max;
+      const v = max;
+      if (max !== min) {
+        switch (max) {
+          case rN: h = (gN - bN) / d + (gN < bN ? 6 : 0); break;
+          case gN: h = (bN - rN) / d + 2; break;
+          case bN: h = (rN - gN) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return { h: Math.round(h * 360), s: Math.round(s * 100), v: Math.round(v * 100) };
+    }
+
+    function rgbToOklch(r: number, g: number, b: number): string {
+      const toLinear = (c: number) => { const n = c/255; return n <= 0.04045 ? n/12.92 : Math.pow((n+0.055)/1.055, 2.4); };
+      const rL = toLinear(r), gL = toLinear(g), bL = toLinear(b);
+      const l_lms = Math.cbrt(0.4122214708*rL + 0.5363325363*gL + 0.0514459929*bL);
+      const m_lms = Math.cbrt(0.2119034982*rL + 0.6806995451*gL + 0.1073969566*bL);
+      const s_lms = Math.cbrt(0.0883024619*rL + 0.2817188376*gL + 0.6299787005*bL);
+      const L = 0.2104542553*l_lms + 0.7936177850*m_lms - 0.0040720468*s_lms;
+      const a = 1.9779984951*l_lms - 2.4285922050*m_lms + 0.4505937099*s_lms;
+      const bOk = 0.0259040371*l_lms + 0.7827717662*m_lms - 0.8086758033*s_lms;
+      const C = Math.sqrt(a*a + bOk*bOk);
+      let h = (Math.atan2(bOk, a) * 180) / Math.PI;
+      if (h < 0) h += 360;
+      return `oklch(${L.toFixed(3)} ${C.toFixed(3)} ${isNaN(h) ? '0.0' : h.toFixed(1)})`;
+    }
+
+    function getRelativeLuminance(r: number, g: number, b: number): number {
+      const t = (c: number) => { const s = c/255; return s <= 0.04045 ? s/12.92 : Math.pow((s+0.055)/1.055, 2.4); };
+      return 0.2126*t(r) + 0.7152*t(g) + 0.0722*t(b);
+    }
+
+    function getContrastRatio(l1: number, l2: number): number {
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    const ICON_CHECK_GREEN = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-emerald-400"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>`;
+    const ICON_X_RED = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-red-400"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>`;
+    const ICON_COPY_SM = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+    const ICON_CHECK_SM = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-emerald-400"><path d="m5 12 5 5L20 7"/></svg>`;
+
+    function wcagBadge(label: string, passes: boolean): string {
+      const cls = passes
+        ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+        : 'bg-red-500/10 border-red-500/30 text-red-400';
+      const icon = passes ? ICON_CHECK_GREEN : ICON_X_RED;
+      return `<div class="p-2 rounded-lg border flex items-center justify-between ${cls}"><span>${label}</span>${icon}</div>`;
+    }
+
+    function updateAll() {
+      const hex = rgbToHex(r, g, b);
+      const hsl = rgbToHsl(r, g, b);
+      const hsv = rgbToHsv(r, g, b);
+      const oklch = rgbToOklch(r, g, b);
+      const rgbStr = `rgb(${r}, ${g}, ${b})`;
+      const hslStr = `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
+      const hsvStr = `hsv(${hsv.h}, ${hsv.s}%, ${hsv.v}%)`;
+
+      // Swatch & picker
+      const swatch = document.getElementById('cc-swatch');
+      const picker = document.getElementById('cc-color-picker') as HTMLInputElement | null;
+      if (swatch) swatch.style.backgroundColor = hex;
+      if (picker) picker.value = hex;
+
+      // Display values
+      const hexDisplay = document.getElementById('cc-hex-display');
+      if (hexDisplay) hexDisplay.textContent = hex.toUpperCase();
+
+      const hexInput = document.getElementById('cc-hex-input') as HTMLInputElement | null;
+      if (hexInput && document.activeElement !== hexInput) hexInput.value = hex.toUpperCase();
+
+      const rgbBadge = document.getElementById('cc-rgb-badge');
+      if (rgbBadge) rgbBadge.textContent = rgbStr;
+      const hslBadge = document.getElementById('cc-hsl-badge');
+      if (hslBadge) hslBadge.textContent = hslStr;
+
+      const hslInput = document.getElementById('cc-hsl-input') as HTMLInputElement | null;
+      if (hslInput) hslInput.value = hslStr;
+      const hsvInput = document.getElementById('cc-hsv-input') as HTMLInputElement | null;
+      if (hsvInput) hsvInput.value = hsvStr;
+      const oklchInput = document.getElementById('cc-oklch-input') as HTMLInputElement | null;
+      if (oklchInput) oklchInput.value = oklch;
+
+      // RGB channel inputs
+      const rIn = document.getElementById('cc-r') as HTMLInputElement | null;
+      const gIn = document.getElementById('cc-g') as HTMLInputElement | null;
+      const bIn = document.getElementById('cc-b') as HTMLInputElement | null;
+      if (rIn && document.activeElement !== rIn) rIn.value = String(r);
+      if (gIn && document.activeElement !== gIn) gIn.value = String(g);
+      if (bIn && document.activeElement !== bIn) bIn.value = String(b);
+
+      // Previews
+      const previewWhiteH = document.getElementById('cc-preview-white-h');
+      const previewWhiteP = document.getElementById('cc-preview-white-p');
+      const previewDarkH = document.getElementById('cc-preview-dark-h');
+      const previewDarkP = document.getElementById('cc-preview-dark-p');
+      if (previewWhiteH) previewWhiteH.style.color = hex;
+      if (previewWhiteP) previewWhiteP.style.color = hex;
+      if (previewDarkH) previewDarkH.style.color = hex;
+      if (previewDarkP) previewDarkP.style.color = hex;
+
+      // WCAG
+      const lum = getRelativeLuminance(r, g, b);
+      const cWhite = getContrastRatio(lum, 1.0);
+      const cDark = getContrastRatio(lum, 0.0035);
+
+      const crWhite = document.getElementById('cc-contrast-white-ratio');
+      if (crWhite) crWhite.textContent = `${cWhite.toFixed(2)}:1`;
+      const crDark = document.getElementById('cc-contrast-dark-ratio');
+      if (crDark) crDark.textContent = `${cDark.toFixed(2)}:1`;
+
+      const whiteBadges = document.getElementById('cc-wcag-white-badges');
+      if (whiteBadges) whiteBadges.innerHTML = [
+        wcagBadge('AA Normal (4.5:1)', cWhite >= 4.5),
+        wcagBadge('AA Large (3.0:1)', cWhite >= 3.0),
+        wcagBadge('AAA Normal (7.0:1)', cWhite >= 7.0),
+        wcagBadge('AAA Large (4.5:1)', cWhite >= 4.5),
+      ].join('');
+
+      const darkBadges = document.getElementById('cc-wcag-dark-badges');
+      if (darkBadges) darkBadges.innerHTML = [
+        wcagBadge('AA Normal (4.5:1)', cDark >= 4.5),
+        wcagBadge('AA Large (3.0:1)', cDark >= 3.0),
+        wcagBadge('AAA Normal (7.0:1)', cDark >= 7.0),
+        wcagBadge('AAA Large (4.5:1)', cDark >= 4.5),
+      ].join('');
+
+      // CSS snippets
+      const snipCssVar = document.getElementById('cc-snippet-css-var');
+      if (snipCssVar) snipCssVar.textContent = `--primary-color: ${hex.toLowerCase()};`;
+      const snipTw = document.getElementById('cc-snippet-tw');
+      if (snipTw) snipTw.textContent = `bg-[${hex.toLowerCase()}] text-[${hex.toLowerCase()}]`;
+      const snipOklch = document.getElementById('cc-snippet-oklch');
+      if (snipOklch) snipOklch.textContent = oklch;
+    }
+
+    function setFromHex(hex: string) {
+      const parsed = hexToRgb(hex);
+      if (parsed) { r = parsed.r; g = parsed.g; b = parsed.b; updateAll(); }
+    }
+
+    function copyWithFeedback(btnId: string, getValue: () => string) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(getValue());
+        btn.innerHTML = ICON_CHECK_SM;
+        setTimeout(() => { btn.innerHTML = ICON_COPY_SM; }, 1800);
+      });
+    }
+
+    // Wire up inputs
+    const picker = document.getElementById('cc-color-picker') as HTMLInputElement | null;
+    picker?.addEventListener('input', () => setFromHex(picker.value));
+
+    const hexInput = document.getElementById('cc-hex-input') as HTMLInputElement | null;
+    hexInput?.addEventListener('input', () => setFromHex(hexInput.value));
+
+    const rIn = document.getElementById('cc-r') as HTMLInputElement | null;
+    rIn?.addEventListener('input', () => { r = Math.max(0, Math.min(255, Number(rIn.value))); updateAll(); });
+
+    const gIn = document.getElementById('cc-g') as HTMLInputElement | null;
+    gIn?.addEventListener('input', () => { g = Math.max(0, Math.min(255, Number(gIn.value))); updateAll(); });
+
+    const bIn = document.getElementById('cc-b') as HTMLInputElement | null;
+    bIn?.addEventListener('input', () => { b = Math.max(0, Math.min(255, Number(bIn.value))); updateAll(); });
+
+    // Preset buttons
+    document.querySelectorAll('.cc-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => { setFromHex((btn as HTMLElement).dataset.presetHex || '#000'); });
+    });
+
+    // Copy buttons
+    copyWithFeedback('cc-copy-hex', () => rgbToHex(r, g, b).toUpperCase());
+    copyWithFeedback('cc-copy-rgb', () => `rgb(${r}, ${g}, ${b})`);
+    copyWithFeedback('cc-copy-hsl', () => { const hsl = rgbToHsl(r, g, b); return `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`; });
+    copyWithFeedback('cc-copy-hsv', () => { const hsv = rgbToHsv(r, g, b); return `hsv(${hsv.h}, ${hsv.s}%, ${hsv.v}%)`; });
+    copyWithFeedback('cc-copy-oklch', () => rgbToOklch(r, g, b));
+    copyWithFeedback('cc-copy-css-var', () => `--primary-color: ${rgbToHex(r, g, b).toLowerCase()};`);
+    copyWithFeedback('cc-copy-tw', () => { const h = rgbToHex(r, g, b).toLowerCase(); return `bg-[${h}] text-[${h}]`; });
+    copyWithFeedback('cc-copy-oklch-css', () => rgbToOklch(r, g, b));
+
+    updateAll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initColorConverterTool);
+  } else {
+    initColorConverterTool();
+  }
+  document.addEventListener('astro:page-load', initColorConverterTool);
+</script>

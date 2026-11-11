@@ -1,0 +1,394 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CsvToExcelTool from '../../components/tools/dev/CsvToExcelTool.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  FileSpreadsheet, 
+  ChevronRight, 
+  ShieldCheck, 
+  ArrowRight,
+  Code2,
+  Zap,
+  Lock,
+  Cpu
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'csv-to-excel' || t.id === 'csv-to-excel') || {
+  id: 'csv-to-excel',
+  slug: 'csv-to-excel',
+  category: 'dev' as const,
+  title: 'CSV to Excel Converter',
+  shortDescription: 'Convert CSV files and text to Excel spreadsheets (.xlsx) with live table preview and client-side processing.',
+  fullDescription: 'Convert CSV and TSV files or raw text into proper Microsoft Excel (.xlsx) spreadsheets instantly in your browser. Features RFC-4180 parsing, live table preview, quote handling, and 100% private client-side processing.',
+  keywords: [
+    'CSV to Excel Converter',
+    'CSV to XLSX Converter',
+    'CSV to Excel',
+    'Convert CSV to Excel',
+    'CSV to XLSX',
+    'CSV to Excel Converter Free',
+    'CSV to Excel Converter Online',
+    'Convert CSV to XLSX Online',
+    'CSV to Excel Online',
+    'CSV file to Excel converter',
+    'CSV to XLSX converter free',
+    'Convert CSV file to Excel',
+    'CSV Excel converter',
+    'CSV to Excel tool',
+    'CSV to XLSX tool',
+    'TSV to Excel',
+    'Client side CSV to Excel'
+  ],
+  icon: 'FileSpreadsheet',
+  faqs: [
+    {
+      question: 'What is a CSV to Excel converter?',
+      answer: 'A CSV to Excel converter is a data transformation utility that parses plain-text CSV (comma-separated values) or TSV (tab-separated values) files and converts them into structured binary Microsoft Excel (.xlsx) workbooks.'
+    },
+    {
+      question: 'Is my CSV data uploaded to any server during conversion?',
+      answer: 'No. All CSV parsing and binary Excel workbook (.xlsx) generation execute 100% client-side inside your browser JavaScript engine. Your files and spreadsheet data are never transmitted over external network servers.'
+    },
+    {
+      question: 'Which CSV delimiters and line endings are supported?',
+      answer: 'The converter auto-detects common separators including commas (,), tabs (\\t for TSV), semicolons (;), and pipes (|), while also offering manual delimiter selection. It handles standard CRLF (Windows) and LF (Unix/Mac) line breaks.'
+    },
+    {
+      question: 'How are quoted fields and multiline CSV rows handled?',
+      answer: 'Surrounded fields containing internal commas, escaped double quotes (""), or multiline text breaks are parsed according to RFC-4180 standards, preserving exact text content within individual cells without distorting row structure.'
+    },
+    {
+      question: 'Can I preview my CSV data before downloading as .xlsx?',
+      answer: 'Yes. An interactive live table preview grid displays the first 20 parsed rows so you can verify column boundaries, headers, and cell values prior to downloading.'
+    },
+    {
+      question: 'What happens if my CSV has inconsistent column counts (ragged rows)?',
+      answer: 'The tool checks column counts across all rows and displays an informative warning alert highlighting the specific row numbers, while permitting export so no row data is discarded.'
+    },
+    {
+      question: 'Does converting CSV to Excel preserve formulas, macros, or styling?',
+      answer: 'Plain-text CSV files only store raw cell string values and do not contain native Excel formulas, macros, or cell styles. The converter transfers all text, numeric, and date string values cleanly into a standard .xlsx workbook with calculated column widths.'
+    }
+  ]
+};
+
+const title = "CSV to Excel Converter – Free Online .xlsx Tool | Bugsnip";
+const description = "Convert CSV and TSV files into Excel spreadsheets (.xlsx) online with live table preview, delimiter override, and 100% private client-side processing.";
+const canonicalUrl = "https://bugsnip.com/dev/csv-to-excel";
+const ogImage = "/favicon.svg";
+
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "CSV to Excel Converter",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "RFC-4180 compliant CSV & TSV parsing with quote and line-break support",
+        "Client-side XLSX binary spreadsheet generation using SheetJS",
+        "Live 20-row table preview grid with column detection",
+        "Auto-detected or manual delimiter override (comma, tab, semicolon, pipe)",
+        "Optional header row toggle for datasets with or without column titles",
+        "100% private in-browser processing with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Developer Tools",
+          "item": "https://bugsnip.com/dev"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CSV to Excel Converter",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+const relatedTools = [
+  {
+    title: "Excel to CSV Converter",
+    description: "Convert Excel workbooks (.xlsx, .xls) back into clean CSV plain text with sheet selection.",
+    href: "/dev/excel-to-csv",
+    icon: FileSpreadsheet,
+    badge: "JSON Suite"
+  },
+  {
+    title: "JSON to CSV & CSV to JSON",
+    description: "Bi-directional conversion between JSON array payloads and CSV spreadsheets with object flattening.",
+    href: "/dev/json-to-csv",
+    icon: Code2,
+    badge: "JSON Suite"
+  },
+  {
+    title: "Split CSV File Online",
+    description: "Split large CSV files into smaller chunk files by row count or file count with ZIP download.",
+    href: "/dev/split-csv",
+    icon: FileSpreadsheet,
+    badge: "JSON Suite"
+  },
+  {
+    title: "JSON Formatter & Validator",
+    description: "Inspect, format, and validate complex JSON data payloads directly in your browser.",
+    href: "/dev/json-formatter",
+    icon: Code2,
+    badge: "JSON Suite"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+        <a href="/" class="hover:text-[#FF5722] transition-colors flex items-center gap-1">
+          <span>Home</span>
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <a href="/dev" class="hover:text-[#FF5722] transition-colors">
+          Developer Tools
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <span class="text-[#FF5722] font-semibold truncate" aria-current="page">
+          CSV to Excel Converter
+        </span>
+      </nav>
+
+      <!-- Primary Heading & Tool Intro -->
+      <div class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[#FF5722]" />
+          <span>JSON Suite • 100% Client-Side Engine</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-100 tracking-tight">
+          CSV to Excel Converter
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+          Convert raw CSV text or files into proper Microsoft Excel (.xlsx) workbooks instantly in your browser. Inspect your rows in the live preview grid before downloading with zero server uploads.
+        </p>
+      </div>
+
+      <!-- Main Interactive Tool -->
+      <CsvToExcelTool hideSeoSection={true} />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip CSV to Excel Converter?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and powerful spreadsheet converter designed for web developers, data analysts, and teams.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Your CSV files, spreadsheets, and tabular data are processed strictly in browser memory. Zero files are uploaded to remote servers or cloud storage.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722]">
+              <Cpu size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Browser SheetJS Engine</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Leverages high-performance WebAssembly and SheetJS parser for instant RFC-4180 CSV parsing, quote handling, and native .xlsx binary workbook generation.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <FileSpreadsheet size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Multi-Delimiter & TSV Support</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Auto-detects or allows manual selection for commas, tabs (TSV), semicolons, and pipes with full quote and multiline cell handling.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Zap size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Live Grid & Auto-Widths</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Inspect your rows in an interactive 20-row table preview grid with header row toggles and auto-calculated column widths before downloading.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How In-Browser CSV to Excel Conversion Works
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Converting CSV plain text into structured Microsoft Excel (.xlsx) workbooks directly in your browser ensures 100% data privacy, zero file size upload limits, and instant spreadsheet generation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#FF5722]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Local CSV Parsing</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              When you drop a file or paste CSV text, the browser decodes raw lines using RFC-4180 rules, preserving escaped quotes and multiline rows without server interaction.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#FF5722]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Structure Validation & Grid Preview</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              The engine checks column counts across rows, generates an interactive 20-row preview grid, and calculates optimal Excel cell widths for clear visibility.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#FF5722]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Direct Download & .xlsx Export</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              SheetJS generates an OpenXML Microsoft Excel (.xlsx) binary file directly in browser memory and triggers an immediate local download.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Data & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing.
+            </p>
+          </div>
+          <a
+            href="/dev"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] hover:underline"
+          >
+            <span>View all dev tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FF5722]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#FF5722] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="CSV to Excel Converter" 
+        renderJsonLd={false} 
+        accentColor="orange"
+      />
+
+    </div>
+  </section>
+</Layout>

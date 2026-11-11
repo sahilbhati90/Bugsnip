@@ -1,0 +1,474 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SvgPngConvertComponent from '../../../server-tools/components/SvgPngConvert.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  FileType2, 
+  Cpu, 
+  Lock, 
+  Zap, 
+  Image as ImageIcon, 
+  Sparkles, 
+  ArrowRight,
+  ArrowLeftRight,
+  Crop,
+  ChevronRight,
+  Palette,
+  CheckCircle2,
+  Sliders,
+  FileCode,
+  Layers,
+  HelpCircle
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'svg-png-converter' || t.id === 'svg-png-converter') || {
+  id: 'svg-png-converter',
+  slug: 'svg-png-converter',
+  category: 'media' as const,
+  title: 'SVG to PNG / PNG to SVG Converter',
+  shortDescription: 'Convert SVG to PNG or PNG to SVG online for free. Rasterize vectors or trace bitmap images into scalable SVG paths with custom sizes.',
+  fullDescription: 'Convert SVG to PNG or PNG to SVG online for free. Rasterize vector SVG files into crisp high-resolution PNG images with transparency or trace bitmap PNG graphics into scalable SVG bezier vector paths.',
+  keywords: [
+    'svg to png converter',
+    'png to svg converter',
+    'svg to png',
+    'png to svg',
+    'convert svg to png',
+    'convert png to svg',
+    'svg converter',
+    'png converter',
+    'svg to png online',
+    'png to svg online',
+    'vectorize png',
+    'svg rasterizer',
+    'raster to vector',
+    'convert svg to image',
+    'png to vector converter',
+    'free svg converter',
+    'high resolution svg to png'
+  ],
+  icon: 'FileType2',
+  faqs: [
+    {
+      question: 'What is Bugsnip\'s SVG to PNG & PNG to SVG Converter?',
+      answer: 'Bugsnip\'s SVG to PNG / PNG to SVG Converter is a bidirectional image utility that converts vector SVG markup into high-resolution transparent PNG images and traces raster PNG graphics into scalable SVG vector paths.'
+    },
+    {
+      question: 'How do I convert an SVG file to PNG?',
+      answer: 'Select the "SVG to PNG" tab, upload your .svg file (up to 15MB), optionally set custom pixel width/height or choose a preset like 512px, 1024px, or 2048px, and click "Convert to PNG". Your crisp, high-DPI PNG image will be generated for instant preview and download.'
+    },
+    {
+      question: 'How does PNG to SVG vector tracing work?',
+      answer: 'Select the "PNG to SVG" tab, upload your PNG graphic (up to 20MB), adjust the luminance threshold slider (0–255) to control edge contrast, select an optional fill color, and click "Trace to SVG". The Potrace vector engine traces bitmap pixels into smooth bezier curves and scalable vector paths.'
+    },
+    {
+      question: 'Does PNG to SVG conversion produce a true vector image?',
+      answer: 'Yes! Unlike tools that simply wrap a raster PNG inside an <image> SVG container, Bugsnip uses the Potrace vector engine to trace bitmap contours into true <path> vector elements. Vector tracing works best on logos, icons, line art, and high-contrast silhouettes. Photographic or multi-color gradients will be rendered as stylized monochrome vector shapes based on luminance.'
+    },
+    {
+      question: 'Can I export high-resolution PNGs from SVG files without pixelation?',
+      answer: 'Yes! Vector SVG files are rendered using a high-density 300 DPI engine. You can specify exact pixel dimensions up to 4096px or choose high-resolution presets (up to 2048px) to produce sharp PNG graphics with preserved transparency.'
+    },
+    {
+      question: 'Is this SVG and PNG converter free to use?',
+      answer: 'Yes, it is 100% free with no registration, subscriptions, usage limits, or watermarks. You can convert vectors and raster graphics as often as needed.'
+    },
+    {
+      question: 'How are my graphic files processed and are they private?',
+      answer: 'Conversions run in isolated temporary memory buffers with zero persistent disk storage or database logging. All temporary buffers are cleared immediately after processing to guarantee your privacy.'
+    }
+  ]
+};
+
+const title = "SVG to PNG / PNG to SVG Converter — Bugsnip";
+const description = "Convert SVG to PNG or PNG to SVG online for free. Rasterize vectors or trace bitmap images into scalable SVG paths with custom sizes. Fast and private.";
+const canonicalUrl = "https://bugsnip.com/media/svg-png-converter";
+const ogImage = "/favicon.svg";
+
+// Schema.org JSON-LD Structured Data (@graph)
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "SVG to PNG / PNG to SVG Converter — Bugsnip",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires a modern web browser with HTML5 Canvas and Fetch API support",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Vector SVG to high-resolution PNG rasterization with 300 DPI density",
+        "PNG bitmap to scalable SVG bezier vector path tracing via Potrace",
+        "Custom width and height pixel dimensions up to 4096px",
+        "Quick resolution presets (512px, 1024px, 2048px, natural size)",
+        "Adjustable luminance threshold slider (0 to 255) for edge contrast",
+        "Custom SVG vector fill color selection and HEX color picker",
+        "Alpha transparency preservation for PNG and SVG output",
+        "Instant live preview for both converted PNG images and SVG vectors",
+        "One-click copy to clipboard for generated SVG XML markup",
+        "Private ephemeral in-memory processing with zero persistent storage"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Media Utilities",
+          "item": "https://bugsnip.com/media"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SVG to PNG / PNG to SVG Converter",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: 'Image Format Converter',
+    description: 'Convert images between PNG, JPG, WebP, and AVIF formats with live quality adjustments offline.',
+    href: '/media/image-format-converter',
+    icon: ArrowLeftRight,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Compressor',
+    description: 'Shrink PNG, JPG, and WebP image sizes up to 80% with live quality controls and batch ZIP download.',
+    href: '/media/image-compressor',
+    icon: ImageIcon,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Crop & Resize Image',
+    description: 'Resize pixel dimensions and crop photos with locked aspect ratios for web apps & social media.',
+    href: '/media/crop-resize-image',
+    icon: Crop,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Color Picker & CSS Gradient Generator',
+    description: 'Extract HEX/RGB colors, create CSS gradients, and inspect harmonic color palettes for your web designs.',
+    href: '/media/color-picker-gradient-generator',
+    icon: Palette,
+    badge: 'Design Suite'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-[#EAB308] transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/media" class="hover:text-[#EAB308] transition-colors">
+              <span>Media Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#EAB308] font-semibold" aria-current="page">SVG to PNG / PNG to SVG</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAB308]/10 border border-[#EAB308]/20 text-xs font-mono font-semibold text-[#EAB308] uppercase tracking-wider">
+          <FileType2 size={14} strokeWidth={2} />
+          <span>Media Utilities • Sharp & Potrace Engine</span>
+        </div>
+      </nav>
+
+      <!-- Main Interactive Tool Component (Contains single h1) -->
+      <SvgPngConvertComponent defaultMode="svg-to-png" />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip SVG & PNG Converter?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, bidirectional image conversion utility for rasterizing vector graphics and vectorizing bitmap graphics.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#EAB308]/10 border border-[#EAB308]/20 flex items-center justify-center text-[#EAB308]">
+              <Cpu size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Sharp Vector Rasterization</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Render vector SVG files into crisp, pixel-perfect PNG images at any resolution up to 4096px with 300 DPI density and full transparency preservation.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#EAB308]/10 border border-[#EAB308]/20 flex items-center justify-center text-[#EAB308]">
+              <Sparkles size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Potrace Vector Tracing</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Trace bitmap PNG logos, icons, and silhouettes into scalable SVG bezier curves with customizable luminance thresholds and fill colors.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Private & Ephemeral</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Conversions process in isolated temporary memory buffers and are purged immediately after rendering. Zero data tracking and zero disk storage.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Zap size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Instant Copy & Download</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Preview rendered PNG images and SVG vectors live. Download high-res PNGs or copy generated SVG vector markup directly to your clipboard.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: How It Works Guide (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How to Convert SVG to PNG and PNG to SVG Online
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Follow these simple steps to switch between vector rasterization and bitmap vector tracing based on your project requirements.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+              <span>Mode 1</span>
+              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">SVG to PNG Rasterization</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Upload your vector <code class="text-amber-300 font-mono text-[11px]">.svg</code> file (up to 15MB), set optional custom pixel width and height dimensions or select presets (512px, 1024px, 2048px), and click <strong>Convert to PNG</strong> to render a transparent raster graphic.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+              <span>Mode 2</span>
+              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">PNG to SVG Vector Tracing</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Switch to the PNG to SVG tab and upload your <code class="text-amber-300 font-mono text-[11px]">.png</code> bitmap icon or logo. Adjust the luminance threshold slider (0–255) and select a vector fill color to generate clean bezier curve paths.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">Preview, Copy & Export</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Review your conversion preview instantly. Download your rendered PNG file or click <strong>Copy SVG</strong> to paste clean XML vector code directly into your React, Vue, HTML, or CSS codebase.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: In-Depth Technical Guide: SVG vs PNG (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            SVG vs PNG: Understanding Vector and Raster Image Formats
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Knowing when to use scalable vector graphics (SVG) versus raster bitmap images (PNG) is essential for web performance and responsive design.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          <div class="p-5 rounded-2xl bg-[#060b17] border border-white/10 space-y-3">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase">
+              <FileCode size={16} />
+              <span>Scalable Vector Graphics (SVG)</span>
+            </div>
+            <h3 class="text-sm font-bold text-white">Resolution-Independent Vector Curves</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              SVG is an XML-based vector format that uses mathematical formulas (paths, polygons, circles, and bezier curves) to render graphics. Because SVGs are vectors, they scale infinitely to any screen size or DPI without pixelation. They are lightweight and ideal for UI icons, company logos, geometric illustrations, and responsive charts.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#060b17] border border-white/10 space-y-3">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-blue-400 uppercase">
+              <ImageIcon size={16} />
+              <span>Portable Network Graphics (PNG)</span>
+            </div>
+            <h3 class="text-sm font-bold text-white">Lossless Raster Pixel Grid with Alpha Transparency</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              PNG is a lossless bitmap format composed of a fixed grid of pixels with 8-bit or 24-bit color depth and full alpha channel transparency. PNG is universally supported across all browsers, mobile apps, email clients, and social media platforms where raw SVG markup may not be accepted.
+            </p>
+          </div>
+        </div>
+
+        <!-- Best Practices & Use Cases -->
+        <div class="pt-4 border-t border-white/10 space-y-4">
+          <h3 class="text-base font-bold text-white">When to Convert SVG to PNG vs PNG to SVG</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
+              <h4 class="text-xs font-bold text-slate-200">Exporting Social & App Icons</h4>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                Platforms like Twitter, LinkedIn, iOS, and Android require PNG image files. Convert your master SVG logo to 512px or 1024px PNGs with preserved transparency.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
+              <h4 class="text-xs font-bold text-slate-200">Vectorizing Bitmap Graphics</h4>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                Transform scanned black-and-white drawings, PNG silhouettes, and flat icon graphics into scalable SVG paths that can be edited in Figma or Illustrator.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
+              <h4 class="text-xs font-bold text-slate-200">Optimizing Output Files</h4>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                If you need to reduce the size of exported PNG files, you can compress them without visual loss using Bugsnip's <a href="/media/image-compressor" class="text-[#EAB308] hover:underline">Image Compressor</a>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
+              <h4 class="text-xs font-bold text-slate-200">Next-Gen Web Formats</h4>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                To convert images between WebP, JPG, PNG, and AVIF, explore our <a href="/media/image-format-converter" class="text-[#EAB308] hover:underline">Image Format Converter</a> or crop images with <a href="/media/crop-resize-image" class="text-[#EAB308] hover:underline">Crop & Resize Image</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Media Utilities
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more graphics and image utilities for web designers and developers.
+            </p>
+          </div>
+          <a
+            href="/media"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#EAB308] hover:underline"
+          >
+            <span>View all media tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#EAB308]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#EAB308]/10 border border-[#EAB308]/20 flex items-center justify-center text-[#EAB308] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#EAB308] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#EAB308] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 5: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="SVG & PNG Converter" 
+        renderJsonLd={false} 
+      />
+
+    </div>
+  </section>
+</Layout>

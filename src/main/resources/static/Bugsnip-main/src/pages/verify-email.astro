@@ -1,0 +1,601 @@
+---
+import AuthLayout from '../layouts/AuthLayout.astro';
+---
+
+<AuthLayout
+  title="Verify Your Email — Bugsnip"
+  description="Enter the 6-digit verification code sent to your email address to activate your Bugsnip account."
+>
+  <div class="auth-page-container">
+    <div class="auth-title-section">
+      <div class="verify-icon-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#ff5722" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+      </div>
+      <h1 class="auth-title">Verify your email</h1>
+      <p class="auth-subtitle">
+        We sent a 6-digit code to <strong id="display-email-text" class="email-highlight">your email</strong>
+      </p>
+    </div>
+
+    <!-- Success Alert Banner -->
+    <div id="verify-success-banner" class="alert-banner alert-success" style="display: none;" role="status">
+      <div class="alert-banner-content">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+        <span id="verify-success-message">A fresh verification code has been dispatched to your inbox.</span>
+      </div>
+      <button type="button" class="alert-dismiss-btn" id="dismiss-success-banner" aria-label="Dismiss message">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Error Alert Banner -->
+    <div id="verify-error-banner" class="alert-banner alert-error" style="display: none;" role="alert" aria-live="assertive">
+      <div class="alert-banner-content">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <span id="verify-error-message">Invalid verification code. Please check and try again.</span>
+      </div>
+      <button type="button" class="alert-dismiss-btn" id="dismiss-error-banner" aria-label="Dismiss error">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Verification Form -->
+    <form id="verify-form" method="POST" novalidate>
+      <div class="email-input-row" id="email-edit-container" style="display: none;">
+        <label for="verify-email-input" class="field-label">Target Email Address</label>
+        <input
+          type="email"
+          id="verify-email-input"
+          class="custom-text-input"
+          placeholder="your.email@example.com"
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="otp-inputs-wrapper">
+        <label class="field-label otp-label">Enter 6-Digit Code</label>
+        <div class="otp-boxes-grid" id="otp-boxes">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-box" data-index="0" aria-label="Digit 1" autofocus />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-box" data-index="1" aria-label="Digit 2" />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-box" data-index="2" aria-label="Digit 3" />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-box" data-index="3" aria-label="Digit 4" />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-box" data-index="4" aria-label="Digit 5" />
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-box" data-index="5" aria-label="Digit 6" />
+        </div>
+        <p class="otp-hint">Tip: You can paste the full 6-digit code into any box</p>
+      </div>
+
+      <button
+        type="submit"
+        id="verify-submit-btn"
+        class="auth-submit-btn"
+      >
+        <span id="btn-text">Verify Email</span>
+        <span id="btn-spinner" class="spinner" style="display: none;" aria-hidden="true"></span>
+      </button>
+
+      <div class="resend-section">
+        <span class="resend-prompt">Didn't receive the code?</span>
+        <button
+          type="button"
+          id="resend-code-btn"
+          class="resend-btn"
+          disabled
+        >
+          Resend code (<span id="resend-timer">60</span>s)
+        </button>
+      </div>
+    </form>
+
+    <div class="auth-card-footer">
+      <span class="footer-prompt">Wrong email address?</span>
+      <button type="button" id="toggle-change-email" class="change-email-btn">Change email</button>
+      <span class="footer-divider">•</span>
+      <a href="/login" class="footer-action-link">Back to log in</a>
+    </div>
+  </div>
+</AuthLayout>
+
+<style>
+  .auth-page-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .auth-title-section {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .verify-icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: rgba(255, 87, 34, 0.1);
+    border: 1px solid rgba(255, 87, 34, 0.25);
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(255, 87, 34, 0.15);
+  }
+
+  .auth-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-primary, #f8fafc);
+    letter-spacing: -0.025em;
+    margin: 0 0 0.375rem 0;
+  }
+
+  .auth-subtitle {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary, #94a3b8);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .email-highlight {
+    color: #f8fafc;
+    word-break: break-all;
+  }
+
+  .email-input-row {
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .field-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-text-secondary, #94a3b8);
+  }
+
+  .custom-text-input {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--radius-sm, 6px);
+    background: var(--color-bg-input, rgba(10, 16, 30, 0.85));
+    border: 1px solid var(--color-input-border, rgba(255, 255, 255, 0.15));
+    color: #f8fafc;
+    font-size: 0.875rem;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+  }
+
+  .custom-text-input:focus {
+    border-color: var(--color-brand-primary, #ff5722);
+    box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.2);
+  }
+
+  .otp-inputs-wrapper {
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .otp-label {
+    display: block;
+    margin-bottom: 0.75rem;
+    text-align: left;
+  }
+
+  .otp-boxes-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .otp-box {
+    width: 100%;
+    aspect-ratio: 1 / 1.15;
+    background: var(--color-bg-input, rgba(10, 16, 30, 0.85));
+    border: 1px solid var(--color-input-border, rgba(255, 255, 255, 0.15));
+    border-radius: var(--radius-sm, 8px);
+    font-family: Consolas, Monaco, 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f8fafc;
+    text-align: center;
+    outline: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-sizing: border-box;
+  }
+
+  .otp-box:focus {
+    border-color: var(--color-brand-primary, #ff5722);
+    background: rgba(255, 87, 34, 0.05);
+    box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.25);
+    transform: translateY(-2px);
+  }
+
+  .otp-box.filled {
+    border-color: rgba(255, 87, 34, 0.5);
+  }
+
+  .otp-hint {
+    font-size: 0.75rem;
+    color: var(--color-text-muted, #64748b);
+    margin: 0.375rem 0 0 0;
+  }
+
+  .resend-section {
+    margin-top: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .resend-prompt {
+    color: var(--color-text-secondary, #94a3b8);
+  }
+
+  .resend-btn {
+    background: none;
+    border: none;
+    color: var(--color-brand-primary, #ff5722);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.15s ease;
+    text-decoration: underline;
+  }
+
+  .resend-btn:hover:not(:disabled) {
+    color: var(--color-brand-hover, #ff7043);
+  }
+
+  .resend-btn:disabled {
+    color: var(--color-text-muted, #64748b);
+    cursor: not-allowed;
+    text-decoration: none;
+  }
+
+  .change-email-btn {
+    background: none;
+    border: none;
+    color: var(--color-brand-primary, #ff5722);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+    transition: color 0.15s ease;
+  }
+
+  .change-email-btn:hover {
+    color: var(--color-brand-hover, #ff7043);
+  }
+
+  .footer-divider {
+    color: var(--color-text-muted, #64748b);
+    margin: 0 0.25rem;
+  }
+
+  @media (max-width: 480px) {
+    .otp-boxes-grid {
+      gap: 0.375rem;
+    }
+    .otp-box {
+      font-size: 1.25rem;
+    }
+  }
+</style>
+
+<script>
+  import { verifyEmail, resendVerificationCode, ApiError } from '../lib/auth';
+
+  function initVerifyPage() {
+    const form = document.getElementById('verify-form') as HTMLFormElement | null;
+    const emailInput = document.getElementById('verify-email-input') as HTMLInputElement | null;
+    const displayEmailText = document.getElementById('display-email-text');
+    const emailEditContainer = document.getElementById('email-edit-container');
+    const toggleChangeEmailBtn = document.getElementById('toggle-change-email');
+
+    const otpBoxes = Array.from(document.querySelectorAll<HTMLInputElement>('.otp-box'));
+    const submitBtn = document.getElementById('verify-submit-btn') as HTMLButtonElement | null;
+    const btnText = document.getElementById('btn-text');
+    const btnSpinner = document.getElementById('btn-spinner');
+
+    const resendBtn = document.getElementById('resend-code-btn') as HTMLButtonElement | null;
+    const resendTimerEl = document.getElementById('resend-timer');
+
+    const successBanner = document.getElementById('verify-success-banner');
+    const successMsg = document.getElementById('verify-success-message');
+    const dismissSuccessBtn = document.getElementById('dismiss-success-banner');
+
+    const errorBanner = document.getElementById('verify-error-banner');
+    const errorMsg = document.getElementById('verify-error-message');
+    const dismissErrorBtn = document.getElementById('dismiss-error-banner');
+
+    if (!form || !submitBtn || otpBoxes.length !== 6) return;
+
+    // 1. Parse email from URL query param
+    const urlParams = new URLSearchParams(window.location.search);
+    let currentEmail = urlParams.get('email') || '';
+
+    if (currentEmail) {
+      if (emailInput) emailInput.value = currentEmail;
+      if (displayEmailText) displayEmailText.textContent = currentEmail;
+    } else {
+      // If no email in URL, show manual email input
+      if (emailEditContainer) emailEditContainer.style.display = 'flex';
+      if (displayEmailText) displayEmailText.textContent = 'your account';
+    }
+
+    // Toggle edit email
+    if (toggleChangeEmailBtn && emailEditContainer) {
+      toggleChangeEmailBtn.addEventListener('click', () => {
+        const isHidden = emailEditContainer.style.display === 'none';
+        emailEditContainer.style.display = isHidden ? 'flex' : 'none';
+        if (isHidden && emailInput) {
+          emailInput.focus();
+        }
+      });
+    }
+
+    if (emailInput) {
+      emailInput.addEventListener('input', () => {
+        currentEmail = emailInput.value.trim();
+        if (displayEmailText) displayEmailText.textContent = currentEmail || 'your account';
+      });
+    }
+
+    // Banner dismissal
+    dismissSuccessBtn?.addEventListener('click', () => {
+      if (successBanner) successBanner.style.display = 'none';
+    });
+    dismissErrorBtn?.addEventListener('click', () => {
+      if (errorBanner) errorBanner.style.display = 'none';
+    });
+
+    function showSuccess(msg: string) {
+      if (errorBanner) errorBanner.style.display = 'none';
+      if (successBanner && successMsg) {
+        successMsg.textContent = msg;
+        successBanner.style.display = 'flex';
+      }
+    }
+
+    function showError(msg: string) {
+      if (successBanner) successBanner.style.display = 'none';
+      if (errorBanner && errorMsg) {
+        errorMsg.textContent = msg;
+        errorBanner.style.display = 'flex';
+      }
+    }
+
+    // 2. Cooldown timer for resend
+    let cooldownRemaining = 60;
+    let cooldownInterval: number | null = null;
+
+    function startCooldown(seconds = 60) {
+      if (!resendBtn || !resendTimerEl) return;
+      cooldownRemaining = seconds;
+      resendBtn.setAttribute('disabled', 'true');
+      resendBtn.textContent = `Resend code (${cooldownRemaining}s)`;
+
+      if (cooldownInterval) clearInterval(cooldownInterval);
+
+      cooldownInterval = window.setInterval(() => {
+        cooldownRemaining -= 1;
+        if (cooldownRemaining <= 0) {
+          if (cooldownInterval) clearInterval(cooldownInterval);
+          resendBtn.removeAttribute('disabled');
+          resendBtn.textContent = 'Resend code';
+        } else {
+          resendBtn.textContent = `Resend code (${cooldownRemaining}s)`;
+        }
+      }, 1000);
+    }
+
+    // Start initial 60s cooldown on page load
+    startCooldown(60);
+
+    // Resend code handler
+    resendBtn?.addEventListener('click', async () => {
+      const email = emailInput?.value.trim() || currentEmail;
+      if (!email) {
+        showError('Please enter a valid email address first.');
+        if (emailEditContainer) emailEditContainer.style.display = 'flex';
+        emailInput?.focus();
+        return;
+      }
+
+      resendBtn.setAttribute('disabled', 'true');
+      resendBtn.textContent = 'Sending...';
+
+      try {
+        const resp = await resendVerificationCode(email);
+        showSuccess(resp.message || 'Verification code resent. Please check your inbox.');
+        startCooldown(60);
+      } catch (err: any) {
+        resendBtn.removeAttribute('disabled');
+        resendBtn.textContent = 'Resend code';
+
+        if (err instanceof ApiError) {
+          if (err.status === 429) {
+            const secondsRemaining = err.data?.secondsRemaining || 60;
+            startCooldown(secondsRemaining);
+            showError(err.message || `Please wait ${secondsRemaining} seconds before requesting a new code.`);
+            return;
+          }
+          showError(err.message || 'Could not resend verification code. Please try again.');
+        } else {
+          showError('Network error while requesting resend. Please check your connection.');
+        }
+      }
+    });
+
+    // 3. OTP inputs keyboard & paste navigation
+    function getCombinedOtp(): string {
+      return otpBoxes.map((box) => box.value).join('');
+    }
+
+    otpBoxes.forEach((box, idx) => {
+      // Auto-focus first empty on load
+      if (idx === 0) {
+        setTimeout(() => box.focus(), 150);
+      }
+
+      box.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        const val = target.value.replace(/[^0-9]/g, '');
+
+        if (!val) {
+          target.value = '';
+          target.classList.remove('filled');
+          return;
+        }
+
+        target.value = val.slice(-1);
+        target.classList.add('filled');
+
+        // Move to next input box
+        if (idx < 5) {
+          otpBoxes[idx + 1].focus();
+        }
+
+        // If all filled, auto-submit
+        if (getCombinedOtp().length === 6) {
+          form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        }
+      });
+
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace') {
+          if (!box.value && idx > 0) {
+            otpBoxes[idx - 1].focus();
+            otpBoxes[idx - 1].value = '';
+            otpBoxes[idx - 1].classList.remove('filled');
+          } else {
+            box.value = '';
+            box.classList.remove('filled');
+          }
+        } else if (e.key === 'ArrowLeft' && idx > 0) {
+          otpBoxes[idx - 1].focus();
+        } else if (e.key === 'ArrowRight' && idx < 5) {
+          otpBoxes[idx + 1].focus();
+        }
+      });
+
+      // Paste handler
+      box.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const clipboardData = e.clipboardData?.getData('text') || '';
+        const digits = clipboardData.replace(/\D/g, '').slice(0, 6);
+
+        if (!digits) return;
+
+        digits.split('').forEach((digit, i) => {
+          if (otpBoxes[i]) {
+            otpBoxes[i].value = digit;
+            otpBoxes[i].classList.add('filled');
+          }
+        });
+
+        const nextFocusIndex = Math.min(digits.length, 5);
+        otpBoxes[nextFocusIndex].focus();
+
+        if (digits.length === 6) {
+          form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        }
+      });
+    });
+
+    // 4. Form Submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (errorBanner) errorBanner.style.display = 'none';
+
+      const email = emailInput?.value.trim() || currentEmail;
+      const code = getCombinedOtp();
+
+      if (!email) {
+        showError('Email address is missing. Please enter your email address.');
+        if (emailEditContainer) emailEditContainer.style.display = 'flex';
+        emailInput?.focus();
+        return;
+      }
+
+      if (code.length !== 6) {
+        showError('Please enter all 6 digits of your verification code.');
+        const firstEmpty = otpBoxes.find((b) => !b.value) || otpBoxes[0];
+        firstEmpty.focus();
+        return;
+      }
+
+      // Enter loading state
+      submitBtn.setAttribute('disabled', 'true');
+      if (btnText) btnText.textContent = 'Verifying...';
+      if (btnSpinner) btnSpinner.style.display = 'inline-block';
+      otpBoxes.forEach((b) => b.setAttribute('disabled', 'true'));
+
+      try {
+        await verifyEmail(email, code);
+
+        // Success state
+        if (btnText) btnText.textContent = 'Verified!';
+        if (btnSpinner) btnSpinner.style.display = 'none';
+        showSuccess('Email verified successfully! Redirecting to login...');
+
+        setTimeout(() => {
+          window.location.replace(`/login?verified=true&email=${encodeURIComponent(email)}`);
+        }, 1200);
+      } catch (err: any) {
+        // Reset loading state
+        submitBtn.removeAttribute('disabled');
+        if (btnText) btnText.textContent = 'Verify Email';
+        if (btnSpinner) btnSpinner.style.display = 'none';
+        otpBoxes.forEach((b) => b.removeAttribute('disabled'));
+
+        if (err instanceof ApiError) {
+          const errorCode = err.data?.errorCode;
+          if (errorCode === 'INVALID_CODE') {
+            showError(err.message || 'Invalid verification code. Please check and try again.');
+          } else if (errorCode === 'CODE_EXPIRED') {
+            showError('This verification code has expired. Please request a new code.');
+          } else if (errorCode === 'TOO_MANY_ATTEMPTS') {
+            showError('Maximum attempts exceeded. This code has been invalidated. Please request a new code.');
+          } else {
+            showError(err.message || 'Verification failed. Please check the code and try again.');
+          }
+        } else {
+          showError('Network error. Please check your connection and try again.');
+        }
+
+        // Clear boxes on failure to allow re-entry
+        otpBoxes.forEach((b) => {
+          b.value = '';
+          b.classList.remove('filled');
+        });
+        otpBoxes[0].focus();
+      }
+    });
+  }
+
+  initVerifyPage();
+  document.addEventListener('astro:page-load', initVerifyPage);
+</script>

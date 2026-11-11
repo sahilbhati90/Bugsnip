@@ -1,0 +1,1011 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { toolsConfig } from "../../config/tools";
+import {
+  FileType2,
+  Minimize2,
+  ArrowLeftRight,
+  CaseSensitive,
+  FileText,
+  ShieldCheck,
+  Lock,
+  Zap,
+  Sparkles,
+  CheckCircle2,
+  ChevronRight,
+  ChevronDown,
+  ArrowRight,
+  HelpCircle,
+  FolderArchive,
+  BookOpen,
+  Edit3,
+  Layers,
+  Download,
+  AlertCircle
+} from "lucide-react";
+
+const tool = toolsConfig.find((t) => t.slug === "pdf-word-converter" || t.id === "pdf-word-converter") || {
+  id: "pdf-word-converter",
+  slug: "pdf-word-converter",
+  category: "student" as const,
+  title: "PDF to Word & DOCX Converter",
+  shortDescription: "Convert PDF files to editable Microsoft Word (.docx) documents or turn Word drafts into PDF files offline.",
+  fullDescription: "Convert PDF files to editable Microsoft Word (.docx) documents and turn Word drafts into PDFs online for free. 100% private, client-side document conversion with zero server uploads.",
+  keywords: [
+    "pdf to word",
+    "pdf to docx",
+    "pdf to word converter",
+    "pdf to docx converter",
+    "convert PDF to Word",
+    "convert PDF to DOCX",
+    "word to pdf",
+    "docx to pdf",
+    "convert pdf to editable word",
+    "free pdf to word converter",
+    "client side pdf to word",
+    "online pdf converter",
+    "pdf text extractor"
+  ],
+  icon: "ArrowLeftRight",
+  faqs: [
+    {
+      question: "How do I convert a PDF to an editable Word (.docx) document?",
+      answer: "Upload or drag and drop your PDF file into the PDF to Word tab. Bugsnip extracts text streams, headings, and paragraph blocks locally in your browser and opens them in an editable workspace. Review or modify your content, then click 'Download as .docx' to save the Microsoft Word file."
+    },
+    {
+      question: "Can I convert Word (.docx) documents back to PDF?",
+      answer: "Yes! Switch to the Word (.docx) to PDF tab, select your .docx document, review the formatted HTML layout preview rendered by Mammoth, and click 'Download as PDF' to generate a printable PDF document directly in your browser."
+    },
+    {
+      question: "Is this PDF to Word converter completely free with no usage limits?",
+      answer: "Yes, Bugsnip's PDF to Word and DOCX converter is 100% free with no registration, subscriptions, watermarks, or artificial document conversion limits. Processing capacity depends on your local device memory and browser performance."
+    },
+    {
+      question: "Are my uploaded PDF and Word documents sent to an external server?",
+      answer: "No. All PDF text parsing, docx generation, and PDF export execute 100% locally inside your web browser using WebAssembly and client-side JavaScript APIs (PDF.js, docx.js, Mammoth, jsPDF). Your documents and sensitive data never leave your device."
+    },
+    {
+      question: "Can I edit the extracted text before downloading the Word document?",
+      answer: "Yes! Once text extraction completes, all detected paragraphs and page sections populate an interactive text editor. You can edit, copy, format, or clean up text directly in the browser before exporting as a .docx file."
+    },
+    {
+      question: "Does the converter preserve the exact visual formatting of complex PDFs?",
+      answer: "The converter extracts raw text streams, structural line breaks, heading hierarchies, font weights, and hyperlinks into standard editable Word paragraphs. Complex multi-column newspaper layouts or floating graphic layers are linearized into sequential text blocks for optimal word processor editing."
+    },
+    {
+      question: "Can scanned PDFs or image-based documents be converted to editable text?",
+      answer: "This tool extracts native digital text embedded within standard PDF files. Scanned documents or image-only PDFs that do not contain selectable text require Optical Character Recognition (OCR), which is not performed by this client-side extractor."
+    },
+    {
+      question: "What Word format does the tool output?",
+      answer: "The tool generates standard modern Microsoft Word (.docx) XML documents compatible with Microsoft Word, Office 365, Google Docs, LibreOffice, Apple Pages, and WPS Office."
+    }
+  ]
+};
+
+const title = "PDF to Word Converter Online Free | Bugsnip";
+const description = "Convert PDF to Word and DOCX online for free. Extract PDF text into editable Microsoft Word documents directly in your browser with zero server uploads.";
+const canonicalUrl = "https://bugsnip.com/student/pdf-word-converter";
+const ogImage = "/favicon.svg";
+
+// Schema.org JSON-LD Structured Data
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "PDF to Word & DOCX Converter Online — Bugsnip",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "Client-side PDF text extraction and stream parsing into editable paragraphs",
+        "Export extracted PDF text directly to Microsoft Word (.docx) format",
+        "Bi-directional conversion: PDF to Word (.docx) and Word (.docx) to PDF",
+        "In-browser editable text sandbox for reviewing and polishing content before export",
+        "HTML preview rendering for uploaded DOCX documents via Mammoth",
+        "Font styling, bold weight, and URL hyperlink detection for generated DOCX files",
+        "100% client-side execution in browser memory with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Student & Academic Utilities",
+          "item": "https://bugsnip.com/student"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PDF to Word & DOCX Converter",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: "Merge & Split PDF",
+    description: "Combine multiple PDF assignments into one document or extract custom page ranges...",
+    href: "/student/merge-split-pdf",
+    icon: FileType2,
+    badge: "Student Suite"
+  },
+  {
+    title: "Compress PDF Size",
+    description: "Shrink PDF file sizes to fit LMS upload limits on Canvas, Moodle, and Blackboard without compromising readability.",
+    href: "/student/compress-pdf",
+    icon: Minimize2,
+    badge: "Student Suite"
+  },
+  {
+    title: "Word & Character Counter",
+    description: "Count words, characters, sentences, and paragraphs in real time with reading-time metrics for essays and reports.",
+    href: "/student/word-counter",
+    icon: CaseSensitive,
+    badge: "Text Suite"
+  },
+  {
+    title: "Clean Text & Format Sanitizer",
+    description: "Strip duplicate line breaks, extra spaces, tabs, and unformatted smart characters from copied notes and text.",
+    href: "/student/clean-text",
+    icon: FileText,
+    badge: "Text Suite"
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script is:inline src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+
+  <section class="py-10 bg-[#080c14] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+        <a href="/" class="hover:text-emerald-400 transition-colors flex items-center gap-1">
+          <span>Home</span>
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <a href="/student" class="hover:text-emerald-400 transition-colors">
+          Student & Academic Utilities
+        </a>
+        <ChevronRight size={12} className="text-slate-600" />
+        <span class="text-emerald-400 font-semibold truncate" aria-current="page">
+          PDF to Word & DOCX Converter
+        </span>
+      </nav>
+
+      <!-- Main Tool Workspace Container Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+        
+        <!-- Tab Mode Switcher (PDF to DOCX vs DOCX to PDF) -->
+        <div class="flex items-center gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800 max-w-md mx-auto">
+          <button 
+            id="tab-btn-pdf2word"
+            type="button"
+            class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-md"
+          >
+            <svg class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <span>PDF to Word (.docx)</span>
+          </button>
+
+          <button 
+            id="tab-btn-word2pdf"
+            type="button"
+            class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-slate-200"
+          >
+            <svg class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
+            <span>Word (.docx) to PDF</span>
+          </button>
+        </div>
+
+        <!-- MODE 1: PDF TO WORD (.DOCX) PANEL -->
+        <div id="panel-pdf2word" class="space-y-6">
+          <!-- Dropzone -->
+          <div 
+            id="pdf2word-dropzone"
+            class="border-2 border-dashed border-slate-700 hover:border-emerald-500 bg-slate-950/60 rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 relative group"
+          >
+            <input type="file" id="pdf2word-file-input" accept=".pdf" class="hidden" />
+            <div class="space-y-4 pointer-events-none">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto group-hover:scale-110 transition-transform">
+                <svg class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="text-base sm:text-lg font-bold text-slate-100">
+                  Drag & drop a PDF file to convert to Word, or <span class="text-emerald-400 underline">browse</span>
+                </p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                  Extract PDF text natively into an editable Word document workspace.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extracted Text Workspace (Hidden until processed) -->
+          <div id="pdf2word-workspace" class="space-y-4 hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span id="pdf2word-meta" class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
+                  Extracted 0 pages
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button 
+                  id="pdf2word-copy-btn" 
+                  type="button" 
+                  class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-mono text-slate-300 hover:bg-slate-700 transition-colors flex items-center gap-1.5"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                  <span>Copy Text</span>
+                </button>
+                
+                <button 
+                  id="pdf2word-download-docx-btn" 
+                  type="button" 
+                  class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-500 transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                  <span>Download as .docx</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Editable Text Area styled strictly per rules -->
+            <textarea 
+              id="pdf2word-textarea" 
+              rows="14" 
+              placeholder="Extracted text will appear here..." 
+              class="w-full bg-slate-900 text-slate-100 border border-slate-800 rounded-xl p-4 font-mono text-sm focus:outline-none focus:border-emerald-500 leading-relaxed shadow-inner"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- MODE 2: WORD (.DOCX) TO PDF PANEL -->
+        <div id="panel-word2pdf" class="space-y-6 hidden">
+          <!-- Dropzone -->
+          <div 
+            id="word2pdf-dropzone"
+            class="border-2 border-dashed border-slate-700 hover:border-emerald-500 bg-slate-950/60 rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 relative group"
+          >
+            <input type="file" id="docx-file-input" accept=".docx" class="hidden" />
+            <div class="space-y-4 pointer-events-none">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto group-hover:scale-110 transition-transform">
+                <svg class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="text-base sm:text-lg font-bold text-slate-100">
+                  Drag & drop a Word (.docx) document here, or <span class="text-emerald-400 underline">browse</span>
+                </p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                  Parse DOCX files into formatted HTML preview & printable PDF export.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Word Workspace (Hidden until file selected) -->
+          <div id="word2pdf-workspace" class="space-y-4 hidden">
+            <div class="flex items-center justify-between">
+              <span id="word2pdf-meta" class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
+                Loaded .docx Document
+              </span>
+
+              <button 
+                id="download-pdf-btn" 
+                type="button" 
+                class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-500 transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span>Download as PDF</span>
+              </button>
+            </div>
+
+            <!-- HTML Rendered Preview Box -->
+            <div 
+              id="docx-preview-container" 
+              class="w-full bg-slate-900 border border-slate-800 text-slate-200 p-6 rounded-2xl max-h-[500px] overflow-y-auto font-sans leading-relaxed text-sm space-y-3 shadow-inner"
+            >
+              <p class="text-slate-500 text-xs">Parsing Word document layout...</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SEO Content Section & FAQ Accordion -->
+    <div class="max-w-6xl mx-auto px-4 py-12 space-y-16">
+      
+      <!-- Primary Heading & Detailed Tool Intro -->
+      <div class="space-y-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-emerald-400" />
+          <span>Client-Side Document Conversion • 100% Private</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+          PDF to Word & DOCX Converter Online
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          Bugsnip’s online <strong>PDF to Word & DOCX Converter</strong> enables students, researchers, and developers to transform non-editable PDF files into editable Microsoft Word (<code class="text-emerald-400 bg-slate-900 px-1.5 py-0.5 rounded text-sm">.docx</code>) documents directly in your web browser. All text parsing and document generation execute 100% client-side with zero server uploads, keeping your assignments, research drafts, and private notes completely confidential.
+        </p>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          Need to prepare documents for academic submissions or convert drafts back to PDF format? You can also use the integrated <strong>Word (.docx) to PDF</strong> mode to render Word files into formatted, printable PDFs offline. If your source PDF is too large to share, you can easily compress it beforehand with our free <a href="/student/compress-pdf" class="text-emerald-400 hover:underline">Compress PDF Size</a> tool, or combine multiple lecture notes using the <a href="/student/merge-split-pdf" class="text-emerald-400 hover:underline">Merge & Split PDF</a> utility.
+        </p>
+      </div>
+
+      <!-- How-To Guide Section -->
+      <div class="space-y-6">
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            How to Convert PDF to Word (.docx) Online
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            Follow these straightforward steps to extract PDF text and export an editable Microsoft Word document in seconds:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+              1
+            </div>
+            <h3 class="text-base font-bold text-slate-100">Upload or Select Your PDF</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Drag and drop your PDF assignment or lecture note into the dropzone, or click browse to choose a file from your device.
+            </p>
+          </div>
+
+          <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+              2
+            </div>
+            <h3 class="text-base font-bold text-slate-100">Review & Edit in Sandbox</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              PDF.js extracts text streams and detected paragraph breaks into an interactive editor where you can refine, copy, or polish the text.
+            </p>
+          </div>
+
+          <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+              3
+            </div>
+            <h3 class="text-base font-bold text-slate-100">Download as Word (.docx)</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Click "Download as .docx" to generate a genuine Microsoft Word document containing your structured text, headers, and hyperlinks.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Features & Value Proposition Grid -->
+      <div class="space-y-6">
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            Why Convert PDF to Word Documents?
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            Unlocking static PDF text into editable word processor formats makes updating essays, repurposing research citations, and revising class notes effortless.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <ArrowLeftRight size={20} />
+            </div>
+            <h3 class="text-base font-bold text-slate-100">Bi-Directional Conversion</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Seamlessly convert PDF documents into editable Word text or render .docx documents into formatted PDF files offline without switching tools.
+            </p>
+          </div>
+
+          <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-slate-100">100% Private & Client-Side</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              All text parsing and document rendering occur in local browser memory. Homework, research drafts, and notes remain strictly confidential.
+            </p>
+          </div>
+
+          <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <Edit3 size={20} />
+            </div>
+            <h3 class="text-base font-bold text-slate-100">Editable Text Sandbox</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Edit and refine extracted text directly inside the browser editor before downloading as a ready-to-use .docx file or copying to your clipboard.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Fidelity & Format Guide -->
+      <div class="space-y-6">
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            Understanding PDF to DOCX Conversion Fidelity & Limitations
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            To ensure clear expectations, here is how Bugsnip processes document contents across different PDF types:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-3">
+            <div class="flex items-center gap-2 text-emerald-400">
+              <Zap size={18} />
+              <h3 class="text-sm font-bold text-slate-100">Native Text vs Scanned PDFs</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              The converter extracts native digital text embedded in standard PDFs. Image-only scans require Optical Character Recognition (OCR), which is not performed client-side.
+            </p>
+          </div>
+
+          <div class="p-6 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-3">
+            <div class="flex items-center gap-2 text-emerald-400">
+              <Layers size={18} />
+              <h3 class="text-sm font-bold text-slate-100">Document Layout Flow</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Extracted text streams are organized sequentially by page coordinates into clean paragraphs and heading structures, making the resulting document easy to edit in Word.
+            </p>
+          </div>
+
+          <div class="p-6 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-3">
+            <div class="flex items-center gap-2 text-emerald-400">
+              <FileText size={18} />
+              <h3 class="text-sm font-bold text-slate-100">Modern DOCX Standard</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              The tool exports standard Microsoft Word (<code class="text-emerald-400 bg-slate-950 px-1 py-0.5 rounded text-xs">.docx</code>) XML files compatible with Office 365, Google Docs, Apple Pages, and LibreOffice.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contextual Internal Linking: Related Tools -->
+      <div class="space-y-6 border-t border-slate-800/80 pt-12">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-white tracking-tight">
+              Related Academic & Document Utilities
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore complementary tools in the Bugsnip Student Suite.
+            </p>
+          </div>
+          <a
+            href="/student"
+            class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors shrink-0"
+          >
+            <span>View all student tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((relTool) => {
+            const IconComponent = relTool.icon;
+            return (
+              <a
+                href={relTool.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-emerald-500/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                      <IconComponent size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                      {relTool.badge}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
+                      {relTool.title}
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                      {relTool.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
+            <HelpCircle size={28} className="text-emerald-400" />
+            <span>Frequently Asked Questions</span>
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            Find answers to common questions about PDF to Word conversion, privacy, and supported document formats.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          {tool.faqs?.map((faq, index) => (
+            <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
+              <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+                <span class="flex items-center gap-3 pr-4 text-left">
+                  <span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 shrink-0">
+                    Q{index + 1}
+                  </span>
+                  <span>{faq.question}</span>
+                </span>
+                <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+              </summary>
+              <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+                {faq.answer}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Dynamic Client-Side Logic Script -->
+  <script type="module">
+    let pdfjsLib = null;
+
+    async function loadPDFJS() {
+      if (!pdfjsLib) {
+        pdfjsLib = await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.mjs');
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.mjs';
+      }
+      return pdfjsLib;
+    }
+
+    // DOM Elements
+    const btnPdf2WordTab = document.getElementById('tab-btn-pdf2word');
+    const btnWord2PdfTab = document.getElementById('tab-btn-word2pdf');
+    const panelPdf2Word = document.getElementById('panel-pdf2word');
+    const panelWord2Pdf = document.getElementById('panel-word2pdf');
+
+    // PDF to Word Elements
+    const pdf2wordDropzone = document.getElementById('pdf2word-dropzone');
+    const pdf2wordFileInput = document.getElementById('pdf2word-file-input');
+    const pdf2wordWorkspace = document.getElementById('pdf2word-workspace');
+    const pdf2wordMeta = document.getElementById('pdf2word-meta');
+    const pdf2wordTextarea = document.getElementById('pdf2word-textarea');
+    const pdf2wordCopyBtn = document.getElementById('pdf2word-copy-btn');
+    const pdf2wordDownloadDocxBtn = document.getElementById('pdf2word-download-docx-btn');
+
+    // Word to PDF Elements
+    const docxInput = document.getElementById('docx-file-input') || document.getElementById('word2pdf-file-input');
+    const word2pdfDropzone = document.getElementById('word2pdf-dropzone');
+    const word2pdfWorkspace = document.getElementById('word2pdf-workspace');
+    const word2pdfMeta = document.getElementById('word2pdf-meta');
+    const downloadPdfBtn = document.getElementById('download-pdf-btn') || document.getElementById('word2pdf-download-pdf-btn');
+
+    let currentPdfFileName = 'Document';
+    let currentCleanOriginalFileName = 'Document';
+
+    // Tab Switcher
+    if (btnPdf2WordTab && btnWord2PdfTab && panelPdf2Word && panelWord2Pdf) {
+      btnPdf2WordTab.addEventListener('click', () => {
+        btnPdf2WordTab.className = 'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-md';
+        btnWord2PdfTab.className = 'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-slate-200';
+        panelPdf2Word.classList.remove('hidden');
+        panelWord2Pdf.classList.add('hidden');
+      });
+
+      btnWord2PdfTab.addEventListener('click', () => {
+        btnWord2PdfTab.className = 'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-md';
+        btnPdf2WordTab.className = 'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-slate-200';
+        panelWord2Pdf.classList.remove('hidden');
+        panelPdf2Word.classList.add('hidden');
+      });
+    }
+
+    // --- MODE 1: PDF TO WORD ---
+    if (pdf2wordDropzone && pdf2wordFileInput) {
+      pdf2wordDropzone.addEventListener('click', () => pdf2wordFileInput.click());
+      pdf2wordDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        pdf2wordDropzone.classList.add('border-emerald-500', 'bg-emerald-500/5');
+      });
+      pdf2wordDropzone.addEventListener('dragleave', () => {
+        pdf2wordDropzone.classList.remove('border-emerald-500', 'bg-emerald-500/5');
+      });
+      pdf2wordDropzone.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        pdf2wordDropzone.classList.remove('border-emerald-500', 'bg-emerald-500/5');
+        if (e.dataTransfer.files.length) {
+          const file = e.dataTransfer.files[0];
+          if (file.type === 'application/pdf' || (file.name || '').endsWith('.pdf')) {
+            await processPdfToWord(file);
+          }
+        }
+      });
+      pdf2wordFileInput.addEventListener('change', async () => {
+        if (pdf2wordFileInput.files.length) {
+          await processPdfToWord(pdf2wordFileInput.files[0]);
+        }
+      });
+      // Stores raw PDF item groups for styled docx export
+      let _pdfLineGroups = [];
+
+      async function processPdfToWord(file) {
+        try {
+          const nameStr = file.name || 'Document';
+          currentPdfFileName = nameStr.replace(/\.pdf$/i, '').replace(/[^a-zA-Z0-9_\-]/g, '_') || 'Document';
+          if (pdf2wordMeta) pdf2wordMeta.innerText = 'Extracting PDF text streams...';
+          if (pdf2wordWorkspace) pdf2wordWorkspace.classList.remove('hidden');
+
+          const arrayBuffer = await file.arrayBuffer();
+          const pdfjs = await loadPDFJS();
+          const loadingTask = pdfjs.getDocument({ data: arrayBuffer });
+          const pdf = await loadingTask.promise;
+
+          _pdfLineGroups = []; // Reset stored item groups
+          let previewText = '';
+
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+
+            // Group items by Y coordinate to retain line structure
+            const linesMap = {};
+            (content.items || []).forEach(item => {
+              if (!item.str || !item.str.trim()) return;
+              const y = Math.round(item.transform[5]);
+              if (!linesMap[y]) linesMap[y] = [];
+              linesMap[y].push(item); // Store full item (not just .str)
+            });
+
+            // Sort Y coordinates descending (top to bottom of page)
+            const sortedY = Object.keys(linesMap).sort((a, b) => Number(b) - Number(a));
+
+            sortedY.forEach(y => {
+              const lineItems = linesMap[y];
+              const lineText = lineItems.map(it => it.str).join(' ').trim();
+              if (!lineText) return;
+              _pdfLineGroups.push(lineItems); // Store full item arrays per line
+              previewText += lineText + '\n';
+            });
+
+            previewText += '\n'; // Page break spacing
+          }
+
+          if (pdf2wordTextarea) pdf2wordTextarea.value = previewText.trim();
+          if (pdf2wordMeta) pdf2wordMeta.innerText = `Extracted ${pdf.numPages} page(s) — ${_pdfLineGroups.length} lines detected`;
+        } catch (err) {
+          alert('Error parsing PDF text: ' + err.message);
+        }
+      }
+
+      if (pdf2wordCopyBtn && pdf2wordTextarea) {
+        pdf2wordCopyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(pdf2wordTextarea.value || '');
+          pdf2wordCopyBtn.innerText = 'Copied!';
+          setTimeout(() => {
+            pdf2wordCopyBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><span>Copy Text</span>`;
+          }, 2000);
+        });
+      }
+
+      // URL / email pattern for hyperlink detection
+      const _urlPattern = /https?:\/\/[^\s]+|[\w.+-]+@[\w-]+\.[a-z]{2,}/i;
+
+      async function parsePdfToStyledDocx(lineGroups, outputFileName) {
+        if (!window.docx) {
+          alert('docx.js library is not loaded properly.');
+          return;
+        }
+        const { Document, Packer, Paragraph, TextRun, ExternalHyperlink } = window.docx;
+        const docParagraphs = [];
+
+        lineGroups.forEach(lineItems => {
+          const lineText = lineItems.map(it => it.str).join(' ').trim();
+          if (!lineText) return;
+
+          const children = lineItems.map(item => {
+            const text = item.str + (item.str.endsWith(' ') ? '' : ' ');
+            const isBold = /bold|black|heavy/i.test(item.fontName || '') || (item.height || 0) > 12;
+            const isTitle = (item.height || 0) > 16;
+            const isLink = _urlPattern.test(text.trim());
+
+            if (isLink) {
+              const href = text.trim().startsWith('http') ? text.trim() : `mailto:${text.trim()}`;
+              return new ExternalHyperlink({
+                link: href,
+                children: [
+                  new TextRun({
+                    text: text,
+                    style: 'Hyperlink',
+                    color: '0563C1',
+                    underline: { type: 'single' },
+                    font: 'Arial',
+                    size: 20
+                  })
+                ]
+              });
+            }
+
+            return new TextRun({
+              text: text,
+              bold: isBold,
+              size: isTitle ? 32 : (isBold ? 24 : 20),
+              font: 'Arial'
+            });
+          });
+
+          docParagraphs.push(new Paragraph({
+            children,
+            spacing: { after: 120 }
+          }));
+        });
+
+        const doc = new Document({
+          sections: [{
+            properties: {},
+            children: docParagraphs.length > 0
+              ? docParagraphs
+              : [new Paragraph({ children: [new TextRun({ text: 'No text extracted.', font: 'Arial' })] })]
+          }]
+        });
+
+        const blob = await Packer.toBlob(doc);
+
+        // Trigger download
+        const downloadUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = downloadUrl;
+        a.download = outputFileName || 'Converted_Document_Bugsnip.docx';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(downloadUrl);
+        }, 1000);
+      }
+
+      if (pdf2wordDownloadDocxBtn && pdf2wordTextarea) {
+        pdf2wordDownloadDocxBtn.addEventListener('click', async () => {
+          // Use rich item groups if available, else fall back to plain textarea lines
+          const hasRichData = _pdfLineGroups && _pdfLineGroups.length > 0;
+          if (!hasRichData && !(pdf2wordTextarea.value || '').trim()) return;
+
+          const fileName = `${currentPdfFileName || 'Converted_Document'}_Converted_Bugsnip.docx`;
+          pdf2wordDownloadDocxBtn.disabled = true;
+          const origContent = pdf2wordDownloadDocxBtn.innerHTML;
+          pdf2wordDownloadDocxBtn.innerText = 'Generating .docx...';
+
+          try {
+            if (hasRichData) {
+              // Use styled extraction pipeline
+              await parsePdfToStyledDocx(_pdfLineGroups, fileName);
+            } else {
+              // Plain text fallback
+              const { Document, Packer, Paragraph, TextRun } = window.docx;
+              const lines = (pdf2wordTextarea.value || '').split('\n').map(l => l.trim()).filter(Boolean);
+              const doc = new Document({
+                sections: [{ children: lines.map(line => new Paragraph({ children: [new TextRun({ text: line, size: 20, font: 'Arial' })] })) }]
+              });
+              const blob = await Packer.toBlob(doc);
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url; a.download = fileName;
+              document.body.appendChild(a); a.click();
+              setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+            }
+          } catch (err) {
+            console.error('Docx Export Error:', err);
+            alert('Error creating DOCX file: ' + err.message);
+          } finally {
+            pdf2wordDownloadDocxBtn.disabled = false;
+            pdf2wordDownloadDocxBtn.innerHTML = origContent;
+          }
+        });
+      }
+    }
+
+    // --- MODE 2: WORD TO PDF ---
+    async function processDocxFile(file) {
+      if (!file) return;
+
+      const statusArea = document.getElementById('docx-preview-container');
+      if (statusArea) statusArea.innerHTML = '<p class="text-slate-400">Parsing Word Document...</p>';
+
+      if (word2pdfWorkspace) word2pdfWorkspace.classList.remove('hidden');
+
+      const fileNameStr = file.name || 'Document';
+      currentCleanOriginalFileName = fileNameStr.replace(/\.docx$/i, '').replace(/[^a-zA-Z0-9_\-]/g, '_') || 'Document';
+
+      try {
+        // Read array buffer fresh
+        const arrayBuffer = await file.arrayBuffer();
+
+        // Pass buffer directly to Mammoth
+        if (!window.mammoth) {
+          throw new Error('Mammoth CDN script is not loaded properly.');
+        }
+        const result = await window.mammoth.convertToHtml({ arrayBuffer: arrayBuffer });
+        const htmlContent = result.value || '<p>No content available</p>';
+
+        if (statusArea) {
+          statusArea.innerHTML = `
+            <div id="docx-pdf-wrapper" style="background-color: #ffffff !important; color: #000000 !important; font-family: Arial, sans-serif; padding: 20px; border-radius: 6px;">
+              <div id="docx-pdf-content" style="background-color: #ffffff !important; color: #000000 !important; font-family: Arial, sans-serif; line-height: 1.6; font-size: 14px;">
+                ${htmlContent}
+              </div>
+            </div>
+          `;
+        }
+
+        const previewText = statusArea ? (statusArea.innerText || '') : '';
+        const wordCount = (previewText.split(/\s+/).filter(Boolean)).length;
+        if (word2pdfMeta) {
+          word2pdfMeta.innerText = `Parsed "${fileNameStr}" (${wordCount} words)`;
+        }
+      } catch (err) {
+        console.error('Docx Parse Failure:', err);
+        alert('Could not parse document. Please ensure you are uploading a valid Microsoft Word (.docx) file.');
+        if (statusArea) statusArea.innerHTML = '<p class="text-red-400">Failed to render document preview.</p>';
+      }
+    }
+
+    if (docxInput) {
+      docxInput.onchange = async function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          await processDocxFile(file);
+        }
+      };
+    }
+
+    if (word2pdfDropzone && docxInput) {
+      word2pdfDropzone.addEventListener('click', () => docxInput.click());
+      word2pdfDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        word2pdfDropzone.classList.add('border-emerald-500', 'bg-emerald-500/5');
+      });
+      word2pdfDropzone.addEventListener('dragleave', () => {
+        word2pdfDropzone.classList.remove('border-emerald-500', 'bg-emerald-500/5');
+      });
+      word2pdfDropzone.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        word2pdfDropzone.classList.remove('border-emerald-500', 'bg-emerald-500/5');
+        if (e.dataTransfer.files.length) {
+          await processDocxFile(e.dataTransfer.files[0]);
+        }
+      });
+    }
+
+    if (downloadPdfBtn) {
+      downloadPdfBtn.onclick = function () {
+        const element = document.getElementById('docx-pdf-content');
+        if (!element || !element.innerText.trim()) {
+          alert('Please select and parse a valid .docx file first!');
+          return;
+        }
+
+        const originalBtnText = downloadPdfBtn.innerHTML;
+        downloadPdfBtn.disabled = true;
+        downloadPdfBtn.innerHTML = `<span>Generating PDF...</span>`;
+
+        // Run in next tick to avoid blocking main thread
+        setTimeout(() => {
+          try {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+              orientation: 'portrait',
+              unit: 'mm',
+              format: 'a4'
+            });
+
+            const margin = 15;
+            const pageHeight = 297 - (margin * 2);
+            const pageWidth = 210 - (margin * 2);
+
+            doc.setFont('Helvetica', 'normal');
+            doc.setFontSize(10);
+
+            // Extract raw clean text lines from parsed container
+            const text = element.innerText || element.textContent || '';
+            const rawLines = text.split('\n');
+            let cursorY = margin;
+
+            rawLines.forEach(line => {
+              // Wrap long lines within page width
+              const splitLines = doc.splitTextToSize(line, pageWidth);
+              splitLines.forEach(wrappedLine => {
+                // Add new page if content overflows height
+                if (cursorY + 6 > pageHeight + margin) {
+                  doc.addPage();
+                  cursorY = margin;
+                }
+                // Render text
+                doc.text(wrappedLine, margin, cursorY);
+                cursorY += 5; // Line height spacing
+              });
+              // Paragraph spacing
+              cursorY += 1.5;
+            });
+
+            const filename = `${currentCleanOriginalFileName || 'Converted_Document'}_Converted_Bugsnip.pdf`;
+            doc.save(filename);
+          } catch (err) {
+            console.error('PDF Generation Error:', err);
+            alert('Failed to generate PDF: ' + err.message);
+          } finally {
+            downloadPdfBtn.disabled = false;
+            downloadPdfBtn.innerHTML = originalBtnText;
+          }
+        }, 50);
+      };
+    }
+  </script>
+</Layout>

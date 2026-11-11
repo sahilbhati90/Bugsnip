@@ -1,0 +1,387 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HeicToJpgPngTool from '../../components/tools/media/HeicToJpgPngTool.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  FileType2, 
+  ChevronRight, 
+  ShieldCheck, 
+  Lock, 
+  Cpu, 
+  Sliders, 
+  Download,
+  Image as ImageIcon,
+  ArrowLeftRight,
+  Sparkles,
+  Scissors,
+  ArrowRight
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.slug === 'heic-to-jpg-png' || t.id === 'heic-to-jpg-png') || {
+  id: 'heic-to-jpg-png',
+  slug: 'heic-to-jpg-png',
+  category: 'media' as const,
+  title: 'HEIC to JPG / PNG Converter',
+  shortDescription: 'Convert Apple iPhone HEIC/HEIF photos to JPG or PNG images offline in your browser.',
+  fullDescription: 'Convert HEIC and HEIF photos taken on Apple iPhones to standard JPEG or PNG image formats directly in your browser. Features client-side WebAssembly HEIC decoding, JPEG quality controls, and instant download.',
+  keywords: [
+    'heic to jpg converter',
+    'heic to png converter',
+    'heic converter',
+    'convert heic to jpg',
+    'convert heic to png',
+    'heic to jpg online',
+    'heic to png online',
+    'heic converter online',
+    'free heic converter',
+    'convert HEIC images',
+    'iphone photo converter',
+    'heif to jpg'
+  ],
+  icon: 'FileType2',
+  faqs: [
+    {
+      question: 'What is HEIC and why do I need to convert it to JPG or PNG?',
+      answer: 'HEIC (High Efficiency Image Container) is the default image format used by Apple iPhones and iPads to save high-quality photos at smaller file sizes. Because many Windows PCs, Android devices, websites, and older photo editing software do not natively support HEIC, converting HEIC to standard JPG or PNG ensures universal compatibility across all devices and apps.'
+    },
+    {
+      question: 'How do I convert HEIC photos to JPG or PNG in my browser?',
+      answer: 'Drag and drop your .heic or .heif photo into the converter dropzone, choose your preferred export format (JPG or PNG), adjust the JPEG quality slider if desired, wait a brief moment for in-browser WebAssembly conversion, and click "Download Converted Image".'
+    },
+    {
+      question: 'What is the difference between converting HEIC to JPG vs PNG?',
+      answer: 'Converting HEIC to JPG creates a universally compatible, lightweight image file with customizable compression settings (10% to 100% quality), ideal for web sharing and storage savings. Converting to PNG creates an uncompressed, lossless graphic that preserves maximum image detail.'
+    },
+    {
+      question: 'Are my private iPhone photos uploaded to external servers?',
+      answer: 'No, 100% private. Binary HEIC decoding and canvas image encoding execute locally inside your web browser using client-side JavaScript and WebAssembly. Your photos, personal metadata, and documents are never uploaded to remote servers or cloud storage.'
+    },
+    {
+      question: 'Why do some Apple Live Photos or burst HEIC files fail to convert?',
+      answer: 'Certain multi-frame HEIC containers (such as Apple Live Photos, burst shots, or depth-map portrait captures) use complex container encodings that may not be supported by browser decoders. If an image fails binary validation, try exporting it as JPEG directly from your Apple Photos app.'
+    },
+    {
+      question: 'Is this HEIC to JPG / PNG Converter free to use?',
+      answer: 'Yes, 100% free with no sign-ups, subscriptions, watermarks, or file conversion limits. You can convert your HEIC photos directly on desktop or mobile browsers anytime.'
+    }
+  ]
+};
+
+const title = "HEIC to JPG Converter Online — Free Image Tool | Bugsnip";
+const description = "Convert HEIC images to JPG or PNG online with this free HEIC converter. Experience client-side WebAssembly decoding and instant browser downloads.";
+const canonicalUrl = "https://bugsnip.com/media/heic-to-jpg-png";
+const ogImage = "/favicon.svg";
+
+// Structured Data (Schema.org JSON-LD @graph)
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "HEIC to JPG / PNG Converter — Bugsnip",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and a modern web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "In-browser WebAssembly binary HEIC & HEIF image decoding",
+        "Export format choice between JPG and PNG",
+        "Custom JPEG quality slider control (10% to 100%)",
+        "Binary file signature validation (ISOBMFF ftyp header check)",
+        "Original vs converted file size comparison",
+        "100% private client-side execution with zero server uploads"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Media Utilities",
+          "item": "https://bugsnip.com/media"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HEIC to JPG / PNG Converter",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: 'Image Compressor',
+    description: 'Shrink PNG, JPG, and WebP image sizes up to 80% with live quality controls and batch ZIP download.',
+    href: '/media/image-compressor',
+    icon: ImageIcon,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Image Format Converter',
+    description: 'Convert images between PNG, JPG, WebP, and AVIF formats with live quality adjustments offline.',
+    href: '/media/image-format-converter',
+    icon: ArrowLeftRight,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'SVG to PNG Converter',
+    description: 'Rasterize vector SVG files into crisp transparent PNGs or trace bitmap logos into scalable SVG.',
+    href: '/media/svg-png-converter',
+    icon: Sparkles,
+    badge: 'Design Suite'
+  },
+  {
+    title: 'Crop & Resize Image',
+    description: 'Crop photo regions, adjust pixel dimensions, and lock aspect ratios offline in your browser.',
+    href: '/media/crop-resize-image',
+    icon: Scissors,
+    badge: 'Media Suite'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-[#FFB900] transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/media" class="hover:text-[#FFB900] transition-colors">
+              <span>Media Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#FFB900] font-semibold" aria-current="page">HEIC to JPG / PNG Converter</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB900]/10 border border-[#FFB900]/20 text-xs font-mono font-semibold text-[#FFB900] uppercase tracking-wider">
+          <ShieldCheck size={14} strokeWidth={2} />
+          <span>Media Utilities • WebAssembly Engine</span>
+        </div>
+      </nav>
+
+      <!-- Main Interactive Tool Component -->
+      <HeicToJpgPngTool hideSeoSection={true} />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip HEIC to JPG / PNG Converter?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A fast, private, and client-side converter for Apple iPhone HEIC and HEIF image files.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              All HEIC binary decoding and image encoding happen directly in your browser using WebAssembly. Your photos are never uploaded to remote servers.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900]">
+              <Cpu size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">WebAssembly HEIC Decoder</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Uses high-performance client-side WebAssembly libraries to parse complex HEIC and HEIF binary containers with accuracy and speed.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Sliders size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Format & Quality Options</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Choose between universal JPG output with customizable quality compression (10% to 100%) or uncompressed PNG for lossless detail.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Download size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Instant File Download</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Preview your converted photo instantly and save the output file to your desktop or mobile device with zero waiting or queue limits.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How to Convert HEIC Images in Your Browser
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Easily transform iPhone HEIC photos into JPG or PNG format without installing software or uploading files.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Upload HEIC File</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Drag and drop any Apple .heic or .heif photo into the dropzone, or click "Try with sample HEIC photo" to test the converter.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Choose Format & Quality</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Select your target format (JPG or PNG). If exporting as JPEG, adjust the quality slider to control output compression and file size.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Convert & Download</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Wait a few seconds for client-side WebAssembly conversion to complete, preview the converted image, and click "Download Converted Image".
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Media & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing. If you need to compress file size after converting, try Bugsnip's Image Compressor.
+            </p>
+          </div>
+          <a
+            href="/media"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] hover:underline"
+          >
+            <span>View all media tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FFB900]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#FFB900] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="HEIC to JPG / PNG Converter" 
+        renderJsonLd={false} 
+      />
+
+    </div>
+  </section>
+</Layout>

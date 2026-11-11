@@ -1,0 +1,381 @@
+---
+import { 
+  Search, 
+  Code2, 
+  KeyRound, 
+  Type, 
+  Regex, 
+  CaseSensitive, 
+  FileType2, 
+  BookOpen, 
+  Image, 
+  Scissors, 
+  Bug,
+  Mail,
+  Calculator,
+  Sparkles,
+  FileSearch,
+  FlipHorizontal,
+  Moon,
+  Square
+} from 'lucide-react';
+---
+
+<div 
+  id="search-modal"
+  class="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/70 backdrop-blur-md opacity-0 invisible transition-all duration-200"
+>
+  <div 
+    id="search-modal-card"
+    class="w-full max-w-2xl bg-[#0b1328] border border-white/15 rounded-2xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-200"
+  >
+    <!-- Search Input Header -->
+    <div class="relative flex items-center px-4 py-3.5 border-b border-white/10 bg-[#0d162f]">
+      <Search size={20} strokeWidth={1.75} className="text-[#FF5722] mr-3 shrink-0" />
+      <input 
+        id="search-modal-input" 
+        type="text" 
+        placeholder="Type a tool name or utility (e.g. JSON, PDF, JWT, Image)..." 
+        class="w-full bg-transparent text-white text-sm sm:text-base placeholder-slate-400 focus:outline-none"
+        autocomplete="off"
+      />
+      <button 
+        id="search-modal-close"
+        class="p-1 text-slate-400 hover:text-white rounded-md transition-colors"
+      >
+        <span class="text-xs font-mono bg-white/10 px-2 py-1 rounded">ESC</span>
+      </button>
+    </div>
+
+    <!-- Results List -->
+    <div id="search-modal-results" class="max-h-[60vh] overflow-y-auto p-2 divide-y divide-white/5">
+      <!-- Dev Suite Tools -->
+      <div class="py-2">
+        <div class="px-3 py-1 text-[11px] font-semibold text-[#FF5722] uppercase tracking-wider">Dev Suite</div>
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="json-formatter" data-name="JSON Formatter" data-desc="Beautify, minify and validate JSON">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#FF5722]/15 text-[#FF5722] flex items-center justify-center shrink-0">
+              <Code2 size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">JSON Formatter</div>
+              <div class="text-xs text-slate-400">Beautify, minify and validate JSON</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">dev</span>
+        </div>
+
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="jwt-decoder" data-name="JWT Decoder" data-desc="Inspect header, payload and expiry offline">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#FF5722]/15 text-[#FF5722] flex items-center justify-center shrink-0">
+              <KeyRound size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">JWT Decoder</div>
+              <div class="text-xs text-slate-400">Inspect header, payload and expiry offline</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">dev</span>
+        </div>
+
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="base64" data-name="Base64 Encoder / Decoder" data-desc="Encode text or files to Base64 instantly">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#FF5722]/15 text-[#FF5722] flex items-center justify-center shrink-0">
+              <Type size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">Base64 Encoder / Decoder</div>
+              <div class="text-xs text-slate-400">Encode text or files to Base64 instantly</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">dev</span>
+        </div>
+
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="regex-tester" data-name="Regex Tester" data-desc="Live match highlighting with capture groups">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#FF5722]/15 text-[#FF5722] flex items-center justify-center shrink-0">
+              <Regex size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">Regex Tester</div>
+              <div class="text-xs text-slate-400">Live match highlighting with capture groups</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">dev</span>
+        </div>
+      </div>
+
+      <!-- Student Utilities -->
+      <div class="py-2">
+        <div class="px-3 py-1 text-[11px] font-semibold text-[#22C55E] uppercase tracking-wider">Student Utilities</div>
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="word-counter" data-name="Word Counter & Character Analyzer" data-desc="Count words, reading time and character density">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#22C55E]/15 text-[#22C55E] flex items-center justify-center shrink-0">
+              <CaseSensitive size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">Word Counter</div>
+              <div class="text-xs text-slate-400">Count words, reading time and character density</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">student</span>
+        </div>
+
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="pdf-merger" data-name="PDF Merger" data-desc="Combine and reorder PDF documents offline">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#22C55E]/15 text-[#22C55E] flex items-center justify-center shrink-0">
+              <FileType2 size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">PDF Merger</div>
+              <div class="text-xs text-slate-400">Combine and reorder PDF documents offline</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">student</span>
+        </div>
+
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="citation-builder" data-name="Citation Builder" data-desc="APA, MLA and Harvard references generator">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#22C55E]/15 text-[#22C55E] flex items-center justify-center shrink-0">
+              <BookOpen size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">Citation Builder</div>
+              <div class="text-xs text-slate-400">APA, MLA and Harvard references generator</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">student</span>
+        </div>
+      </div>
+
+      <!-- Media Utilities -->
+      <div class="py-2">
+        <div class="px-3 py-1 text-[11px] font-semibold text-[#EAB308] uppercase tracking-wider">Media Utilities</div>
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="image-compressor" data-name="Image Compressor" data-desc="Shrink PNG, JPG and WebP files">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#EAB308]/15 text-[#EAB308] flex items-center justify-center shrink-0">
+              <Image size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">Image Compressor</div>
+              <div class="text-xs text-slate-400">Shrink PNG, JPG and WebP files</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">media</span>
+        </div>
+
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="video-trimmer" data-name="Video Trimmer" data-desc="Trim and crop video clips in browser">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#EAB308]/15 text-[#EAB308] flex items-center justify-center shrink-0">
+              <Scissors size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">Video Trimmer</div>
+              <div class="text-xs text-slate-400">Trim and crop video clips in browser</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">media</span>
+        </div>
+
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="svg-png-converter" data-name="SVG to PNG / PNG to SVG" data-desc="Vector SVG to PNG & bitmap tracing">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#EAB308]/15 text-[#EAB308] flex items-center justify-center shrink-0">
+              <FileType2 size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">SVG to PNG Converter</div>
+              <div class="text-xs text-slate-400">Vector SVG to PNG & bitmap tracing</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">media</span>
+        </div>
+
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="exif-viewer" data-name="View Metadata (EXIF Viewer)" data-desc="Extract photo specs & camera EXIF data">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#EAB308]/15 text-[#EAB308] flex items-center justify-center shrink-0">
+              <FileSearch size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">View Metadata (EXIF Viewer)</div>
+              <div class="text-xs text-slate-400">Extract photo specs & camera EXIF data</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">media</span>
+        </div>
+
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="flip-image" data-name="Flip Image" data-desc="Mirror images horizontally & vertically">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#EAB308]/15 text-[#EAB308] flex items-center justify-center shrink-0">
+              <FlipHorizontal size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">Flip Image</div>
+              <div class="text-xs text-slate-400">Mirror images horizontally & vertically</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">media</span>
+        </div>
+
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="black-white-filter" data-name="Black & White Filter" data-desc="Monochrome & grayscale photo filter">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#EAB308]/15 text-[#EAB308] flex items-center justify-center shrink-0">
+              <Moon size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">Black & White Filter</div>
+              <div class="text-xs text-slate-400">Monochrome & grayscale photo filter</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">media</span>
+        </div>
+
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="add-border-to-image" data-name="Add Border to Image" data-desc="Custom image frames, margins & colors">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#EAB308]/15 text-[#EAB308] flex items-center justify-center shrink-0">
+              <Square size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">Add Border to Image</div>
+              <div class="text-xs text-slate-400">Custom image frames, margins & colors</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">media</span>
+        </div>
+      </div>
+
+      <!-- AI Utilities -->
+      <div class="py-2">
+        <div class="px-3 py-1 text-[11px] font-semibold text-[#A855F7] uppercase tracking-wider">AI Utilities</div>
+        
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="email-signature-generator" data-name="Email Signature Generator" data-desc="Professional HTML email signatures">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#A855F7]/15 text-[#A855F7] flex items-center justify-center shrink-0">
+              <Mail size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">Email Signature Generator</div>
+              <div class="text-xs text-slate-400">Professional HTML email signatures</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">ai</span>
+        </div>
+
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="chatbot-roi-calculator" data-name="Chatbot ROI Calculator" data-desc="Calculate support ticket cost savings & ROI">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#A855F7]/15 text-[#A855F7] flex items-center justify-center shrink-0">
+              <Calculator size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">Chatbot ROI Calculator</div>
+              <div class="text-xs text-slate-400">Calculate support ticket cost savings & ROI</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">ai</span>
+        </div>
+
+        <div class="search-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/5 cursor-pointer transition-colors" data-tool-id="ai-chatbot-name-generator" data-name="AI Chatbot & SaaS Name Generator" data-desc="Creative bot & SaaS brand name ideas">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#A855F7]/15 text-[#A855F7] flex items-center justify-center shrink-0">
+              <Sparkles size={18} strokeWidth={1.75} />
+            </span>
+            <div>
+              <div class="text-sm font-medium text-white">AI & SaaS Brand Name Generator</div>
+              <div class="text-xs text-slate-400">Creative bot & SaaS brand name ideas</div>
+            </div>
+          </div>
+          <span class="text-xs text-slate-500 font-mono">ai</span>
+        </div>
+      </div>
+      </div>
+
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="px-4 py-2.5 bg-[#090f20] border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>Use <kbd class="px-1.5 py-0.5 bg-white/10 rounded">↑</kbd> <kbd class="px-1.5 py-0.5 bg-white/10 rounded">↓</kbd> to navigate</span>
+        <span>· <kbd class="px-1.5 py-0.5 bg-white/10 rounded">↵</kbd> to select</span>
+      </div>
+      <div class="flex items-center gap-1 text-[#FF5722]">
+        <Bug size={14} strokeWidth={2} />
+        <span class="font-semibold">Bugsnip Wasm Core</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Interactive Search Modal Script
+  const searchModal = document.getElementById('search-modal');
+  const searchModalCard = document.getElementById('search-modal-card');
+  const searchInput = document.getElementById('search-modal-input') as HTMLInputElement;
+  const searchClose = document.getElementById('search-modal-close');
+  const navBtn = document.getElementById('nav-search-btn');
+  const heroBtn = document.getElementById('hero-search-btn');
+  const items = document.querySelectorAll('.search-item');
+
+  function openSearchModal() {
+    if (!searchModal) return;
+    searchModal.classList.remove('invisible', 'opacity-0');
+    searchModalCard?.classList.remove('scale-95');
+    searchModalCard?.classList.add('scale-100');
+    setTimeout(() => searchInput?.focus(), 50);
+  }
+
+  function closeSearchModal() {
+    if (!searchModal) return;
+    searchModalCard?.classList.remove('scale-100');
+    searchModalCard?.classList.add('scale-95');
+    searchModal.classList.add('opacity-0');
+    setTimeout(() => {
+      searchModal.classList.add('invisible');
+    }, 150);
+  }
+
+  navBtn?.addEventListener('click', openSearchModal);
+  heroBtn?.addEventListener('click', openSearchModal);
+  searchClose?.addEventListener('click', closeSearchModal);
+
+  searchModal?.addEventListener('click', (e) => {
+    if (e.target === searchModal) closeSearchModal();
+  });
+
+  // Global Ctrl+K Listener
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (searchModal?.classList.contains('invisible')) {
+        openSearchModal();
+      } else {
+        closeSearchModal();
+      }
+    } else if (e.key === 'Escape') {
+      closeSearchModal();
+    }
+  });
+
+  // Filter Items
+  searchInput?.addEventListener('input', (e) => {
+    const val = (e.target as HTMLInputElement).value.toLowerCase();
+    items.forEach((item) => {
+      const name = item.getAttribute('data-name')?.toLowerCase() || '';
+      const desc = item.getAttribute('data-desc')?.toLowerCase() || '';
+      if (name.includes(val) || desc.includes(val)) {
+        (item as HTMLElement).style.display = 'flex';
+      } else {
+        (item as HTMLElement).style.display = 'none';
+      }
+    });
+  });
+
+  // Open Tool Modal on Search Item Click
+  items.forEach((item) => {
+    item.addEventListener('click', () => {
+      const toolId = item.getAttribute('data-tool-id');
+      closeSearchModal();
+      if (toolId) {
+        window.dispatchEvent(new CustomEvent('open-tool', { detail: { toolId } }));
+      }
+    });
+  });
+</script>

@@ -1,0 +1,365 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ImageConverterTool from '../../components/tools/media/ImageConverterTool.astro';
+import ToolFaqSection from '../../components/common/ToolFaqSection.astro';
+import { toolsConfig } from '../../config/tools';
+import { 
+  ArrowLeft, 
+  Image as ImageIcon, 
+  ShieldCheck, 
+  Cpu, 
+  Lock, 
+  Zap, 
+  Archive, 
+  Layers, 
+  Sparkles, 
+  ArrowRight,
+  ArrowLeftRight,
+  Crop,
+  FileCode,
+  CheckCircle2,
+  ChevronRight
+} from 'lucide-react';
+
+const tool = toolsConfig.find((t) => t.id === 'image-format-converter') || {
+  id: 'image-format-converter',
+  slug: 'image-format-converter',
+  category: 'media' as const,
+  title: 'Image Format Converter (PNG, JPG, WebP, AVIF)',
+  shortDescription: 'Convert PNG to WEBP, JPG to PNG, WebP to JPG, and AVIF offline with batch downloads.',
+  fullDescription: 'Convert PNG, JPG, WebP, and AVIF images online for free. Batch convert image formats with live quality controls, transparency support, and zero server uploads.',
+  keywords: [
+    'image format converter',
+    'image formatter',
+    'png to webp',
+    'jpg to png',
+    'webp to jpg',
+    'avif converter',
+    'convert image online',
+    'batch image converter',
+    'client side image converter',
+    'free image format converter'
+  ],
+  icon: 'ArrowLeftRight',
+  faqs: []
+};
+
+const title = "Image Format Converter — Convert PNG, JPG, WebP | Bugsnip";
+const description = "Convert PNG, JPG, WebP, and AVIF images online for free. Batch convert image formats with live quality controls, transparency support, and zero server uploads.";
+const canonicalUrl = "https://bugsnip.com/media/image-format-converter";
+const ogImage = "/favicon.svg";
+
+// Structured Data (Schema.org JSON-LD @graph)
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": `${canonicalUrl}#webapp`,
+      "url": canonicalUrl,
+      "name": "Image Format Converter — Bugsnip",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and HTML5 Canvas support",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": description,
+      "featureList": [
+        "PNG to WebP conversion",
+        "JPG to PNG conversion",
+        "WebP to JPG conversion",
+        "AVIF conversion",
+        "Multi-file batch conversion",
+        "Download All as ZIP",
+        "Client-side private processing",
+        "Alpha transparency preservation"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bugsnip.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Media Utilities",
+          "item": "https://bugsnip.com/media"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Image Format Converter",
+          "item": canonicalUrl
+        }
+      ]
+    },
+    ...(tool.faqs && tool.faqs.length > 0 ? [
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        "mainEntity": tool.faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ] : [])
+  ]
+};
+
+// Contextual related tools for internal linking
+const relatedTools = [
+  {
+    title: 'Image Compressor',
+    description: 'Shrink PNG, JPG, and WebP image sizes up to 80% with live quality controls and batch ZIP download.',
+    href: '/media/image-compressor',
+    icon: ImageIcon,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'Crop & Resize Image',
+    description: 'Resize pixel dimensions and crop photos with locked aspect ratios for web apps & social media.',
+    href: '/media/crop-resize-image',
+    icon: Crop,
+    badge: 'Media Suite'
+  },
+  {
+    title: 'SVG to PNG Converter',
+    description: 'Rasterize vector SVG files into crisp transparent PNGs or trace bitmap logos into scalable SVG.',
+    href: '/media/svg-png-converter',
+    icon: Sparkles,
+    badge: 'Design Suite'
+  },
+  {
+    title: 'Base64 Encoder & Decoder',
+    description: 'Convert images, binary assets, and text strings to Base64 format and back 100% offline.',
+    href: '/dev/base64-encoder-decoder',
+    icon: FileCode,
+    badge: 'Dev Suite'
+  }
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={tool.keywords}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  type="website"
+  jsonLd={jsonLdSchema}
+>
+  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- Semantic Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
+        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+          <li class="inline-flex items-center">
+            <a href="/" class="hover:text-[#FFB800] transition-colors flex items-center gap-1">
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <a href="/media" class="hover:text-[#FFB800] transition-colors">
+              <span>Media Utilities</span>
+            </a>
+          </li>
+          <li class="text-slate-600">/</li>
+          <li class="inline-flex items-center">
+            <span class="text-[#FFB800] font-semibold" aria-current="page">Image Format Converter</span>
+          </li>
+        </ol>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/20 text-xs font-mono font-semibold text-[#FFB800] uppercase tracking-wider">
+          <ArrowLeftRight size={14} strokeWidth={2} />
+          <span>Media Utilities • HTML5 Canvas Conversion Engine</span>
+        </div>
+      </nav>
+
+      <!-- Main Interactive Tool Component (Contains single h1 for Image Format Converter) -->
+      <ImageConverterTool />
+
+      <!-- Section 1: Key Features & Benefits (h2) -->
+      <div class="pt-8 border-t border-white/10 space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            Why Choose Bugsnip Image Format Converter?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            A secure, private, and instant image format converter that transforms graphics right in your browser.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Lock size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Image conversions run entirely within your local browser JavaScript and Canvas engine. Zero files are uploaded or stored remotely.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#FFB800]/10 border border-[#FFB800]/20 flex items-center justify-center text-[#FFB800]">
+              <Cpu size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Multi-Format Canvas Engine</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Convert between JPG, PNG, modern WebP, and high-efficiency AVIF formats with live quality adjustments and accurate color preservation.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <Archive size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Batch & ZIP Downloads</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Upload multiple images at once to process in bulk. Download converted files individually or bundle everything into a single ZIP archive.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+              <Zap size={20} />
+            </div>
+            <h3 class="text-base font-bold text-white">Transparency Handling</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Full support for transparent alpha channels in PNG and WebP, with automatic clean white background flattening when converting to JPG.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Informative Guide / How It Works (h2) -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="space-y-2">
+          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            How In-Browser Image Format Conversion Works
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Converting image formats directly on the client side eliminates upload bottlenecks, protects sensitive data, and delivers instantaneous results.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB800] uppercase tracking-wider">
+              <span>Step 1</span>
+              <span class="w-8 h-px bg-[#FFB800]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">1. Image Bitmap Decoding</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              When you drop or select your files, the browser decodes the source image into an in-memory pixel bitmap with native hardware acceleration.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB800] uppercase tracking-wider">
+              <span>Step 2</span>
+              <span class="w-8 h-px bg-[#FFB800]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">2. Offscreen Canvas Re-Encoding</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              The pixel data is drawn to an offscreen HTML5 2D canvas, where it is re-encoded into your chosen export format (JPG, PNG, WebP, or AVIF) with customizable quality settings.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB800] uppercase tracking-wider">
+              <span>Step 3</span>
+              <span class="w-8 h-px bg-[#FFB800]/40"></span>
+            </div>
+            <h3 class="text-sm font-bold text-white">3. Instant Export & Bulk ZIP</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              The converted Blobs are generated immediately. You can download individual images or use client-side JSZip to bundle the entire converted queue into a single download.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Contextual Internal Links to Related Tools (h2) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+              Related Free Media & Developer Tools
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Explore more browser-based utilities with 100% private, client-side processing.
+            </p>
+          </div>
+          <a
+            href="/media"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#FFB800] hover:underline"
+          >
+            <span>View all media tools</span>
+            <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((toolItem) => {
+            const Icon = toolItem.icon;
+            return (
+              <a
+                href={toolItem.href}
+                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FFB800]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="w-9 h-9 rounded-xl bg-[#FFB800]/10 border border-[#FFB800]/20 flex items-center justify-center text-[#FFB800] group-hover:scale-105 transition-transform">
+                      <Icon size={18} />
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                      {toolItem.badge}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#FFB800] transition-colors">
+                    {toolItem.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {toolItem.description}
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB800] group-hover:translate-x-1 transition-transform">
+                  <span>Open tool</span>
+                  <ArrowRight size={12} />
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Section 4: Programmatic FAQ Section (h2 inside ToolFaqSection) -->
+      <ToolFaqSection 
+        faqs={tool.faqs} 
+        toolTitle="Image Format Converter" 
+        renderJsonLd={false} 
+      />
+
+    </div>
+  </section>
+</Layout>

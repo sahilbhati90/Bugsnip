@@ -1,0 +1,1048 @@
+---
+import { 
+  Type, 
+  Upload, 
+  Copy, 
+  Download, 
+  Trash2, 
+  Check, 
+  Sparkles, 
+  ShieldCheck, 
+  HelpCircle,
+  ChevronDown,
+  FileCode,
+  Image as ImageIcon,
+  ArrowLeftRight,
+  FileText,
+  Lock,
+  RefreshCw
+} from 'lucide-react';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  headingTitle?: string;
+  seoParagraph1?: string;
+  seoParagraph2?: string;
+  faqs?: FaqItem[];
+  hideSeoSection?: boolean;
+}
+
+const defaultFaqs: FaqItem[] = [
+  {
+    question: "Are my uploaded images or text snippets sent to a server?",
+    answer: "No, all Base64 encoding and decoding calculations run 100% locally in your web browser memory with zero network uploads."
+  },
+  {
+    question: "What is the difference between standard Base64 and URL-Safe Base64?",
+    answer: "URL-Safe Base64 replaces '+' with '-' and '/' with '_', and trims '=' padding so the encoded string can be passed in HTTP URL query parameters without special encoding."
+  }
+];
+
+const {
+  headingTitle = "Fast Client-Side Base64 Encoder & Decoder",
+  seoParagraph1 = "Bugsnip’s online Base64 Encoder & Decoder enables software engineers, web developers, and security analysts to convert plain text, Unicode strings, raw binary files, and image graphics to Base64 format and back instantly inside the browser. Base64 encoding is widely utilized for inline data URIs, HTML image embedding, API payload serialization, and authorization headers.",
+  seoParagraph2 = "Built with 100% client-side JavaScript execution, your confidential strings, access credentials, and uploaded media files never touch external servers. Enjoy full support for UTF-8 multi-byte characters (including emojis and international symbol sets), live image thumbnail previews, URL-safe character conversions, one-click clipboard copying, and direct file exports.",
+  faqs = defaultFaqs,
+  hideSeoSection = false
+} = Astro.props;
+---
+
+<div class="space-y-8">
+  <!-- Main Tool Card Container -->
+  <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-6 shadow-2xl space-y-6 min-h-[500px]">
+    
+    <!-- Top Control Bar: Mode Tabs, URL-Safe Toggle, Action Buttons -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      
+      <!-- Left: Encode / Decode Mode Switcher -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-950 border border-slate-800">
+          <button
+            type="button"
+            id="tab-encode-btn"
+            class="b64-mode-tab flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all bg-[#FF5722] text-white shadow-lg cursor-pointer"
+            data-mode="encode"
+          >
+            <Type size={14} />
+            <span>Encode to Base64</span>
+          </button>
+          <button
+            type="button"
+            id="tab-decode-btn"
+            class="b64-mode-tab flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all cursor-pointer"
+            data-mode="decode"
+          >
+            <ArrowLeftRight size={14} />
+            <span>Decode from Base64</span>
+          </button>
+        </div>
+
+        <!-- URL-Safe Base64 Toggle -->
+        <label class="flex items-center gap-2 bg-slate-950 border border-slate-800 px-3 py-2 rounded-lg text-xs font-mono text-slate-300 cursor-pointer hover:border-slate-700 transition-all select-none">
+          <input 
+            type="checkbox" 
+            id="opt-url-safe" 
+            class="rounded border-slate-700 bg-slate-900 text-[#FF5722] focus:ring-0 cursor-pointer w-3.5 h-3.5"
+          />
+          <span>URL-Safe Base64 (- and _)</span>
+        </label>
+      </div>
+
+      <!-- Right: Action Controls (Sample Loader, Clear All) -->
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <button
+          type="button"
+          id="load-sample-btn"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+        >
+          <Sparkles size={13} className="text-amber-400" />
+          <span>Load Sample</span>
+        </button>
+
+        <button
+          type="button"
+          id="clear-all-btn"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border border-slate-800 hover:border-rose-500/30 transition-colors cursor-pointer"
+        >
+          <Trash2 size={13} />
+          <span>Clear</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ENCODE PANEL -->
+    <div id="panel-encode" class="space-y-6">
+      
+      <!-- Sub Input Type Selector: Text vs File/Image -->
+      <div class="flex items-center gap-4 text-xs font-mono">
+        <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300">
+          <input type="radio" name="encode-input-type" value="text" checked class="bg-slate-900 border-slate-800 text-[#FF5722] focus:ring-0 cursor-pointer" />
+          <span>Plain Text / Unicode</span>
+        </label>
+        <label class="inline-flex items-center gap-2 cursor-pointer text-slate-300">
+          <input type="radio" name="encode-input-type" value="file" class="bg-slate-900 border-slate-800 text-[#FF5722] focus:ring-0 cursor-pointer" />
+          <span>File / Image Upload</span>
+        </label>
+
+        <div id="encode-format-opts" class="hidden ml-auto items-center gap-3">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-400 hover:text-slate-200">
+            <input type="checkbox" id="opt-data-url-prefix" checked class="rounded border-slate-700 bg-slate-900 text-[#FF5722] focus:ring-0 cursor-pointer w-3 h-3" />
+            <span>Include Data URL Prefix (data:image/...)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Left: Input Area -->
+        <div class="space-y-2 flex flex-col">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+            <span class="font-bold text-slate-200 flex items-center gap-1.5">
+              <FileText size={14} className="text-[#FF5722]" />
+              <span>Input Data</span>
+            </span>
+            <span id="encode-input-stats">0 chars</span>
+          </div>
+
+          <!-- Text Input Container -->
+          <div id="encode-text-container" class="flex-1">
+            <textarea
+              id="encode-text-input"
+              rows="12"
+              placeholder="Paste plain text, Unicode strings, JSON payloads, or code snippets here to encode..."
+              class="w-full h-full min-h-[260px] p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#FF5722]/60 transition-colors resize-y"
+            ></textarea>
+          </div>
+
+          <!-- File Upload Container (Hidden by default) -->
+          <div id="encode-file-container" class="hidden flex-1 flex-col space-y-3">
+            <label class="flex flex-col items-center justify-center min-h-[200px] border-2 border-dashed border-slate-800 hover:border-[#FF5722]/50 rounded-xl bg-slate-950 p-6 text-center cursor-pointer transition-all group">
+              <input type="file" id="encode-file-input" class="hidden" />
+              <div class="w-12 h-12 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] mb-3 group-hover:scale-110 transition-transform">
+                <Upload size={22} />
+              </div>
+              <span class="text-xs font-mono font-bold text-slate-100 group-hover:text-[#FF5722] transition-colors">
+                Drop image or file here, or click to browse
+              </span>
+              <span class="text-[11px] font-mono text-slate-400 mt-1">
+                Supports PNG, JPG, WebP, SVG, PDF, TXT, documents & binary files
+              </span>
+            </label>
+
+            <!-- File Metadata & Preview Info -->
+            <div id="file-meta-card" class="hidden p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-3">
+              <div id="file-preview-thumb" class="w-12 h-12 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center overflow-hidden shrink-0">
+                <ImageIcon size={20} className="text-slate-400" />
+              </div>
+              <div class="min-w-0 flex-1 text-xs font-mono">
+                <p id="file-name-text" class="font-bold text-slate-100 truncate">file.png</p>
+                <p id="file-size-text" class="text-slate-400 text-[11px]">0 KB • image/png</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Base64 Encoded Output -->
+        <div class="space-y-2 flex flex-col">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+            <span class="font-bold text-emerald-400 flex items-center gap-1.5">
+              <Sparkles size={14} />
+              <span>Base64 Encoded Output</span>
+            </span>
+            <span id="encode-output-stats">0 chars</span>
+          </div>
+
+          <div class="relative flex-1">
+            <textarea
+              id="encode-output-text"
+              readonly
+              rows="12"
+              placeholder="Base64 output string will appear here automatically..."
+              class="w-full h-full min-h-[260px] p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-emerald-300 focus:outline-none resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Bottom Action Buttons for Encode Output -->
+          <div class="flex items-center justify-end gap-2 pt-1 font-mono text-xs">
+            <button
+              type="button"
+              id="copy-encode-btn"
+              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-800 font-semibold transition-all cursor-pointer shadow-sm"
+            >
+              <Copy size={13} />
+              <span id="copy-encode-label">Copy Base64</span>
+            </button>
+            <button
+              type="button"
+              id="download-encode-btn"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+            >
+              <Download size={13} />
+              <span>Download .txt</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- DECODE PANEL (Hidden by default) -->
+    <div id="panel-decode" class="hidden space-y-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Left: Base64 String Input -->
+        <div class="space-y-2 flex flex-col">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+            <span class="font-bold text-slate-200 flex items-center gap-1.5">
+              <Type size={14} className="text-[#FF5722]" />
+              <span>Base64 Input String</span>
+            </span>
+            <span id="decode-input-stats">0 chars</span>
+          </div>
+
+          <div class="relative flex-1">
+            <textarea
+              id="decode-text-input"
+              rows="12"
+              placeholder="Paste Base64 string or Data URL (data:image/png;base64,...) here to decode..."
+              class="w-full h-full min-h-[260px] p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#FF5722]/60 transition-colors resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Error Alert Banner -->
+          <div id="decode-error-banner" class="hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-mono flex items-start gap-2">
+            <span id="decode-error-message">⚠️ Invalid Base64 string format. Check input for missing or malformed characters.</span>
+          </div>
+        </div>
+
+        <!-- Right: Decoded Output Area & Live Preview -->
+        <div class="space-y-2 flex flex-col">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400 flex-wrap gap-2">
+            <span class="font-bold text-blue-400 flex items-center gap-1.5">
+              <FileCode size={14} />
+              <span>Decoded Plain Text / Content</span>
+            </span>
+
+            <div class="flex items-center gap-2">
+              <span id="decode-detected-badge" class="hidden px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 border border-amber-500/20 text-amber-400">
+                Binary Data
+              </span>
+              
+              <select id="decode-view-format" class="bg-slate-950 border border-slate-800 text-[11px] text-slate-300 rounded px-2 py-1 focus:outline-none cursor-pointer">
+                <option value="auto">Auto / Smart</option>
+                <option value="text">UTF-8 Text</option>
+                <option value="hex">Hex Dump</option>
+              </select>
+              
+              <span id="decode-output-stats">0 chars</span>
+            </div>
+          </div>
+
+          <!-- Double Base64 Encoded Alert Banner -->
+          <div id="double-encoded-banner" class="hidden p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-mono flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5">
+              <Sparkles size={13} className="text-purple-400" />
+              <span>Double Base64 Encoding Detected</span>
+            </span>
+            <button type="button" id="decode-inner-layer-btn" class="px-2.5 py-1 rounded bg-purple-600 hover:bg-purple-500 text-white font-bold text-[10px] transition-colors cursor-pointer shrink-0">
+              Decode Inner Layer
+            </button>
+          </div>
+
+          <!-- Text Decoded Output -->
+          <div id="decode-text-output-wrapper" class="relative flex-1">
+            <textarea
+              id="decode-output-text"
+              readonly
+              rows="12"
+              placeholder="Decoded text content will appear here..."
+              class="w-full h-full min-h-[260px] p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-blue-200 focus:outline-none resize-y whitespace-pre"
+            ></textarea>
+          </div>
+
+          <!-- Image/Binary Preview Container (Shown when base64 is an image/binary) -->
+          <div id="decode-media-preview-container" class="hidden p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-300">
+              <span class="font-bold text-emerald-400 flex items-center gap-1.5">
+                <ImageIcon size={14} />
+                <span>Detected Media Preview</span>
+              </span>
+              <span id="decode-media-info" class="text-slate-400">PNG Image</span>
+            </div>
+
+            <div class="flex items-center justify-center p-4 rounded-lg bg-slate-900 border border-slate-800 max-h-[220px] overflow-hidden">
+              <img id="decode-preview-img" src="" alt="Decoded Base64 Preview" class="max-h-[180px] object-contain rounded" />
+            </div>
+          </div>
+
+          <!-- Bottom Action Buttons for Decode Output -->
+          <div class="flex items-center justify-end gap-2 pt-1 font-mono text-xs">
+            <button
+              type="button"
+              id="copy-decode-btn"
+              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-800 font-semibold transition-all cursor-pointer shadow-sm"
+            >
+              <Copy size={13} />
+              <span id="copy-decode-label">Copy Text</span>
+            </button>
+            <button
+              type="button"
+              id="download-decode-btn"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+            >
+              <Download size={13} />
+              <span id="download-decode-label">Download File</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Below-the-Fold Unboxed SEO Content & FAQ Section -->
+  {!hideSeoSection && (
+    <div id="seo-content-container" class="max-w-6xl mx-auto px-4 py-12 space-y-12 font-sans transition-colors">
+      
+      <!-- SEO Heading & Article -->
+      <div class="space-y-4 max-w-4xl">
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-100 tracking-tight">
+          {headingTitle}
+        </h1>
+
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          {seoParagraph1}
+        </p>
+
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          {seoParagraph2}
+        </p>
+      </div>
+
+      <!-- Privacy & Feature Highlights Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm mb-2">
+            <ShieldCheck className="w-5 h-5 min-w-[20px] min-h-[20px] text-emerald-400 shrink-0" width="20" height="20" />
+            <span>100% Client-Side Processing</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Encoding and decoding operations run strictly within browser JavaScript runtime memory. No string or image file is ever uploaded.
+          </p>
+        </div>
+
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="flex items-center gap-2 text-[#FF5722] font-semibold text-sm mb-2">
+            <Type className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+            <span>UTF-8 & Unicode Safe</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Native TextEncoder and TextDecoder byte parsing ensures proper handling of multi-byte UTF-8 symbols, emojis, and non-ASCII character sets.
+          </p>
+        </div>
+
+        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+          <div class="flex items-center gap-2 text-blue-400 font-semibold text-sm mb-2">
+            <ImageIcon className="w-5 h-5 min-w-[20px] min-h-[20px] text-blue-400 shrink-0" width="20" height="20" />
+            <span>Image & File Conversions</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Convert PNG, JPEG, WebP, SVG, and binary document files into Data URLs with live visual thumbnail previews and binary export downloads.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Interactive FAQ Accordion -->
+      <div class="space-y-4 max-w-4xl mx-auto">
+        <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2 mb-6">
+          <HelpCircle className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+          <span>Frequently Asked Questions</span>
+        </h2>
+
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden transition-all">
+            <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 rounded-xl transition-all font-semibold text-slate-100 text-sm select-none">
+              <span>{faq.question}</span>
+              <ChevronDown className="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" width="20" height="20" />
+            </summary>
+            <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+
+    </div>
+  )}
+</div>
+
+<style>
+  select, input, textarea {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #1e293b !important;
+  }
+  option {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+  }
+</style>
+
+<!-- Client-Side Base64 Interactive Logic -->
+<script>
+  function initBase64Tool() {
+    let currentMode = 'encode';
+    let currentFile: File | null = null;
+    let fileBase64 = '';
+    let decodedBytes: Uint8Array | null = null;
+    let decodedMimeType = 'text/plain';
+
+    // DOM Elements
+    const tabEncodeBtn = document.getElementById('tab-encode-btn') as HTMLButtonElement | null;
+    const tabDecodeBtn = document.getElementById('tab-decode-btn') as HTMLButtonElement | null;
+    const panelEncode = document.getElementById('panel-encode') as HTMLDivElement | null;
+    const panelDecode = document.getElementById('panel-decode') as HTMLDivElement | null;
+    const optUrlSafe = document.getElementById('opt-url-safe') as HTMLInputElement | null;
+    const loadSampleBtn = document.getElementById('load-sample-btn') as HTMLButtonElement | null;
+    const clearAllBtn = document.getElementById('clear-all-btn') as HTMLButtonElement | null;
+
+    // Encode Elements
+    const encodeRadioText = document.querySelector('input[name="encode-input-type"][value="text"]') as HTMLInputElement | null;
+    const encodeRadioFile = document.querySelector('input[name="encode-input-type"][value="file"]') as HTMLInputElement | null;
+    const encodeFormatOpts = document.getElementById('encode-format-opts') as HTMLDivElement | null;
+    const optDataUrlPrefix = document.getElementById('opt-data-url-prefix') as HTMLInputElement | null;
+    const encodeTextContainer = document.getElementById('encode-text-container') as HTMLDivElement | null;
+    const encodeFileContainer = document.getElementById('encode-file-container') as HTMLDivElement | null;
+    const encodeTextInput = document.getElementById('encode-text-input') as HTMLTextAreaElement | null;
+    const encodeFileInput = document.getElementById('encode-file-input') as HTMLInputElement | null;
+    const encodeOutputText = document.getElementById('encode-output-text') as HTMLTextAreaElement | null;
+    const encodeInputStats = document.getElementById('encode-input-stats') as HTMLSpanElement | null;
+    const encodeOutputStats = document.getElementById('encode-output-stats') as HTMLSpanElement | null;
+    const fileMetaCard = document.getElementById('file-meta-card') as HTMLDivElement | null;
+    const fileNameText = document.getElementById('file-name-text') as HTMLParagraphElement | null;
+    const fileSizeText = document.getElementById('file-size-text') as HTMLParagraphElement | null;
+    const filePreviewThumb = document.getElementById('file-preview-thumb') as HTMLDivElement | null;
+    const copyEncodeBtn = document.getElementById('copy-encode-btn') as HTMLButtonElement | null;
+    const copyEncodeLabel = document.getElementById('copy-encode-label') as HTMLSpanElement | null;
+    const downloadEncodeBtn = document.getElementById('download-encode-btn') as HTMLButtonElement | null;
+
+    // Decode Elements
+    const decodeTextInput = document.getElementById('decode-text-input') as HTMLTextAreaElement | null;
+    const decodeOutputText = document.getElementById('decode-output-text') as HTMLTextAreaElement | null;
+    const decodeInputStats = document.getElementById('decode-input-stats') as HTMLSpanElement | null;
+    const decodeOutputStats = document.getElementById('decode-output-stats') as HTMLSpanElement | null;
+    const decodeErrorBanner = document.getElementById('decode-error-banner') as HTMLDivElement | null;
+    const decodeMediaPreviewContainer = document.getElementById('decode-media-preview-container') as HTMLDivElement | null;
+    const decodePreviewImg = document.getElementById('decode-preview-img') as HTMLImageElement | null;
+    const decodeMediaInfo = document.getElementById('decode-media-info') as HTMLSpanElement | null;
+    const decodeDetectedBadge = document.getElementById('decode-detected-badge') as HTMLSpanElement | null;
+    const decodeViewFormat = document.getElementById('decode-view-format') as HTMLSelectElement | null;
+    const doubleEncodedBanner = document.getElementById('double-encoded-banner') as HTMLDivElement | null;
+    const decodeInnerLayerBtn = document.getElementById('decode-inner-layer-btn') as HTMLButtonElement | null;
+
+    const copyDecodeBtn = document.getElementById('copy-decode-btn') as HTMLButtonElement | null;
+    const copyDecodeLabel = document.getElementById('copy-decode-label') as HTMLSpanElement | null;
+    const downloadDecodeBtn = document.getElementById('download-decode-btn') as HTMLButtonElement | null;
+
+    if (!tabEncodeBtn || !tabDecodeBtn || !panelEncode || !panelDecode || !encodeTextInput || !decodeTextInput) {
+      return;
+    }
+
+    // --- Tab Switching ---
+    function setMode(mode: string) {
+      currentMode = mode;
+      if (mode === 'encode') {
+        tabEncodeBtn.classList.remove('text-slate-400', 'hover:text-white');
+        tabEncodeBtn.classList.add('bg-[#FF5722]', 'text-white', 'shadow-lg');
+        tabDecodeBtn.classList.remove('bg-[#FF5722]', 'text-white', 'shadow-lg');
+        tabDecodeBtn.classList.add('text-slate-400', 'hover:text-white');
+
+        panelEncode.classList.remove('hidden');
+        panelDecode.classList.add('hidden');
+        processEncode();
+      } else {
+        tabDecodeBtn.classList.remove('text-slate-400', 'hover:text-white');
+        tabDecodeBtn.classList.add('bg-[#FF5722]', 'text-white', 'shadow-lg');
+        tabEncodeBtn.classList.remove('bg-[#FF5722]', 'text-white', 'shadow-lg');
+        tabEncodeBtn.classList.add('text-slate-400', 'hover:text-white');
+
+        panelDecode.classList.remove('hidden');
+        panelEncode.classList.add('hidden');
+        processDecode();
+      }
+    }
+
+    tabEncodeBtn.addEventListener('click', () => setMode('encode'));
+    tabDecodeBtn.addEventListener('click', () => setMode('decode'));
+
+    // --- Input Sub-Type Switch (Text vs File) ---
+    function updateEncodeInputType() {
+      const isFile = encodeRadioFile ? encodeRadioFile.checked : false;
+      if (isFile) {
+        if (encodeTextContainer) encodeTextContainer.classList.add('hidden');
+        if (encodeFileContainer) encodeFileContainer.classList.remove('hidden');
+        if (encodeFormatOpts) {
+          encodeFormatOpts.classList.remove('hidden');
+          encodeFormatOpts.classList.add('flex');
+        }
+      } else {
+        if (encodeTextContainer) encodeTextContainer.classList.remove('hidden');
+        if (encodeFileContainer) encodeFileContainer.classList.add('hidden');
+        if (encodeFormatOpts) {
+          encodeFormatOpts.classList.add('hidden');
+          encodeFormatOpts.classList.remove('flex');
+        }
+      }
+      processEncode();
+    }
+
+    if (encodeRadioText) encodeRadioText.addEventListener('change', updateEncodeInputType);
+    if (encodeRadioFile) encodeRadioFile.addEventListener('change', updateEncodeInputType);
+    if (optDataUrlPrefix) optDataUrlPrefix.addEventListener('change', processEncode);
+    if (optUrlSafe) {
+      optUrlSafe.addEventListener('change', () => {
+        if (currentMode === 'encode') processEncode();
+        else processDecode();
+      });
+    }
+
+    // --- UTF-8 Safe Encoding Helper ---
+    function utf8ToBase64(str: string, isUrlSafe: boolean): string {
+      if (!str) return '';
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      const len = bytes.byteLength;
+      for (let i = 0; i < len; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      let b64 = btoa(bin);
+      if (isUrlSafe) {
+        b64 = b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+      return b64;
+    }
+
+    // --- Process Encoding ---
+    function processEncode() {
+      const isUrlSafe = optUrlSafe ? optUrlSafe.checked : false;
+      const isFile = encodeRadioFile ? encodeRadioFile.checked : false;
+
+      if (isFile) {
+        if (!fileBase64) {
+          if (encodeOutputText) encodeOutputText.value = '';
+          if (encodeInputStats) encodeInputStats.textContent = 'No file selected';
+          if (encodeOutputStats) encodeOutputStats.textContent = '0 chars';
+          return;
+        }
+        let rawB64 = fileBase64.includes(',') ? fileBase64.split(',')[1] : fileBase64;
+        let prefix = '';
+        if (optDataUrlPrefix && optDataUrlPrefix.checked && currentFile) {
+          prefix = `data:${currentFile.type || 'application/octet-stream'};base64,`;
+        }
+
+        if (isUrlSafe) {
+          rawB64 = rawB64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+        
+        const finalOutput = prefix + rawB64;
+        if (encodeOutputText) encodeOutputText.value = finalOutput;
+        if (encodeInputStats) encodeInputStats.textContent = currentFile ? `${currentFile.name} (${(currentFile.size / 1024).toFixed(1)} KB)` : '0 KB';
+        if (encodeOutputStats) encodeOutputStats.textContent = `${finalOutput.length.toLocaleString()} chars`;
+      } else {
+        const inputVal = encodeTextInput ? encodeTextInput.value : '';
+        if (encodeInputStats) encodeInputStats.textContent = `${inputVal.length.toLocaleString()} chars`;
+        const encoded = utf8ToBase64(inputVal, isUrlSafe);
+        if (encodeOutputText) encodeOutputText.value = encoded;
+        if (encodeOutputStats) encodeOutputStats.textContent = `${encoded.length.toLocaleString()} chars`;
+      }
+    }
+
+    // --- File Upload Handler ---
+    if (encodeFileInput) {
+      encodeFileInput.addEventListener('change', (e: Event) => {
+        const target = e.target as HTMLInputElement;
+        const file = target.files ? target.files[0] : null;
+        if (!file) return;
+        currentFile = file;
+
+        if (fileNameText) fileNameText.textContent = file.name;
+        if (fileSizeText) fileSizeText.textContent = `${(file.size / 1024).toFixed(1)} KB • ${file.type || 'binary'}`;
+        if (fileMetaCard) fileMetaCard.classList.remove('hidden');
+
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          fileBase64 = (evt.target?.result as string) || '';
+          if (filePreviewThumb) {
+            if (file.type.startsWith('image/')) {
+              filePreviewThumb.innerHTML = `<img src="${fileBase64}" class="w-full h-full object-cover" />`;
+            } else {
+              filePreviewThumb.innerHTML = `<span class="font-mono text-[10px] text-slate-400 uppercase font-bold">${file.name.split('.').pop()}</span>`;
+            }
+          }
+          processEncode();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Dropzone drag over support
+    if (encodeFileContainer) {
+      const dropLabel = encodeFileContainer.querySelector('label');
+      if (dropLabel) {
+        ['dragenter', 'dragover'].forEach(eventName => {
+          dropLabel.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            dropLabel.classList.add('border-[#FF5722]', 'bg-[#FF5722]/5');
+          }, false);
+        });
+        ['dragleave', 'drop'].forEach(eventName => {
+          dropLabel.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            dropLabel.classList.remove('border-[#FF5722]', 'bg-[#FF5722]/5');
+          }, false);
+        });
+        dropLabel.addEventListener('drop', (e: DragEvent) => {
+          const dt = e.dataTransfer;
+          if (dt && dt.files && dt.files[0] && encodeFileInput) {
+            encodeFileInput.files = dt.files;
+            encodeFileInput.dispatchEvent(new Event('change'));
+          }
+        });
+      }
+    }
+
+    // --- Sanitization & Parsing Helper (Requirement 1) ---
+    function sanitizeBase64(inputStr: string): string {
+      let str = inputStr.trim();
+      if (str.includes(',')) {
+        str = str.split(',')[1];
+      }
+      str = str.replace(/-/g, '+').replace(/_/g, '/');
+      // Strip invalid non-base64 characters (emojis, whitespace, newlines, symbols)
+      let clean = str.replace(/[^A-Za-z0-9+/=]/g, '');
+      clean = clean.replace(/=+$/, '');
+      const mod = clean.length % 4;
+      if (mod === 2) clean += '==';
+      else if (mod === 3) clean += '=';
+      else if (mod === 1) clean = clean.substring(0, clean.length - 1);
+      return clean;
+    }
+
+    function base64ToBytes(str: string): Uint8Array {
+      const clean = sanitizeBase64(str);
+      if (!clean) throw new Error('Empty or invalid Base64 input');
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    // --- Detect Image MIME Type ---
+    function detectMimeType(bytes: Uint8Array): string | null {
+      if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) {
+        return 'image/png';
+      }
+      if (bytes.length >= 3 && bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF) {
+        return 'image/jpeg';
+      }
+      if (bytes.length >= 6 && bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46) {
+        return 'image/gif';
+      }
+      if (bytes.length >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46) {
+        return 'image/webp';
+      }
+      return null;
+    }
+
+    // --- Binary Data Check (Requirement 2) ---
+    function isBinaryData(bytes: Uint8Array): boolean {
+      if (bytes.length === 0) return false;
+      if (detectMimeType(bytes)) return true;
+      if (bytes.length >= 4 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46) return true; // PDF
+      if (bytes.length >= 2 && ((bytes[0] === 0x50 && bytes[1] === 0x4B) || (bytes[0] === 0x1F && bytes[1] === 0x8B) || (bytes[0] === 0x7F && bytes[1] === 0x45) || (bytes[0] === 0x4D && bytes[1] === 0x5A))) return true;
+
+      try {
+        new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      } catch (e) {
+        return true;
+      }
+
+      let unprintableCount = 0;
+      const sampleLen = Math.min(bytes.length, 1000);
+      for (let i = 0; i < sampleLen; i++) {
+        const b = bytes[i];
+        if (b < 9 || (b > 13 && b < 32) || b === 127) {
+          unprintableCount++;
+        }
+      }
+      return (unprintableCount / sampleLen) > 0.1;
+    }
+
+    // --- Hex Dump Formatter ---
+    function bytesToHexDump(bytes: Uint8Array, maxBytes = 4096): string {
+      let lines: string[] = [];
+      const len = Math.min(bytes.length, maxBytes);
+      for (let i = 0; i < len; i += 16) {
+        const chunk = bytes.slice(i, i + 16);
+        const addr = i.toString(16).padStart(8, '0');
+        let hexParts: string[] = [];
+        let asciiParts: string[] = [];
+        for (let j = 0; j < 16; j++) {
+          if (j < chunk.length) {
+            const b = chunk[j];
+            hexParts.push(b.toString(16).padStart(2, '0'));
+            asciiParts.push(b >= 32 && b <= 126 ? String.fromCharCode(b) : '.');
+          } else {
+            hexParts.push('  ');
+          }
+        }
+        const hexStr1 = hexParts.slice(0, 8).join(' ');
+        const hexStr2 = hexParts.slice(8, 16).join(' ');
+        lines.push(`${addr}  ${hexStr1}  ${hexStr2}  |${asciiParts.join('')}|`);
+      }
+      if (bytes.length > maxBytes) {
+        lines.push(`... [Truncated ${bytes.length - maxBytes} bytes for viewing]`);
+      }
+      return lines.join('\n');
+    }
+
+    // --- Base64 Input Validator ---
+    // Returns null if valid, or an error message string if invalid.
+    function validateBase64Input(rawInput: string, isUrlSafe: boolean): string | null {
+      let str = rawInput.trim();
+
+      // Allow data URL prefix — strip it before validating the payload
+      if (str.startsWith('data:') && str.includes(';base64,')) {
+        const commaIdx = str.indexOf(',');
+        str = str.substring(commaIdx + 1).trim();
+      }
+
+      if (!str) return null; // empty — handled by early return in processDecode
+
+      // Build the allowed character set based on URL-safe mode
+      // URL-safe: A-Z a-z 0-9 - _  (no padding required)
+      // Standard:  A-Z a-z 0-9 + /  with optional = padding
+      const allowedRegex = isUrlSafe
+        ? /^[A-Za-z0-9\-_=\s]+$/   // allow whitespace/newlines so multi-line input isn't flagged
+        : /^[A-Za-z0-9+/=\s]+$/;
+
+      if (!allowedRegex.test(str)) {
+        // Find the first offending character to show a helpful message
+        const invalidChars = str
+          .split('')
+          .filter(ch => !/[\s]/.test(ch) && (isUrlSafe ? !/[A-Za-z0-9\-_=]/.test(ch) : !/[A-Za-z0-9+/=]/.test(ch)));
+        const uniqueInvalid = [...new Set(invalidChars)].slice(0, 5).map(c => `"${c}"`).join(', ');
+        return `⚠️ Invalid Base64 input — contains characters outside the Base64 alphabet: ${uniqueInvalid}`;
+      }
+
+      // Strip whitespace for length check
+      const payload = str.replace(/\s/g, '');
+
+      // After stripping URL-safe chars back to standard for length checking
+      const canonical = isUrlSafe
+        ? payload.replace(/-/g, '+').replace(/_/g, '/')  // normalise for length check
+        : payload;
+
+      // Remove existing padding to count the raw data chars
+      const unpadded = canonical.replace(/=+$/, '');
+      const mod = unpadded.length % 4;
+      if (mod === 1) {
+        // A remainder of 1 after removing padding is always invalid in Base64
+        return '⚠️ Invalid Base64 input — incorrect length (a remainder of 1 character is never valid in Base64).';
+      }
+
+      return null; // valid
+    }
+
+    // --- Process Decoding ---
+    function processDecode() {
+      const rawInput = decodeTextInput ? decodeTextInput.value : '';
+      const isUrlSafe = optUrlSafe ? optUrlSafe.checked : false;
+      if (decodeInputStats) decodeInputStats.textContent = `${rawInput.length.toLocaleString()} chars`;
+      if (decodeErrorBanner) decodeErrorBanner.classList.add('hidden');
+      if (doubleEncodedBanner) doubleEncodedBanner.classList.add('hidden');
+      if (decodeDetectedBadge) decodeDetectedBadge.classList.add('hidden');
+
+      if (!rawInput.trim()) {
+        if (decodeOutputText) decodeOutputText.value = '';
+        if (decodeOutputStats) decodeOutputStats.textContent = '0 chars';
+        if (decodeMediaPreviewContainer) decodeMediaPreviewContainer.classList.add('hidden');
+        decodedBytes = null;
+        return;
+      }
+
+      // --- Validate before attempting decode ---
+      const validationError = validateBase64Input(rawInput, isUrlSafe);
+      if (validationError) {
+        const decodeErrorMessage = document.getElementById('decode-error-message');
+        if (decodeErrorMessage) decodeErrorMessage.textContent = validationError;
+        if (decodeErrorBanner) decodeErrorBanner.classList.remove('hidden');
+        if (decodeOutputText) decodeOutputText.value = '';
+        if (decodeOutputStats) decodeOutputStats.textContent = '0 chars';
+        if (decodeMediaPreviewContainer) decodeMediaPreviewContainer.classList.add('hidden');
+        decodedBytes = null;
+        return;
+      }
+
+      try {
+        decodedBytes = base64ToBytes(rawInput);
+        const viewFormat = decodeViewFormat ? decodeViewFormat.value : 'auto';
+        const binary = isBinaryData(decodedBytes);
+
+        if (binary && decodeDetectedBadge) {
+          decodeDetectedBadge.textContent = 'Binary Data';
+          decodeDetectedBadge.classList.remove('hidden');
+        }
+
+        let outputContent = '';
+        const forceHex = viewFormat === 'hex';
+        const forceText = viewFormat === 'text';
+
+        if (forceHex || (viewFormat === 'auto' && binary)) {
+          outputContent = bytesToHexDump(decodedBytes);
+        } else {
+          outputContent = new TextDecoder('utf-8', { fatal: false }).decode(decodedBytes);
+          
+          // Check for nested/double Base64 encoding
+          const trimmedOut = outputContent.trim();
+          if (trimmedOut.length >= 8 && /^[A-Za-z0-9+/=_-]+$/.test(trimmedOut) && trimmedOut !== rawInput.trim()) {
+            try {
+              const testInner = base64ToBytes(trimmedOut);
+              if (testInner.length > 0 && doubleEncodedBanner) {
+                doubleEncodedBanner.classList.remove('hidden');
+              }
+            } catch (e) {
+              // Not double-encoded
+            }
+          }
+        }
+
+        if (decodeOutputText) decodeOutputText.value = outputContent;
+        if (decodeOutputStats) decodeOutputStats.textContent = `${outputContent.length.toLocaleString()} chars`;
+
+        // Check if image media preview available
+        let mime = null;
+        if (rawInput.includes('data:image/')) {
+          const match = rawInput.match(/data:(image\/[^;]+);/);
+          if (match) mime = match[1];
+        }
+        if (!mime) {
+          mime = detectMimeType(decodedBytes);
+        }
+
+        if (mime && decodeMediaPreviewContainer && decodePreviewImg && decodeMediaInfo) {
+          decodedMimeType = mime;
+          const blob = new Blob([decodedBytes], { type: mime });
+          const url = URL.createObjectURL(blob);
+          decodePreviewImg.src = url;
+          decodeMediaInfo.textContent = `${mime.toUpperCase()} (${(decodedBytes.length / 1024).toFixed(1)} KB)`;
+          decodeMediaPreviewContainer.classList.remove('hidden');
+        } else {
+          if (decodeMediaPreviewContainer) decodeMediaPreviewContainer.classList.add('hidden');
+          decodedMimeType = 'text/plain';
+        }
+      } catch (err) {
+        const decodeErrorMessage = document.getElementById('decode-error-message');
+        if (decodeErrorMessage) decodeErrorMessage.textContent = '⚠️ Invalid or empty Base64 input string.';
+        if (decodeErrorBanner) decodeErrorBanner.classList.remove('hidden');
+        if (decodeOutputText) decodeOutputText.value = '';
+        if (decodeOutputStats) decodeOutputStats.textContent = '0 chars';
+        if (decodeMediaPreviewContainer) decodeMediaPreviewContainer.classList.add('hidden');
+        decodedBytes = null;
+      }
+    }
+
+    // Attach Input Listeners
+    if (encodeTextInput) encodeTextInput.addEventListener('input', processEncode);
+    if (decodeTextInput) decodeTextInput.addEventListener('input', processDecode);
+    if (decodeViewFormat) decodeViewFormat.addEventListener('change', processDecode);
+
+    if (decodeInnerLayerBtn && decodeTextInput) {
+      decodeInnerLayerBtn.addEventListener('click', () => {
+        if (decodeOutputText && decodeOutputText.value) {
+          decodeTextInput.value = decodeOutputText.value.trim();
+          processDecode();
+        }
+      });
+    }
+
+    // Copy / Download / Clear / Sample
+    if (copyEncodeBtn && encodeOutputText) {
+      copyEncodeBtn.addEventListener('click', () => {
+        const val = encodeOutputText.value;
+        if (!val) return;
+        const showFeedback = () => {
+          if (copyEncodeLabel) {
+            copyEncodeLabel.textContent = 'Copied!';
+            setTimeout(() => { copyEncodeLabel.textContent = 'Copy Base64'; }, 2000);
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(showFeedback).catch(showFeedback);
+        } else {
+          encodeOutputText.select();
+          document.execCommand('copy');
+          showFeedback();
+        }
+      });
+    }
+
+    if (downloadEncodeBtn && encodeOutputText) {
+      downloadEncodeBtn.addEventListener('click', () => {
+        const val = encodeOutputText.value;
+        if (!val) return;
+        const blob = new Blob([val], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'base64_encoded.txt';
+        a.click();
+      });
+    }
+
+    if (copyDecodeBtn && decodeOutputText) {
+      copyDecodeBtn.addEventListener('click', () => {
+        const val = decodeOutputText.value;
+        if (!val) return;
+        const showFeedback = () => {
+          if (copyDecodeLabel) {
+            copyDecodeLabel.textContent = 'Copied!';
+            setTimeout(() => { copyDecodeLabel.textContent = 'Copy Text'; }, 2000);
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(showFeedback).catch(showFeedback);
+        } else {
+          decodeOutputText.select();
+          document.execCommand('copy');
+          showFeedback();
+        }
+      });
+    }
+
+    if (downloadDecodeBtn) {
+      downloadDecodeBtn.addEventListener('click', () => {
+        if (!decodedBytes) return;
+        const ext = decodedMimeType.includes('/') ? decodedMimeType.split('/')[1] : 'bin';
+        const blob = new Blob([decodedBytes], { type: decodedMimeType });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `decoded_file.${ext}`;
+        a.click();
+      });
+    }
+
+    if (clearAllBtn) {
+      clearAllBtn.addEventListener('click', () => {
+        if (encodeTextInput) encodeTextInput.value = '';
+        if (encodeOutputText) encodeOutputText.value = '';
+        if (decodeTextInput) decodeTextInput.value = '';
+        if (decodeOutputText) decodeOutputText.value = '';
+        if (encodeFileInput) encodeFileInput.value = '';
+        currentFile = null;
+        fileBase64 = '';
+        decodedBytes = null;
+        if (fileMetaCard) fileMetaCard.classList.add('hidden');
+        if (decodeMediaPreviewContainer) decodeMediaPreviewContainer.classList.add('hidden');
+        if (doubleEncodedBanner) doubleEncodedBanner.classList.add('hidden');
+        if (decodeDetectedBadge) decodeDetectedBadge.classList.add('hidden');
+        if (encodeInputStats) encodeInputStats.textContent = '0 chars';
+        if (encodeOutputStats) encodeOutputStats.textContent = '0 chars';
+        if (decodeInputStats) decodeInputStats.textContent = '0 chars';
+        if (decodeOutputStats) decodeOutputStats.textContent = '0 chars';
+        if (decodeErrorBanner) decodeErrorBanner.classList.add('hidden');
+      });
+    }
+
+    if (loadSampleBtn) {
+      loadSampleBtn.addEventListener('click', () => {
+        if (currentMode === 'encode') {
+          if (encodeRadioText) encodeRadioText.checked = true;
+          updateEncodeInputType();
+          if (encodeTextInput) {
+            encodeTextInput.value = JSON.stringify({
+              app: "Bugsnip Dev Suite",
+              status: "Active 🚀",
+              security: "100% Client-Side WASM",
+              timestamp: new Date().toISOString()
+            }, null, 2);
+          }
+          processEncode();
+        } else {
+          if (decodeTextInput) {
+            decodeTextInput.value = "ewogICJhcHAiOiAiQnVnc25pcCBEZXYgU3VpdGUiLAogICJzdGF0dXMiOiAiQWN0aXZlIPCfm4AiLAogICJzZWN1cml0eSI6ICIxMDAlIENsaWVudC1TaWRlIFdBU00iLAogICJ0aW1lc3RhbXAiOiAiMjAyNi0wOC0wMVQxNDowMDowMFoiCn0=";
+          }
+          processDecode();
+        }
+      });
+    }
+
+    // Load initial sample
+    if (loadSampleBtn) {
+      loadSampleBtn.click();
+    } else {
+      processEncode();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBase64Tool);
+  } else {
+    initBase64Tool();
+  }
+  document.addEventListener('astro:page-load', initBase64Tool);
+</script>

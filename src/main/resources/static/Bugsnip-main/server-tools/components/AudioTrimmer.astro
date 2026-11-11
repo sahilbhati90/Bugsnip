@@ -1,0 +1,739 @@
+---
+import { 
+  Scissors, 
+  Upload, 
+  Music, 
+  Download, 
+  AlertCircle, 
+  Sparkles,
+  ShieldCheck,
+  CheckCircle2,
+  Play,
+  Pause,
+  RotateCcw,
+  Volume2,
+  Clock,
+  Sliders,
+  FileAudio
+} from 'lucide-react';
+---
+
+<div class="w-full max-w-5xl mx-auto space-y-8">
+  <!-- Tool Header Banner -->
+  <div class="p-8 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl relative overflow-hidden">
+    <div class="absolute -top-16 -right-16 w-44 h-44 bg-[#EAB308]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="flex items-start gap-4 mb-4 relative z-10">
+      <div class="w-12 h-12 rounded-2xl bg-[#EAB308]/20 border border-[#EAB308]/40 flex items-center justify-center text-[#EAB308] shrink-0">
+        <Scissors size={26} strokeWidth={1.75} />
+      </div>
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-[#EAB308]">
+            Server-Side SSR Utility
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono text-emerald-400 font-semibold flex items-center gap-1">
+            <ShieldCheck size={12} />
+            <span>FFmpeg Audio Engine</span>
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Audio Trimmer & Cutter Online
+        </h1>
+      </div>
+    </div>
+
+    <p class="text-slate-300 text-sm leading-relaxed max-w-3xl relative z-10">
+      Cut, trim, and split MP3, WAV, and AAC audio tracks with millisecond precision. Fast stream copying and high-fidelity re-encoding powered by FFmpeg.
+    </p>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <div class="bg-[#091124] border border-white/10 rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 space-y-6">
+
+    <!-- Drag and Drop File Upload Area -->
+    <div 
+      id="audio-drop-zone"
+      class="border-2 border-dashed border-white/20 hover:border-[#EAB308]/60 bg-[#060b17]/60 hover:bg-[#060b17]/90 rounded-2xl p-8 sm:p-12 text-center transition-all cursor-pointer group relative"
+    >
+      <input 
+        type="file" 
+        id="audio-file-input" 
+        accept="audio/*,.mp3,.wav,.aac,.m4a,.ogg,.flac" 
+        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
+      />
+
+      <div class="flex flex-col items-center justify-center space-y-4 relative z-10">
+        <div class="w-16 h-16 rounded-2xl bg-[#EAB308]/15 border border-[#EAB308]/30 flex items-center justify-center text-[#EAB308] group-hover:scale-110 transition-transform">
+          <Upload size={32} strokeWidth={1.75} />
+        </div>
+
+        <div class="space-y-1">
+          <p id="drop-prompt" class="text-base font-bold text-white group-hover:text-[#EAB308] transition-colors">
+            Drop your audio file here, or <span class="text-[#EAB308] underline underline-offset-4">browse</span>
+          </p>
+          <p class="text-xs text-slate-400 font-mono">
+            Supports MP3, WAV, AAC, M4A, OGG & FLAC up to 50MB
+          </p>
+        </div>
+
+        <!-- Selected File Indicator -->
+        <div id="selected-file-info" class="hidden items-center gap-3 px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-slate-200">
+          <FileAudio size={16} className="text-[#EAB308]" />
+          <span id="selected-file-name" class="font-semibold truncate max-w-xs"></span>
+          <span id="selected-file-size" class="font-mono text-slate-400"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Trimming Controls Area (Hidden initially) -->
+    <div id="trim-controls" class="hidden space-y-6 pt-2">
+      
+      <!-- Audio Preview Player & Seeking Card -->
+      <div class="p-5 rounded-2xl bg-[#060b17] border border-white/10 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 text-xs font-mono text-slate-300">
+            <Volume2 size={15} className="text-[#EAB308]" />
+            <span class="font-bold text-white uppercase tracking-wider">Source Audio Preview</span>
+          </div>
+          <div class="text-xs font-mono text-slate-400">
+            Total Duration: <span id="total-duration-label" class="text-[#EAB308] font-bold">00:00.0</span>
+          </div>
+        </div>
+
+        <!-- Native Audio Element -->
+        <audio id="audio-preview" class="w-full rounded-xl bg-white/5" controls></audio>
+      </div>
+
+      <!-- Dual-Handle Timeline Slider Card -->
+      <div class="p-6 rounded-2xl bg-[#060b17] border border-white/10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <Sliders size={16} className="text-[#EAB308]" />
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">Trim Range Selection</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="preview-segment-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-200 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer"
+            >
+              <Play size={13} className="text-[#EAB308]" />
+              <span>Play Selected Clip</span>
+            </button>
+            <button
+              id="reset-range-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-400 hover:text-slate-200 flex items-center gap-1 transition-all cursor-pointer"
+            >
+              <RotateCcw size={12} />
+              <span>Full Track</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Dual Range Slider Container -->
+        <div class="relative py-4 select-none">
+          <!-- Background Bar -->
+          <div class="w-full h-3.5 bg-slate-800/80 rounded-full relative overflow-hidden border border-white/5">
+            <!-- Active Selected Region Highlight -->
+            <div 
+              id="slider-highlight" 
+              class="absolute top-0 bottom-0 bg-gradient-to-r from-[#EAB308] to-[#F59E0B] rounded-full shadow-[0_0_12px_rgba(234,179,8,0.4)]"
+              style="left: 0%; width: 100%;"
+            ></div>
+          </div>
+
+          <!-- Dual Sliders Layer -->
+          <div class="absolute inset-x-0 top-0 bottom-0 pointer-events-none flex items-center">
+            <input 
+              type="range" 
+              id="range-start" 
+              min="0" 
+              max="100" 
+              value="0" 
+              step="0.01" 
+              class="dual-range-input absolute w-full pointer-events-auto cursor-pointer"
+            />
+            <input 
+              type="range" 
+              id="range-end" 
+              min="0" 
+              max="100" 
+              value="100" 
+              step="0.01" 
+              class="dual-range-input absolute w-full pointer-events-auto cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <!-- Time Readouts & Numeric Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <!-- Start Timestamp Box -->
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Start Timestamp</span>
+              <span id="start-time-formatted" class="text-white font-bold">00:00.0</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input
+                type="number"
+                id="start-time-input"
+                min="0"
+                step="0.1"
+                value="0"
+                class="w-full px-3 py-1.5 rounded-lg bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#EAB308]"
+              />
+              <span class="text-xs font-mono text-slate-500">sec</span>
+            </div>
+          </div>
+
+          <!-- End Timestamp Box -->
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>End Timestamp</span>
+              <span id="end-time-formatted" class="text-white font-bold">00:00.0</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input
+                type="number"
+                id="end-time-input"
+                min="0"
+                step="0.1"
+                value="0"
+                class="w-full px-3 py-1.5 rounded-lg bg-black/40 border border-white/10 text-white font-mono text-xs focus:outline-none focus:border-[#EAB308]"
+              />
+              <span class="text-xs font-mono text-slate-500">sec</span>
+            </div>
+          </div>
+
+          <!-- Selected Clip Duration Box -->
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Clip Length</span>
+              <Clock size={12} className="text-[#EAB308]" />
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span id="clip-duration-formatted" class="text-base font-bold font-mono text-[#EAB308]">00:00.0</span>
+              <span id="clip-duration-seconds" class="text-xs font-mono text-slate-400">(0.0s)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Output Format Selector Card -->
+      <div class="p-5 rounded-2xl bg-[#060b17] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-0.5">
+          <div class="text-xs font-mono font-bold text-white uppercase tracking-wider">Output Audio Format</div>
+          <p class="text-xs text-slate-400">Choose preferred audio format for the exported clip</p>
+        </div>
+
+        <div class="flex items-center p-1 bg-[#091124] rounded-xl border border-white/10">
+          <button
+            type="button"
+            data-format="mp3"
+            class="format-tab-btn px-4 py-2 rounded-lg text-xs font-bold font-mono transition-all cursor-pointer bg-[#EAB308] text-black shadow-md"
+          >
+            MP3
+          </button>
+          <button
+            type="button"
+            data-format="wav"
+            class="format-tab-btn px-4 py-2 rounded-lg text-xs font-bold font-mono transition-all cursor-pointer text-slate-400 hover:text-white"
+          >
+            WAV
+          </button>
+          <button
+            type="button"
+            data-format="aac"
+            class="format-tab-btn px-4 py-2 rounded-lg text-xs font-bold font-mono transition-all cursor-pointer text-slate-400 hover:text-white"
+          >
+            AAC
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Actions & Error Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div id="error-banner" class="hidden flex-1 items-center gap-2.5 px-4 py-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-medium">
+        <AlertCircle size={16} className="text-red-400 shrink-0" />
+        <span id="error-message"></span>
+      </div>
+
+      <div class="flex items-center gap-3 ml-auto">
+        <button
+          id="trim-btn"
+          disabled
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#EAB308] text-black font-bold text-sm hover:bg-[#facc15] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shadow-lg shadow-[#EAB308]/20"
+        >
+          <span id="trim-btn-icon"><Scissors size={16} /></span>
+          <span id="trim-btn-text">Trim Audio</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Display Section -->
+    <div id="results-container" class="hidden space-y-4 pt-6 border-t border-white/10">
+      
+      <div class="p-6 rounded-2xl bg-[#060b17] border border-white/10 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+              <CheckCircle2 size={22} />
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white">Audio Trimmed Successfully</h3>
+              <p id="result-filename-label" class="text-xs text-slate-400 font-mono mt-0.5"></p>
+            </div>
+          </div>
+
+          <button
+            id="download-btn"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-600 transition-all cursor-pointer shadow-lg shadow-emerald-500/20 shrink-0"
+          >
+            <Download size={16} />
+            <span id="download-btn-label">Download Trimmed Audio</span>
+          </button>
+        </div>
+
+        <!-- Result Preview Player -->
+        <div class="pt-2">
+          <audio id="result-audio-player" class="w-full rounded-xl bg-white/5" controls></audio>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<style>
+  /* Dual range inputs styling */
+  .dual-range-input {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    height: 14px;
+    margin: 0;
+  }
+
+  .dual-range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 3px solid #EAB308;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+    cursor: grab;
+    pointer-events: auto;
+    transition: transform 0.1s ease;
+  }
+
+  .dual-range-input::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  .dual-range-input::-webkit-slider-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.25);
+  }
+
+  .dual-range-input::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 3px solid #EAB308;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+    cursor: grab;
+    pointer-events: auto;
+    transition: transform 0.1s ease;
+  }
+
+  .dual-range-input::-moz-range-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  .dual-range-input::-moz-range-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.25);
+  }
+
+  .dual-range-input::-webkit-slider-runnable-track {
+    background: transparent;
+    border: none;
+  }
+
+  .dual-range-input::-moz-range-track {
+    background: transparent;
+    border: none;
+  }
+</style>
+
+<script>
+  import { getAudioDuration, trimAudio } from '../lib/audioTrim.js';
+
+  let selectedFile: File | null = null;
+  let totalDuration = 0;
+  let startTime = 0;
+  let endTime = 0;
+  let selectedFormat: 'mp3' | 'wav' | 'aac' = 'mp3';
+  let trimmedResult: { blob: Blob; filename: string } | null = null;
+  let previewSegmentInterval: number | null = null;
+
+  const fileInput = document.getElementById('audio-file-input') as HTMLInputElement | null;
+  const dropZone = document.getElementById('audio-drop-zone');
+  const dropPrompt = document.getElementById('drop-prompt');
+
+  const selectedFileInfo = document.getElementById('selected-file-info');
+  const selectedFileName = document.getElementById('selected-file-name');
+  const selectedFileSize = document.getElementById('selected-file-size');
+
+  const trimControls = document.getElementById('trim-controls');
+  const audioPreview = document.getElementById('audio-preview') as HTMLAudioElement | null;
+  const totalDurationLabel = document.getElementById('total-duration-label');
+
+  const rangeStart = document.getElementById('range-start') as HTMLInputElement | null;
+  const rangeEnd = document.getElementById('range-end') as HTMLInputElement | null;
+  const sliderHighlight = document.getElementById('slider-highlight');
+
+  const startTimeInput = document.getElementById('start-time-input') as HTMLInputElement | null;
+  const endTimeInput = document.getElementById('end-time-input') as HTMLInputElement | null;
+  const startTimeFormatted = document.getElementById('start-time-formatted');
+  const endTimeFormatted = document.getElementById('end-time-formatted');
+  const clipDurationFormatted = document.getElementById('clip-duration-formatted');
+  const clipDurationSeconds = document.getElementById('clip-duration-seconds');
+
+  const previewSegmentBtn = document.getElementById('preview-segment-btn');
+  const resetRangeBtn = document.getElementById('reset-range-btn');
+  const formatButtons = document.querySelectorAll('.format-tab-btn');
+
+  const trimBtn = document.getElementById('trim-btn') as HTMLButtonElement | null;
+  const trimBtnText = document.getElementById('trim-btn-text');
+  const trimBtnIcon = document.getElementById('trim-btn-icon');
+  const errorBanner = document.getElementById('error-banner');
+  const errorMessage = document.getElementById('error-message');
+
+  const resultsContainer = document.getElementById('results-container');
+  const resultFilenameLabel = document.getElementById('result-filename-label');
+  const resultAudioPlayer = document.getElementById('result-audio-player') as HTMLAudioElement | null;
+  const downloadBtn = document.getElementById('download-btn');
+
+  function formatTime(seconds: number): string {
+    if (isNaN(seconds) || seconds < 0) seconds = 0;
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    const minsStr = mins.toString().padStart(2, '0');
+    const secsStr = secs.toFixed(1).padStart(4, '0');
+    return `${minsStr}:${secsStr}`;
+  }
+
+  function formatBytes(bytes: number): string {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  function showError(msg: string) {
+    if (errorMessage && errorBanner) {
+      errorMessage.textContent = msg;
+      errorBanner.classList.remove('hidden');
+      errorBanner.classList.add('flex');
+    }
+  }
+
+  function hideError() {
+    if (errorBanner) {
+      errorBanner.classList.add('hidden');
+      errorBanner.classList.remove('flex');
+    }
+  }
+
+  function updateSliderHighlight() {
+    if (!totalDuration || !sliderHighlight) return;
+
+    const startPct = Math.max(0, Math.min(100, (startTime / totalDuration) * 100));
+    const endPct = Math.max(0, Math.min(100, (endTime / totalDuration) * 100));
+    const widthPct = Math.max(0, endPct - startPct);
+
+    sliderHighlight.style.left = `${startPct}%`;
+    sliderHighlight.style.width = `${widthPct}%`;
+
+    if (rangeStart) rangeStart.value = startPct.toString();
+    if (rangeEnd) rangeEnd.value = endPct.toString();
+
+    if (startTimeInput) startTimeInput.value = startTime.toFixed(2);
+    if (endTimeInput) endTimeInput.value = endTime.toFixed(2);
+
+    if (startTimeFormatted) startTimeFormatted.textContent = formatTime(startTime);
+    if (endTimeFormatted) endTimeFormatted.textContent = formatTime(endTime);
+
+    const clipLen = Math.max(0, endTime - startTime);
+    if (clipDurationFormatted) clipDurationFormatted.textContent = formatTime(clipLen);
+    if (clipDurationSeconds) clipDurationSeconds.textContent = `(${clipLen.toFixed(1)}s)`;
+  }
+
+  function setOutputFormat(fmt: 'mp3' | 'wav' | 'aac') {
+    selectedFormat = fmt;
+    formatButtons.forEach((btn) => {
+      const target = btn as HTMLElement;
+      if (target.dataset.format === fmt) {
+        target.classList.add('bg-[#EAB308]', 'text-black', 'shadow-md');
+        target.classList.remove('text-slate-400');
+      } else {
+        target.classList.remove('bg-[#EAB308]', 'text-black', 'shadow-md');
+        target.classList.add('text-slate-400');
+      }
+    });
+  }
+
+  formatButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const target = e.currentTarget as HTMLElement;
+      const fmt = (target.dataset.format || 'mp3') as 'mp3' | 'wav' | 'aac';
+      setOutputFormat(fmt);
+    });
+  });
+
+  async function handleAudioSelect(file: File | undefined) {
+    hideError();
+    if (!file) return;
+
+    selectedFile = file;
+    if (selectedFileName) selectedFileName.textContent = file.name;
+    if (selectedFileSize) selectedFileSize.textContent = `(${formatBytes(file.size)})`;
+    if (selectedFileInfo) {
+      selectedFileInfo.classList.remove('hidden');
+      selectedFileInfo.classList.add('flex');
+    }
+
+    // Default output format to match input extension if recognized
+    const lowerName = file.name.toLowerCase();
+    if (lowerName.endsWith('.wav')) {
+      setOutputFormat('wav');
+    } else if (lowerName.endsWith('.aac') || lowerName.endsWith('.m4a')) {
+      setOutputFormat('aac');
+    } else {
+      setOutputFormat('mp3');
+    }
+
+    if (trimBtn) trimBtn.disabled = true;
+    if (trimBtnText) trimBtnText.textContent = 'Analyzing Audio...';
+    if (trimBtnIcon) {
+      trimBtnIcon.innerHTML = `<svg class="animate-spin h-4 w-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+    }
+
+    try {
+      // 1. Get exact duration via server-side ffprobe
+      const dur = await getAudioDuration(file);
+      totalDuration = dur;
+      startTime = 0;
+      endTime = dur;
+
+      if (totalDurationLabel) totalDurationLabel.textContent = formatTime(dur);
+
+      // 2. Setup client preview audio element
+      if (audioPreview) {
+        audioPreview.src = URL.createObjectURL(file);
+        audioPreview.currentTime = 0;
+      }
+
+      // 3. Update sliders & inputs
+      if (rangeStart) {
+        rangeStart.min = '0';
+        rangeStart.max = '100';
+        rangeStart.value = '0';
+      }
+      if (rangeEnd) {
+        rangeEnd.min = '0';
+        rangeEnd.max = '100';
+        rangeEnd.value = '100';
+      }
+      if (startTimeInput) {
+        startTimeInput.max = dur.toString();
+      }
+      if (endTimeInput) {
+        endTimeInput.max = dur.toString();
+      }
+
+      updateSliderHighlight();
+
+      if (trimControls) trimControls.classList.remove('hidden');
+      if (trimBtn) trimBtn.disabled = false;
+      if (resultsContainer) resultsContainer.classList.add('hidden');
+    } catch (err: any) {
+      showError(err.message || 'Failed to inspect audio file.');
+      if (trimControls) trimControls.classList.add('hidden');
+      if (trimBtn) trimBtn.disabled = true;
+    } finally {
+      if (trimBtnText) trimBtnText.textContent = 'Trim Audio';
+      if (trimBtnIcon) {
+        trimBtnIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" x2="8.12" y1="4" y2="15.88"/><line x1="14.47" x2="20" y1="14.48" y2="20"/><line x1="8.12" x2="12" y1="8.12" y2="12"/></svg>`;
+      }
+    }
+  }
+
+  fileInput?.addEventListener('change', (e: Event) => {
+    const target = e.target as HTMLInputElement;
+    const file = target.files?.[0];
+    handleAudioSelect(file);
+  });
+
+  dropZone?.addEventListener('dragover', (e: DragEvent) => {
+    e.preventDefault();
+    dropZone.classList.add('border-[#EAB308]', 'bg-[#060b17]');
+  });
+
+  dropZone?.addEventListener('dragleave', () => {
+    dropZone.classList.remove('border-[#EAB308]', 'bg-[#060b17]');
+  });
+
+  dropZone?.addEventListener('drop', (e: DragEvent) => {
+    e.preventDefault();
+    dropZone.classList.remove('border-[#EAB308]', 'bg-[#060b17]');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) {
+      handleAudioSelect(file);
+    }
+  });
+
+  // Range Slider Drag Listeners
+  rangeStart?.addEventListener('input', () => {
+    if (!totalDuration) return;
+    const pct = parseFloat(rangeStart.value);
+    const endPct = parseFloat(rangeEnd?.value || '100');
+
+    if (pct >= endPct) {
+      startTime = Math.max(0, (endPct * totalDuration) / 100 - 0.1);
+    } else {
+      startTime = (pct * totalDuration) / 100;
+    }
+
+    if (audioPreview) {
+      audioPreview.currentTime = startTime;
+    }
+    updateSliderHighlight();
+  });
+
+  rangeEnd?.addEventListener('input', () => {
+    if (!totalDuration) return;
+    const pct = parseFloat(rangeEnd.value);
+    const startPct = parseFloat(rangeStart?.value || '0');
+
+    if (pct <= startPct) {
+      endTime = Math.min(totalDuration, (startPct * totalDuration) / 100 + 0.1);
+    } else {
+      endTime = (pct * totalDuration) / 100;
+    }
+
+    updateSliderHighlight();
+  });
+
+  // Direct Number Input Listeners
+  startTimeInput?.addEventListener('change', () => {
+    if (!totalDuration) return;
+    let val = parseFloat(startTimeInput.value);
+    if (isNaN(val) || val < 0) val = 0;
+    if (val >= endTime) val = Math.max(0, endTime - 0.1);
+    startTime = val;
+    if (audioPreview) audioPreview.currentTime = startTime;
+    updateSliderHighlight();
+  });
+
+  endTimeInput?.addEventListener('change', () => {
+    if (!totalDuration) return;
+    let val = parseFloat(endTimeInput.value);
+    if (isNaN(val) || val > totalDuration) val = totalDuration;
+    if (val <= startTime) val = Math.min(totalDuration, startTime + 0.1);
+    endTime = val;
+    updateSliderHighlight();
+  });
+
+  // Reset to full audio range
+  resetRangeBtn?.addEventListener('click', () => {
+    if (!totalDuration) return;
+    startTime = 0;
+    endTime = totalDuration;
+    if (audioPreview) audioPreview.currentTime = 0;
+    updateSliderHighlight();
+  });
+
+  // Play only the selected segment
+  previewSegmentBtn?.addEventListener('click', () => {
+    if (!audioPreview || !totalDuration) return;
+
+    if (previewSegmentInterval) {
+      clearInterval(previewSegmentInterval);
+      previewSegmentInterval = null;
+    }
+
+    audioPreview.currentTime = startTime;
+    audioPreview.play();
+
+    previewSegmentInterval = window.setInterval(() => {
+      if (audioPreview.currentTime >= endTime || audioPreview.paused) {
+        audioPreview.pause();
+        if (previewSegmentInterval) {
+          clearInterval(previewSegmentInterval);
+          previewSegmentInterval = null;
+        }
+      }
+    }, 50);
+  });
+
+  // Trim Action Button
+  trimBtn?.addEventListener('click', async () => {
+    if (!selectedFile) return;
+
+    hideError();
+    trimBtn.disabled = true;
+    if (trimBtnText) trimBtnText.textContent = 'Processing Audio with FFmpeg...';
+    if (trimBtnIcon) {
+      trimBtnIcon.innerHTML = `<svg class="animate-spin h-4 w-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+    }
+
+    try {
+      const res = await trimAudio(selectedFile, startTime, endTime, selectedFormat);
+      trimmedResult = res;
+
+      if (resultFilenameLabel) resultFilenameLabel.textContent = `File ready: ${res.filename} (${formatTime(endTime - startTime)})`;
+
+      if (resultAudioPlayer) {
+        resultAudioPlayer.src = URL.createObjectURL(res.blob);
+      }
+
+      if (resultsContainer) {
+        resultsContainer.classList.remove('hidden');
+        resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    } catch (err: any) {
+      showError(err.message || 'Audio trimming failed.');
+      if (resultsContainer) resultsContainer.classList.add('hidden');
+    } finally {
+      if (trimBtn) trimBtn.disabled = false;
+      if (trimBtnText) trimBtnText.textContent = 'Trim Audio';
+      if (trimBtnIcon) {
+        trimBtnIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" x2="8.12" y1="4" y2="15.88"/><line x1="14.47" x2="20" y1="14.48" y2="20"/><line x1="8.12" x2="12" y1="8.12" y2="12"/></svg>`;
+      }
+    }
+  });
+
+  downloadBtn?.addEventListener('click', () => {
+    if (!trimmedResult) return;
+    const url = URL.createObjectURL(trimmedResult.blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = trimmedResult.filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+</script>
