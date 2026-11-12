@@ -81,46 +81,46 @@ const {
     id="json-formatter-workspace" 
     data-default-action={defaultAction}
     data-default-right-tab={defaultRightTab}
-    class="w-full bg-[#12141c] border border-white/10 rounded-2xl shadow-2xl overflow-hidden font-sans transition-colors duration-200"
+    class="w-full bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] overflow-hidden font-sans transition-colors duration-200"
   >
     
     <!-- Workspace Grid Layout: Left & Right Panes -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-white/10 min-h-[580px]">
+    <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[var(--color-border)] min-h-[580px]">
       
       <!-- ========================================== -->
       <!-- LEFT PANE: SOURCE INPUT & CONTROLS         -->
       <!-- ========================================== -->
-      <div class="flex flex-col bg-[#141622] pane-bg">
+      <div class="flex flex-col bg-[var(--color-surface)] pane-bg">
         
         <!-- Left Toolbar Header -->
-        <div class="toolbar-header px-4 py-2.5 bg-[#181a29] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <div class="toolbar-header px-4 py-2.5 bg-[var(--color-surface-raised)] border-b border-[var(--color-border)] flex flex-wrap items-center justify-between gap-2">
           
           <!-- Mode Tabs -->
-          <div class="tab-container flex items-center gap-1 bg-[#0d0e17] p-1 rounded-lg border border-white/5">
+          <div class="tab-container flex items-center gap-1 bg-[var(--color-canvas)] p-1 rounded-[var(--radius-control)] border border-[var(--color-border)]">
             <button 
               data-left-tab="editor" 
-              class="left-tab-btn active px-3 py-1 text-xs font-semibold rounded-md text-white bg-[#FF5722]/90 shadow transition-colors flex items-center gap-1.5 cursor-pointer"
+              class="left-tab-btn active px-3 py-1 text-xs font-semibold rounded-[var(--radius-control)] text-[var(--color-text)] bg-[#FF5722]/90 shadow transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Code2 size={13} strokeWidth={2} />
               <span>Editor</span>
             </button>
             <button 
               data-left-tab="table" 
-              class="left-tab-btn px-3 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer"
+              class="left-tab-btn px-3 py-1 text-xs font-medium rounded-[var(--radius-control)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <TableIcon size={13} strokeWidth={2} />
               <span>Table</span>
             </button>
             <button 
               data-left-tab="tree" 
-              class="left-tab-btn px-3 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer"
+              class="left-tab-btn px-3 py-1 text-xs font-medium rounded-[var(--radius-control)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Network size={13} strokeWidth={2} />
               <span>Tree</span>
             </button>
             <button 
               data-left-tab="type" 
-              class="left-tab-btn px-3 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer"
+              class="left-tab-btn px-3 py-1 text-xs font-medium rounded-[var(--radius-control)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <FileCode size={13} strokeWidth={2} />
               <span>Type</span>
@@ -128,18 +128,18 @@ const {
           </div>
 
           <!-- Quick Action Buttons -->
-          <div class="flex items-center gap-1 text-slate-400 text-xs action-buttons">
+          <div class="flex items-center gap-1 text-[var(--color-text-muted)] text-xs action-buttons">
             <button 
               id="btn-beautify-left" 
               title="Beautify JSON" 
-              class="p-1.5 rounded-lg hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              class="p-1.5 rounded-[var(--radius-control)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             >
               <Wrench size={14} strokeWidth={2} />
             </button>
             <button 
               id="btn-upload-left" 
               title="Upload File" 
-              class="p-1.5 rounded-lg hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              class="p-1.5 rounded-[var(--radius-control)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             >
               <Upload size={14} strokeWidth={2} />
               <input type="file" id="left-file-input" accept=".json,.txt" class="hidden" />
@@ -147,30 +147,30 @@ const {
             <button 
               id="btn-sample-left" 
               title="Load Sample JSON" 
-              class="p-1.5 rounded-lg hover:text-amber-300 hover:bg-white/10 transition-colors cursor-pointer"
+              class="p-1.5 rounded-[var(--radius-control)] hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             >
               <Sparkles size={14} strokeWidth={2} />
             </button>
             <button 
               id="btn-clear-left" 
               title="Clear Input" 
-              class="p-1.5 rounded-lg hover:text-red-400 hover:bg-white/10 transition-colors cursor-pointer"
+              class="p-1.5 rounded-[var(--radius-control)] hover:text-red-400 hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             >
               <Trash2 size={14} strokeWidth={2} />
             </button>
             <button 
               id="btn-copy-left" 
               title="Copy Input" 
-              class="p-1.5 rounded-lg hover:text-emerald-400 hover:bg-white/10 transition-colors cursor-pointer"
+              class="p-1.5 rounded-[var(--radius-control)] hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             >
               <Copy size={14} strokeWidth={2} />
             </button>
 
-            <span class="w-px h-4 bg-white/10 mx-1 divider-line"></span>
+            <span class="w-px h-4 bg-[var(--color-surface-raised)] mx-1 divider-line"></span>
 
             <button 
               id="btn-format-trigger" 
-              class="px-2.5 py-1 rounded-md bg-[#FF5722] text-white text-[11px] font-bold hover:bg-[#ff6c3b] transition-colors cursor-pointer flex items-center gap-1 shadow-sm"
+              class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-on-accent)] text-[11px] font-semibold hover:bg-[var(--color-accent-hover)] transition-colors cursor-pointer flex items-center gap-1 shadow-sm"
             >
               <span>Format</span>
               <CornerDownLeft size={11} strokeWidth={2.5} />
@@ -180,12 +180,12 @@ const {
         </div>
 
         <!-- Left Workspace Views -->
-        <div class="relative flex-1 bg-[#10121d] flex overflow-hidden min-h-[460px] editor-canvas">
+        <div class="relative flex-1 bg-[var(--color-canvas)] flex overflow-hidden min-h-[460px] editor-canvas">
           
           <!-- Editor Mode (Textarea with line numbers) -->
-          <div id="left-view-editor" class="left-view w-full h-full flex font-mono text-xs text-slate-200">
+          <div id="left-view-editor" class="left-view w-full h-full flex font-mono text-xs text-[var(--color-text)]">
             <!-- Line Numbers -->
-            <div id="left-line-numbers" class="line-numbers-gutter w-10 py-4 bg-[#0a0c14] border-r border-white/5 text-slate-600 text-right pr-3 select-none space-y-1">
+            <div id="left-line-numbers" class="line-numbers-gutter w-10 py-4 bg-[var(--color-surface)] border-r border-[var(--color-border)] text-[var(--color-text-subtle-aa)] text-right pr-3 select-none space-y-1">
               <div>1</div>
               <div>2</div>
               <div>3</div>
@@ -214,18 +214,18 @@ const {
           </div>
 
           <!-- Table View Left -->
-          <div id="left-view-table" class="left-view hidden w-full h-full p-4 overflow-auto bg-[#0e101a] text-xs">
-            <div id="left-table-container" class="w-full text-slate-300"></div>
+          <div id="left-view-table" class="left-view hidden w-full h-full p-4 overflow-auto bg-[var(--color-canvas)] text-xs">
+            <div id="left-table-container" class="w-full text-[var(--color-text-muted)]"></div>
           </div>
 
           <!-- Tree View Left -->
-          <div id="left-view-tree" class="left-view hidden w-full h-full p-4 overflow-auto bg-[#0e101a] text-xs font-mono">
-            <div id="left-tree-container" class="w-full text-slate-300 space-y-1"></div>
+          <div id="left-view-tree" class="left-view hidden w-full h-full p-4 overflow-auto bg-[var(--color-canvas)] text-xs font-mono">
+            <div id="left-tree-container" class="w-full text-[var(--color-text-muted)] space-y-1"></div>
           </div>
 
           <!-- Type View Left -->
-          <div id="left-view-type" class="left-view hidden w-full h-full flex font-mono text-xs text-slate-200">
-            <div id="left-type-line-numbers" class="line-numbers-gutter w-10 py-4 bg-[#0a0c14] border-r border-white/5 text-slate-600 text-right pr-3 select-none space-y-1">
+          <div id="left-view-type" class="left-view hidden w-full h-full flex font-mono text-xs text-[var(--color-text)]">
+            <div id="left-type-line-numbers" class="line-numbers-gutter w-10 py-4 bg-[var(--color-surface)] border-r border-[var(--color-border)] text-[var(--color-text-subtle-aa)] text-right pr-3 select-none space-y-1">
               <div>1</div>
               <div>2</div>
               <div>3</div>
@@ -235,7 +235,7 @@ const {
               id="left-type-out-editor" 
               readonly 
               spellcheck="false" 
-              class="w-full h-full p-4 bg-transparent text-amber-300 focus:outline-none resize-none leading-6 tracking-wide font-mono"
+              class="w-full h-full p-4 bg-transparent text-[var(--color-accent)] focus:outline-none resize-none leading-6 tracking-wide font-mono"
             ></textarea>
           </div>
 
@@ -246,37 +246,37 @@ const {
       <!-- ========================================== -->
       <!-- RIGHT PANE: TRANSFORMED OUTPUT & TYPES     -->
       <!-- ========================================== -->
-      <div class="flex flex-col bg-[#141622] pane-bg">
+      <div class="flex flex-col bg-[var(--color-surface)] pane-bg">
         
         <!-- Right Toolbar Header -->
-        <div class="toolbar-header px-4 py-2.5 bg-[#181a29] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <div class="toolbar-header px-4 py-2.5 bg-[var(--color-surface-raised)] border-b border-[var(--color-border)] flex flex-wrap items-center justify-between gap-2">
           
           <!-- Mode Tabs -->
-          <div class="tab-container flex items-center gap-1 bg-[#0d0e17] p-1 rounded-lg border border-white/5">
+          <div class="tab-container flex items-center gap-1 bg-[var(--color-canvas)] p-1 rounded-[var(--radius-control)] border border-[var(--color-border)]">
             <button 
               data-right-tab="editor" 
-              class={`right-tab-btn ${defaultRightTab === 'editor' ? 'active text-white bg-[#FF5722]/90 shadow font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5 font-medium'} px-3 py-1 text-xs rounded-md transition-colors flex items-center gap-1.5 cursor-pointer`}
+              class={`right-tab-btn ${defaultRightTab === 'editor' ? 'active text-[var(--color-on-accent)] bg-[var(--color-accent)] font-semibold' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] font-medium'} px-3 py-1 text-xs rounded-[var(--radius-control)] transition-colors flex items-center gap-1.5 cursor-pointer`}
             >
               <Code2 size={13} strokeWidth={2} />
               <span>Editor</span>
             </button>
             <button 
               data-right-tab="table" 
-              class={`right-tab-btn ${defaultRightTab === 'table' ? 'active text-white bg-[#FF5722]/90 shadow font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5 font-medium'} px-3 py-1 text-xs rounded-md transition-colors flex items-center gap-1.5 cursor-pointer`}
+              class={`right-tab-btn ${defaultRightTab === 'table' ? 'active text-[var(--color-on-accent)] bg-[var(--color-accent)] font-semibold' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] font-medium'} px-3 py-1 text-xs rounded-[var(--radius-control)] transition-colors flex items-center gap-1.5 cursor-pointer`}
             >
               <TableIcon size={13} strokeWidth={2} />
               <span>Table</span>
             </button>
             <button 
               data-right-tab="tree" 
-              class={`right-tab-btn ${defaultRightTab === 'tree' ? 'active text-white bg-[#FF5722]/90 shadow font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5 font-medium'} px-3 py-1 text-xs rounded-md transition-colors flex items-center gap-1.5 cursor-pointer`}
+              class={`right-tab-btn ${defaultRightTab === 'tree' ? 'active text-[var(--color-on-accent)] bg-[var(--color-accent)] font-semibold' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] font-medium'} px-3 py-1 text-xs rounded-[var(--radius-control)] transition-colors flex items-center gap-1.5 cursor-pointer`}
             >
               <Network size={13} strokeWidth={2} />
               <span>Tree</span>
             </button>
             <button 
               data-right-tab="type" 
-              class={`right-tab-btn ${defaultRightTab === 'type' ? 'active text-white bg-[#FF5722]/90 shadow font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5 font-medium'} px-3 py-1 text-xs rounded-md transition-colors flex items-center gap-1.5 cursor-pointer`}
+              class={`right-tab-btn ${defaultRightTab === 'type' ? 'active text-[var(--color-on-accent)] bg-[var(--color-accent)] font-semibold' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] font-medium'} px-3 py-1 text-xs rounded-[var(--radius-control)] transition-colors flex items-center gap-1.5 cursor-pointer`}
             >
               <FileCode size={13} strokeWidth={2} />
               <span>Type</span>
@@ -284,10 +284,10 @@ const {
           </div>
 
           <!-- Actions & Language Selector -->
-          <div class="flex items-center gap-2 text-slate-400 text-xs action-buttons">
+          <div class="flex items-center gap-2 text-[var(--color-text-muted)] text-xs action-buttons">
             
-            <div class="lang-badge hidden sm:flex items-center gap-1 text-[11px] font-mono bg-white/5 px-2.5 py-1 rounded-md border border-white/10 text-slate-300">
-              <span id="lang-indicator-label" class="text-[#FF5722] font-semibold">
+            <div class="lang-badge hidden sm:flex items-center gap-1 text-[11px] font-mono bg-[var(--color-surface-raised)] px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)] text-[var(--color-text-muted)]">
+              <span id="lang-indicator-label" class="text-[var(--color-accent)] font-semibold">
                 {defaultRightTab === 'editor' ? (defaultAction === 'minify' ? 'JSON (Minified)' : 'JSON') : defaultRightTab === 'table' ? 'Tabular' : defaultRightTab === 'tree' ? 'Tree Node' : 'TypeScript'}
               </span>
             </div>
@@ -295,7 +295,7 @@ const {
             <button 
               id="btn-copy-right" 
               title="Copy Output" 
-              class="p-1.5 rounded-lg hover:text-emerald-400 hover:bg-white/10 transition-colors cursor-pointer flex items-center gap-1 text-xs"
+              class="p-1.5 rounded-[var(--radius-control)] hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer flex items-center gap-1 text-xs"
             >
               <Copy size={14} strokeWidth={2} />
               <span id="txt-copy-right" class="hidden sm:inline">Copy</span>
@@ -304,16 +304,16 @@ const {
             <button 
               id="btn-download-right" 
               title="Download Output" 
-              class="p-1.5 rounded-lg hover:text-sky-400 hover:bg-white/10 transition-colors cursor-pointer"
+              class="p-1.5 rounded-[var(--radius-control)] hover:text-sky-400 hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             >
               <Download size={14} strokeWidth={2} />
             </button>
 
-            <span class="w-px h-4 bg-white/10 mx-0.5 divider-line"></span>
+            <span class="w-px h-4 bg-[var(--color-surface-raised)] mx-0.5 divider-line"></span>
 
             <button 
               id="btn-minify-right" 
-              class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-semibold transition-colors cursor-pointer minify-btn"
+              class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-white/20 text-[var(--color-text)] text-[11px] font-semibold transition-colors cursor-pointer minify-btn"
             >
               Minify
             </button>
@@ -322,11 +322,11 @@ const {
         </div>
 
         <!-- Right Workspace Views -->
-        <div class="relative flex-1 bg-[#0d0f19] flex overflow-hidden min-h-[460px] editor-canvas">
+        <div class="relative flex-1 bg-[var(--color-canvas)] flex overflow-hidden min-h-[460px] editor-canvas">
           
           <!-- Editor Mode Right (Formatted JSON Output) -->
-          <div id="right-view-editor" class={`right-view ${defaultRightTab === 'editor' ? '' : 'hidden'} w-full h-full flex font-mono text-xs text-slate-200`}>
-            <div id="right-line-numbers" class="line-numbers-gutter w-10 py-4 bg-[#080912] border-r border-white/5 text-slate-600 text-right pr-3 select-none space-y-1">
+          <div id="right-view-editor" class={`right-view ${defaultRightTab === 'editor' ? '' : 'hidden'} w-full h-full flex font-mono text-xs text-[var(--color-text)]`}>
+            <div id="right-line-numbers" class="line-numbers-gutter w-10 py-4 bg-[var(--color-surface)] border-r border-[var(--color-border)] text-[var(--color-text-subtle-aa)] text-right pr-3 select-none space-y-1">
               <div>1</div>
               <div>2</div>
               <div>3</div>
@@ -342,23 +342,23 @@ const {
               readonly 
               spellcheck="false" 
               placeholder="Formatted output will appear here..." 
-              class="w-full h-full p-4 bg-transparent text-slate-200 focus:outline-none resize-none leading-6 tracking-wide font-mono"
+              class="w-full h-full p-4 bg-transparent text-[var(--color-text)] focus:outline-none resize-none leading-6 tracking-wide font-mono"
             ></textarea>
           </div>
 
           <!-- Table View Right -->
-          <div id="right-view-table" class={`right-view ${defaultRightTab === 'table' ? '' : 'hidden'} w-full h-full p-4 overflow-auto bg-[#0d0f19] text-xs`}>
-            <div id="right-table-container" class="w-full text-slate-300"></div>
+          <div id="right-view-table" class={`right-view ${defaultRightTab === 'table' ? '' : 'hidden'} w-full h-full p-4 overflow-auto bg-[var(--color-canvas)] text-xs`}>
+            <div id="right-table-container" class="w-full text-[var(--color-text-muted)]"></div>
           </div>
 
           <!-- Tree View Right -->
-          <div id="right-view-tree" class={`right-view ${defaultRightTab === 'tree' ? '' : 'hidden'} w-full h-full p-4 overflow-auto bg-[#0d0f19] text-xs font-mono`}>
-            <div id="right-tree-container" class="w-full text-slate-300 space-y-1"></div>
+          <div id="right-view-tree" class={`right-view ${defaultRightTab === 'tree' ? '' : 'hidden'} w-full h-full p-4 overflow-auto bg-[var(--color-canvas)] text-xs font-mono`}>
+            <div id="right-tree-container" class="w-full text-[var(--color-text-muted)] space-y-1"></div>
           </div>
 
           <!-- Type View Right (TypeScript Interfaces Generator) -->
-          <div id="right-view-type" class={`right-view ${defaultRightTab === 'type' ? '' : 'hidden'} w-full h-full flex font-mono text-xs text-slate-200`}>
-            <div id="type-line-numbers" class="line-numbers-gutter w-10 py-4 bg-[#080912] border-r border-white/5 text-slate-600 text-right pr-3 select-none space-y-1">
+          <div id="right-view-type" class={`right-view ${defaultRightTab === 'type' ? '' : 'hidden'} w-full h-full flex font-mono text-xs text-[var(--color-text)]`}>
+            <div id="type-line-numbers" class="line-numbers-gutter w-10 py-4 bg-[var(--color-surface)] border-r border-[var(--color-border)] text-[var(--color-text-subtle-aa)] text-right pr-3 select-none space-y-1">
               <div>1</div>
               <div>2</div>
               <div>3</div>
@@ -371,7 +371,7 @@ const {
               id="type-out-editor" 
               readonly 
               spellcheck="false" 
-              class="w-full h-full p-4 bg-transparent text-amber-300 focus:outline-none resize-none leading-6 tracking-wide font-mono"
+              class="w-full h-full p-4 bg-transparent text-[var(--color-accent)] focus:outline-none resize-none leading-6 tracking-wide font-mono"
             >export interface Response &#123;
   name: string;
   age: number;
@@ -391,7 +391,7 @@ const {
     <!-- ========================================== -->
     <div 
       id="json-status-bar" 
-      class="px-4 py-2.5 bg-[#0e1019] border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400 font-mono transition-colors"
+      class="px-4 py-2.5 bg-[#0e1019] border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--color-text-muted)] font-mono transition-colors"
     >
       
       <!-- Left: Status Banner -->
@@ -401,18 +401,18 @@ const {
       </div>
 
       <!-- Center / Stats -->
-      <div class="flex items-center gap-4 text-[11px] text-slate-400 stat-labels">
-        <span>Lines: <strong id="stat-lines" class="text-slate-200 stat-val">9</strong></span>
-        <span>Size: <strong id="stat-size" class="text-slate-200 stat-val">114 B</strong></span>
-        <span class="hidden sm:inline">Indent: <strong class="text-slate-200 stat-val">2 Space</strong></span>
+      <div class="flex items-center gap-4 text-[11px] text-[var(--color-text-muted)] stat-labels">
+        <span>Lines: <strong id="stat-lines" class="text-[var(--color-text)] stat-val">9</strong></span>
+        <span>Size: <strong id="stat-size" class="text-[var(--color-text)] stat-val">114 B</strong></span>
+        <span class="hidden sm:inline">Indent: <strong class="text-[var(--color-text)] stat-val">2 Space</strong></span>
       </div>
 
       <!-- Right: Privacy & Tool Info -->
       <div class="flex items-center gap-3 text-[11px]">
-        <span class="hidden md:inline-flex items-center gap-1 text-slate-400 meta-info">
+        <span class="hidden md:inline-flex items-center gap-1 text-[var(--color-text-muted)] meta-info">
           <span>English</span> • <span>15 px</span>
         </span>
-        <span class="privacy-badge flex items-center gap-1 text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+        <span class="privacy-badge flex items-center gap-1 text-[var(--color-accent)] font-semibold bg-[var(--color-accent)]/10 px-2 py-0.5 rounded-[var(--radius-control)] border border-[var(--color-accent)]/25">
           <ShieldCheck size={12} strokeWidth={2} />
           <span>100% Client-Side</span>
         </span>
@@ -428,16 +428,16 @@ const {
       
       <!-- SEO Heading & Article -->
       <div class="space-y-4 max-w-4xl">
-        <h1 class="text-2xl md:text-3xl font-bold text-slate-100 tracking-tight">
+        <h1 class="text-2xl md:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
           {headingTitle}
         </h1>
 
-        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+        <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
           {seoParagraph1}
         </p>
 
         {seoParagraph2 && (
-          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
             {seoParagraph2}
           </p>
         )}
@@ -445,32 +445,32 @@ const {
 
       <!-- Feature Highlights Grid -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-3">
+        <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
+          <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] mb-3">
             <ShieldCheck className="w-5 h-5 min-w-[20px] min-h-[20px] text-emerald-400 shrink-0" width="20" height="20" />
           </div>
-          <h3 class="text-base font-bold text-slate-100">100% Client-Side Privacy</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
+          <h3 class="text-base font-semibold text-[var(--color-text)]">100% Client-Side Privacy</h3>
+          <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
             JSON formatting, tree rendering, and TypeScript interface generation run strictly inside your local browser memory.
           </p>
         </div>
 
-        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
-          <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722] mb-3">
-            <Code2 className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+        <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
+          <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] mb-3">
+            <Code2 className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-accent)] shrink-0" width="20" height="20" />
           </div>
-          <h3 class="text-base font-bold text-slate-100">Interactive Tree & Type Generation</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
+          <h3 class="text-base font-semibold text-[var(--color-text)]">Interactive Tree & Type Generation</h3>
+          <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
             Inspect nested JSON data nodes visually in collapsible tree structures or convert raw objects into TypeScript interfaces instantly.
           </p>
         </div>
 
-        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
-          <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-3">
+        <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
+          <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] mb-3">
             <TableIcon className="w-5 h-5 min-w-[20px] min-h-[20px] text-blue-400 shrink-0" width="20" height="20" />
           </div>
-          <h3 class="text-base font-bold text-slate-100">Tabular Grid & Minifier</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
+          <h3 class="text-base font-semibold text-[var(--color-text)]">Tabular Grid & Minifier</h3>
+          <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
             View JSON object arrays in spreadsheet tables or compress payloads by stripping whitespace to optimize API performance.
           </p>
         </div>
@@ -478,18 +478,18 @@ const {
 
       <!-- FAQ Accordion Section -->
       <div class="space-y-4 max-w-4xl mx-auto">
-        <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2 mb-6">
-          <Info className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+        <h2 class="text-xl font-semibold text-[var(--color-text)] flex items-center gap-2 mb-6">
+          <Info className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-accent)] shrink-0" width="20" height="20" />
           <span>Frequently Asked Questions</span>
         </h2>
 
         {faqs.map((faq) => (
-          <details class="group rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden transition-all">
-            <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 rounded-xl transition-all font-semibold text-slate-100 text-sm select-none">
+          <details class="group rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden transition-all">
+            <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] rounded-[var(--radius-card)] transition-all font-semibold text-[var(--color-text)] text-sm select-none">
               <span>{faq.question}</span>
-              <ChevronDown className="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" width="20" height="20" />
+              <ChevronDown className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" width="20" height="20" />
             </summary>
-            <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm">
+            <div class="text-[var(--color-text-muted)] font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm">
               {faq.answer}
             </div>
           </details>
@@ -602,20 +602,20 @@ const {
   function renderTable(data: any, container: HTMLElement | null) {
     if (!container) return;
     if (!data || (typeof data !== 'object')) {
-      container.innerHTML = '<div class="text-slate-500 italic p-4">Invalid payload for table display</div>';
+      container.innerHTML = '<div class="text-[var(--color-text-subtle-aa)] italic p-4">Invalid payload for table display</div>';
       return;
     }
 
     if (Array.isArray(data)) {
       if (data.length === 0) {
-        container.innerHTML = '<div class="text-slate-500 italic p-4">Empty Array []</div>';
+        container.innerHTML = '<div class="text-[var(--color-text-subtle-aa)] italic p-4">Empty Array []</div>';
         return;
       }
       const sample = data[0];
       if (typeof sample === 'object' && sample !== null) {
         const keys = Array.from(new Set(data.flatMap(item => typeof item === 'object' && item ? Object.keys(item) : [])));
         let html = '<table class="w-full text-left border-collapse border border-white/10 rounded-lg overflow-hidden">';
-        html += '<thead class="bg-[#181a29] text-[#FF5722] font-mono"><tr>';
+        html += '<thead class="bg-[var(--color-surface-raised)] text-[var(--color-accent)] font-mono"><tr>';
         keys.forEach(k => { html += `<th class="p-2 border border-white/10">${k}</th>`; });
         html += '</tr></thead><tbody>';
         data.forEach(row => {
@@ -634,10 +634,10 @@ const {
 
     // Key-Value Object Table
     let html = '<table class="w-full text-left border-collapse border border-white/10 rounded-lg overflow-hidden">';
-    html += '<thead class="bg-[#181a29] text-[#FF5722] font-mono"><tr><th class="p-2 border border-white/10">Key</th><th class="p-2 border border-white/10">Value</th></tr></thead><tbody>';
+    html += '<thead class="bg-[var(--color-surface-raised)] text-[var(--color-accent)] font-mono"><tr><th class="p-2 border border-white/10">Key</th><th class="p-2 border border-white/10">Value</th></tr></thead><tbody>';
     for (const [k, v] of Object.entries(data)) {
       const valStr = typeof v === 'object' ? JSON.stringify(v) : String(v);
-      html += `<tr class="border-b border-white/5 hover:bg-white/5"><td class="p-2 border border-white/10 font-mono text-[#FF5722]">${k}</td><td class="p-2 border border-white/10 font-mono text-[11px]">${valStr}</td></tr>`;
+      html += `<tr class="border-b border-white/5 hover:bg-white/5"><td class="p-2 border border-white/10 font-mono text-[var(--color-accent)]">${k}</td><td class="p-2 border border-white/10 font-mono text-[11px]">${valStr}</td></tr>`;
     }
     html += '</tbody></table>';
     container.innerHTML = html;
@@ -648,10 +648,10 @@ const {
     if (!container) return;
     
     function createTreeNode(key: string | null, val: any): string {
-      if (val === null) return `<div><span class="text-[#FF5722] font-medium">${key ? key + ': ' : ''}</span><span class="text-rose-500 font-semibold">null</span></div>`;
-      if (typeof val === 'boolean') return `<div><span class="text-[#FF5722] font-medium">${key ? key + ': ' : ''}</span><span class="text-amber-600 font-semibold">${val}</span></div>`;
-      if (typeof val === 'number') return `<div><span class="text-[#FF5722] font-medium">${key ? key + ': ' : ''}</span><span class="text-sky-600 font-semibold">${val}</span></div>`;
-      if (typeof val === 'string') return `<div><span class="text-[#FF5722] font-medium">${key ? key + ': ' : ''}</span><span class="text-emerald-600 font-medium">"${val}"</span></div>`;
+      if (val === null) return `<div><span class="text-[var(--color-accent)] font-medium">${key ? key + ': ' : ''}</span><span class="text-rose-500 font-semibold">null</span></div>`;
+      if (typeof val === 'boolean') return `<div><span class="text-[var(--color-accent)] font-medium">${key ? key + ': ' : ''}</span><span class="text-amber-600 font-semibold">${val}</span></div>`;
+      if (typeof val === 'number') return `<div><span class="text-[var(--color-accent)] font-medium">${key ? key + ': ' : ''}</span><span class="text-sky-600 font-semibold">${val}</span></div>`;
+      if (typeof val === 'string') return `<div><span class="text-[var(--color-accent)] font-medium">${key ? key + ': ' : ''}</span><span class="text-emerald-600 font-medium">"${val}"</span></div>`;
 
       const isArr = Array.isArray(val);
       const label = isArr ? `Array(${val.length})` : `Object`;
@@ -664,9 +664,9 @@ const {
 
       return `
         <details open class="ml-3 my-0.5 border-l border-white/10 pl-2">
-          <summary class="cursor-pointer text-slate-300 hover:text-white select-none">
-            <span class="text-[#FF5722] font-semibold">${key ? key + ': ' : ''}</span>
-            <span class="text-xs text-slate-500 font-mono">[${label}]</span>
+          <summary class="cursor-pointer text-[var(--color-text-muted)] hover:text-[var(--color-text)] select-none">
+            <span class="text-[var(--color-accent)] font-semibold">${key ? key + ': ' : ''}</span>
+            <span class="text-xs text-[var(--color-text-subtle-aa)] font-mono">[${label}]</span>
           </summary>
           <div class="mt-1 space-y-1">${nodesHtml}</div>
         </details>
@@ -686,7 +686,7 @@ const {
 
     if (!raw.trim()) {
       if (statusBanner && statusText) {
-        statusBanner.className = 'flex items-center gap-2 text-slate-400 font-semibold';
+        statusBanner.className = 'flex items-center gap-2 text-[var(--color-text-muted)] font-semibold';
         statusText.textContent = 'Ready';
       }
       outEditor.value = '';
@@ -746,9 +746,9 @@ const {
     activeLeftTab = targetTab;
     document.querySelectorAll('.left-tab-btn').forEach(btn => {
       if (btn.getAttribute('data-left-tab') === targetTab) {
-        btn.className = 'left-tab-btn active px-3 py-1 text-xs font-semibold rounded-md text-white bg-[#FF5722]/90 shadow transition-colors flex items-center gap-1.5 cursor-pointer';
+        btn.className = 'left-tab-btn active px-3 py-1 text-xs font-semibold rounded-md text-white bg-[var(--color-accent)]/90 shadow transition-colors flex items-center gap-1.5 cursor-pointer';
       } else {
-        btn.className = 'left-tab-btn px-3 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer';
+        btn.className = 'left-tab-btn px-3 py-1 text-xs font-medium rounded-md text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer';
       }
     });
 
@@ -761,9 +761,9 @@ const {
     activeRightTab = targetTab;
     document.querySelectorAll('.right-tab-btn').forEach(btn => {
       if (btn.getAttribute('data-right-tab') === targetTab) {
-        btn.className = 'right-tab-btn active px-3 py-1 text-xs font-semibold rounded-md text-white bg-[#FF5722]/90 shadow transition-colors flex items-center gap-1.5 cursor-pointer';
+        btn.className = 'right-tab-btn active px-3 py-1 text-xs font-semibold rounded-md text-white bg-[var(--color-accent)]/90 shadow transition-colors flex items-center gap-1.5 cursor-pointer';
       } else {
-        btn.className = 'right-tab-btn px-3 py-1 text-xs font-medium rounded-md text-slate-400 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer';
+        btn.className = 'right-tab-btn px-3 py-1 text-xs font-medium rounded-md text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer';
       }
     });
 

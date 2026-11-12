@@ -16,27 +16,28 @@ import {
   FileText,
   RefreshCw,
 } from "lucide-react";
+import { Copy as LucideCopy } from "lucide-astro";
 ---
 
-<div class="rounded-2xl bg-[#091124] border border-slate-800 p-4 sm:p-6 shadow-2xl space-y-6 min-h-[500px]">
+<div class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-4 sm:p-6 space-y-6 min-h-[500px]">
 
   <!-- Top Toolbar: View Mode & Actions -->
-  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)]">
 
     <!-- View Mode Toggle -->
-    <div class="flex items-center gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
+    <div class="flex items-center gap-2 bg-[var(--color-canvas)] p-1 rounded-[var(--radius-card)] border border-[var(--color-border)]">
       <button id="rg-view-split" data-view="split"
-        class="rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all bg-purple-600 text-white font-semibold shadow-md">
+        class="rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-mono transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] font-semibold">
         <Columns size={13} />
         <span>Split View</span>
       </button>
       <button id="rg-view-edit" data-view="edit"
-        class="rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all text-slate-400 hover:text-slate-200">
+        class="rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-mono transition-all text-[var(--color-text-muted)] hover:text-[var(--color-text)]">
         <Edit3 size={13} />
         <span>Edit Only</span>
       </button>
       <button id="rg-view-preview" data-view="preview"
-        class="rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all text-slate-400 hover:text-slate-200">
+        class="rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-mono transition-all text-[var(--color-text-muted)] hover:text-[var(--color-text)]">
         <Eye size={13} />
         <span>Preview Only</span>
       </button>
@@ -47,31 +48,31 @@ import {
       <input type="file" id="rg-file-input" accept=".md,.txt" class="hidden" />
 
       <button id="rg-upload-btn"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-colors text-xs font-mono">
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)] transition-colors text-xs font-mono">
         <Upload size={13} />
         <span>Upload .md</span>
       </button>
 
       <button id="rg-reset-btn"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-colors text-xs font-mono">
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)] transition-colors text-xs font-mono">
         <RefreshCw size={13} />
         <span>Reset Template</span>
       </button>
 
       <button id="rg-clear-btn"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-950/40 text-slate-300 hover:text-rose-400 border border-slate-700 transition-colors text-xs font-mono">
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-rose-950/40 text-[var(--color-text-muted)] hover:text-rose-400 border border-[var(--color-border)] transition-colors text-xs font-mono">
         <Trash2 size={13} />
         <span>Clear</span>
       </button>
 
       <button id="rg-copy-btn"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:text-white hover:border-purple-500/50 transition-colors text-xs font-mono">
-        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] hover:border-[var(--color-accent)]/50 transition-colors text-xs font-mono">
+        <LucideCopy size={13} stroke-width={1.5} class="shrink-0" aria-hidden="true" />
         <span id="rg-copy-label">Copy Raw</span>
       </button>
 
       <button id="rg-download-btn"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition-colors text-xs font-mono font-medium shadow-md">
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] transition-colors text-xs font-mono font-medium">
         <Download size={13} />
         <span>Download README.md</span>
       </button>
@@ -79,45 +80,45 @@ import {
   </div>
 
   <!-- Quick Insert Toolbar -->
-  <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
-    <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+  <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3">
+    <div class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)]">
       <Sparkles size={14} class="text-amber-400" />
       <span>Quick Insert Components:</span>
     </div>
     <div class="flex flex-wrap gap-2">
-      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+      <button class="rg-insert-btn px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-mono flex items-center gap-1 transition-colors"
         data-snippet="[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)">
         <Shield size={12} class="text-blue-400" /><span>+ MIT Badge</span>
       </button>
-      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+      <button class="rg-insert-btn px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-mono flex items-center gap-1 transition-colors"
         data-snippet="[![Version](https://img.shields.io/badge/version-1.0.0-green.svg)]()">
         <Shield size={12} class="text-emerald-400" /><span>+ Version Badge</span>
       </button>
-      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+      <button class="rg-insert-btn px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-mono flex items-center gap-1 transition-colors"
         data-snippet="[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]()">
         <Shield size={12} class="text-emerald-400" /><span>+ Build Passing</span>
       </button>
-      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+      <button class="rg-insert-btn px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-mono flex items-center gap-1 transition-colors"
         data-snippet="![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)">
         <Code2 size={12} class="text-cyan-400" /><span>+ React Badge</span>
       </button>
-      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+      <button class="rg-insert-btn px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-mono flex items-center gap-1 transition-colors"
         data-snippet="![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)">
         <Code2 size={12} class="text-blue-400" /><span>+ TS Badge</span>
       </button>
-      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+      <button class="rg-insert-btn px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-mono flex items-center gap-1 transition-colors"
         data-snippet="![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)">
         <Code2 size={12} class="text-teal-400" /><span>+ Tailwind Badge</span>
       </button>
-      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+      <button class="rg-insert-btn px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-mono flex items-center gap-1 transition-colors"
         data-snippet="## 📦 Installation\n\n```bash\nnpm install\nnpm run dev\n```">
-        <Terminal size={12} class="text-purple-400" /><span>+ Install Steps</span>
+        <Terminal size={12} class="text-[var(--color-accent)]" /><span>+ Install Steps</span>
       </button>
-      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+      <button class="rg-insert-btn px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-mono flex items-center gap-1 transition-colors"
         data-snippet="## 🔑 Environment Variables\n\n```env\nAPI_KEY=your_key_here\n```">
         <Layers size={12} class="text-amber-400" /><span>+ Env Vars Block</span>
       </button>
-      <button class="rg-insert-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-mono flex items-center gap-1 transition-colors"
+      <button class="rg-insert-btn px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-mono flex items-center gap-1 transition-colors"
         data-snippet="## 📜 License\n\nThis project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.">
         <FileText size={12} class="text-rose-400" /><span>+ License Section</span>
       </button>
@@ -130,29 +131,29 @@ import {
     <!-- Editor Pane -->
     <div id="rg-editor-pane" class="space-y-3">
       <div class="flex items-center justify-between">
-        <label class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-          <Edit3 size={14} class="text-purple-400" />
+        <label class="text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider flex items-center gap-2">
+          <Edit3 size={14} class="text-[var(--color-accent)]" />
           <span>Markdown Raw Input</span>
         </label>
-        <span id="rg-char-count" class="text-xs font-mono text-slate-400">0 characters</span>
+        <span id="rg-char-count" class="text-xs font-mono text-[var(--color-text-muted)]">0 characters</span>
       </div>
       <textarea id="rg-editor"
         placeholder="Write your GitHub README markdown here..."
         rows={22}
-        class="w-full bg-slate-900 text-slate-100 border border-slate-800 rounded-xl p-4 font-mono text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-purple-500 resize-y"
+        class="w-full bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-card)] p-4 font-mono text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-[var(--color-accent)] resize-y"
       ></textarea>
     </div>
 
     <!-- Preview Pane -->
     <div id="rg-preview-pane" class="space-y-3">
       <div class="flex items-center justify-between">
-        <label class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+        <label class="text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider flex items-center gap-2">
           <Eye size={14} class="text-emerald-400" />
           <span>GitHub Live Preview</span>
         </label>
       </div>
       <div id="rg-preview"
-        class="w-full bg-slate-900 text-slate-100 border border-slate-800 rounded-xl p-6 overflow-y-auto max-h-[560px] min-h-[480px] prose prose-invert max-w-none prose-headings:text-slate-100 prose-a:text-purple-400 prose-code:text-emerald-300 prose-pre:bg-slate-950 prose-pre:border prose-pre:border-slate-800">
+        class="w-full bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-card)] p-6 overflow-y-auto max-h-[560px] min-h-[480px] prose prose-invert max-w-none prose-headings:text-slate-100 prose-a:text-[var(--color-accent)] prose-code:text-emerald-300 prose-pre:bg-slate-950 prose-pre:border prose-pre:border-slate-800">
       </div>
     </div>
 
@@ -281,9 +282,9 @@ Distributed under the MIT License. See \`LICENSE\` for more information.
       document.querySelectorAll('.rg-view-btn').forEach(btn => {
         const v = (btn as HTMLElement).dataset.view;
         if (v === viewMode) {
-          btn.className = 'rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all bg-purple-600 text-white font-semibold shadow-md';
+          btn.className = 'rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-mono transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] font-semibold';
         } else {
-          btn.className = 'rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all text-slate-400 hover:text-slate-200';
+          btn.className = 'rg-view-btn flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-mono transition-all text-[var(--color-text-muted)] hover:text-[var(--color-text)]';
         }
       });
 

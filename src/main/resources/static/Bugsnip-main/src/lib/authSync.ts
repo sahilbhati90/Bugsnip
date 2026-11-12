@@ -1,4 +1,5 @@
 import { getCurrentUser } from './auth';
+import { clearAuthHint } from './authHint';
 
 const BROADCAST_CHANNEL_NAME = 'bugsnip_auth_channel';
 const STORAGE_SYNC_KEY = 'bugsnip_logout_sync';
@@ -36,6 +37,7 @@ export function setupMultiTabLogoutListener(): void {
   if (typeof window === 'undefined') return;
 
   const handleRemoteLogout = () => {
+    clearAuthHint();
     const pathname = window.location.pathname;
     const isAuthPage =
       pathname === '/login' ||

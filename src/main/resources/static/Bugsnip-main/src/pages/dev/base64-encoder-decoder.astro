@@ -190,34 +190,34 @@ const relatedTools = [
   type="website"
   jsonLd={jsonLdSchema}
 >
-  <section class="py-10 bg-[#060b17] min-h-[90vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+  <section class="py-10 bg-[var(--color-canvas)] min-h-[90vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-8">
       
       <!-- Semantic Breadcrumb Navigation -->
-      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
-        <a href="/" class="hover:text-[#FF5722] transition-colors flex items-center gap-1">
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-[var(--color-text-muted)]">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
           <span>Home</span>
         </a>
-        <ChevronRight size={12} className="text-slate-600" />
-        <a href="/dev" class="hover:text-[#FF5722] transition-colors">
+        <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
+        <a href="/dev" class="hover:text-[var(--color-accent)] transition-colors">
           Developer Tools
         </a>
-        <ChevronRight size={12} className="text-slate-600" />
-        <span class="text-[#FF5722] font-semibold truncate" aria-current="page">
+        <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
+        <span class="text-[var(--color-text-muted)] font-semibold truncate" aria-current="page">
           Base64 Encoder & Decoder
         </span>
       </nav>
 
       <!-- Primary Heading & Detailed Tool Intro -->
       <div class="space-y-4 max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
-          <ShieldCheck size={14} className="text-[#FF5722]" />
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[var(--color-text-muted)]" />
           <span>Data Encoding & Security • 100% Client-Side Engine</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+        <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--color-text)] tracking-tight">
           Base64 Encoder & Decoder
         </h1>
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+        <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed max-w-3xl">
           Encode text, JSON strings, images, and binary files to Base64 format or decode Base64 data back to plain text instantly. Features URL-safe conversion, UTF-8 emoji support, live image preview, and 100% client-side privacy with zero server uploads.
         </p>
       </div>
@@ -226,57 +226,57 @@ const relatedTools = [
       <Base64EncoderDecoderTool hideSeoSection={true} />
 
       <!-- Below-the-Fold SEO Content Sections -->
-      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+      <div class="mt-16 pt-12 border-t border-[var(--color-border)] space-y-16">
         
         <!-- How-To Guide Section -->
         <div class="space-y-6">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               How to Use the Base64 Encoder &amp; Decoder
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
               Encode or decode text and binary data in four simple steps:
             </p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 1
               </div>
-              <h3 class="text-base font-bold text-slate-100">Select Mode &amp; Options</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Choose <strong class="text-slate-300">Encode to Base64</strong> or <strong class="text-slate-300">Decode from Base64</strong>. Toggle <strong class="text-slate-300">URL-Safe Base64</strong> if embedding output in URLs or tokens.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Select Mode &amp; Options</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Choose <strong class="text-[var(--color-text)]">Encode to Base64</strong> or <strong class="text-[var(--color-text)]">Decode from Base64</strong>. Toggle <strong class="text-[var(--color-text)]">URL-Safe Base64</strong> if embedding output in URLs or tokens.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 2
               </div>
-              <h3 class="text-base font-bold text-slate-100">Paste Text or Upload File</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Enter plain text, Unicode strings, or JSON in the input editor, or switch to <strong class="text-slate-300">File / Image Upload</strong> to drop PNG, JPG, WebP, SVG, or PDF files.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Paste Text or Upload File</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Enter plain text, Unicode strings, or JSON in the input editor, or switch to <strong class="text-[var(--color-text)]">File / Image Upload</strong> to drop PNG, JPG, WebP, SVG, or PDF files.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 3
               </div>
-              <h3 class="text-base font-bold text-slate-100">Instant Local Processing</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Instant Local Processing</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 The client-side engine executes conversion in real time with UTF-8 byte accuracy, detects media types, and flags nested double encoding automatically.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 4
               </div>
-              <h3 class="text-base font-bold text-slate-100">Copy, Download, or Preview</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Click <strong class="text-slate-300">Copy</strong> to copy the output string to your clipboard, click <strong class="text-slate-300">Download</strong> to save the file, or inspect live image thumbnail previews.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Copy, Download, or Preview</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Click <strong class="text-[var(--color-text)]">Copy</strong> to copy the output string to your clipboard, click <strong class="text-[var(--color-text)]">Download</strong> to save the file, or inspect live image thumbnail previews.
               </p>
             </div>
           </div>
@@ -285,97 +285,97 @@ const relatedTools = [
         <!-- Key Features & Privacy Architecture Grid -->
         <div class="space-y-6">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               Key Features of Bugsnip's Base64 Encoder &amp; Decoder
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
               Engineered for developer productivity, zero-latency feedback, and guaranteed confidential data privacy.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <ShieldCheck size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">100% Client-Side Privacy</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">100% Client-Side Privacy</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 All encoding and decoding calculations run locally within your browser's JavaScript memory. Confidential API keys, authorization tokens, passwords, and private media files are never transmitted across the network.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <Type size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">UTF-8 &amp; Unicode Safe Engine</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Standard browser <code class="text-[#FF5722] text-xs">btoa</code> fails on multi-byte characters. Bugsnip utilizes native <code class="text-[#FF5722] text-xs">TextEncoder</code> and <code class="text-[#FF5722] text-xs">TextDecoder</code> buffers to ensure seamless support for international scripts, math symbols, and emojis.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">UTF-8 &amp; Unicode Safe Engine</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Standard browser <code class="text-[var(--color-text)] text-xs">btoa</code> fails on multi-byte characters. Bugsnip utilizes native <code class="text-[var(--color-text)] text-xs">TextEncoder</code> and <code class="text-[var(--color-text)] text-xs">TextDecoder</code> buffers to ensure direct support for international scripts, math symbols, and emojis.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <ImageIcon size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">Image &amp; File Data URL Support</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Convert PNG, JPG, WebP, SVG, and binary documents directly into Base64 Data URLs (<code class="text-blue-300 text-xs">data:image/...;base64,...</code>) with live image thumbnail rendering and binary file export capabilities.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Image &amp; File Data URL Support</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Convert PNG, JPG, WebP, SVG, and binary documents directly into Base64 Data URLs (<code class="text-[var(--color-text)] text-xs">data:image/...;base64,...</code>) with live image thumbnail rendering and binary file export capabilities.
               </p>
             </div>
           </div>
         </div>
 
         <!-- Educational / Informational Section: Base64 Mechanics & URL Safety -->
-        <div class="space-y-6 bg-slate-900/40 border border-slate-800/80 rounded-3xl p-8 sm:p-10">
+        <div class="space-y-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-panel)] p-8 sm:p-10">
           <div class="space-y-3 max-w-3xl">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               Understanding Base64 Encoding &amp; Data Privacy
             </h2>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
               Base64 is a binary-to-text translation mechanism designed to transmit data across systems that only reliably support ASCII characters:
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
-              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] bg-[#FF5722]/10 px-3 py-1 rounded-md border border-[#FF5722]/20">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] px-3 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)]">
                 <FileCode size={14} />
                 <span>Format Standard</span>
               </div>
-              <h3 class="text-base font-bold text-slate-100">Standard vs. URL-Safe Base64</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Standard Base64 contains <code class="text-slate-200 text-xs">+</code>, <code class="text-slate-200 text-xs">/</code>, and <code class="text-slate-200 text-xs">=</code> characters that interfere with URL parameters and path segments. URL-Safe Base64 (RFC 4648 §5) replaces <code class="text-[#FF5722] text-xs">+</code> with <code class="text-[#FF5722] text-xs">-</code> and <code class="text-[#FF5722] text-xs">/</code> with <code class="text-[#FF5722] text-xs">_</code>, trimming padding characters so tokens can safely pass in query strings without URL percent-encoding.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Standard vs. URL-Safe Base64</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Standard Base64 contains <code class="text-[var(--color-text)] text-xs">+</code>, <code class="text-[var(--color-text)] text-xs">/</code>, and <code class="text-[var(--color-text)] text-xs">=</code> characters that interfere with URL parameters and path segments. URL-Safe Base64 (RFC 4648 §5) replaces <code class="text-[var(--color-text)] text-xs">+</code> with <code class="text-[var(--color-text)] text-xs">-</code> and <code class="text-[var(--color-text)] text-xs">/</code> with <code class="text-[var(--color-text)] text-xs">_</code>, trimming padding characters so tokens can safely pass in query strings without URL percent-encoding.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
-              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-sky-400 bg-sky-500/10 px-3 py-1 rounded-md border border-sky-500/20">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] px-3 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)]">
                 <Lock size={14} />
                 <span>Security Architecture</span>
               </div>
-              <h3 class="text-base font-bold text-slate-100">Why Client-Side Conversion Matters</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Base64 is an encoding format, not encryption. Anyone can decode a Base64 string instantly. When working with sensitive payloads like basic authentication credentials (<code class="text-sky-300 text-xs">Authorization: Basic ...</code>), bearer tokens, or webhook secrets, server-based tools expose your secrets to external logging. Bugsnip executes 100% in your local browser memory for total privacy.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Why Client-Side Conversion Matters</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Base64 is an encoding format, not encryption. Anyone can decode a Base64 string instantly. When working with sensitive payloads like basic authentication credentials (<code class="text-[var(--color-text)] text-xs">Authorization: Basic ...</code>), bearer tokens, or webhook secrets, server-based tools expose your secrets to external logging. Bugsnip executes 100% in your local browser memory for total privacy.
               </p>
             </div>
           </div>
         </div>
 
         <!-- Contextual Internal Linking: Related Tools -->
-        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+        <div class="space-y-6 border-t border-[var(--color-border)] pt-12">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 class="text-xl font-bold text-white tracking-tight">
+              <h2 class="text-xl font-semibold text-[var(--color-text)] tracking-tight">
                 Related Developer Utilities
               </h2>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                Explore complementary encoding, formatting, and security tools like our <a href="/dev/jwt-decoder-encoder" class="text-[#FF5722] hover:underline">JWT Token Decoder</a> and <a href="/dev/json-formatter" class="text-[#FF5722] hover:underline">JSON Formatter</a>.
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
+                Explore complementary encoding, formatting, and security tools like our <a href="/dev/jwt-decoder-encoder" class="text-[var(--color-accent)] hover:underline">JWT Token Decoder</a> and <a href="/dev/json-formatter" class="text-[var(--color-accent)] hover:underline">JSON Formatter</a>.
               </p>
             </div>
             <a
               href="/dev"
-              class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] hover:text-[#ff6c3b] transition-colors shrink-0"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors shrink-0"
             >
               <span>View all developer tools</span>
               <ChevronRight size={14} />
@@ -388,28 +388,28 @@ const relatedTools = [
               return (
                 <a
                   href={relTool.href}
-                  class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FF5722]/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                  class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] transition-all group flex flex-col justify-between space-y-4"
                 >
                   <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                      <div class="w-9 h-9 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] group-hover:scale-105 transition-transform">
+                      <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-colors">
                         <IconComponent size={18} />
                       </div>
-                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--color-surface-raised)] text-[var(--color-text-muted)]">
                         {relTool.badge}
                       </span>
                     </div>
                     <div>
-                      <h3 class="text-sm font-bold text-white group-hover:text-[#FF5722] transition-colors">
+                      <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
                         {relTool.title}
                       </h3>
-                      <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                      <p class="text-xs text-[var(--color-text-muted)] mt-1 line-clamp-2 leading-relaxed">
                         {relTool.description}
                       </p>
                     </div>
                   </div>
 
-                  <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] group-hover:translate-x-1 transition-transform">
+                  <div class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] transition-colors">
                     <span>Open tool</span>
                     <ArrowRight size={12} />
                   </div>
@@ -420,30 +420,30 @@ const relatedTools = [
         </div>
 
         <!-- FAQ Accordion Section -->
-        <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+        <div class="space-y-6 max-w-4xl mx-auto border-t border-[var(--color-border)] pt-12">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
-              <HelpCircle size={28} className="text-[#FF5722]" />
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight flex items-center gap-3">
+              <HelpCircle size={28} className="text-[var(--color-text-muted)]" />
               <span>Frequently Asked Questions</span>
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
               Find answers to common questions about Base64 encoding, URL safety, UTF-8 Unicode decoding, Data URLs, and security.
             </p>
           </div>
 
           <div class="space-y-3">
             {tool.faqs?.map((faq, index) => (
-              <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
-                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+              <details class="group rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden transition-all duration-200 hover:border-[var(--color-border-strong)]">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] transition-colors font-semibold text-[var(--color-text)] text-sm sm:text-base select-none list-none">
                   <span class="flex items-center gap-3 pr-4 text-left">
-                    <span class="text-xs font-mono text-[#FF5722] font-bold bg-[#FF5722]/10 px-2.5 py-1 rounded-md border border-[#FF5722]/20 shrink-0">
+                    <span class="text-xs font-mono text-[var(--color-text-muted)] font-semibold bg-[var(--color-surface-raised)] px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)] shrink-0">
                       Q{index + 1}
                     </span>
                     <span>{faq.question}</span>
                   </span>
-                  <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                  <ChevronDown size={18} className="text-[var(--color-text-muted)] shrink-0 transition-colors duration-300 group-open:rotate-180 ml-2" />
                 </summary>
-                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+                <div class="text-[var(--color-text-muted)] font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-[var(--color-border)] bg-[var(--color-canvas)]">
                   {faq.answer}
                 </div>
               </details>

@@ -53,18 +53,18 @@ const {
 
 <div class="space-y-8 min-h-[500px]">
   <!-- Tool Card Container -->
-  <div class="rounded-2xl bg-[#091124] border border-white/10 p-4 sm:p-6 shadow-2xl space-y-6">
+  <div class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-4 sm:p-6 space-y-6">
     
     <!-- Top Controls & Action Bar -->
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--color-border)] pb-5">
       
       <!-- Left: View Mode Toggle -->
       <div class="flex flex-wrap items-center gap-3">
-        <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#060b17] border border-white/10">
+        <div class="inline-flex items-center gap-1 p-1 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)]">
           <button
             type="button"
             id="view-split-btn"
-            class="view-mode-btn flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all bg-[#FF5722] text-white shadow-lg cursor-pointer"
+            class="view-mode-btn flex items-center gap-2 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] cursor-pointer"
             data-mode="split"
             title="Side-by-Side Split View"
           >
@@ -74,7 +74,7 @@ const {
           <button
             type="button"
             id="view-unified-btn"
-            class="view-mode-btn flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+            class="view-mode-btn flex items-center gap-2 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-mono font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-all cursor-pointer"
             data-mode="unified"
             title="Unified Inline View"
           >
@@ -84,11 +84,11 @@ const {
         </div>
 
         <!-- Ignore Whitespace Toggle -->
-        <label class="flex items-center gap-2 bg-[#060b17] border border-white/10 px-3 py-1.5 rounded-lg text-xs font-mono text-slate-300 cursor-pointer hover:border-white/20 transition-all select-none">
+        <label class="flex items-center gap-2 bg-[var(--color-canvas)] border border-[var(--color-border)] px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-mono text-[var(--color-text-muted)] cursor-pointer hover:border-[var(--color-border-strong)] transition-all select-none">
           <input 
             type="checkbox" 
             id="opt-ignore-whitespace" 
-            class="rounded border-white/20 bg-white/5 text-[#FF5722] focus:ring-0 cursor-pointer w-3.5 h-3.5"
+            class="rounded border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] text-[var(--color-accent)] focus:ring-0 cursor-pointer w-3.5 h-3.5"
           />
           <span>Ignore Whitespace</span>
         </label>
@@ -99,7 +99,7 @@ const {
         <button
           type="button"
           id="load-example-btn"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)] transition-colors cursor-pointer"
           title="Load sample code for demonstration"
         >
           <Sparkles size={13} className="text-amber-400" />
@@ -109,7 +109,7 @@ const {
         <button
           type="button"
           id="swap-inputs-btn"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)] transition-colors cursor-pointer"
           title="Swap Left (Original) & Right (Modified) Text"
         >
           <ArrowLeftRight size={13} className="text-blue-400" />
@@ -119,7 +119,7 @@ const {
         <button
           type="button"
           id="clear-all-btn"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition-colors cursor-pointer"
           title="Clear both inputs"
         >
           <Trash2 size={13} />
@@ -129,7 +129,7 @@ const {
         <button
           type="button"
           id="copy-summary-btn"
-          class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#FF5722]/10 hover:bg-[#FF5722]/20 text-[#FF5722] font-semibold border border-[#FF5722]/30 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 hover:bg-[#FF5722]/20 text-[var(--color-accent)] font-semibold border border-[var(--color-accent)] transition-colors cursor-pointer"
           title="Copy Diff Summary to Clipboard"
         >
           <Copy size={13} />
@@ -143,18 +143,18 @@ const {
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       
       <!-- Left Editor Pane: Original -->
-      <div class="flex flex-col bg-[#12141c] border border-white/10 rounded-xl overflow-hidden shadow-inner">
+      <div class="flex flex-col bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] overflow-hidden">
         <!-- Panel Header -->
-        <div class="px-4 py-2.5 bg-[#181a29] border-b border-white/10 flex items-center justify-between gap-2">
+        <div class="px-4 py-2.5 bg-[var(--color-surface-raised)] border-b border-[var(--color-border)] flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
-            <span class="text-xs font-mono font-bold text-slate-200">Original (Left)</span>
+            <span class="text-xs font-mono font-semibold text-[var(--color-text)]">Original (Left)</span>
           </div>
 
           <div class="flex items-center gap-2 text-[11px] font-mono">
-            <span id="left-stats" class="text-slate-400">0 lines • 0 chars</span>
-            <label class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 cursor-pointer transition-colors">
-              <Upload size={12} className="text-slate-400" />
+            <span id="left-stats" class="text-[var(--color-text-muted)]">0 lines • 0 chars</span>
+            <label class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] cursor-pointer transition-colors">
+              <Upload size={12} className="text-[var(--color-text-muted)]" />
               <span>Upload</span>
               <input type="file" id="upload-left-file" class="hidden" accept=".txt,.js,.ts,.tsx,.jsx,.json,.py,.html,.css,.md,.cpp,.java,.go,.rs,.php,.sql,.xml,.yaml,.yml" />
             </label>
@@ -168,23 +168,23 @@ const {
           spellcheck="false"
           placeholder="Paste original text or code here, or click Upload..."
           style="min-height: 300px; height: 300px;"
-          class="w-full min-h-[300px] p-3 bg-[#0d0e17] text-slate-200 font-mono text-xs sm:text-sm leading-relaxed border-none resize-y focus:outline-none focus:ring-1 focus:ring-[#FF5722]/50"
+          class="w-full min-h-[300px] p-3 bg-[var(--color-canvas)] text-[var(--color-text)] font-mono text-xs sm:text-sm leading-relaxed border-none resize-y focus:outline-none focus:ring-1 focus:ring-[#FF5722]/50"
         ></textarea>
       </div>
 
       <!-- Right Editor Pane: Modified -->
-      <div class="flex flex-col bg-[#12141c] border border-white/10 rounded-xl overflow-hidden shadow-inner">
+      <div class="flex flex-col bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] overflow-hidden">
         <!-- Panel Header -->
-        <div class="px-4 py-2.5 bg-[#181a29] border-b border-white/10 flex items-center justify-between gap-2">
+        <div class="px-4 py-2.5 bg-[var(--color-surface-raised)] border-b border-[var(--color-border)] flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
-            <span class="text-xs font-mono font-bold text-slate-200">Modified (Right)</span>
+            <span class="text-xs font-mono font-semibold text-[var(--color-text)]">Modified (Right)</span>
           </div>
 
           <div class="flex items-center gap-2 text-[11px] font-mono">
-            <span id="right-stats" class="text-slate-400">0 lines • 0 chars</span>
-            <label class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 cursor-pointer transition-colors">
-              <Upload size={12} className="text-slate-400" />
+            <span id="right-stats" class="text-[var(--color-text-muted)]">0 lines • 0 chars</span>
+            <label class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] cursor-pointer transition-colors">
+              <Upload size={12} className="text-[var(--color-text-muted)]" />
               <span>Upload</span>
               <input type="file" id="upload-right-file" class="hidden" accept=".txt,.js,.ts,.tsx,.jsx,.json,.py,.html,.css,.md,.cpp,.java,.go,.rs,.php,.sql,.xml,.yaml,.yml" />
             </label>
@@ -198,23 +198,23 @@ const {
           spellcheck="false"
           placeholder="Paste modified text or code here, or click Upload..."
           style="min-height: 300px; height: 300px;"
-          class="w-full min-h-[300px] p-3 bg-[#0d0e17] text-slate-200 font-mono text-xs sm:text-sm leading-relaxed border-none resize-y focus:outline-none focus:ring-1 focus:ring-[#FF5722]/50"
+          class="w-full min-h-[300px] p-3 bg-[var(--color-canvas)] text-[var(--color-text)] font-mono text-xs sm:text-sm leading-relaxed border-none resize-y focus:outline-none focus:ring-1 focus:ring-[#FF5722]/50"
         ></textarea>
       </div>
 
     </div>
 
     <!-- Live Interactive Diff Viewer Container -->
-    <div class="bg-[#12141c] border border-white/10 rounded-xl overflow-hidden shadow-2xl flex flex-col">
+    <div class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] overflow-hidden flex flex-col">
       
       <!-- Diff Viewer Header Bar -->
-      <div class="px-4 py-3 bg-[#181a29] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+      <div class="px-4 py-3 bg-[var(--color-surface-raised)] border-b border-[var(--color-border)] flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <GitCompare size={16} className="text-[#FF5722]" />
-          <span class="text-xs font-mono font-bold text-white tracking-wide uppercase" id="diff-view-title">
+          <GitCompare size={16} className="text-[var(--color-accent)]" />
+          <span class="text-xs font-mono font-semibold text-[var(--color-text)] tracking-wide uppercase" id="diff-view-title">
             Side-by-Side Diff Output
           </span>
-          <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400" id="sync-scroll-badge">
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)]" id="sync-scroll-badge">
             Scroll Synced
           </span>
         </div>
@@ -234,7 +234,7 @@ const {
       </div>
 
       <!-- Split (Side-by-Side) Diff Viewer View -->
-      <div id="diff-split-container" class="w-full grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-white/10 bg-[#0b0d17] font-mono text-xs sm:text-sm overflow-x-auto min-h-[300px] max-h-[600px]">
+      <div id="diff-split-container" class="w-full grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[var(--color-border)] bg-[var(--color-canvas)] font-mono text-xs sm:text-sm overflow-x-auto min-h-[300px] max-h-[600px]">
         
         <!-- Left Side: Original File Output -->
         <div id="diff-split-left" class="overflow-y-auto overflow-x-auto h-full scroll-pane divide-y divide-white/[0.03]">
@@ -249,38 +249,38 @@ const {
       </div>
 
       <!-- Unified (Inline) Diff Viewer View (Hidden by default) -->
-      <div id="diff-unified-container" class="hidden w-full bg-[#0b0d17] font-mono text-xs sm:text-sm overflow-y-auto overflow-x-auto min-h-[300px] max-h-[600px] divide-y divide-white/[0.03]">
+      <div id="diff-unified-container" class="hidden w-full bg-[var(--color-canvas)] font-mono text-xs sm:text-sm overflow-y-auto overflow-x-auto min-h-[300px] max-h-[600px] divide-y divide-white/[0.03]">
         <!-- Rendered via JS -->
       </div>
 
     </div>
 
     <!-- Bottom Metrics Bar -->
-    <div class="bg-[#141622] border border-white/10 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+    <div class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] p-3.5 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
       
       <!-- Metrics Badges -->
       <div class="flex flex-wrap items-center gap-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-bold">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[var(--color-accent)] font-semibold">
           <span id="metric-added">+0</span> lines added
         </span>
 
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 font-bold">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-rose-500/10 border border-rose-500/20 text-rose-400 font-semibold">
           <span id="metric-removed">-0</span> lines removed
         </span>
 
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-500/10 border border-slate-500/20 text-slate-300">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-slate-500/10 border border-slate-500/20 text-[var(--color-text-muted)]">
           <span id="metric-unchanged">0</span> unchanged
         </span>
 
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-amber-500/10 border border-amber-500/20 text-amber-400">
           <span id="metric-total-changes">0</span> total changes
         </span>
       </div>
 
       <!-- Match / Similarity Percentage -->
-      <div class="flex items-center gap-2 text-slate-400">
+      <div class="flex items-center gap-2 text-[var(--color-text-muted)]">
         <span>Similarity Score:</span>
-        <span id="metric-similarity" class="font-bold text-white bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-md">
+        <span id="metric-similarity" class="font-semibold text-[var(--color-text)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] px-2.5 py-0.5 rounded-[var(--radius-control)]">
           100%
         </span>
       </div>
@@ -295,15 +295,15 @@ const {
       
       <!-- SEO Heading & Article -->
       <div class="space-y-4 max-w-4xl">
-        <h1 class="text-2xl md:text-3xl font-bold text-slate-100 tracking-tight">
+        <h1 class="text-2xl md:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
           {headingTitle}
         </h1>
 
-        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+        <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
           {seoParagraph1}
         </p>
 
-        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+        <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
           {seoParagraph2}
         </p>
       </div>
@@ -311,33 +311,33 @@ const {
       <!-- Privacy & Feature Highlights Grid -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
-        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+        <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
           <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm mb-2">
             <ShieldCheck className="w-5 h-5 min-w-[20px] min-h-[20px] text-emerald-400 shrink-0" width="20" height="20" />
             <span>100% Client-Side Privacy</span>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed">
+          <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
             Diff computations execute strictly within your browser JavaScript thread. Code snippets and uploaded files are never sent over network connections.
           </p>
         </div>
 
-        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
-          <div class="flex items-center gap-2 text-[#FF5722] font-semibold text-sm mb-2">
-            <GitCompare className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+        <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
+          <div class="flex items-center gap-2 text-[var(--color-accent)] font-semibold text-sm mb-2">
+            <GitCompare className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-accent)] shrink-0" width="20" height="20" />
             <span>Character & Line Precision</span>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed">
+          <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
             Automatically pinpoints exact line additions and deletions alongside micro character-level changes within modified code lines.
           </p>
         </div>
 
-        <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl text-left space-y-2">
+        <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
           <div class="flex items-center gap-2 text-blue-400 font-semibold text-sm mb-2">
             <Split className="w-5 h-5 min-w-[20px] min-h-[20px] text-blue-400 shrink-0" width="20" height="20" />
             <span>Split & Unified Modes</span>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Seamlessly switch between side-by-side split panels and unified git-style inline views with synchronized line-by-line scroll lock.
+          <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
+            Directly switch between side-by-side split panels and unified git-style inline views with synchronized line-by-line scroll lock.
           </p>
         </div>
 
@@ -345,18 +345,18 @@ const {
 
       <!-- Interactive FAQ Accordion -->
       <div class="space-y-4 max-w-4xl mx-auto">
-        <h2 class="text-xl font-bold text-slate-100 flex items-center gap-2 mb-6">
-          <HelpCircle className="w-5 h-5 min-w-[20px] min-h-[20px] text-[#FF5722] shrink-0" width="20" height="20" />
+        <h2 class="text-xl font-semibold text-[var(--color-text)] flex items-center gap-2 mb-6">
+          <HelpCircle className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-accent)] shrink-0" width="20" height="20" />
           <span>Frequently Asked Questions</span>
         </h2>
 
         {faqs.map((faq) => (
-          <details class="group rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden transition-all">
-            <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 rounded-xl transition-all font-semibold text-slate-100 text-sm select-none">
+          <details class="group rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden transition-all">
+            <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] rounded-[var(--radius-card)] transition-all font-semibold text-[var(--color-text)] text-sm select-none">
               <span>{faq.question}</span>
-              <ChevronDown className="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" width="20" height="20" />
+              <ChevronDown className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" width="20" height="20" />
             </summary>
-            <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm">
+            <div class="text-[var(--color-text-muted)] font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm">
               {faq.answer}
             </div>
           </details>
@@ -687,9 +687,9 @@ const {
       if (rightStats) rightStats.textContent = `${linesB.length} line${linesB.length === 1 ? '' : 's'} • ${valModified.length} char${valModified.length === 1 ? '' : 's'}`;
 
       if (!valOriginal && !valModified) {
-        if (diffSplitLeft) diffSplitLeft.innerHTML = `<div class="p-8 text-center text-slate-500 font-mono text-xs font-semibold">Original code or text is empty</div>`;
-        if (diffSplitRight) diffSplitRight.innerHTML = `<div class="p-8 text-center text-slate-500 font-mono text-xs font-semibold">Modified code or text is empty</div>`;
-        if (diffUnifiedContainer) diffUnifiedContainer.innerHTML = `<div class="p-8 text-center text-slate-500 font-mono text-xs font-semibold">No text provided for comparison</div>`;
+        if (diffSplitLeft) diffSplitLeft.innerHTML = `<div class="p-8 text-center text-[var(--color-text-subtle-aa)] font-mono text-xs font-semibold">Original code or text is empty</div>`;
+        if (diffSplitRight) diffSplitRight.innerHTML = `<div class="p-8 text-center text-[var(--color-text-subtle-aa)] font-mono text-xs font-semibold">Modified code or text is empty</div>`;
+        if (diffUnifiedContainer) diffUnifiedContainer.innerHTML = `<div class="p-8 text-center text-[var(--color-text-subtle-aa)] font-mono text-xs font-semibold">No text provided for comparison</div>`;
 
         if (metricAdded) metricAdded.textContent = '+0';
         if (metricRemoved) metricRemoved.textContent = '-0';
@@ -718,22 +718,22 @@ const {
           const rightNumStr = row.rightNum !== null ? row.rightNum : '';
 
           leftHtml += `
-            <div class="flex items-start hover:bg-white/[0.02] text-slate-300 min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-600 bg-[#090b14] border-r border-white/5 shrink-0">${leftNumStr}</span>
+            <div class="flex items-start hover:bg-white/[0.02] text-[var(--color-text-muted)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-white/5 shrink-0">${leftNumStr}</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
             </div>`;
 
           rightHtml += `
-            <div class="flex items-start hover:bg-white/[0.02] text-slate-300 min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-600 bg-[#090b14] border-r border-white/5 shrink-0">${rightNumStr}</span>
+            <div class="flex items-start hover:bg-white/[0.02] text-[var(--color-text-muted)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-white/5 shrink-0">${rightNumStr}</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.rightHtml || ' '}</span>
             </div>`;
 
           unifiedHtml += `
-            <div class="flex items-start hover:bg-white/[0.02] text-slate-300 min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-600 bg-[#090b14] border-r border-white/5 shrink-0">${leftNumStr}</span>
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-600 bg-[#090b14] border-r border-white/5 shrink-0">${rightNumStr}</span>
-              <span class="w-8 py-0.5 text-center font-mono text-slate-600 select-none shrink-0">&nbsp;</span>
+            <div class="flex items-start hover:bg-white/[0.02] text-[var(--color-text-muted)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-white/5 shrink-0">${leftNumStr}</span>
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-white/5 shrink-0">${rightNumStr}</span>
+              <span class="w-8 py-0.5 text-center font-mono text-[var(--color-text-subtle-aa)] select-none shrink-0">&nbsp;</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
             </div>`;
 
@@ -757,13 +757,13 @@ const {
             <div class="flex items-start bg-rose-950/40 text-rose-200 border-l-2 border-rose-500 hover:bg-rose-950/60 min-h-[22px]">
               <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-rose-400/70 bg-rose-950/60 border-r border-rose-500/20 shrink-0">${row.leftNum}</span>
               <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-700 bg-rose-950/60 border-r border-rose-500/20 shrink-0">-</span>
-              <span class="w-8 py-0.5 text-center font-mono text-rose-400 select-none font-bold shrink-0">-</span>
+              <span class="w-8 py-0.5 text-center font-mono text-rose-400 select-none font-semibold shrink-0">-</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
             </div>
             <div class="flex items-start bg-emerald-950/40 text-emerald-200 border-l-2 border-emerald-500 hover:bg-emerald-950/60 min-h-[22px]">
               <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-700 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">+</span>
               <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-emerald-400/70 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">${row.rightNum}</span>
-              <span class="w-8 py-0.5 text-center font-mono text-emerald-400 select-none font-bold shrink-0">+</span>
+              <span class="w-8 py-0.5 text-center font-mono text-emerald-400 select-none font-semibold shrink-0">+</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.rightHtml || ' '}</span>
             </div>`;
 
@@ -777,8 +777,8 @@ const {
             </div>`;
 
           rightHtml += `
-            <div class="flex items-start bg-white/[0.01] text-slate-600 min-h-[22px] select-none">
-              <span class="w-12 py-0.5 px-2 text-right font-mono text-slate-700 bg-[#090b14] border-r border-white/5 shrink-0">-</span>
+            <div class="flex items-start bg-white/[0.01] text-[var(--color-text-subtle-aa)] min-h-[22px] select-none">
+              <span class="w-12 py-0.5 px-2 text-right font-mono text-slate-700 bg-[var(--color-canvas)] border-r border-white/5 shrink-0">-</span>
               <span class="py-0.5 px-3 font-mono opacity-20 flex-1">&nbsp;</span>
             </div>`;
 
@@ -786,7 +786,7 @@ const {
             <div class="flex items-start bg-rose-950/40 text-rose-200 border-l-2 border-rose-500 hover:bg-rose-950/60 min-h-[22px]">
               <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-rose-400/70 bg-rose-950/60 border-r border-rose-500/20 shrink-0">${row.leftNum}</span>
               <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-700 bg-rose-950/60 border-r border-rose-500/20 shrink-0">-</span>
-              <span class="w-8 py-0.5 text-center font-mono text-rose-400 select-none font-bold shrink-0">-</span>
+              <span class="w-8 py-0.5 text-center font-mono text-rose-400 select-none font-semibold shrink-0">-</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
             </div>`;
 
@@ -794,8 +794,8 @@ const {
           addedCount++;
 
           leftHtml += `
-            <div class="flex items-start bg-white/[0.01] text-slate-600 min-h-[22px] select-none">
-              <span class="w-12 py-0.5 px-2 text-right font-mono text-slate-700 bg-[#090b14] border-r border-white/5 shrink-0">-</span>
+            <div class="flex items-start bg-white/[0.01] text-[var(--color-text-subtle-aa)] min-h-[22px] select-none">
+              <span class="w-12 py-0.5 px-2 text-right font-mono text-slate-700 bg-[var(--color-canvas)] border-r border-white/5 shrink-0">-</span>
               <span class="py-0.5 px-3 font-mono opacity-20 flex-1">&nbsp;</span>
             </div>`;
 
@@ -809,15 +809,15 @@ const {
             <div class="flex items-start bg-emerald-950/40 text-emerald-200 border-l-2 border-emerald-500 hover:bg-emerald-950/60 min-h-[22px]">
               <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-700 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">+</span>
               <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-emerald-400/70 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">${row.rightNum}</span>
-              <span class="w-8 py-0.5 text-center font-mono text-emerald-400 select-none font-bold shrink-0">+</span>
+              <span class="w-8 py-0.5 text-center font-mono text-emerald-400 select-none font-semibold shrink-0">+</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.rightHtml || ' '}</span>
             </div>`;
         }
       });
 
-      if (diffSplitLeft) diffSplitLeft.innerHTML = leftHtml || `<div class="p-8 text-center text-slate-500 font-mono text-xs">No lines</div>`;
-      if (diffSplitRight) diffSplitRight.innerHTML = rightHtml || `<div class="p-8 text-center text-slate-500 font-mono text-xs">No lines</div>`;
-      if (diffUnifiedContainer) diffUnifiedContainer.innerHTML = unifiedHtml || `<div class="p-8 text-center text-slate-500 font-mono text-xs">No lines</div>`;
+      if (diffSplitLeft) diffSplitLeft.innerHTML = leftHtml || `<div class="p-8 text-center text-[var(--color-text-subtle-aa)] font-mono text-xs">No lines</div>`;
+      if (diffSplitRight) diffSplitRight.innerHTML = rightHtml || `<div class="p-8 text-center text-[var(--color-text-subtle-aa)] font-mono text-xs">No lines</div>`;
+      if (diffUnifiedContainer) diffUnifiedContainer.innerHTML = unifiedHtml || `<div class="p-8 text-center text-[var(--color-text-subtle-aa)] font-mono text-xs">No lines</div>`;
 
       if (metricAdded) metricAdded.textContent = `+${addedCount}`;
       if (metricRemoved) metricRemoved.textContent = `-${removedCount}`;
@@ -864,24 +864,24 @@ const {
       currentViewMode = mode;
       if (mode === 'split') {
         if (viewSplitBtn) {
-          viewSplitBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
-          viewSplitBtn.classList.add('bg-[#FF5722]', 'text-white', 'shadow-lg');
+          viewSplitBtn.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-white/5');
+          viewSplitBtn.classList.add('bg-[var(--color-accent)]', 'text-white', 'shadow-lg');
         }
         if (viewUnifiedBtn) {
-          viewUnifiedBtn.classList.remove('bg-[#FF5722]', 'text-white', 'shadow-lg');
-          viewUnifiedBtn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+          viewUnifiedBtn.classList.remove('bg-[var(--color-accent)]', 'text-white', 'shadow-lg');
+          viewUnifiedBtn.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-white/5');
         }
         if (diffSplitContainer) diffSplitContainer.classList.remove('hidden');
         if (diffUnifiedContainer) diffUnifiedContainer.classList.add('hidden');
         if (diffViewTitle) diffViewTitle.textContent = 'Side-by-Side Diff Output';
       } else {
         if (viewUnifiedBtn) {
-          viewUnifiedBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
-          viewUnifiedBtn.classList.add('bg-[#FF5722]', 'text-white', 'shadow-lg');
+          viewUnifiedBtn.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-white/5');
+          viewUnifiedBtn.classList.add('bg-[var(--color-accent)]', 'text-white', 'shadow-lg');
         }
         if (viewSplitBtn) {
-          viewSplitBtn.classList.remove('bg-[#FF5722]', 'text-white', 'shadow-lg');
-          viewSplitBtn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+          viewSplitBtn.classList.remove('bg-[var(--color-accent)]', 'text-white', 'shadow-lg');
+          viewSplitBtn.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-white/5');
         }
         if (diffSplitContainer) diffSplitContainer.classList.add('hidden');
         if (diffUnifiedContainer) diffUnifiedContainer.classList.remove('hidden');

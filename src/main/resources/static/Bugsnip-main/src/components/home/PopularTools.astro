@@ -1,213 +1,293 @@
 ---
-import { Code2, FileType2, Image, Regex, Scissors, Zap, KeyRound, BookOpen, ChevronRight, Server } from 'lucide-react';
 import { toolsConfig } from '../../config/tools';
+import {
+  Braces,
+  FileText,
+  Image,
+  KeyRound,
+  Regex,
+  GitCompare,
+  Minimize2,
+  AudioLines,
+  ArrowRight,
+  Clock,
+  Sparkles,
+  FileSpreadsheet,
+} from 'lucide-astro';
 
-const popularTools = [
+const curatedSpecs = [
   {
     id: 'json-formatter',
-    categoryPath: '/dev',
-    title: 'JSON Formatter',
-    category: 'Dev Suite',
-    description: 'Beautify, minify and validate JSON in one keystroke.',
-    icon: Code2
-  },
-  {
-    id: 'pdf-merger',
-    slug: 'merge-split-pdf',
-    categoryPath: '/student',
-    title: 'PDF Merger',
-    category: 'Student Tools',
-    description: 'Combine and reorder PDF documents without an upload.',
-    icon: FileType2
+    icon: Braces,
+    featured: true,
+    preview: `{ "formatted": true, "indent": 2 }`,
+    shortTitle: 'JSON Formatter & TS Converter',
+    shortDesc: 'Format, validate, minify JSON payloads and generate TypeScript interfaces directly in browser.',
   },
   {
     id: 'image-compressor',
-    categoryPath: '/media',
-    title: 'Image Compressor',
-    category: 'Media Tools',
-    description: 'Shrink PNG, JPG and WebP with quality control.',
-    icon: Image
-  },
-  {
-    id: 'regex-tester',
-    categoryPath: '/dev',
-    title: 'Regex Tester',
-    category: 'Dev Suite',
-    description: 'Live match highlighting with capture groups.',
-    icon: Regex
-  },
-  {
-    id: 'audio-trimmer',
-    categoryPath: '/media',
-    slug: 'audio-trimmer',
-    title: 'Audio Trimmer',
-    category: 'Media Tools',
-    description: 'Cut and export audio tracks with millisecond precision.',
-    icon: Scissors
-  },
-  {
-    id: 'color-converter',
-    categoryPath: '/dev',
-    title: 'Color Converter',
-    category: 'Dev Suite',
-    description: 'HEX, RGB, HSL and OKLCH with contrast checks.',
-    icon: Zap
+    icon: Image,
+    featured: true,
+    preview: `lossless / lossy · JPEG, PNG, WebP · 0 uploads`,
+    shortTitle: 'Image Compressor',
+    shortDesc: 'Shrink PNG, JPEG, and WebP file sizes using client-side Canvas compression with side-by-side preview.',
   },
   {
     id: 'jwt-decoder',
-    slug: 'jwt-decoder-encoder',
-    categoryPath: '/dev',
-    title: 'JWT Decoder',
-    category: 'Dev Suite',
-    description: 'Inspect header, payload and expiry offline.',
-    icon: KeyRound
+    icon: KeyRound,
+    featured: false,
+    shortTitle: 'JWT Decoder & Encoder',
+    shortDesc: 'Inspect token headers, payload claims, and expiry timestamps locally.',
   },
   {
-    id: 'citation-builder',
-    categoryPath: '/student',
-    title: 'Citation Builder',
-    category: 'Student Tools',
-    description: 'APA, MLA and Harvard references in seconds.',
-    icon: BookOpen
-  }
+    id: 'pdf-merger',
+    icon: FileText,
+    featured: false,
+    shortTitle: 'Merge & Split PDF',
+    shortDesc: 'Combine documents or extract page ranges via client-side PDF-lib.',
+  },
+  {
+    id: 'regex-tester',
+    icon: Regex,
+    featured: false,
+    shortTitle: 'Regex Tester',
+    shortDesc: 'Test regular expressions with match highlighting and flag controls.',
+  },
+  {
+    id: 'diff-checker',
+    icon: GitCompare,
+    featured: false,
+    shortTitle: 'Diff Checker',
+    shortDesc: 'Compare code, JSON, or text snippets line by line.',
+  },
+  {
+    id: 'pdf-compressor',
+    icon: Minimize2,
+    featured: false,
+    shortTitle: 'Compress PDF',
+    shortDesc: 'Reduce PDF attachment size offline before submitting forms.',
+  },
+  {
+    id: 'json-to-csv',
+    icon: FileSpreadsheet,
+    featured: false,
+    shortTitle: 'JSON to CSV Converter',
+    shortDesc: 'Flatten JSON arrays to clean CSV tables or parse CSV back to JSON.',
+  },
+  {
+    id: 'audio-trimmer',
+    icon: AudioLines,
+    featured: false,
+    shortTitle: 'Audio Trimmer & Cutter',
+    shortDesc: 'Trim MP3 and WAV clips visually with waveform selection.',
+  },
+  {
+    id: 'email-signature-generator',
+    icon: Sparkles,
+    featured: false,
+    shortTitle: 'Email Signature Generator',
+    shortDesc: 'Export copy-ready HTML email signatures without accounts.',
+  },
+];
+
+const categoryLabels: Record<string, string> = {
+  dev: 'Dev Suite',
+  student: 'Student',
+  media: 'Media',
+  ai: 'AI Tools',
+};
+
+const resolvedPopularTools = curatedSpecs
+  .map((spec) => {
+    const tool = toolsConfig.find((t) => t.id === spec.id || t.slug === spec.id);
+    if (!tool) return null;
+    return {
+      ...spec,
+      category: tool.category,
+      categoryLabel: categoryLabels[tool.category] || tool.category,
+      href: `/${tool.category}/${tool.slug}`,
+      isServerPending: Boolean(tool.serverPending),
+    };
+  })
+  .filter((t): t is NonNullable<typeof t> => t !== null);
+
+const filterTabs = [
+  { key: 'all', label: 'All' },
+  { key: 'dev', label: 'Dev' },
+  { key: 'student', label: 'Student' },
+  { key: 'media', label: 'Media' },
+  { key: 'ai', label: 'AI' },
 ];
 ---
 
-<section class="py-20 bg-[#060b17] border-b border-white/5 relative">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Section Header -->
-    <div class="mb-12">
-      <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-2">
-        Popular Micro-Tools
-      </h2>
-      <p class="text-slate-400 text-sm sm:text-base">
-        The utilities people open most, ranked by weekly runs in the browser.
-      </p>
+<section class="w-full bg-[var(--color-canvas)] border-b border-[var(--color-border)] py-16 lg:py-24">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-8">
+    <!-- Section Header Row -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="space-y-2 max-w-[640px]">
+        <p class="font-mono text-[12px] leading-4 uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+          Popular utilities
+        </p>
+        <h2 class="text-[28px] sm:text-[32px] font-semibold tracking-[-0.02em] leading-[1.2] text-[var(--color-text)]">
+          Core browser tools ready on load
+        </h2>
+        <p class="text-[14px] leading-[22px] text-[var(--color-text-muted)]">
+          Zero accounts, zero server uploads. Click any card to launch its dedicated workspace.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div
+        id="popular-filter-tabs"
+        class="inline-flex flex-wrap items-center gap-1 p-1 rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] self-start md:self-auto"
+        role="tablist"
+        aria-label="Filter popular tools by suite"
+      >
+        {filterTabs.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-popular-filter={tab.key}
+            class:list={[
+              'popular-filter-btn h-7 px-3 rounded-[6px] text-[13px] font-medium transition-colors cursor-pointer',
+              idx === 0
+                ? 'bg-[var(--color-surface-raised)] text-[var(--color-text)] border border-[var(--color-border-strong)]'
+                : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-transparent',
+            ]}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
     </div>
 
-    <!-- 4x2 Grid of Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      {popularTools.map((tool) => {
-        const IconComponent = tool.icon;
-        const targetSlug = tool.slug || tool.id;
-        const matchConfig = toolsConfig.find(t => t.id === tool.id || t.slug === targetSlug || t.id === targetSlug);
-        const isServerPending = matchConfig?.status === 'server-pending';
-
-        if (isServerPending) {
-          return (
-            <div 
-              class="glass-card group p-6 rounded-2xl cursor-not-allowed flex flex-col justify-between relative overflow-hidden border border-red-500/30 hover:border-red-500/50 opacity-90"
-            >
-              <div class="absolute top-3 right-3 z-20 flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-[10px] font-mono font-semibold text-red-400">
-                <Server size={10} strokeWidth={2} className="animate-pulse" />
-                <span>Server-side</span>
+    <!-- Bento Grid -->
+    <div id="popular-tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {resolvedPopularTools.map((tool) => {
+        const Icon = tool.icon;
+        return tool.isServerPending ? (
+          <div
+            data-tool-card-cat={tool.category}
+            data-featured-span={tool.featured ? 'true' : 'false'}
+            class:list={[
+              'popular-tool-item rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 flex flex-col justify-between gap-4 opacity-80',
+              tool.featured ? 'md:col-span-2 lg:col-span-2' : 'col-span-1',
+            ]}
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-subtle-aa)]">
+                  {tool.categoryLabel}
+                </span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[9999px] bg-[var(--color-surface-raised)] border border-[var(--color-border)] font-mono text-[12px] text-[var(--color-text-muted)]">
+                  <Clock size={12} strokeWidth={1.5} />
+                  <span>Server-side</span>
+                </span>
               </div>
-              <div class="absolute -top-12 -right-12 w-24 h-24 bg-red-500/10 rounded-full blur-xl group-hover:bg-red-500/20 transition-colors"></div>
+              <div class="space-y-1.5">
+                <h3 class="text-[16px] font-semibold leading-[1.4] text-[var(--color-text)]">
+                  {tool.shortTitle}
+                </h3>
+                <p class="text-[14px] leading-[21px] text-[var(--color-text-muted)]">
+                  {tool.shortDesc}
+                </p>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-[var(--color-border)] flex items-center justify-between font-mono text-[12px] text-[var(--color-text-subtle-aa)]">
+              <span>Pending worker</span>
+            </div>
+          </div>
+        ) : (
+          <a
+            href={tool.href}
+            data-tool-card-cat={tool.category}
+            data-featured-span={tool.featured ? 'true' : 'false'}
+            class:list={[
+              'popular-tool-item group rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-raised)] p-5 flex flex-col justify-between gap-4 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]',
+              tool.featured ? 'md:col-span-2 lg:col-span-2' : 'col-span-1',
+            ]}
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <Icon
+                  size={20}
+                  strokeWidth={1.5}
+                  class="text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] transition-colors"
+                />
+                <span class="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-subtle-aa)]">
+                  {tool.categoryLabel}
+                </span>
+              </div>
 
-              <div>
-                <div class="flex items-start gap-4 mb-4 pr-16">
-                  <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
-                    <IconComponent size={24} strokeWidth={1.75} />
-                  </div>
-
-                  <div>
-                    <h3 class="font-bold text-white text-base leading-snug">
-                      {tool.title}
-                    </h3>
-                    <span class="inline-block text-xs font-medium text-red-400 mt-0.5">
-                      {tool.category}
-                    </span>
-                  </div>
-                </div>
-
-                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  {tool.description}
+              <div class="space-y-1.5">
+                <h3 class="text-[16px] font-semibold leading-[1.4] text-[var(--color-text)]">
+                  {tool.shortTitle}
+                </h3>
+                <p class="text-[14px] leading-[21px] text-[var(--color-text-muted)] line-clamp-2">
+                  {tool.shortDesc}
                 </p>
               </div>
 
-              <div class="mt-5 flex items-center justify-between text-xs text-slate-500 font-mono">
-                <span class="text-[10px] text-red-400/80">Backend coming soon</span>
-                <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400 text-[10px]">Coming Soon</span>
-              </div>
-            </div>
-          );
-        }
-
-        const categoryThemes: Record<string, {
-          glow: string;
-          iconBox: string;
-          titleHover: string;
-          categoryText: string;
-          ctaHover: string;
-        }> = {
-          '/dev': {
-            glow: 'bg-[#FF5722]/10 group-hover:bg-[#FF5722]/20',
-            iconBox: 'bg-[#FF5722]/15 border border-[#FF5722]/30 text-[#FF5722]',
-            titleHover: 'group-hover:text-[#FF5722]',
-            categoryText: 'text-[#FF5722]',
-            ctaHover: 'group-hover:text-[#FF5722]'
-          },
-          '/student': {
-            glow: 'bg-[#22C55E]/10 group-hover:bg-[#22C55E]/20',
-            iconBox: 'bg-[#22C55E]/15 border border-[#22C55E]/30 text-[#22C55E]',
-            titleHover: 'group-hover:text-[#22C55E]',
-            categoryText: 'text-[#22C55E]',
-            ctaHover: 'group-hover:text-[#22C55E]'
-          },
-          '/media': {
-            glow: 'bg-[#FFB800]/10 group-hover:bg-[#FFB800]/20',
-            iconBox: 'bg-[#FFB800]/15 border border-[#FFB800]/30 text-[#FFB800]',
-            titleHover: 'group-hover:text-[#FFB800]',
-            categoryText: 'text-[#FFB800]',
-            ctaHover: 'group-hover:text-[#FFB800]'
-          }
-        };
-
-        const theme = categoryThemes[tool.categoryPath] || categoryThemes['/dev'];
-
-        return (
-          <a 
-            href={`${tool.categoryPath}/${targetSlug}`}
-            class="glass-card group p-6 rounded-2xl cursor-pointer flex flex-col justify-between relative overflow-hidden"
-          >
-            <!-- Corner Glow -->
-            <div class={`absolute -top-12 -right-12 w-24 h-24 ${theme.glow} rounded-full blur-xl transition-colors`}></div>
-
-            <div>
-              <!-- Header Row: Icon + Title & Category -->
-              <div class="flex items-start gap-4 mb-4">
-                <!-- Icon Container -->
-                <div class={`w-10 h-10 rounded-xl ${theme.iconBox} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform`}>
-                  <IconComponent size={24} strokeWidth={1.75} />
+              {tool.featured && tool.preview && (
+                <div class="rounded-[6px] bg-[var(--color-canvas)] border border-[var(--color-border)] px-3 py-2 font-mono text-[12px] leading-[18px] text-[var(--color-text-muted)] truncate">
+                  {tool.preview}
                 </div>
-
-                <div>
-                  <h3 class={`font-bold text-white text-base ${theme.titleHover} transition-colors leading-snug`}>
-                    {tool.title}
-                  </h3>
-                  <span class={`inline-block text-xs font-medium ${theme.categoryText} mt-0.5`}>
-                    {tool.category}
-                  </span>
-                </div>
-              </div>
-
-              <!-- Description -->
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                {tool.description}
-              </p>
+              )}
             </div>
 
-            <!-- Bottom subtle hover arrow indicator -->
-            <div class={`mt-5 flex items-center justify-end text-xs text-slate-500 ${theme.ctaHover} transition-colors font-mono gap-1`}>
-              <span class="group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
-                Run utility <ChevronRight size={14} strokeWidth={2} />
+            <div class="pt-3 border-t border-[var(--color-border)] flex items-center justify-between text-[13px] font-medium text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] transition-colors">
+              <span class="font-mono text-[12px] text-[var(--color-text-subtle-aa)] group-hover:text-[var(--color-text-muted)]">
+                Open utility
               </span>
+              <ArrowRight
+                size={15}
+                strokeWidth={1.5}
+                class="group-hover:translate-x-0.5 transition-transform duration-150"
+              />
             </div>
           </a>
         );
       })}
     </div>
-
   </div>
 </section>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.popular-filter-btn');
+  const toolCards = document.querySelectorAll<HTMLElement>('.popular-tool-item');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-popular-filter') || 'all';
+
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', String(active));
+        if (active) {
+          b.classList.add('bg-[var(--color-surface-raised)]', 'text-[var(--color-text)]', 'border-[var(--color-border-strong)]');
+          b.classList.remove('text-[var(--color-text-muted)]', 'border-transparent');
+        } else {
+          b.classList.remove('bg-[var(--color-surface-raised)]', 'text-[var(--color-text)]', 'border-[var(--color-border-strong)]');
+          b.classList.add('text-[var(--color-text-muted)]', 'border-transparent');
+        }
+      });
+
+      toolCards.forEach((card) => {
+        const cat = card.getAttribute('data-tool-card-cat');
+        const isFeatured = card.getAttribute('data-featured-span') === 'true';
+        const show = selected === 'all' || cat === selected;
+
+        card.classList.toggle('hidden', !show);
+
+        if (isFeatured) {
+          if (selected === 'all') {
+            card.classList.add('md:col-span-2', 'lg:col-span-2');
+          } else {
+            card.classList.remove('md:col-span-2', 'lg:col-span-2');
+          }
+        }
+      });
+    });
+  });
+</script>

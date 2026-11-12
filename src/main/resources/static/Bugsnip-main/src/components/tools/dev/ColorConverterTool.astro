@@ -8,6 +8,12 @@ import {
   XCircle,
   Palette,
 } from "lucide-react";
+import {
+  Copy as LucideCopy,
+  Check as LucideCheck,
+  CheckCircle2 as LucideCheckCircle2,
+  XCircle as LucideXCircle,
+} from "lucide-astro";
 
 const PRESET_PALETTES = [
   { name: 'Bugsnip Orange', hex: '#FF5722' },
@@ -24,7 +30,7 @@ const PRESET_PALETTES = [
 <div class="space-y-6 min-h-[500px]">
 
   <!-- Top Main Swatch & Visual Color Picker -->
-  <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-6">
+  <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-6">
 
     <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
 
@@ -33,7 +39,7 @@ const PRESET_PALETTES = [
         <div class="relative group shrink-0">
           <div
             id="cc-swatch"
-            class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-slate-700 shadow-xl transition-transform duration-200 group-hover:scale-105"
+            class="w-20 h-20 sm:w-24 sm:h-24 rounded-[var(--radius-card)] border-2 border-[var(--color-border)] transition-transform duration-200"
             style="background-color: #FF5722"
             aria-label="Color preview swatch: Bugsnip Interactive Color Converter and WCAG Contrast Calculator"
             role="img"
@@ -48,21 +54,21 @@ const PRESET_PALETTES = [
           />
         </div>
         <div class="space-y-1">
-          <div class="text-xl sm:text-2xl font-bold font-mono text-slate-100 tracking-tight flex items-center gap-2">
+          <div class="text-xl sm:text-2xl font-semibold font-mono text-[var(--color-text)] tracking-tight flex items-center gap-2">
             <span id="cc-hex-display">#FF5722</span>
           </div>
-          <p class="text-xs text-slate-400 font-mono">Click color swatch to launch visual browser picker</p>
-          <div class="flex flex-wrap gap-2 pt-1 text-[11px] font-mono text-slate-300">
-            <span id="cc-rgb-badge" class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800">rgb(255, 87, 34)</span>
-            <span id="cc-hsl-badge" class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800">hsl(14, 100%, 57%)</span>
+          <p class="text-xs text-[var(--color-text-muted)] font-mono">Click color swatch to launch visual browser picker</p>
+          <div class="flex flex-wrap gap-2 pt-1 text-[11px] font-mono text-[var(--color-text-muted)]">
+            <span id="cc-rgb-badge" class="px-2 py-0.5 rounded bg-[var(--color-canvas)] border border-[var(--color-border)]">rgb(255, 87, 34)</span>
+            <span id="cc-hsl-badge" class="px-2 py-0.5 rounded bg-[var(--color-canvas)] border border-[var(--color-border)]">hsl(14, 100%, 57%)</span>
           </div>
         </div>
       </div>
 
       <!-- Quick Preset Palette Loaders -->
       <div class="space-y-2 w-full sm:w-auto">
-        <label class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
-          <Palette class="w-4 h-4 min-w-[16px] min-h-[16px] text-[#FF5722] shrink-0" width="16" height="16" />
+        <label class="text-xs font-mono text-[var(--color-text-muted)] font-semibold uppercase tracking-wider flex items-center gap-2">
+          <Palette class="w-4 h-4 min-w-[16px] min-h-[16px] text-[var(--color-accent)] shrink-0" width="16" height="16" />
           <span>Sample Color Presets</span>
         </label>
         <div class="flex flex-wrap gap-2" role="group" aria-label="Sample color presets">
@@ -70,7 +76,7 @@ const PRESET_PALETTES = [
             <button
               type="button"
               data-preset-hex={p.hex}
-              class="cc-preset-btn w-7 h-7 rounded-lg border border-slate-700 transition-transform hover:scale-110 cursor-pointer shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FF5722]"
+              class="cc-preset-btn w-7 h-7 rounded-[var(--radius-control)] border border-[var(--color-border)] transition-transform hover:scale-110 cursor-pointer shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FF5722]"
               style={`background-color: ${p.hex}`}
               title={`${p.name} (${p.hex})`}
               aria-label={`Load preset ${p.name} (${p.hex})`}
@@ -82,79 +88,79 @@ const PRESET_PALETTES = [
     </div>
 
     <!-- Synced Inputs Grid (HEX, RGB, HSL, HSV/HSB, OKLCH) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 pt-4 border-t border-slate-800">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 pt-4 border-t border-[var(--color-border)]">
 
       <!-- HEX Input -->
-      <div class="p-3.5 bg-slate-950 border border-slate-800 rounded-xl space-y-1.5">
+      <div class="p-3.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-1.5">
         <div class="flex items-center justify-between text-xs font-mono">
-          <span class="text-slate-400 font-semibold">HEX Code</span>
-          <button id="cc-copy-hex" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy HEX value" aria-label="Copy HEX color code">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span class="text-[var(--color-text-muted)] font-semibold">HEX Code</span>
+          <button id="cc-copy-hex" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer p-1" title="Copy HEX value" aria-label="Copy HEX color code">
+            <LucideCopy size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" />
           </button>
         </div>
         <input id="cc-hex-input" type="text" value="#FF5722" aria-label="HEX color value input"
-          class="w-full bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-3 py-1.5 rounded-lg focus:outline-none focus:border-[#FF5722] font-semibold" />
+          class="w-full bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs px-3 py-1.5 rounded-[var(--radius-control)] focus:outline-none focus:border-[var(--color-accent)] font-semibold" />
       </div>
 
       <!-- RGB Input -->
-      <div class="p-3.5 bg-slate-950 border border-slate-800 rounded-xl space-y-1.5">
+      <div class="p-3.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-1.5">
         <div class="flex items-center justify-between text-xs font-mono">
-          <span class="text-slate-400 font-semibold">RGB Space</span>
-          <button id="cc-copy-rgb" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy RGB value" aria-label="Copy RGB color string">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span class="text-[var(--color-text-muted)] font-semibold">RGB Space</span>
+          <button id="cc-copy-rgb" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer p-1" title="Copy RGB value" aria-label="Copy RGB color string">
+            <LucideCopy size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" />
           </button>
         </div>
         <div class="grid grid-cols-3 gap-1">
-          <input id="cc-r" type="number" min="0" max="255" value="255" aria-label="Red channel 0 to 255" class="bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-1.5 py-1 rounded focus:outline-none focus:border-[#FF5722] text-center" title="Red (0-255)" />
-          <input id="cc-g" type="number" min="0" max="255" value="87" aria-label="Green channel 0 to 255" class="bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-1.5 py-1 rounded focus:outline-none focus:border-[#FF5722] text-center" title="Green (0-255)" />
-          <input id="cc-b" type="number" min="0" max="255" value="34" aria-label="Blue channel 0 to 255" class="bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-1.5 py-1 rounded focus:outline-none focus:border-[#FF5722] text-center" title="Blue (0-255)" />
+          <input id="cc-r" type="number" min="0" max="255" value="255" aria-label="Red channel 0 to 255" class="bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs px-1.5 py-1 rounded focus:outline-none focus:border-[var(--color-accent)] text-center" title="Red (0-255)" />
+          <input id="cc-g" type="number" min="0" max="255" value="87" aria-label="Green channel 0 to 255" class="bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs px-1.5 py-1 rounded focus:outline-none focus:border-[var(--color-accent)] text-center" title="Green (0-255)" />
+          <input id="cc-b" type="number" min="0" max="255" value="34" aria-label="Blue channel 0 to 255" class="bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs px-1.5 py-1 rounded focus:outline-none focus:border-[var(--color-accent)] text-center" title="Blue (0-255)" />
         </div>
       </div>
 
       <!-- HSL Input -->
-      <div class="p-3.5 bg-slate-950 border border-slate-800 rounded-xl space-y-1.5">
+      <div class="p-3.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-1.5">
         <div class="flex items-center justify-between text-xs font-mono">
-          <span class="text-slate-400 font-semibold">HSL Space</span>
-          <button id="cc-copy-hsl" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy HSL value" aria-label="Copy HSL color string">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span class="text-[var(--color-text-muted)] font-semibold">HSL Space</span>
+          <button id="cc-copy-hsl" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer p-1" title="Copy HSL value" aria-label="Copy HSL color string">
+            <LucideCopy size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" />
           </button>
         </div>
         <input id="cc-hsl-input" type="text" readonly aria-label="HSL color representation"
-          class="w-full bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-3 py-1.5 rounded-lg select-all font-semibold" />
+          class="w-full bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs px-3 py-1.5 rounded-[var(--radius-control)] select-all font-semibold" />
       </div>
 
       <!-- HSV / HSB Input -->
-      <div class="p-3.5 bg-slate-950 border border-slate-800 rounded-xl space-y-1.5">
+      <div class="p-3.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-1.5">
         <div class="flex items-center justify-between text-xs font-mono">
-          <span class="text-slate-400 font-semibold">HSV / HSB</span>
-          <button id="cc-copy-hsv" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy HSV/HSB value" aria-label="Copy HSV / HSB color string">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span class="text-[var(--color-text-muted)] font-semibold">HSV / HSB</span>
+          <button id="cc-copy-hsv" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer p-1" title="Copy HSV/HSB value" aria-label="Copy HSV / HSB color string">
+            <LucideCopy size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" />
           </button>
         </div>
         <input id="cc-hsv-input" type="text" readonly aria-label="HSV and HSB color representation"
-          class="w-full bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-3 py-1.5 rounded-lg select-all font-semibold" />
+          class="w-full bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs px-3 py-1.5 rounded-[var(--radius-control)] select-all font-semibold" />
       </div>
 
       <!-- OKLCH Input -->
-      <div class="p-3.5 bg-slate-950 border border-slate-800 rounded-xl space-y-1.5">
+      <div class="p-3.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-1.5">
         <div class="flex items-center justify-between text-xs font-mono">
-          <span class="text-slate-400 font-semibold">OKLCH Space</span>
-          <button id="cc-copy-oklch" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy OKLCH value" aria-label="Copy OKLCH color string">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span class="text-[var(--color-text-muted)] font-semibold">OKLCH Space</span>
+          <button id="cc-copy-oklch" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer p-1" title="Copy OKLCH value" aria-label="Copy OKLCH color string">
+            <LucideCopy size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" />
           </button>
         </div>
         <input id="cc-oklch-input" type="text" readonly aria-label="OKLCH modern CSS color representation"
-          class="w-full bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-3 py-1.5 rounded-lg select-all font-semibold" />
+          class="w-full bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs px-3 py-1.5 rounded-[var(--radius-control)] select-all font-semibold" />
       </div>
 
     </div>
   </div>
 
   <!-- WCAG 2.1 Contrast Ratio Checker -->
-  <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-6">
+  <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-6">
     <div class="flex items-center justify-between">
-      <div class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
-        <ShieldCheck class="w-4 h-4 min-w-[16px] min-h-[16px] text-[#FF5722] shrink-0" width="16" height="16" />
+      <div class="text-xs font-mono text-[var(--color-text-muted)] font-semibold uppercase tracking-wider flex items-center gap-2">
+        <ShieldCheck class="w-4 h-4 min-w-[16px] min-h-[16px] text-[var(--color-accent)] shrink-0" width="16" height="16" />
         <span>WCAG 2.1 Accessibility Contrast Analyzer</span>
       </div>
     </div>
@@ -162,13 +168,13 @@ const PRESET_PALETTES = [
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
       <!-- Contrast Against Light -->
-      <div class="p-5 bg-slate-950 border border-slate-800 rounded-2xl space-y-4">
+      <div class="p-5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-4">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-mono font-bold text-slate-300">Light Background (#FFFFFF)</span>
-          <span id="cc-contrast-white-ratio" class="text-lg font-mono font-extrabold text-[#FF5722]">—</span>
+          <span class="text-xs font-mono font-semibold text-[var(--color-text-muted)]">Light Background (#FFFFFF)</span>
+          <span id="cc-contrast-white-ratio" class="text-lg font-mono font-semibold text-[var(--color-accent)]">—</span>
         </div>
-        <div class="p-4 rounded-xl bg-white space-y-1.5 shadow-inner">
-          <div id="cc-preview-white-h" class="text-sm font-bold">Sample Heading Text</div>
+        <div class="p-4 rounded-[var(--radius-card)] bg-white space-y-1.5">
+          <div id="cc-preview-white-h" class="text-sm font-semibold">Sample Heading Text</div>
           <p id="cc-preview-white-p" class="text-xs leading-relaxed font-normal">The quick brown fox jumps over the lazy dog. Web accessibility ensures equal access for all users.</p>
         </div>
         <div id="cc-wcag-white-badges" class="grid grid-cols-2 gap-2 text-xs font-mono pt-2">
@@ -177,13 +183,13 @@ const PRESET_PALETTES = [
       </div>
 
       <!-- Contrast Against Dark -->
-      <div class="p-5 bg-slate-950 border border-slate-800 rounded-2xl space-y-4">
+      <div class="p-5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-4">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-mono font-bold text-slate-300">Dark Background (#080C14)</span>
-          <span id="cc-contrast-dark-ratio" class="text-lg font-mono font-extrabold text-[#FF5722]">—</span>
+          <span class="text-xs font-mono font-semibold text-[var(--color-text-muted)]">Dark Background (#080C14)</span>
+          <span id="cc-contrast-dark-ratio" class="text-lg font-mono font-semibold text-[var(--color-accent)]">—</span>
         </div>
-        <div class="p-4 rounded-xl bg-[#080c14] border border-slate-800 space-y-1.5 shadow-inner">
-          <div id="cc-preview-dark-h" class="text-sm font-bold">Sample Heading Text</div>
+        <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-1.5">
+          <div id="cc-preview-dark-h" class="text-sm font-semibold">Sample Heading Text</div>
           <p id="cc-preview-dark-p" class="text-xs leading-relaxed font-normal">The quick brown fox jumps over the lazy dog. Web accessibility ensures equal access for all users.</p>
         </div>
         <div id="cc-wcag-dark-badges" class="grid grid-cols-2 gap-2 text-xs font-mono pt-2">
@@ -195,10 +201,10 @@ const PRESET_PALETTES = [
   </div>
 
   <!-- CSS Code Output Generator -->
-  <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
+  <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-4">
     <div class="flex items-center justify-between">
-      <div class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
-        <Zap class="w-4 h-4 min-w-[16px] min-h-[16px] text-[#FF5722] shrink-0" width="16" height="16" />
+      <div class="text-xs font-mono text-[var(--color-text-muted)] font-semibold uppercase tracking-wider flex items-center gap-2">
+        <Zap class="w-4 h-4 min-w-[16px] min-h-[16px] text-[var(--color-accent)] shrink-0" width="16" height="16" />
         <span>CSS & Framework Export Snippets</span>
       </div>
     </div>
@@ -206,42 +212,47 @@ const PRESET_PALETTES = [
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 font-mono text-xs">
 
       <!-- CSS Variable -->
-      <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+      <div class="p-4 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-slate-400 text-[11px] font-semibold">CSS Custom Property</span>
-          <button id="cc-copy-css-var" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy CSS Variable" aria-label="Copy CSS custom property snippet">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span class="text-[var(--color-text-muted)] text-[11px] font-semibold">CSS Custom Property</span>
+          <button id="cc-copy-css-var" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer p-1" title="Copy CSS Variable" aria-label="Copy CSS custom property snippet">
+            <LucideCopy size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" />
           </button>
         </div>
-        <code id="cc-snippet-css-var" class="block p-2 bg-slate-900 border border-slate-800 rounded text-[#FF5722] break-all">--primary-color: #ff5722;</code>
+        <code id="cc-snippet-css-var" class="block p-2 bg-[var(--color-surface)] border border-[var(--color-border)] rounded text-[var(--color-accent)] break-all">--primary-color: #ff5722;</code>
       </div>
 
       <!-- Tailwind Class -->
-      <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+      <div class="p-4 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-slate-400 text-[11px] font-semibold">Tailwind CSS Classes</span>
-          <button id="cc-copy-tw" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy Tailwind Classes" aria-label="Copy Tailwind CSS classes">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span class="text-[var(--color-text-muted)] text-[11px] font-semibold">Tailwind CSS Classes</span>
+          <button id="cc-copy-tw" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer p-1" title="Copy Tailwind Classes" aria-label="Copy Tailwind CSS classes">
+            <LucideCopy size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" />
           </button>
         </div>
-        <code id="cc-snippet-tw" class="block p-2 bg-slate-900 border border-slate-800 rounded text-[#FF5722] break-all">bg-[#ff5722] text-[#ff5722]</code>
+        <code id="cc-snippet-tw" class="block p-2 bg-[var(--color-surface)] border border-[var(--color-border)] rounded text-[var(--color-accent)] break-all">bg-[#ff5722] text-[#ff5722]</code>
       </div>
 
       <!-- OKLCH String -->
-      <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+      <div class="p-4 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-slate-400 text-[11px] font-semibold">Modern OKLCH String</span>
-          <button id="cc-copy-oklch-css" class="text-slate-400 hover:text-[#FF5722] transition-colors cursor-pointer p-1" title="Copy OKLCH String" aria-label="Copy OKLCH color string">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span class="text-[var(--color-text-muted)] text-[11px] font-semibold">Modern OKLCH String</span>
+          <button id="cc-copy-oklch-css" class="text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer p-1" title="Copy OKLCH String" aria-label="Copy OKLCH color string">
+            <LucideCopy size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" />
           </button>
         </div>
-        <code id="cc-snippet-oklch" class="block p-2 bg-slate-900 border border-slate-800 rounded text-[#FF5722] break-all">oklch(...)</code>
+        <code id="cc-snippet-oklch" class="block p-2 bg-[var(--color-surface)] border border-[var(--color-border)] rounded text-[var(--color-accent)] break-all">oklch(...)</code>
       </div>
 
     </div>
   </div>
 
 </div>
+
+<template id="cc-tpl-check-green"><LucideCheckCircle2 size={16} stroke-width={1.5} color="#34d399" class="shrink-0 text-emerald-400" aria-hidden="true" /></template>
+<template id="cc-tpl-x-red"><LucideXCircle size={16} stroke-width={1.5} color="#f87171" class="shrink-0 text-red-400" aria-hidden="true" /></template>
+<template id="cc-tpl-copy-sm"><LucideCopy size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" /></template>
+<template id="cc-tpl-check-sm"><LucideCheck size={14} stroke-width={1.5} color="#34d399" class="shrink-0 text-emerald-400" aria-hidden="true" /></template>
 
 <style>
   select, input, textarea {
@@ -335,10 +346,10 @@ const PRESET_PALETTES = [
       return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
     }
 
-    const ICON_CHECK_GREEN = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-emerald-400"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>`;
-    const ICON_X_RED = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-red-400"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>`;
-    const ICON_COPY_SM = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
-    const ICON_CHECK_SM = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-emerald-400"><path d="m5 12 5 5L20 7"/></svg>`;
+    const ICON_CHECK_GREEN = document.getElementById('cc-tpl-check-green')?.innerHTML || '';
+    const ICON_X_RED = document.getElementById('cc-tpl-x-red')?.innerHTML || '';
+    const ICON_COPY_SM = document.getElementById('cc-tpl-copy-sm')?.innerHTML || '';
+    const ICON_CHECK_SM = document.getElementById('cc-tpl-check-sm')?.innerHTML || '';
 
     function wcagBadge(label: string, passes: boolean): string {
       const cls = passes

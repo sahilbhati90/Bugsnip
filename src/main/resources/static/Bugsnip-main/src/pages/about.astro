@@ -1,8 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { Check, Cpu, ShieldCheck, WifiOff } from 'lucide-astro';
 
-const pageTitle = "About Us — Bugsnip | Fast & Private Client-Side Dev Utilities";
-const pageDescription = "Learn about Bugsnip's mission to empower developers, engineering teams, and students with zero-server, privacy-first web utilities powered by WebAssembly.";
+const pageTitle = 'About Us — Bugsnip | Fast & Private Client-Side Dev Utilities';
+const pageDescription =
+  "Learn about Bugsnip's mission to provide developers and students with zero-server, local browser web utilities powered by WebAssembly and Web APIs.";
 ---
 
 <Layout
@@ -10,111 +12,96 @@ const pageDescription = "Learn about Bugsnip's mission to empower developers, en
   description={pageDescription}
   canonicalUrl="https://bugsnip.com/about"
 >
-  <!-- Hero Section -->
-  <section class="py-16 bg-[#060b17] border-b border-white/5 relative overflow-hidden">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#FF5722]/10 blur-[140px] rounded-full pointer-events-none"></div>
-    
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
-        <span>⚡</span>
-        <span>OUR MISSION & ARCHITECTURE</span>
-      </div>
-      <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-        Reinventing Developer Web Utilities
+  <section class="w-full py-14 sm:py-20 bg-[var(--color-canvas)] border-b border-[var(--color-border)]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-4">
+      <p class="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+        Mission & architecture
+      </p>
+      <h1 class="text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.15] text-[var(--color-text)] max-w-[760px]">
+        Browser utilities built without remote upload queues
       </h1>
-      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        Bugsnip was built to replace slow, ad-cluttered, privacy-invading utility sites with lightning-fast, zero-server browser tools.
+      <p class="text-[16px] leading-[26px] text-[var(--color-text-muted)] max-w-[680px]">
+        Bugsnip replaces ad-heavy conversion sites with predictable, local web utilities and a structured algorithm coding workspace.
       </p>
     </div>
   </section>
 
-  <!-- Core Content & Values -->
-  <section class="py-16 bg-[#060b17] min-h-screen">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-      
-      <!-- Mission Overview -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        <div class="space-y-4 text-slate-300 leading-relaxed text-sm sm:text-base">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Why Bugsnip Exists
+  <section class="w-full py-14 sm:py-16 bg-[var(--color-canvas)]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 space-y-4">
+          <h2 class="text-[24px] font-semibold tracking-[-0.02em] text-[var(--color-text)]">
+            Why Bugsnip runs locally
           </h2>
-          <p class="text-slate-400">
-            For years, developers formatting JSON, decoding JWT tokens, merging PDFs, or compressing images had to rely on legacy websites that send sensitive data to remote servers. This introduces network latency, server timeouts, and potential security leaks.
+          <p class="text-[15px] leading-[24px] text-[var(--color-text-muted)]">
+            Formatting internal JSON responses, inspecting JWT auth tokens, compressing design assets, and combining assignment PDFs often send user files to opaque third-party backends—adding upload latency and security exposure.
           </p>
-          <p class="text-slate-400">
-            Bugsnip flips this model completely. By utilizing modern web standards—including WebAssembly, Web Workers, and client-side JavaScript—Bugsnip executes 100% of computational logic right inside your browser's local sandbox.
+          <p class="text-[15px] leading-[24px] text-[var(--color-text-muted)]">
+            Using standard browser Web APIs, Canvas rendering, Web Crypto, and WebAssembly, Bugsnip executes every utility in tab memory on your local CPU.
           </p>
         </div>
 
-        <div class="p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-4 shadow-2xl">
-          <div class="text-xs font-mono font-bold text-[#FF5722] uppercase tracking-wider">CORE PHILOSOPHY</div>
-          <ul class="space-y-3 text-sm text-slate-300">
-            <li class="flex items-start gap-3">
-              <span class="text-emerald-400 font-bold">✓</span>
-              <span><strong>Zero Server Uploads:</strong> Data processing never leaves your local CPU.</span>
+        <div class="lg:col-span-6 rounded-[12px] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 space-y-4">
+          <div class="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+            Design guarantees
+          </div>
+          <ul class="space-y-3 text-[14px] leading-[22px] text-[var(--color-text-muted)]">
+            <li class="flex items-start gap-2.5">
+              <Check size={16} strokeWidth={1.75} class="text-[var(--color-success)] shrink-0 mt-1" />
+              <span><strong class="font-medium text-[var(--color-text)]">Zero file uploads:</strong> Payloads stay inside local browser memory.</span>
             </li>
-            <li class="flex items-start gap-3">
-              <span class="text-emerald-400 font-bold">✓</span>
-              <span><strong>Zero Latency Performance:</strong> Instant results without network round-trips.</span>
+            <li class="flex items-start gap-2.5">
+              <Check size={16} strokeWidth={1.75} class="text-[var(--color-success)] shrink-0 mt-1" />
+              <span><strong class="font-medium text-[var(--color-text)]">Low-latency execution:</strong> Immediate parsing with zero upload round-trips.</span>
             </li>
-            <li class="flex items-start gap-3">
-              <span class="text-emerald-400 font-bold">✓</span>
-              <span><strong>Offline Capability:</strong> Tools continue working even when disconnected from the internet.</span>
+            <li class="flex items-start gap-2.5">
+              <Check size={16} strokeWidth={1.75} class="text-[var(--color-success)] shrink-0 mt-1" />
+              <span><strong class="font-medium text-[var(--color-text)]">Offline ready:</strong> Utilities remain functional offline once cached by the browser.</span>
             </li>
-            <li class="flex items-start gap-3">
-              <span class="text-emerald-400 font-bold">✓</span>
-              <span><strong>100% Free & No Signups:</strong> Instant access with no credit card or account required.</span>
+            <li class="flex items-start gap-2.5">
+              <Check size={16} strokeWidth={1.75} class="text-[var(--color-success)] shrink-0 mt-1" />
+              <span><strong class="font-medium text-[var(--color-text)]">No paywalls:</strong> Utilities run without sign-in walls or watermarks.</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <!-- Feature Grid Pillars -->
       <div class="space-y-6">
-        <div class="text-center space-y-2">
-          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-            Built on Cutting-Edge Web Tech
+        <div class="space-y-1">
+          <h2 class="text-[24px] font-semibold tracking-[-0.02em] text-[var(--color-text)]">
+            Execution stack
           </h2>
-          <p class="text-slate-400 text-sm max-w-xl mx-auto">
-            How we deliver native-like desktop performance inside your web browser.
+          <p class="text-[14px] text-[var(--color-text-muted)]">
+            How tools deliver responsive processing directly inside the browser.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-xl">
-            <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold">
-              ⚙️
-            </div>
-            <h3 class="text-lg font-bold text-white">WebAssembly (WASM)</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Heavy file processing like video trimming and PDF streams execute at near-native C/C++ compilation speed inside browser WASM runtimes.
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 space-y-2.5">
+            <Cpu size={20} strokeWidth={1.5} class="text-[var(--color-text-muted)]" />
+            <h3 class="text-[16px] font-semibold text-[var(--color-text)]">WebAssembly & Web APIs</h3>
+            <p class="text-[14px] leading-[22px] text-[var(--color-text-muted)]">
+              Media encoders, PDF binary assembly, and canvas transforms run locally at native browser worker speeds.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-xl">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold">
-              🛡️
-            </div>
-            <h3 class="text-lg font-bold text-white">Browser Sandboxing</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Your browser's security sandbox guarantees that memory operations remain isolated on your local computer without external data leakage.
+          <div class="rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 space-y-2.5">
+            <ShieldCheck size={20} strokeWidth={1.5} class="text-[var(--color-text-muted)]" />
+            <h3 class="text-[16px] font-semibold text-[var(--color-text)]">Browser sandboxing</h3>
+            <p class="text-[14px] leading-[22px] text-[var(--color-text-muted)]">
+              Processing stays isolated within your browser tab memory with zero background transmission of input strings.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-xl">
-            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-400 font-mono font-bold">
-              📱
-            </div>
-            <h3 class="text-lg font-bold text-white">Offline Availability</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Once loaded, Bugsnip tools are cached locally, allowing you to format JSON or convert Base64 strings even in airplane mode.
+          <div class="rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 space-y-2.5">
+            <WifiOff size={20} strokeWidth={1.5} class="text-[var(--color-text-muted)]" />
+            <h3 class="text-[16px] font-semibold text-[var(--color-text)]">Offline availability</h3>
+            <p class="text-[14px] leading-[22px] text-[var(--color-text-muted)]">
+              Once loaded, parsers and formatters work even when your network connection drops.
             </p>
           </div>
-
         </div>
       </div>
-
     </div>
   </section>
 </Layout>

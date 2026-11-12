@@ -34,24 +34,24 @@ const { hideSeoSection = false } = Astro.props;
 <div id="collage-maker-app" class="space-y-8 select-none-children">
   
   <!-- Top Header Control Card -->
-  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+  <div class="p-5 sm:p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] transition-all">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       
       <!-- Title & Badges -->
       <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-[#FFB800]/15 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0 shadow-lg shadow-[#FFB800]/10">
+        <div class="w-12 h-12 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] shrink-0">
           <LayoutGrid size={24} strokeWidth={1.75} />
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h2 class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Photo Collage Maker
             </h2>
-            <span class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/25 text-[10px] font-mono font-semibold text-[#FFB800] uppercase tracking-wider">
+            <span class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[10px] font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider">
               Grid Templates • Center-Crop • Rounding
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">
+          <p class="text-xs text-[var(--color-text-muted)] mt-1">
             Build modern photo collages in your browser. Choose preset layout grids, cell gaps, rounded corners, & color borders. Zero server uploads.
           </p>
         </div>
@@ -59,7 +59,7 @@ const { hideSeoSection = false } = Astro.props;
 
       <!-- Header Action / Info Badges -->
       <div class="flex items-center gap-2">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)] font-mono">
           <ShieldCheck size={14} className="text-emerald-400" />
           <span>100% Client-Side Engine</span>
         </div>
@@ -67,9 +67,9 @@ const { hideSeoSection = false } = Astro.props;
         <button
           id="btn-reset-all-collage"
           type="button"
-          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer"
         >
-          <RotateCcw size={13} className="text-[#FFB800]" />
+          <RotateCcw size={13} className="text-[var(--color-accent)]" />
           <span>Clear & Start Over</span>
         </button>
       </div>
@@ -80,13 +80,13 @@ const { hideSeoSection = false } = Astro.props;
   <!-- Inline Error / Alert Banner -->
   <div 
     id="error-banner-collage" 
-    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+    class="hidden p-4 rounded-[var(--radius-card)] bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
   >
     <div class="flex items-center gap-3">
       <AlertCircle size={18} className="shrink-0 text-red-400" />
       <span id="error-msg-collage">Please upload at least 2 photos for your collage.</span>
     </div>
-    <button id="dismiss-error-collage" type="button" class="text-red-400 hover:text-white p-1 cursor-pointer">
+    <button id="dismiss-error-collage" type="button" class="text-red-400 hover:text-[var(--color-text)] p-1 cursor-pointer">
       ✕
     </button>
   </div>
@@ -94,13 +94,13 @@ const { hideSeoSection = false } = Astro.props;
   <!-- Warning Banner for Unfilled Slots or Canvas Dimensions -->
   <div 
     id="warn-banner-collage" 
-    class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+    class="hidden p-4 rounded-[var(--radius-card)] bg-amber-500/10 border border-amber-500/30 text-[var(--color-accent)] text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
   >
     <div class="flex items-center gap-3">
       <Info size={18} className="shrink-0 text-amber-400" />
       <span id="warn-msg-collage">Some template slots are currently empty. Assign photos to all slots before downloading.</span>
     </div>
-    <button id="dismiss-warn-collage" type="button" class="text-amber-400 hover:text-white p-1 cursor-pointer">
+    <button id="dismiss-warn-collage" type="button" class="text-amber-400 hover:text-[var(--color-text)] p-1 cursor-pointer">
       ✕
     </button>
   </div>
@@ -108,7 +108,7 @@ const { hideSeoSection = false } = Astro.props;
   <!-- Drag-and-Drop Upload Dropzone -->
   <div 
     id="dropzone-collage" 
-    class="relative p-10 sm:p-14 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB800] transition-all cursor-pointer group text-center space-y-4 overflow-hidden shadow-2xl"
+    class="relative p-10 sm:p-14 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all cursor-pointer group text-center space-y-4 overflow-hidden"
   >
     <input 
       type="file" 
@@ -118,27 +118,27 @@ const { hideSeoSection = false } = Astro.props;
       class="hidden" 
     />
 
-    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] group-hover:scale-110 transition-transform duration-300 shadow-xl shadow-[#FFB800]/10">
+    <div class="w-16 h-16 mx-auto rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-transform duration-300">
       <Upload size={30} strokeWidth={1.75} />
     </div>
 
     <div class="space-y-1 relative z-10">
-      <h3 class="text-lg font-bold text-white tracking-tight">
+      <h3 class="text-lg font-semibold text-[var(--color-text)] tracking-tight">
         Click or Drag & Drop 2+ Photos to Build a Collage
       </h3>
-      <p class="text-xs text-slate-400 max-w-md mx-auto">
+      <p class="text-xs text-[var(--color-text-muted)] max-w-md mx-auto">
         Choose grid templates, gap spacing, rounded cell corners, & center-cropping with instant live preview.
       </p>
     </div>
 
     <div class="flex flex-wrap items-center justify-center gap-2 pt-2 relative z-10">
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .PNG
       </span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .JPG / .JPEG
       </span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .WEBP
       </span>
     </div>
@@ -148,7 +148,7 @@ const { hideSeoSection = false } = Astro.props;
       <button 
         id="demo-photo-btn-collage"
         type="button" 
-        class="inline-flex items-center gap-1.5 text-xs text-[#FFB800] hover:text-amber-300 hover:underline font-mono cursor-pointer"
+        class="inline-flex items-center gap-1.5 text-xs text-[var(--color-accent)] hover:text-[var(--color-accent)] hover:underline font-mono cursor-pointer"
       >
         <Sparkles size={12} />
         <span>Try with sample photos</span>
@@ -158,8 +158,8 @@ const { hideSeoSection = false } = Astro.props;
 
   <!-- Loading Spinner -->
   <div id="loading-indicator-collage" class="hidden py-12 text-center space-y-3">
-    <div class="w-10 h-10 border-3 border-[#FFB800] border-t-transparent rounded-full animate-spin mx-auto"></div>
-    <p id="loading-text-collage" class="text-xs font-mono text-slate-400">Validating byte structures & decoding images...</p>
+    <div class="w-10 h-10 border-3 border-[var(--color-accent)] border-t-transparent rounded-full animate-spin mx-auto"></div>
+    <p id="loading-text-collage" class="text-xs font-mono text-[var(--color-text-muted)]">Validating byte structures & decoding images...</p>
   </div>
 
   <!-- Main Collage Workspace (Hidden until images loaded) -->
@@ -169,10 +169,10 @@ const { hideSeoSection = false } = Astro.props;
     <div class="lg:col-span-5 space-y-6">
       
       <!-- Visual Template Picker Card -->
-      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
-        <label class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center justify-between">
+      <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
+        <label class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center justify-between">
           <span class="flex items-center gap-2">
-            <LayoutGrid size={14} className="text-[#FFB800]" />
+            <LayoutGrid size={14} className="text-[var(--color-accent)]" />
             <span>Select Grid Template</span>
           </span>
         </label>
@@ -184,99 +184,99 @@ const { hideSeoSection = false } = Astro.props;
           <button 
             type="button" 
             data-template="2x2" 
-            class="template-btn p-2.5 rounded-xl bg-slate-950 border-2 border-[#FFB800] text-center hover:border-[#FFB800] transition-all cursor-pointer group shadow-md"
+            class="template-btn p-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border-2 border-[var(--color-accent)] text-center hover:border-[var(--color-accent)] transition-all cursor-pointer group"
           >
-            <div class="w-full h-10 bg-slate-900 rounded-lg border border-white/10 grid grid-cols-2 grid-rows-2 gap-1 p-1 mb-1.5">
-              <div class="bg-[#FFB800]/40 rounded-sm"></div><div class="bg-[#FFB800]/40 rounded-sm"></div>
-              <div class="bg-[#FFB800]/40 rounded-sm"></div><div class="bg-[#FFB800]/40 rounded-sm"></div>
+            <div class="w-full h-10 bg-[var(--color-surface)] rounded-[var(--radius-control)] border border-[var(--color-border)] grid grid-cols-2 grid-rows-2 gap-1 p-1 mb-1.5">
+              <div class="bg-[var(--color-accent)]/40 rounded-sm"></div><div class="bg-[var(--color-accent)]/40 rounded-sm"></div>
+              <div class="bg-[var(--color-accent)]/40 rounded-sm"></div><div class="bg-[var(--color-accent)]/40 rounded-sm"></div>
             </div>
-            <span class="text-[11px] font-mono text-white font-bold block">2×2 Grid</span>
-            <span class="text-[9px] font-mono text-slate-500 block">4 slots</span>
+            <span class="text-[11px] font-mono text-[var(--color-text)] font-semibold block">2×2 Grid</span>
+            <span class="text-[9px] font-mono text-[var(--color-text-subtle-aa)] block">4 slots</span>
           </button>
 
           <!-- 2. 3 Across -->
           <button 
             type="button" 
             data-template="3x1" 
-            class="template-btn p-2.5 rounded-xl bg-slate-950 border border-white/10 text-center hover:border-[#FFB800] transition-all cursor-pointer group"
+            class="template-btn p-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-center hover:border-[var(--color-accent)] transition-all cursor-pointer group"
           >
-            <div class="w-full h-10 bg-slate-900 rounded-lg border border-white/10 grid grid-cols-3 gap-1 p-1 mb-1.5">
-              <div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div>
+            <div class="w-full h-10 bg-[var(--color-surface)] rounded-[var(--radius-control)] border border-[var(--color-border)] grid grid-cols-3 gap-1 p-1 mb-1.5">
+              <div class="bg-[var(--color-surface-hover)] rounded-sm"></div><div class="bg-[var(--color-surface-hover)] rounded-sm"></div><div class="bg-[var(--color-surface-hover)] rounded-sm"></div>
             </div>
-            <span class="text-[11px] font-mono text-slate-300 block">3 Across</span>
-            <span class="text-[9px] font-mono text-slate-500 block">3 slots</span>
+            <span class="text-[11px] font-mono text-[var(--color-text-muted)] block">3 Across</span>
+            <span class="text-[9px] font-mono text-[var(--color-text-subtle-aa)] block">3 slots</span>
           </button>
 
           <!-- 3. 3 Down -->
           <button 
             type="button" 
             data-template="1x3" 
-            class="template-btn p-2.5 rounded-xl bg-slate-950 border border-white/10 text-center hover:border-[#FFB800] transition-all cursor-pointer group"
+            class="template-btn p-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-center hover:border-[var(--color-accent)] transition-all cursor-pointer group"
           >
-            <div class="w-full h-10 bg-slate-900 rounded-lg border border-white/10 grid grid-rows-3 gap-1 p-1 mb-1.5">
-              <div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div>
+            <div class="w-full h-10 bg-[var(--color-surface)] rounded-[var(--radius-control)] border border-[var(--color-border)] grid grid-rows-3 gap-1 p-1 mb-1.5">
+              <div class="bg-[var(--color-surface-hover)] rounded-sm"></div><div class="bg-[var(--color-surface-hover)] rounded-sm"></div><div class="bg-[var(--color-surface-hover)] rounded-sm"></div>
             </div>
-            <span class="text-[11px] font-mono text-slate-300 block">3 Down</span>
-            <span class="text-[9px] font-mono text-slate-500 block">3 slots</span>
+            <span class="text-[11px] font-mono text-[var(--color-text-muted)] block">3 Down</span>
+            <span class="text-[9px] font-mono text-[var(--color-text-subtle-aa)] block">3 slots</span>
           </button>
 
           <!-- 4. 2x3 Grid -->
           <button 
             type="button" 
             data-template="2x3" 
-            class="template-btn p-2.5 rounded-xl bg-slate-950 border border-white/10 text-center hover:border-[#FFB800] transition-all cursor-pointer group"
+            class="template-btn p-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-center hover:border-[var(--color-accent)] transition-all cursor-pointer group"
           >
-            <div class="w-full h-10 bg-slate-900 rounded-lg border border-white/10 grid grid-cols-3 grid-rows-2 gap-1 p-1 mb-1.5">
-              <div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div>
-              <div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div>
+            <div class="w-full h-10 bg-[var(--color-surface)] rounded-[var(--radius-control)] border border-[var(--color-border)] grid grid-cols-3 grid-rows-2 gap-1 p-1 mb-1.5">
+              <div class="bg-[var(--color-surface-hover)] rounded-sm"></div><div class="bg-[var(--color-surface-hover)] rounded-sm"></div><div class="bg-[var(--color-surface-hover)] rounded-sm"></div>
+              <div class="bg-[var(--color-surface-hover)] rounded-sm"></div><div class="bg-[var(--color-surface-hover)] rounded-sm"></div><div class="bg-[var(--color-surface-hover)] rounded-sm"></div>
             </div>
-            <span class="text-[11px] font-mono text-slate-300 block">2×3 Grid</span>
-            <span class="text-[9px] font-mono text-slate-500 block">6 slots</span>
+            <span class="text-[11px] font-mono text-[var(--color-text-muted)] block">2×3 Grid</span>
+            <span class="text-[9px] font-mono text-[var(--color-text-subtle-aa)] block">6 slots</span>
           </button>
 
           <!-- 5. 1 Large + 2 Small -->
           <button 
             type="button" 
             data-template="1left_2right" 
-            class="template-btn p-2.5 rounded-xl bg-slate-950 border border-white/10 text-center hover:border-[#FFB800] transition-all cursor-pointer group"
+            class="template-btn p-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-center hover:border-[var(--color-accent)] transition-all cursor-pointer group"
           >
-            <div class="w-full h-10 bg-slate-900 rounded-lg border border-white/10 grid grid-cols-2 gap-1 p-1 mb-1.5">
-              <div class="bg-slate-700 rounded-sm"></div>
-              <div class="grid grid-rows-2 gap-1"><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div></div>
+            <div class="w-full h-10 bg-[var(--color-surface)] rounded-[var(--radius-control)] border border-[var(--color-border)] grid grid-cols-2 gap-1 p-1 mb-1.5">
+              <div class="bg-[var(--color-surface-hover)] rounded-sm"></div>
+              <div class="grid grid-rows-2 gap-1"><div class="bg-[var(--color-surface-hover)] rounded-sm"></div><div class="bg-[var(--color-surface-hover)] rounded-sm"></div></div>
             </div>
-            <span class="text-[11px] font-mono text-slate-300 block">1 Large + 2 Small</span>
-            <span class="text-[9px] font-mono text-slate-500 block">3 slots</span>
+            <span class="text-[11px] font-mono text-[var(--color-text-muted)] block">1 Large + 2 Small</span>
+            <span class="text-[9px] font-mono text-[var(--color-text-subtle-aa)] block">3 slots</span>
           </button>
 
           <!-- 6. 1 Large + 3 Small -->
           <button 
             type="button" 
             data-template="1left_3right" 
-            class="template-btn p-2.5 rounded-xl bg-slate-950 border border-white/10 text-center hover:border-[#FFB800] transition-all cursor-pointer group"
+            class="template-btn p-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-center hover:border-[var(--color-accent)] transition-all cursor-pointer group"
           >
-            <div class="w-full h-10 bg-slate-900 rounded-lg border border-white/10 grid grid-cols-2 gap-1 p-1 mb-1.5">
-              <div class="bg-slate-700 rounded-sm"></div>
-              <div class="grid grid-rows-3 gap-1"><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div><div class="bg-slate-700 rounded-sm"></div></div>
+            <div class="w-full h-10 bg-[var(--color-surface)] rounded-[var(--radius-control)] border border-[var(--color-border)] grid grid-cols-2 gap-1 p-1 mb-1.5">
+              <div class="bg-[var(--color-surface-hover)] rounded-sm"></div>
+              <div class="grid grid-rows-3 gap-1"><div class="bg-[var(--color-surface-hover)] rounded-sm"></div><div class="bg-[var(--color-surface-hover)] rounded-sm"></div><div class="bg-[var(--color-surface-hover)] rounded-sm"></div></div>
             </div>
-            <span class="text-[11px] font-mono text-slate-300 block">1 Large + 3 Small</span>
-            <span class="text-[9px] font-mono text-slate-500 block">4 slots</span>
+            <span class="text-[11px] font-mono text-[var(--color-text-muted)] block">1 Large + 3 Small</span>
+            <span class="text-[9px] font-mono text-[var(--color-text-subtle-aa)] block">4 slots</span>
           </button>
 
         </div>
       </div>
 
       <!-- Spacing & Corner Controls Card -->
-      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-5">
-        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
-          <Sliders size={14} className="text-[#FFB800]" />
+      <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-5">
+        <h2 class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center gap-2">
+          <Sliders size={14} className="text-[var(--color-accent)]" />
           <span>Styling & Cell Controls</span>
         </h2>
 
         <!-- Cell Gap Slider -->
         <div class="space-y-2">
           <div class="flex justify-between items-center text-xs font-mono">
-            <span class="text-slate-300 font-medium">Cell Gap / Spacing:</span>
-            <span id="lbl-gap-collage" class="text-[#FFB800] font-bold">8 px</span>
+            <span class="text-[var(--color-text-muted)] font-medium">Cell Gap / Spacing:</span>
+            <span id="lbl-gap-collage" class="text-[var(--color-accent)] font-semibold">8 px</span>
           </div>
           <input 
             type="range" 
@@ -284,15 +284,15 @@ const { hideSeoSection = false } = Astro.props;
             min="0" 
             max="50" 
             value="8" 
-            class="w-full accent-[#FFB800] bg-slate-900 rounded-lg cursor-pointer h-2" 
+            class="w-full accent-[var(--color-accent)] bg-[var(--color-surface)] rounded-[var(--radius-control)] cursor-pointer h-2" 
           />
         </div>
 
         <!-- Corner Radius Slider -->
         <div class="space-y-2">
           <div class="flex justify-between items-center text-xs font-mono">
-            <span class="text-slate-300 font-medium">Individual Cell Rounding:</span>
-            <span id="lbl-radius-collage" class="text-[#FFB800] font-bold">0 px</span>
+            <span class="text-[var(--color-text-muted)] font-medium">Individual Cell Rounding:</span>
+            <span id="lbl-radius-collage" class="text-[var(--color-accent)] font-semibold">0 px</span>
           </div>
           <input 
             type="range" 
@@ -300,23 +300,23 @@ const { hideSeoSection = false } = Astro.props;
             min="0" 
             max="50" 
             value="0" 
-            class="w-full accent-[#FFB800] bg-slate-900 rounded-lg cursor-pointer h-2" 
+            class="w-full accent-[var(--color-accent)] bg-[var(--color-surface)] rounded-[var(--radius-control)] cursor-pointer h-2" 
           />
         </div>
       </div>
 
       <!-- Background & Gap Color Picker Card -->
-      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+      <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
         <div class="flex items-center justify-between text-xs font-mono">
-          <label class="text-white font-bold uppercase tracking-wider flex items-center gap-2">
-            <Palette size={14} className="text-[#FFB800]" />
+          <label class="text-[var(--color-text)] font-semibold uppercase tracking-wider flex items-center gap-2">
+            <Palette size={14} className="text-[var(--color-accent)]" />
             <span>Gap & Border Color</span>
           </label>
-          <span id="color-hex-val-collage" class="text-slate-200 font-bold font-mono">#FFFFFF</span>
+          <span id="color-hex-val-collage" class="text-[var(--color-text)] font-semibold font-mono">#FFFFFF</span>
         </div>
 
         <div class="flex items-center gap-3">
-          <label class="relative w-11 h-11 rounded-xl border border-white/20 cursor-pointer overflow-hidden shrink-0 shadow-inner group">
+          <label class="relative w-11 h-11 rounded-[var(--radius-card)] border border-[var(--color-border-strong)] cursor-pointer overflow-hidden shrink-0 group">
             <span id="color-swatch-bg-collage" class="absolute inset-0 bg-white transition-colors"></span>
             <input 
               type="color" 
@@ -326,13 +326,13 @@ const { hideSeoSection = false } = Astro.props;
             />
           </label>
           <div class="relative flex-1">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-mono text-xs">#</span>
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-subtle-aa)] font-mono text-xs">#</span>
             <input 
               type="text" 
               id="color-hex-input-collage" 
               value="FFFFFF" 
               maxlength="6" 
-              class="w-full pl-7 pr-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-white font-mono text-xs uppercase focus:outline-none focus:border-[#FFB800]" 
+              class="w-full pl-7 pr-3 py-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs uppercase focus:outline-none focus:border-[var(--color-accent)]" 
             />
           </div>
         </div>
@@ -342,38 +342,38 @@ const { hideSeoSection = false } = Astro.props;
           <button 
             type="button" 
             data-color="transparent" 
-            class="swatch-btn px-2.5 py-1.5 rounded-lg border border-white/20 text-[11px] font-mono font-semibold text-slate-300 hover:text-white bg-slate-950/80 hover:bg-slate-900 transition-all cursor-pointer flex items-center gap-1.5"
+            class="swatch-btn px-2.5 py-1.5 rounded-[var(--radius-control)] border border-white/20 text-[11px] font-mono font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)] bg-slate-950/80 hover:bg-[var(--color-surface-hover)] transition-all cursor-pointer flex items-center gap-1.5"
             title="Transparent gap fill"
           >
-            <span class="w-3.5 h-3.5 rounded-full border border-white/30 bg-[linear-gradient(45deg,#ccc_25%,transparent_25%),linear-gradient(-45deg,#ccc_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#ccc_75%),linear-gradient(-45deg,transparent_75%,#ccc_75%)] bg-[length:6px_6px]"></span>
+            <span class="w-3.5 h-3.5 rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[linear-gradient(45deg,#ccc_25%,transparent_25%),linear-gradient(-45deg,#ccc_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#ccc_75%),linear-gradient(-45deg,transparent_75%,#ccc_75%)] bg-[length:6px_6px]"></span>
             <span>Transparent</span>
           </button>
-          <button type="button" data-color="#FFFFFF" class="swatch-btn w-7 h-7 rounded-lg bg-white border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="White"></button>
-          <button type="button" data-color="#000000" class="swatch-btn w-7 h-7 rounded-lg bg-black border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Black"></button>
-          <button type="button" data-color="#0F172A" class="swatch-btn w-7 h-7 rounded-lg bg-slate-900 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Dark Slate"></button>
-          <button type="button" data-color="#E2E8F0" class="swatch-btn w-7 h-7 rounded-lg bg-slate-200 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Light Gray"></button>
-          <button type="button" data-color="#EAB308" class="swatch-btn w-7 h-7 rounded-lg bg-amber-500 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Amber"></button>
-          <button type="button" data-color="#3B82F6" class="swatch-btn w-7 h-7 rounded-lg bg-blue-500 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Blue"></button>
+          <button type="button" data-color="#FFFFFF" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-white border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="White"></button>
+          <button type="button" data-color="#000000" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-black border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Black"></button>
+          <button type="button" data-color="#0F172A" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-slate-900 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Dark Slate"></button>
+          <button type="button" data-color="#E2E8F0" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-slate-200 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Light Gray"></button>
+          <button type="button" data-color="#EAB308" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-amber-500 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Amber"></button>
+          <button type="button" data-color="#3B82F6" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-blue-500 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Blue"></button>
         </div>
       </div>
 
       <!-- Thumbnail Strip & Slot Image Assignment Panel Card -->
-      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+      <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
         <div class="flex items-center justify-between text-xs font-mono">
-          <span class="text-white font-bold uppercase tracking-wider">
+          <span class="text-[var(--color-text)] font-semibold uppercase tracking-wider">
             Uploaded Photos & Slots:
           </span>
           <button 
             type="button" 
             id="btn-add-more-collage" 
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[#FFB800] hover:text-amber-300 transition-colors text-xs font-mono font-medium cursor-pointer"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors text-xs font-mono font-medium cursor-pointer"
           >
             <Plus size={13} />
             <span>Add More</span>
           </button>
         </div>
 
-        <p class="text-[11px] text-slate-400 font-mono">
+        <p class="text-[11px] text-[var(--color-text-muted)] font-mono">
           Assign photos to template slots or click "Swap" to interchange two slots.
         </p>
 
@@ -381,29 +381,29 @@ const { hideSeoSection = false } = Astro.props;
         <div id="slot-assignment-container" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
 
         <!-- Thumbnail Strip of Uploaded Files -->
-        <div class="pt-2 border-t border-white/5 space-y-2">
-          <span class="text-[11px] font-mono text-slate-400 font-bold block">Uploaded Library (<span id="img-count-val-collage">0</span>):</span>
+        <div class="pt-2 border-t border-[var(--color-border)] space-y-2">
+          <span class="text-[11px] font-mono text-[var(--color-text-muted)] font-semibold block">Uploaded Library (<span id="img-count-val-collage">0</span>):</span>
           <div id="thumbnail-strip-collage" class="flex flex-wrap gap-2 max-h-36 overflow-y-auto pr-1"></div>
         </div>
       </div>
 
       <!-- Format & Export Controls Card -->
-      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4 text-xs font-mono">
+      <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4 text-xs font-mono">
         <div class="flex items-center justify-between">
-          <span class="text-white font-bold uppercase tracking-wider">Export Format:</span>
+          <span class="text-[var(--color-text)] font-semibold uppercase tracking-wider">Export Format:</span>
           <select 
             id="select-export-format-collage" 
-            class="bg-slate-950 text-slate-200 border border-white/10 rounded-xl px-3 py-2 focus:outline-none focus:border-[#FFB800] cursor-pointer"
+            class="bg-[var(--color-canvas)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-card)] px-3 py-2 focus:outline-none focus:border-[var(--color-accent)] cursor-pointer"
           >
             <option value="image/png">PNG (Preserves Alpha / High Quality)</option>
             <option value="image/jpeg">JPEG (Compressed)</option>
           </select>
         </div>
 
-        <div id="quality-wrapper-collage" class="hidden space-y-2 pt-3 border-t border-white/5">
+        <div id="quality-wrapper-collage" class="hidden space-y-2 pt-3 border-t border-[var(--color-border)]">
           <div class="flex justify-between items-center">
-            <span class="text-slate-300">JPEG Quality:</span>
-            <span id="lbl-quality-val-collage" class="text-[#FFB800] font-bold">90%</span>
+            <span class="text-[var(--color-text-muted)]">JPEG Quality:</span>
+            <span id="lbl-quality-val-collage" class="text-[var(--color-accent)] font-semibold">90%</span>
           </div>
           <input 
             type="range" 
@@ -411,7 +411,7 @@ const { hideSeoSection = false } = Astro.props;
             min="10" 
             max="100" 
             value="90" 
-            class="w-full accent-[#FFB800] bg-slate-900 rounded-lg cursor-pointer h-2" 
+            class="w-full accent-[var(--color-accent)] bg-[var(--color-surface)] rounded-[var(--radius-control)] cursor-pointer h-2" 
           />
         </div>
 
@@ -419,7 +419,7 @@ const { hideSeoSection = false } = Astro.props;
         <button
           type="button"
           id="btn-download-collage"
-          class="w-full py-3.5 rounded-xl bg-[#FFB800] hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#FFB800]/20 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          class="w-full py-3.5 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-mono font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Download size={16} />
           <span>Download Collage</span>
@@ -430,20 +430,20 @@ const { hideSeoSection = false } = Astro.props;
 
     <!-- RIGHT COLUMN: Output Canvas Preview (7 Cols) -->
     <div class="lg:col-span-7 space-y-4">
-      <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
-        <span class="flex items-center gap-2 font-bold text-white uppercase tracking-wider">
-          <Eye size={15} className="text-[#FFB800]" />
+      <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)] px-1">
+        <span class="flex items-center gap-2 font-semibold text-[var(--color-text)] uppercase tracking-wider">
+          <Eye size={15} className="text-[var(--color-accent)]" />
           Live Collage Preview
         </span>
-        <span id="collage-dims-val" class="text-[#FFB800] font-bold">1200 × 1200 px</span>
+        <span id="collage-dims-val" class="text-[var(--color-accent)] font-semibold">1200 × 1200 px</span>
       </div>
 
-      <div class="p-6 rounded-2xl bg-[#060b17] border border-white/10 shadow-2xl flex items-center justify-center min-h-[480px] overflow-auto relative group">
+      <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] flex items-center justify-center min-h-[480px] overflow-auto relative group">
         <canvas 
           id="collage-canvas" 
           width="1200" 
           height="1200" 
-          class="max-w-full max-h-[600px] object-contain shadow-2xl rounded-xl border border-white/10 transition-all"
+          class="max-w-full max-h-[600px] object-contain rounded-[var(--radius-card)] border border-[var(--color-border)] transition-all"
         ></canvas>
       </div>
     </div>
@@ -665,9 +665,9 @@ const { hideSeoSection = false } = Astro.props;
       swapFirstSlotIndex = null;
 
       templateContainer.querySelectorAll('.template-btn').forEach(b => {
-        b.className = 'template-btn p-2.5 rounded-xl bg-slate-950 border border-white/10 text-center hover:border-[#FFB800] transition-all cursor-pointer group';
+        b.className = 'template-btn p-2.5 rounded-xl bg-[var(--color-canvas)] border border-white/10 text-center hover:border-[var(--color-accent)] transition-all cursor-pointer group';
       });
-      btn.className = 'template-btn p-2.5 rounded-xl bg-slate-950 border-2 border-[#FFB800] text-center hover:border-[#FFB800] transition-all cursor-pointer group shadow-md';
+      btn.className = 'template-btn p-2.5 rounded-xl bg-[var(--color-canvas)] border-2 border-[var(--color-accent)] text-center hover:border-[var(--color-accent)] transition-all cursor-pointer group shadow-md';
 
       reassignSlots();
       renderSlotControls();
@@ -852,12 +852,12 @@ const { hideSeoSection = false } = Astro.props;
         const div = document.createElement('div');
         div.className = 'relative group shrink-0';
         div.innerHTML = `
-          <img src="${item.img.src}" class="w-12 h-12 object-cover rounded-lg border border-white/10 bg-slate-900 shadow" title="${escapeHtml(item.name)}" />
+          <img src="${item.img.src}" class="w-12 h-12 object-cover rounded-lg border border-white/10 bg-[var(--color-surface)] shadow" title="${escapeHtml(item.name)}" />
           <button 
             type="button" 
             data-action="remove" 
             data-index="${idx}" 
-            class="btn-thumb-remove absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 hover:bg-red-400 text-white font-bold text-[10px] flex items-center justify-center shadow opacity-90 group-hover:opacity-100 cursor-pointer"
+            class="btn-thumb-remove absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 hover:bg-red-400 text-white font-semibold text-[10px] flex items-center justify-center shadow opacity-90 group-hover:opacity-100 cursor-pointer"
             title="Remove photo"
           >✕</button>
         `;
@@ -900,7 +900,7 @@ const { hideSeoSection = false } = Astro.props;
         const isSwapping = swapFirstSlotIndex === slotIdx;
         
         div.className = `flex items-center justify-between p-2.5 rounded-xl border text-xs font-mono transition-all ${
-          isSwapping ? 'bg-[#FFB800]/15 border-[#FFB800] shadow-md shadow-[#FFB800]/10' : 'bg-slate-950 border-white/10'
+          isSwapping ? 'bg-[var(--color-accent)]/15 border-[var(--color-accent)] ' : 'bg-[var(--color-canvas)] border-white/10'
         }`;
         
         let selectOptions = `<option value="-1">-- Empty Cell --</option>`;
@@ -911,10 +911,10 @@ const { hideSeoSection = false } = Astro.props;
 
         div.innerHTML = `
           <div class="flex items-center gap-2 truncate pr-2">
-            <span class="w-6 h-6 rounded-md bg-white/5 border border-white/10 text-[#FFB800] font-bold text-[11px] flex items-center justify-center shrink-0">
+            <span class="w-6 h-6 rounded-md bg-white/5 border border-white/10 text-[var(--color-accent)] font-semibold text-[11px] flex items-center justify-center shrink-0">
               ${slotIdx + 1}
             </span>
-            <select data-slot="${slotIdx}" class="select-slot bg-slate-900 text-slate-200 border border-white/10 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-[#FFB800] max-w-[170px] sm:max-w-[200px] truncate cursor-pointer">
+            <select data-slot="${slotIdx}" class="select-slot bg-[var(--color-surface)] text-[var(--color-text)] border border-white/10 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-[var(--color-accent)] max-w-[170px] sm:max-w-[200px] truncate cursor-pointer">
               ${selectOptions}
             </select>
           </div>
@@ -924,8 +924,8 @@ const { hideSeoSection = false } = Astro.props;
             data-slot-swap="${slotIdx}" 
             class="btn-slot-swap px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${
               isSwapping 
-                ? 'bg-[#FFB800] text-slate-950 border-[#FFB800] font-bold animate-pulse' 
-                : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-300 hover:text-white'
+                ? 'bg-[var(--color-accent)] text-[var(--color-on-accent)] border-[var(--color-accent)] font-semibold ' 
+                : 'bg-white/5 hover:bg-white/10 border-white/10 text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
             }"
           >
             ${isSwapping ? 'Click Target Slot' : 'Swap'}
@@ -1105,12 +1105,12 @@ const { hideSeoSection = false } = Astro.props;
       dropzone.addEventListener('click', () => fileInput?.click());
       dropzone.addEventListener('dragover', (e) => {
         e.preventDefault();
-        dropzone.classList.add('border-[#FFB800]');
+        dropzone.classList.add('border-[var(--color-accent)]');
       });
-      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-[#FFB800]'));
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-[var(--color-accent)]'));
       dropzone.addEventListener('drop', (e) => {
         e.preventDefault();
-        dropzone.classList.remove('border-[#FFB800]');
+        dropzone.classList.remove('border-[var(--color-accent)]');
         if (e.dataTransfer?.files) processFiles(e.dataTransfer.files);
       });
     }

@@ -1,0 +1,44 @@
+---
+import { Newspaper, CreditCard, Construction, ArrowLeft } from 'lucide-astro';
+
+interface Props {
+  pageName: string;
+  icon?: 'newspaper' | 'credit-card' | 'construction';
+}
+
+const { pageName, icon = 'construction' } = Astro.props;
+---
+
+<section class="w-full py-24 sm:py-32 bg-grid-hero border-b border-[var(--color-border)] min-h-[70vh] flex items-center">
+  <div class="max-w-[520px] w-full mx-auto px-4 sm:px-6">
+    <div class="rounded-[12px] bg-[var(--color-surface)] border border-[var(--color-border)] p-8 sm:p-10 text-center space-y-6">
+      <div class="flex items-center justify-center text-[var(--color-text-muted)]">
+        {icon === 'newspaper' && <Newspaper size={24} strokeWidth={1.5} />}
+        {icon === 'credit-card' && <CreditCard size={24} strokeWidth={1.5} />}
+        {icon === 'construction' && <Construction size={24} strokeWidth={1.5} />}
+      </div>
+
+      <div class="space-y-2">
+        <p class="font-mono text-[12px] leading-4 uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+          {pageName}
+        </p>
+        <h1 class="text-[28px] sm:text-[32px] font-semibold tracking-[-0.02em] leading-[1.2] text-[var(--color-text)]">
+          Under Development
+        </h1>
+        <p class="text-[14px] sm:text-[15px] leading-[22px] text-[var(--color-text-muted)] max-w-[380px] mx-auto">
+          This page is coming soon. Stay tuned!
+        </p>
+      </div>
+
+      <div class="pt-2 flex items-center justify-center">
+        <a
+          href="/"
+          class="h-10 px-5 rounded-[6px] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] text-[14px] font-medium inline-flex items-center gap-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+        >
+          <ArrowLeft size={16} strokeWidth={1.75} />
+          <span>Back to Home</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

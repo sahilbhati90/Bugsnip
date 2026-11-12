@@ -1,33 +1,26 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { toolsConfig, type Tool } from '../../config/tools';
-import ToolCard from '../../components/common/ToolCard.astro';
-import { 
-  Image, 
-  Scissors, 
-  ArrowLeftRight, 
-  FileType2, 
-  Zap, 
-  ShieldCheck, 
-  Cpu, 
-  Lock, 
-  ChevronRight, 
-  Sparkles,
-  Film,
+import { toolsConfig } from '../../config/tools';
+import CategorySuitePage from '../../components/common/CategorySuitePage.astro';
+import {
+  Image,
+  Scissors,
+  ArrowLeftRight,
+  FileType2,
+  Zap,
   Music,
+  Film,
   Palette,
   Layers,
-  Sparkle,
   FileSearch,
   FlipHorizontal,
   Moon,
   Square,
-  LayoutGrid
-} from 'lucide-react';
+  LayoutGrid,
+} from 'lucide-astro';
 
 const mediaTools = toolsConfig.filter((t) => t.category === 'media');
 
-// Icon mapping dictionary
 const iconMap: Record<string, any> = {
   Image,
   Scissors,
@@ -42,60 +35,50 @@ const iconMap: Record<string, any> = {
   FlipHorizontal,
   Moon,
   Square,
-  LayoutGrid
+  LayoutGrid,
 };
 
-// Sub-category groupings for Category 3: Media & Web Utilities
 const mediaSubCategories = [
   {
     name: 'Image Utilities',
-    badge: 'Lossless Image Tools',
-    description: 'Compress PNG/JPG, convert formats (PNG to WebP), combine/collage photos, crop/resize, flip, filter, and convert HEIC.',
-    badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-    accentColor: '#EAB308',
+    description: 'Compress PNG/JPG, convert formats (PNG to WebP, HEIC to JPG), crop, resize, combine, and inspect EXIF data.',
     icon: Image,
-    tools: mediaTools.filter((t) => t.subCategory === 'Image Utilities')
+    tools: mediaTools.filter((t) => t.subCategory === 'Image Utilities'),
   },
   {
     name: 'Audio & Media',
-    badge: 'WebAssembly Audio & Video',
-    description: 'Cut MP3 audio clips, trim audio tracks, and extract animated GIFs from video files locally.',
-    badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-    accentColor: '#FFB800',
+    description: 'Trim MP3 and WAV audio clips and convert video clips into animated GIFs locally.',
     icon: Scissors,
-    tools: mediaTools.filter((t) => t.subCategory === 'Audio & Media')
+    tools: mediaTools.filter((t) => t.subCategory === 'Audio & Media'),
   },
   {
     name: 'Design & Frontend Utilities',
-    badge: 'CSS & Graphic Utilities',
-    description: 'Sample HEX/RGB colors, generate multi-stop CSS gradients, and convert SVG vector files to PNG.',
-    badgeColor: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
-    accentColor: '#A855F7',
+    description: 'Sample HEX/RGB colors, generate multi-stop CSS gradients, and rasterize SVG graphics to PNG.',
     icon: Zap,
-    tools: mediaTools.filter((t) => t.subCategory === 'Design & Frontend Utilities')
-  }
+    tools: mediaTools.filter((t) => t.subCategory === 'Design & Frontend Utilities'),
+  },
 ];
 
-// Purpose notes provided for Category 3 tools
 const purposeNotes: Record<string, string> = {
-  'image-compressor': 'Shrink image size for fast web loading & uploads',
-  'image-format-converter': 'PNG to WEBP, JPG to PNG conversion',
-  'crop-resize-image': 'Custom aspect ratio, pixel width & height crop',
-  'combine-images': 'Side-by-side horizontal & vertical image joining',
-  'collage-maker': 'Photo grid templates, gaps & rounded corner cells',
-  'heic-to-jpg-png': 'Convert iPhone HEIC/HEIF photos to JPG & PNG',
-  'exif-viewer': 'Extract camera ISO, exposure & location metadata',
-  'flip-image': 'Mirror & flip images horizontally or vertically',
-  'black-white-filter': 'Convert photos to monochrome & grayscale',
-  'add-border-to-image': 'Add frame padding, colors & rounded borders',
-  'audio-trimmer': 'Quick audio editing, cut & trim MP3 clips',
-  'video-to-gif': 'Turn video clips into animated GIFs',
-  'color-picker-gradient': 'HEX/RGB color picker & modern CSS gradients',
-  'svg-png-converter': 'Vector SVG & raster PNG format converter'
+  'image-compressor': 'Reduce image file size for web assets and uploads',
+  'image-format-converter': 'Convert between PNG, JPEG, and WebP locally',
+  'crop-resize-image': 'Crop by aspect ratio or exact pixel dimensions',
+  'combine-images': 'Join images horizontally or vertically side by side',
+  'collage-maker': 'Arrange photo grid layouts with configurable spacing',
+  'heic-to-jpg-png': 'Convert Apple HEIC/HEIF photos to JPG or PNG',
+  'exif-viewer': 'Inspect camera ISO, aperture, exposure & GPS metadata',
+  'flip-image': 'Mirror images horizontally or vertically',
+  'black-white-filter': 'Convert photos to grayscale and monochrome',
+  'add-border-to-image': 'Add configurable frame padding and border colors',
+  'audio-trimmer': 'Cut and export audio segments in browser memory',
+  'video-to-gif': 'Convert short video clips into looping animated GIFs',
+  'color-picker-gradient': 'Build multi-stop CSS linear and radial gradients',
+  'svg-png-converter': 'Export vector SVG graphics to crisp raster PNGs',
 };
 
-const pageTitle = "Media & Web Utilities — Bugsnip | Free Online Media Tools";
-const pageDescription = "Explore Bugsnip's Media & Web Utilities: Image Compressor, Format Converter, EXIF Viewer, Flip Image, Black & White Filter, Border Adder, Audio Trimmer, and Video to GIF. 100% client-side.";
+const pageTitle = 'Media & Web Utilities — Bugsnip | Free Online Media Tools';
+const pageDescription =
+  "Explore Bugsnip's Media & Web Utilities: Image Compressor, Format Converter, EXIF Viewer, Flip Image, Black & White Filter, Border Adder, Audio Trimmer, and Video to GIF. 100% client-side.";
 ---
 
 <Layout
@@ -103,107 +86,13 @@ const pageDescription = "Explore Bugsnip's Media & Web Utilities: Image Compress
   description={pageDescription}
   canonicalUrl="https://bugsnip.com/media"
 >
-  <!-- Media Suite Hero Section -->
-  <section class="py-16 md:py-24 bg-[#060b17] border-b border-white/5 relative overflow-hidden">
-    <!-- Ambient Spotlight Glow -->
-    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[380px] bg-amber-500/15 blur-[160px] rounded-full pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8 text-center">
-      
-      <!-- Top Badge -->
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-xs font-mono font-semibold text-amber-400 uppercase tracking-wider shadow-lg">
-        <Zap size={16} strokeWidth={2} className="text-amber-400" />
-        <span>MEDIA & WEB UTILITIES</span>
-      </div>
-
-      <!-- H1 Title -->
-      <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.1] max-w-4xl mx-auto">
-        Media & <span class="text-amber-400">Web Utilities</span>
-      </h1>
-
-      <!-- Description -->
-      <p class="text-slate-300 text-base sm:text-xl max-w-3xl mx-auto font-normal leading-relaxed">
-        Fast client-side tools running 100% in your browser without server load. Compress photos, convert image formats, trim audio, turn video to GIF, and generate CSS gradients offline.
-      </p>
-
-      <!-- Trust Badges Bar -->
-      <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 font-mono pt-2">
-        <span class="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-          <ShieldCheck size={14} strokeWidth={2} className="text-emerald-400" />
-          <span>Zero Server Uploads</span>
-        </span>
-        <span class="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-          <Cpu size={14} strokeWidth={2} className="text-blue-400" />
-          <span>Instant WebAssembly Processing</span>
-        </span>
-        <span class="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-          <Lock size={14} strokeWidth={2} className="text-amber-400" />
-          <span>100% Local & Private</span>
-        </span>
-      </div>
-
-      <!-- Quick Subcategory Jump Filter Bar -->
-      <div class="flex flex-wrap items-center justify-center gap-2 pt-4">
-        {mediaSubCategories.map((cat) => (
-          <a 
-            href={`#${cat.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-            class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0d162a] border border-white/10 text-xs font-medium text-slate-300 hover:text-white hover:border-amber-500/50 hover:bg-[#121f3d] transition-all shadow-sm"
-          >
-            <span>{cat.name}</span>
-            <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-[10px] font-mono text-amber-300 font-bold">
-              {cat.tools.length}
-            </span>
-          </a>
-        ))}
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Tools Subcategories List Section -->
-  <section class="py-16 sm:py-20 bg-[#060b17] min-h-screen">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-      
-      {mediaSubCategories.map((subCat) => {
-        const SubCatIcon = subCat.icon;
-        return (
-          <div id={subCat.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')} class="space-y-6 scroll-mt-24">
-            
-            <!-- Category Header Row -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/10 pb-4 gap-2">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
-                  <SubCatIcon size={22} strokeWidth={1.75} />
-                </div>
-                <div>
-                  <h2 class="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-                    <span>{subCat.name}</span>
-                    <span class={`px-2.5 py-0.5 rounded-full text-xs font-mono border ${subCat.badgeColor}`}>
-                      {subCat.badge}
-                    </span>
-                  </h2>
-                  <p class="text-slate-400 text-xs sm:text-sm mt-0.5">
-                    {subCat.description}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Grid of Tool Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {subCat.tools.map((tool) => (
-                <ToolCard 
-                  tool={tool} 
-                  purposeNote={purposeNotes[tool.id]} 
-                  iconMap={iconMap} 
-                />
-              ))}
-            </div>
-
-          </div>
-        );
-      })}
-
-    </div>
-  </section>
+  <CategorySuitePage
+    eyebrow="Media Tools"
+    breadcrumbLabel="Media Tools"
+    heading="Media & Image Utilities"
+    description="Browser-based Canvas and WebAssembly tools to compress images, convert HEIC or SVG assets, trim audio, and generate CSS gradients offline."
+    subCategories={mediaSubCategories}
+    purposeNotes={purposeNotes}
+    iconMap={iconMap}
+  />
 </Layout>

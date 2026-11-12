@@ -37,24 +37,24 @@ import {
 <div id="exif-viewer-app" class="space-y-8 select-none-children">
   
   <!-- Header Control Card -->
-  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+  <div class="p-5 sm:p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] transition-all">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       
       <!-- Title & Badges -->
       <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-[#FFB800]/15 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0 shadow-lg shadow-[#FFB800]/10">
+        <div class="w-12 h-12 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] shrink-0">
           <FileSearch size={24} strokeWidth={1.75} />
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h2 class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               View Metadata (EXIF Viewer)
             </h2>
-            <span class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/25 text-[10px] font-mono font-semibold text-[#FFB800] uppercase tracking-wider flex items-center gap-1">
+            <span class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[10px] font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider flex items-center gap-1">
               <Camera size={10} /> Photo Inspector
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">
+          <p class="text-xs text-[var(--color-text-muted)] mt-1">
             Inspect camera specs, ISO, aperture, shutter speed, dimensions, timestamps & embedded GPS location data offline.
           </p>
         </div>
@@ -62,7 +62,7 @@ import {
 
       <!-- Header Badges & Actions -->
       <div class="flex items-center gap-2">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)] font-mono">
           <ShieldCheck size={14} className="text-emerald-400" />
           <span>100% Client-Side Engine</span>
         </div>
@@ -70,9 +70,9 @@ import {
         <button
           id="reset-exif-btn"
           type="button"
-          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer"
         >
-          <RotateCcw size={13} className="text-[#FFB800]" />
+          <RotateCcw size={13} className="text-[var(--color-accent)]" />
           <span>Upload Another Photo</span>
         </button>
       </div>
@@ -81,11 +81,11 @@ import {
   </div>
 
   <!-- Privacy Warning Banner (TASK 3) -->
-  <div class="p-4 rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 text-[#FFB800] text-xs font-mono flex items-start gap-3 shadow-lg">
-    <ShieldCheck size={18} className="shrink-0 text-[#FFB800] mt-0.5" />
-    <div class="space-y-1 text-slate-300">
-      <span class="font-bold text-[#FFB800] uppercase tracking-wider text-[11px] block">100% Private & Browser-Local Engine</span>
-      <p class="text-xs text-slate-300 leading-relaxed font-sans">
+  <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)] text-[var(--color-accent)] text-xs font-mono flex items-start gap-3">
+    <ShieldCheck size={18} className="shrink-0 text-[var(--color-accent)] mt-0.5" />
+    <div class="space-y-1 text-[var(--color-text-muted)]">
+      <span class="font-semibold text-[var(--color-accent)] uppercase tracking-wider text-[11px] block">100% Private & Browser-Local Engine</span>
+      <p class="text-xs text-[var(--color-text-muted)] leading-relaxed font-sans">
         This tool runs entirely inside your browser — your image is never uploaded to any server. Photos taken on mobile phones or cameras often embed exact <strong>GPS location coordinates</strong> and personal metadata. Be cautious when sharing original photos publicly.
       </p>
     </div>
@@ -94,13 +94,13 @@ import {
   <!-- Error / Alert Banner -->
   <div
     id="exif-error-banner"
-    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+    class="hidden p-4 rounded-[var(--radius-card)] bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
   >
     <div class="flex items-center gap-3">
       <AlertCircle size={18} className="shrink-0 text-red-400" />
       <span id="exif-error-message">Could not read file. Please select a valid photo file.</span>
     </div>
-    <button id="dismiss-error-btn" type="button" class="text-red-400 hover:text-white p-1 cursor-pointer">
+    <button id="dismiss-error-btn" type="button" class="text-red-400 hover:text-[var(--color-text)] p-1 cursor-pointer">
       ✕
     </button>
   </div>
@@ -108,7 +108,7 @@ import {
   <!-- Upload Dropzone Section -->
   <div 
     id="exif-dropzone" 
-    class="relative p-10 sm:p-14 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB800] transition-all cursor-pointer group text-center space-y-4 overflow-hidden shadow-2xl"
+    class="relative p-10 sm:p-14 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all cursor-pointer group text-center space-y-4 overflow-hidden"
   >
     <input 
       id="exif-file-input" 
@@ -117,25 +117,25 @@ import {
       class="hidden" 
     />
 
-    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] group-hover:scale-110 transition-transform duration-300 shadow-xl shadow-[#FFB800]/10">
+    <div class="w-16 h-16 mx-auto rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-transform duration-300">
       <Upload size={30} strokeWidth={1.75} />
     </div>
 
     <div class="space-y-1 relative z-10">
-      <h3 class="text-lg font-bold text-white tracking-tight">
+      <h3 class="text-lg font-semibold text-[var(--color-text)] tracking-tight">
         Drag & Drop Photo Here to Inspect EXIF Metadata
       </h3>
-      <p class="text-xs text-slate-400 max-w-md mx-auto">
+      <p class="text-xs text-[var(--color-text-muted)] max-w-md mx-auto">
         Supports JPG, JPEG, PNG, TIFF, WebP, and HEIC photos. Metadata is extracted locally in milliseconds.
       </p>
     </div>
 
     <div class="flex flex-wrap items-center justify-center gap-2 pt-2 relative z-10">
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">.JPG / .JPEG</span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">.PNG</span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">.TIFF</span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">.WEBP</span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">.HEIC</span>
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">.JPG / .JPEG</span>
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">.PNG</span>
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">.TIFF</span>
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">.WEBP</span>
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">.HEIC</span>
     </div>
 
     <!-- Sample / Demo Trigger -->
@@ -143,7 +143,7 @@ import {
       <button 
         id="demo-photo-btn"
         type="button" 
-        class="inline-flex items-center gap-1.5 text-xs text-[#FFB800] hover:text-amber-300 hover:underline font-mono cursor-pointer"
+        class="inline-flex items-center gap-1.5 text-xs text-[var(--color-accent)] hover:text-[var(--color-accent)] hover:underline font-mono cursor-pointer"
       >
         <Sparkles size={12} />
         <span>Try with sample photo</span>
@@ -153,19 +153,19 @@ import {
 
   <!-- Loading Indicator -->
   <div id="exif-loading-indicator" class="hidden py-12 text-center space-y-3">
-    <div class="w-10 h-10 border-3 border-[#FFB800] border-t-transparent rounded-full animate-spin mx-auto"></div>
-    <p class="text-xs font-mono text-slate-400">Reading image header bytes & parsing EXIF metadata...</p>
+    <div class="w-10 h-10 border-3 border-[var(--color-accent)] border-t-transparent rounded-full animate-spin mx-auto"></div>
+    <p class="text-xs font-mono text-[var(--color-text-muted)]">Reading image header bytes & parsing EXIF metadata...</p>
   </div>
 
   <!-- Primary Metadata Results Workspace (Hidden until file parsed) -->
   <div id="exif-results-workspace" class="hidden space-y-6">
 
     <!-- No EXIF Banner (TASK 2) -->
-    <div id="no-exif-banner" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono flex items-start gap-3">
+    <div id="no-exif-banner" class="hidden p-4 rounded-[var(--radius-card)] bg-amber-500/10 border border-amber-500/30 text-[var(--color-accent)] text-xs font-mono flex items-start gap-3">
       <Info size={18} className="shrink-0 text-amber-400 mt-0.5" />
       <div class="space-y-1">
-        <span class="font-bold text-amber-300 uppercase tracking-wider text-[11px] block">No Camera EXIF Data Found</span>
-        <p class="text-xs text-slate-300 leading-relaxed font-sans">
+        <span class="font-semibold text-[var(--color-accent)] uppercase tracking-wider text-[11px] block">No Camera EXIF Data Found</span>
+        <p class="text-xs text-[var(--color-text-muted)] leading-relaxed font-sans">
           This image does not contain embedded camera or shooting metadata. EXIF data is commonly stripped when taking screenshots, saving images from web pages, or sharing photos through messaging apps (e.g. WhatsApp, Slack, iMessage). Basic file attributes are displayed below.
         </p>
       </div>
@@ -178,17 +178,17 @@ import {
       <div class="lg:col-span-4 space-y-6">
 
         <!-- Image Preview Card -->
-        <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+        <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-              <ImageIcon size={14} className="text-[#FFB800]" /> Photo Preview
+            <span class="text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider flex items-center gap-1.5">
+              <ImageIcon size={14} className="text-[var(--color-accent)]" /> Photo Preview
             </span>
-            <span id="preview-format-badge" class="px-2 py-0.5 rounded bg-white/10 text-[10px] font-mono font-semibold text-slate-300">
+            <span id="preview-format-badge" class="px-2 py-0.5 rounded bg-[var(--color-surface-raised)] text-[10px] font-mono font-semibold text-[var(--color-text-muted)]">
               JPEG
             </span>
           </div>
 
-          <div class="relative rounded-xl overflow-hidden bg-black/40 border border-white/10 min-h-[220px] max-h-[320px] flex items-center justify-center group">
+          <div class="relative rounded-[var(--radius-card)] overflow-hidden bg-black/40 border border-[var(--color-border)] min-h-[220px] max-h-[320px] flex items-center justify-center group">
             <img 
               id="exif-image-preview" 
               src="" 
@@ -199,51 +199,51 @@ import {
 
           <!-- Quick Stat Chips -->
           <div class="grid grid-cols-2 gap-2 text-xs font-mono pt-1">
-            <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
-              <span class="text-[10px] text-slate-400 block uppercase">Dimensions</span>
-              <span id="quick-dimensions-val" class="font-semibold text-white text-xs truncate block">-</span>
+            <div class="p-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-0.5">
+              <span class="text-[10px] text-[var(--color-text-muted)] block uppercase">Dimensions</span>
+              <span id="quick-dimensions-val" class="font-semibold text-[var(--color-text)] text-xs truncate block">-</span>
             </div>
-            <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
-              <span class="text-[10px] text-slate-400 block uppercase">File Size</span>
-              <span id="quick-filesize-val" class="font-semibold text-white text-xs truncate block">-</span>
+            <div class="p-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-0.5">
+              <span class="text-[10px] text-[var(--color-text-muted)] block uppercase">File Size</span>
+              <span id="quick-filesize-val" class="font-semibold text-[var(--color-text)] text-xs truncate block">-</span>
             </div>
           </div>
         </div>
 
         <!-- Copy All Metadata as JSON Button -->
-        <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-3">
+        <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-              <FileText size={14} className="text-[#FFB800]" /> Developer Tools
+            <span class="text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider flex items-center gap-1.5">
+              <FileText size={14} className="text-[var(--color-accent)]" /> Developer Tools
             </span>
           </div>
 
           <button 
             id="copy-json-btn"
             type="button" 
-            class="w-full py-3 px-4 rounded-xl bg-[#FFB800] hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-wide transition-all shadow-lg shadow-[#FFB800]/20 flex items-center justify-center gap-2 cursor-pointer"
+            class="w-full py-3 px-4 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-semibold text-xs tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Copy size={15} />
             <span id="copy-json-btn-text">Copy All Metadata as JSON</span>
           </button>
           
-          <p class="text-[11px] text-slate-400 text-center">
+          <p class="text-[11px] text-[var(--color-text-muted)] text-center">
             Copies full raw EXIF object for code analysis & debugging.
           </p>
         </div>
 
         <!-- Quick GPS Map Box (if GPS present) -->
-        <div id="quick-gps-box" class="hidden p-5 rounded-2xl bg-[#091124] border border-[#FFB800]/30 shadow-xl space-y-3">
+        <div id="quick-gps-box" class="hidden p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-accent)] space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold text-[#FFB800] uppercase tracking-wider flex items-center gap-1.5">
+            <span class="text-xs font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider flex items-center gap-1.5">
               <MapPin size={14} /> GPS Location Found
             </span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold">
+            <span class="px-2 py-0.5 rounded bg-[var(--color-accent)]/15 text-[var(--color-accent)] text-[10px] font-mono font-semibold">
               GPS Active
             </span>
           </div>
 
-          <p id="quick-gps-coords-text" class="text-xs font-mono text-slate-200 bg-white/5 p-2.5 rounded-xl border border-white/10">
+          <p id="quick-gps-coords-text" class="text-xs font-mono text-[var(--color-text)] bg-[var(--color-surface-raised)] p-2.5 rounded-[var(--radius-card)] border border-[var(--color-border)]">
             37.774900, -122.419400
           </p>
 
@@ -252,9 +252,9 @@ import {
             href="#" 
             target="_blank" 
             rel="noopener noreferrer"
-            class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+            class="w-full py-2.5 px-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text)] font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
-            <ExternalLink size={14} className="text-[#FFB800]" />
+            <ExternalLink size={14} className="text-[var(--color-accent)]" />
             <span>Open in Google Maps</span>
           </a>
         </div>
@@ -265,224 +265,224 @@ import {
       <div class="lg:col-span-8 space-y-4">
 
         <!-- CATEGORY 1: Camera Info -->
-        <div id="section-camera" class="rounded-2xl bg-[#091124] border border-white/10 shadow-xl overflow-hidden">
+        <div id="section-camera" class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] overflow-hidden">
           <button 
             type="button" 
-            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer"
+            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             data-target="content-camera"
           >
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-[#FFB800]/15 text-[#FFB800] flex items-center justify-center shrink-0">
+              <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-accent)]/15 text-[var(--color-accent)] flex items-center justify-center shrink-0">
                 <Camera size={18} />
               </div>
               <div>
-                <h3 class="text-sm font-bold text-white">Camera & Hardware Info</h3>
-                <p class="text-[11px] text-slate-400">Make, Model, Lens specs, & Serial Number</p>
+                <h3 class="text-sm font-semibold text-[var(--color-text)]">Camera & Hardware Info</h3>
+                <p class="text-[11px] text-[var(--color-text-muted)]">Make, Model, Lens specs, & Serial Number</p>
               </div>
             </div>
-            <ChevronUp size={18} className="text-slate-400 accordion-icon transition-transform" />
+            <ChevronUp size={18} className="text-[var(--color-text-muted)] accordion-icon transition-transform" />
           </button>
 
-          <div id="content-camera" class="p-4 sm:p-5 pt-0 border-t border-white/5 space-y-3">
+          <div id="content-camera" class="p-4 sm:p-5 pt-0 border-t border-[var(--color-border)] space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Camera Make</span>
-                <span id="val-camera-make" class="font-semibold text-white font-sans text-sm block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Camera Make</span>
+                <span id="val-camera-make" class="font-semibold text-[var(--color-text)] font-sans text-sm block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Camera Model</span>
-                <span id="val-camera-model" class="font-semibold text-white font-sans text-sm block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Camera Model</span>
+                <span id="val-camera-model" class="font-semibold text-[var(--color-text)] font-sans text-sm block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Lens Make</span>
-                <span id="val-lens-make" class="font-semibold text-white font-sans text-sm block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Lens Make</span>
+                <span id="val-lens-make" class="font-semibold text-[var(--color-text)] font-sans text-sm block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Lens Model</span>
-                <span id="val-lens-model" class="font-semibold text-white font-sans text-sm block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Lens Model</span>
+                <span id="val-lens-model" class="font-semibold text-[var(--color-text)] font-sans text-sm block mt-0.5">-</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- CATEGORY 2: Exposure Settings -->
-        <div id="section-exposure" class="rounded-2xl bg-[#091124] border border-white/10 shadow-xl overflow-hidden">
+        <div id="section-exposure" class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] overflow-hidden">
           <button 
             type="button" 
-            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer"
+            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             data-target="content-exposure"
           >
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-[#FFB800]/15 text-[#FFB800] flex items-center justify-center shrink-0">
+              <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-accent)]/15 text-[var(--color-accent)] flex items-center justify-center shrink-0">
                 <Sun size={18} />
               </div>
               <div>
-                <h3 class="text-sm font-bold text-white">Exposure & Shooting Settings</h3>
-                <p class="text-[11px] text-slate-400">Aperture, Shutter Speed, ISO, Focal Length, & Exposure Program</p>
+                <h3 class="text-sm font-semibold text-[var(--color-text)]">Exposure & Shooting Settings</h3>
+                <p class="text-[11px] text-[var(--color-text-muted)]">Aperture, Shutter Speed, ISO, Focal Length, & Exposure Program</p>
               </div>
             </div>
-            <ChevronUp size={18} className="text-slate-400 accordion-icon transition-transform" />
+            <ChevronUp size={18} className="text-[var(--color-text-muted)] accordion-icon transition-transform" />
           </button>
 
-          <div id="content-exposure" class="p-4 sm:p-5 pt-0 border-t border-white/5 space-y-3">
+          <div id="content-exposure" class="p-4 sm:p-5 pt-0 border-t border-[var(--color-border)] space-y-3">
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono">
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Aperture (f-stop)</span>
-                <span id="val-aperture" class="font-bold text-[#FFB800] text-sm block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Aperture (f-stop)</span>
+                <span id="val-aperture" class="font-semibold text-[var(--color-accent)] text-sm block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Shutter Speed</span>
-                <span id="val-shutter-speed" class="font-bold text-[#FFB800] text-sm block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Shutter Speed</span>
+                <span id="val-shutter-speed" class="font-semibold text-[var(--color-accent)] text-sm block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">ISO Speed</span>
-                <span id="val-iso" class="font-bold text-[#FFB800] text-sm block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">ISO Speed</span>
+                <span id="val-iso" class="font-semibold text-[var(--color-accent)] text-sm block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Focal Length</span>
-                <span id="val-focal-length" class="font-semibold text-white block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Focal Length</span>
+                <span id="val-focal-length" class="font-semibold text-[var(--color-text)] block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Exposure Bias</span>
-                <span id="val-exposure-bias" class="font-semibold text-white block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Exposure Bias</span>
+                <span id="val-exposure-bias" class="font-semibold text-[var(--color-text)] block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Flash Fired</span>
-                <span id="val-flash" class="font-semibold text-white block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Flash Fired</span>
+                <span id="val-flash" class="font-semibold text-[var(--color-text)] block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5 col-span-2 sm:col-span-1">
-                <span class="text-[10px] text-slate-400 uppercase block">Metering Mode</span>
-                <span id="val-metering-mode" class="font-semibold text-white block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] col-span-2 sm:col-span-1">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Metering Mode</span>
+                <span id="val-metering-mode" class="font-semibold text-[var(--color-text)] block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5 col-span-2 sm:col-span-2">
-                <span class="text-[10px] text-slate-400 uppercase block">Exposure Program</span>
-                <span id="val-exposure-program" class="font-semibold text-white block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] col-span-2 sm:col-span-2">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Exposure Program</span>
+                <span id="val-exposure-program" class="font-semibold text-[var(--color-text)] block mt-0.5">-</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- CATEGORY 3: Image & File Specs -->
-        <div id="section-file" class="rounded-2xl bg-[#091124] border border-white/10 shadow-xl overflow-hidden">
+        <div id="section-file" class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] overflow-hidden">
           <button 
             type="button" 
-            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer"
+            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             data-target="content-file"
           >
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-[#FFB800]/15 text-[#FFB800] flex items-center justify-center shrink-0">
+              <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-accent)]/15 text-[var(--color-accent)] flex items-center justify-center shrink-0">
                 <Layers size={18} />
               </div>
               <div>
-                <h3 class="text-sm font-bold text-white">Image & File Details</h3>
-                <p class="text-[11px] text-slate-400">Dimensions, Color Space, Orientation, Format, & File Size</p>
+                <h3 class="text-sm font-semibold text-[var(--color-text)]">Image & File Details</h3>
+                <p class="text-[11px] text-[var(--color-text-muted)]">Dimensions, Color Space, Orientation, Format, & File Size</p>
               </div>
             </div>
-            <ChevronUp size={18} className="text-slate-400 accordion-icon transition-transform" />
+            <ChevronUp size={18} className="text-[var(--color-text-muted)] accordion-icon transition-transform" />
           </button>
 
-          <div id="content-file" class="p-4 sm:p-5 pt-0 border-t border-white/5 space-y-3">
+          <div id="content-file" class="p-4 sm:p-5 pt-0 border-t border-[var(--color-border)] space-y-3">
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono">
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Pixel Width</span>
-                <span id="val-width" class="font-semibold text-white block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Pixel Width</span>
+                <span id="val-width" class="font-semibold text-[var(--color-text)] block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Pixel Height</span>
-                <span id="val-height" class="font-semibold text-white block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Pixel Height</span>
+                <span id="val-height" class="font-semibold text-[var(--color-text)] block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Aspect Ratio</span>
-                <span id="val-aspect-ratio" class="font-semibold text-white block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Aspect Ratio</span>
+                <span id="val-aspect-ratio" class="font-semibold text-[var(--color-text)] block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">File Format</span>
-                <span id="val-file-format" class="font-semibold text-white block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">File Format</span>
+                <span id="val-file-format" class="font-semibold text-[var(--color-text)] block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Color Space</span>
-                <span id="val-color-space" class="font-semibold text-white block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Color Space</span>
+                <span id="val-color-space" class="font-semibold text-[var(--color-text)] block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Orientation</span>
-                <span id="val-orientation" class="font-semibold text-white block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Orientation</span>
+                <span id="val-orientation" class="font-semibold text-[var(--color-text)] block mt-0.5">-</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- CATEGORY 4: Timestamps & Date -->
-        <div id="section-date" class="rounded-2xl bg-[#091124] border border-white/10 shadow-xl overflow-hidden">
+        <div id="section-date" class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] overflow-hidden">
           <button 
             type="button" 
-            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer"
+            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             data-target="content-date"
           >
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-[#FFB800]/15 text-[#FFB800] flex items-center justify-center shrink-0">
+              <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-accent)]/15 text-[var(--color-accent)] flex items-center justify-center shrink-0">
                 <Calendar size={18} />
               </div>
               <div>
-                <h3 class="text-sm font-bold text-white">Timestamps & Date Captured</h3>
-                <p class="text-[11px] text-slate-400">Date taken, digitized date, & file modification timestamp</p>
+                <h3 class="text-sm font-semibold text-[var(--color-text)]">Timestamps & Date Captured</h3>
+                <p class="text-[11px] text-[var(--color-text-muted)]">Date taken, digitized date, & file modification timestamp</p>
               </div>
             </div>
-            <ChevronUp size={18} className="text-slate-400 accordion-icon transition-transform" />
+            <ChevronUp size={18} className="text-[var(--color-text-muted)] accordion-icon transition-transform" />
           </button>
 
-          <div id="content-date" class="p-4 sm:p-5 pt-0 border-t border-white/5 space-y-3">
+          <div id="content-date" class="p-4 sm:p-5 pt-0 border-t border-[var(--color-border)] space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Date & Time Taken</span>
-                <span id="val-date-taken" class="font-semibold text-white font-sans block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Date & Time Taken</span>
+                <span id="val-date-taken" class="font-semibold text-[var(--color-text)] font-sans block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Date Digitized</span>
-                <span id="val-date-digitized" class="font-semibold text-white font-sans block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Date Digitized</span>
+                <span id="val-date-digitized" class="font-semibold text-[var(--color-text)] font-sans block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5 sm:col-span-2">
-                <span class="text-[10px] text-slate-400 uppercase block">File Last Modified</span>
-                <span id="val-date-modified" class="font-semibold text-white font-sans block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] sm:col-span-2">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">File Last Modified</span>
+                <span id="val-date-modified" class="font-semibold text-[var(--color-text)] font-sans block mt-0.5">-</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- CATEGORY 5: GPS Location (Hidden if no GPS) -->
-        <div id="section-gps" class="hidden rounded-2xl bg-[#091124] border border-[#FFB800]/30 shadow-xl overflow-hidden">
+        <div id="section-gps" class="hidden rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-accent)] overflow-hidden">
           <button 
             type="button" 
-            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer"
+            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             data-target="content-gps"
           >
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-[#FFB800]/20 text-[#FFB800] flex items-center justify-center shrink-0">
+              <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-accent)]/20 text-[var(--color-accent)] flex items-center justify-center shrink-0">
                 <MapPin size={18} />
               </div>
               <div>
-                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <h3 class="text-sm font-semibold text-[var(--color-text)] flex items-center gap-2">
                   GPS Geolocation & Map Coordinates
-                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-mono">Active</span>
+                  <span class="px-2 py-0.5 rounded bg-[var(--color-accent)]/15 text-[var(--color-accent)] text-[10px] font-mono">Active</span>
                 </h3>
-                <p class="text-[11px] text-slate-400">Latitude, Longitude, Altitude, & Google Maps Direct Link</p>
+                <p class="text-[11px] text-[var(--color-text-muted)]">Latitude, Longitude, Altitude, & Google Maps Direct Link</p>
               </div>
             </div>
-            <ChevronUp size={18} className="text-slate-400 accordion-icon transition-transform" />
+            <ChevronUp size={18} className="text-[var(--color-text-muted)] accordion-icon transition-transform" />
           </button>
 
-          <div id="content-gps" class="p-4 sm:p-5 pt-0 border-t border-white/5 space-y-4">
+          <div id="content-gps" class="p-4 sm:p-5 pt-0 border-t border-[var(--color-border)] space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Latitude</span>
-                <span id="val-latitude" class="font-semibold text-[#FFB800] block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Latitude</span>
+                <span id="val-latitude" class="font-semibold text-[var(--color-accent)] block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Longitude</span>
-                <span id="val-longitude" class="font-semibold text-[#FFB800] block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Longitude</span>
+                <span id="val-longitude" class="font-semibold text-[var(--color-accent)] block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5 sm:col-span-2">
-                <span class="text-[10px] text-slate-400 uppercase block">Altitude</span>
-                <span id="val-altitude" class="font-semibold text-white block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] sm:col-span-2">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Altitude</span>
+                <span id="val-altitude" class="font-semibold text-[var(--color-text)] block mt-0.5">-</span>
               </div>
             </div>
 
@@ -492,7 +492,7 @@ import {
               href="#" 
               target="_blank" 
               rel="noopener noreferrer"
-              class="w-full py-3 px-4 rounded-xl bg-[#FFB800] hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-wide transition-all shadow-lg shadow-[#FFB800]/15 flex items-center justify-center gap-2 cursor-pointer"
+              class="w-full py-3 px-4 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-semibold text-xs tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <ExternalLink size={16} />
               <span>View Location on Google Maps</span>
@@ -501,37 +501,37 @@ import {
         </div>
 
         <!-- CATEGORY 6: Copyright & Software -->
-        <div id="section-copyright" class="rounded-2xl bg-[#091124] border border-white/10 shadow-xl overflow-hidden">
+        <div id="section-copyright" class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] overflow-hidden">
           <button 
             type="button" 
-            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer"
+            class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             data-target="content-copyright"
           >
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-[#FFB800]/15 text-[#FFB800] flex items-center justify-center shrink-0">
+              <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-accent)]/15 text-[var(--color-accent)] flex items-center justify-center shrink-0">
                 <Compass size={18} />
               </div>
               <div>
-                <h3 class="text-sm font-bold text-white">Software, Artist & Copyright</h3>
-                <p class="text-[11px] text-slate-400">Author, copyright statement, editing software, & comments</p>
+                <h3 class="text-sm font-semibold text-[var(--color-text)]">Software, Artist & Copyright</h3>
+                <p class="text-[11px] text-[var(--color-text-muted)]">Author, copyright statement, editing software, & comments</p>
               </div>
             </div>
-            <ChevronUp size={18} className="text-slate-400 accordion-icon transition-transform" />
+            <ChevronUp size={18} className="text-[var(--color-text-muted)] accordion-icon transition-transform" />
           </button>
 
-          <div id="content-copyright" class="p-4 sm:p-5 pt-0 border-t border-white/5 space-y-3">
+          <div id="content-copyright" class="p-4 sm:p-5 pt-0 border-t border-[var(--color-border)] space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Artist / Author</span>
-                <span id="val-artist" class="font-semibold text-white font-sans block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Artist / Author</span>
+                <span id="val-artist" class="font-semibold text-[var(--color-text)] font-sans block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase block">Copyright</span>
-                <span id="val-copyright" class="font-semibold text-white font-sans block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Copyright</span>
+                <span id="val-copyright" class="font-semibold text-[var(--color-text)] font-sans block mt-0.5">-</span>
               </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5 sm:col-span-2">
-                <span class="text-[10px] text-slate-400 uppercase block">Software / Editor</span>
-                <span id="val-software" class="font-semibold text-white font-sans block mt-0.5">-</span>
+              <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] sm:col-span-2">
+                <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Software / Editor</span>
+                <span id="val-software" class="font-semibold text-[var(--color-text)] font-sans block mt-0.5">-</span>
               </div>
             </div>
           </div>
@@ -546,9 +546,9 @@ import {
   <!-- Success Copy Toast Alert -->
   <div
     id="copy-toast"
-    class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-2xl bg-[#091124] border border-[#FFB800]/40 text-[#FFB800] text-xs font-mono shadow-2xl flex items-center gap-2.5 animate-fadeIn"
+    class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-accent)] text-[var(--color-accent)] text-xs font-mono flex items-center gap-2.5 animate-fadeIn"
   >
-    <CheckCircle2 size={16} className="text-[#FFB800]" />
+    <CheckCircle2 size={16} className="text-[var(--color-accent)]" />
     <span id="toast-message">Metadata JSON copied to clipboard!</span>
   </div>
 
@@ -647,17 +647,17 @@ import {
     // Drag & Drop
     dropzone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropzone.classList.add('border-[#FFB800]', 'bg-white/5');
+      dropzone.classList.add('border-[var(--color-accent)]', 'bg-white/5');
     });
 
     dropzone.addEventListener('dragleave', (e) => {
       e.preventDefault();
-      dropzone.classList.remove('border-[#FFB800]', 'bg-white/5');
+      dropzone.classList.remove('border-[var(--color-accent)]', 'bg-white/5');
     });
 
     dropzone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropzone.classList.remove('border-[#FFB800]', 'bg-white/5');
+      dropzone.classList.remove('border-[var(--color-accent)]', 'bg-white/5');
       if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
         processFile(e.dataTransfer.files[0]);
       }
@@ -1004,9 +1004,9 @@ import {
     canvas.height = 1080;
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      ctx.fillStyle = '#060b17';
+      ctx.fillStyle = '#0a0a0a';
       ctx.fillRect(0, 0, 1920, 1080);
-      ctx.fillStyle = '#FFB800';
+      ctx.fillStyle = '#ff5722';
       ctx.font = 'bold 48px sans-serif';
       ctx.fillText('Bugsnip Demo Photo', 700, 540);
     }

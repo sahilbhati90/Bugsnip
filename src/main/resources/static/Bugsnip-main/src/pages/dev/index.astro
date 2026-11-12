@@ -1,125 +1,106 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { toolsConfig, type Tool } from '../../config/tools';
-import ToolCard from '../../components/common/ToolCard.astro';
-import { 
-  Code2, 
-  Minimize2, 
-  ArrowLeftRight, 
-  GitCompare, 
-  Type, 
-  KeyRound, 
-  Hash, 
-  FileType2, 
-  Code, 
-  BookOpen, 
-  Regex, 
-  Key, 
-  Zap, 
+import { toolsConfig } from '../../config/tools';
+import CategorySuitePage from '../../components/common/CategorySuitePage.astro';
+import {
+  Code2,
+  Minimize2,
+  ArrowLeftRight,
+  GitCompare,
+  Type,
+  KeyRound,
+  Hash,
+  FileType2,
+  Code,
+  BookOpen,
+  Regex,
+  Key,
+  Zap,
   FileText,
   FileSpreadsheet,
   FileCode,
   Scissors,
-  ChevronRight, 
-  ShieldCheck, 
-  Terminal, 
-  Search,
-  Sparkles,
-  Lock,
-  Cpu
-} from 'lucide-react';
+} from 'lucide-astro';
 
 const devTools = toolsConfig.filter((t) => t.category === 'dev');
 
-// Icon mapping dictionary
 const iconMap: Record<string, any> = {
-  Code2: Code2,
-  Minimize2: Minimize2,
-  ArrowLeftRight: ArrowLeftRight,
-  GitCompare: GitCompare,
-  Type: Type,
-  KeyRound: KeyRound,
-  Hash: Hash,
-  FileType2: FileType2,
-  Code: Code,
-  BookOpen: BookOpen,
-  Regex: Regex,
-  Key: Key,
-  Zap: Zap,
-  FileText: FileText,
-  FileSpreadsheet: FileSpreadsheet,
-  FileCode: FileCode,
-  Scissors: Scissors
+  Code2,
+  Minimize2,
+  ArrowLeftRight,
+  GitCompare,
+  Type,
+  KeyRound,
+  Hash,
+  FileType2,
+  Code,
+  BookOpen,
+  Regex,
+  Key,
+  Zap,
+  FileText,
+  FileSpreadsheet,
+  FileCode,
+  Scissors,
 };
 
-// Sub-category groupings for Category 1: Developer Core Utilities
 const devSubCategories = [
   {
     name: 'JSON Suite',
-    description: 'Format, validate, minify, and convert JSON structures & data formats for nested API inspection.',
-    badgeColor: 'bg-orange-500/10 text-orange-400 border-orange-500/20',
-    accentColor: '#FF5722',
+    description: 'Format, validate, minify, and convert JSON, CSV, Excel, and XML payloads locally.',
     icon: Code2,
-    tools: devTools.filter((t) => t.subCategory === 'JSON Suite')
+    tools: devTools.filter((t) => t.subCategory === 'JSON Suite'),
   },
   {
     name: 'Text & Code Comparison',
-    description: 'Compare code snippets and raw text side-by-side to highlight instant diffs.',
-    badgeColor: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-    accentColor: '#3B82F6',
+    description: 'Compare code snippets and configuration text line by line in browser memory.',
     icon: GitCompare,
-    tools: devTools.filter((t) => t.subCategory === 'Text & Code Comparison')
+    tools: devTools.filter((t) => t.subCategory === 'Text & Code Comparison'),
   },
   {
     name: 'Data Encoding & Security',
-    description: 'Encode Base64, decode JWT tokens, and generate MD5/SHA256 cryptographic hashes.',
-    badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-    accentColor: '#10B981',
+    description: 'Encode Base64 strings, decode JWT token payloads, and compute SHA/MD5 hashes.',
     icon: KeyRound,
-    tools: devTools.filter((t) => t.subCategory === 'Data Encoding & Security')
+    tools: devTools.filter((t) => t.subCategory === 'Data Encoding & Security'),
   },
   {
     name: 'Markdown & Docs Helpers',
-    description: 'Convert PDFs & HTML to Markdown, preview README files, and streamline technical docs.',
-    badgeColor: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
-    accentColor: '#A855F7',
+    description: 'Convert PDFs or HTML markup to Markdown and preview README.md documents.',
     icon: BookOpen,
-    tools: devTools.filter((t) => t.subCategory === 'Markdown & Docs Helpers')
+    tools: devTools.filter((t) => t.subCategory === 'Markdown & Docs Helpers'),
   },
   {
     name: 'Regex & Strings',
-    description: 'Test regex patterns with live highlighter and generate secure UUID v4 / API keys.',
-    badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-    accentColor: '#F59E0B',
+    description: 'Test regular expressions, generate v4 UUIDs and API keys, and convert CSS colors.',
     icon: Regex,
-    tools: devTools.filter((t) => t.subCategory === 'Regex & Strings')
-  }
+    tools: devTools.filter((t) => t.subCategory === 'Regex & Strings'),
+  },
 ];
 
-// Purpose highlight notes for Category 1 tools
 const purposeNotes: Record<string, string> = {
   'json-formatter': 'Inspect & validate nested API responses',
-  'json-minifier': 'Compress code size & optimize payload',
-  'json-to-csv': 'Convert API payloads & CSV tables',
-  'csv-to-excel': 'Convert CSV & TSV to Excel spreadsheets (.xlsx)',
-  'excel-to-csv': 'Convert Excel workbooks (.xlsx, .xls) to CSV',
-  'xml-to-json': 'Parse & convert XML markup to clean JSON',
-  'json-to-xml': 'Convert JSON payloads into well-formed XML',
-  'split-csv': 'Split CSV files by row count or file count into ZIP',
-  'diff-checker': 'Compare code snippets & spot instant diffs',
-  'base64': 'Encode / decode images and strings',
-  'jwt-decoder': 'Inspect auth header & payload claims',
-  'hash-generator': 'MD5, SHA-256 for passwords & keys',
-  'pdf-to-markdown': 'Extract & convert docs to Markdown',
-  'html-to-markdown': 'Code & HTML markup to clean Markdown',
-  'readme-generator': 'GitHub Readme.md live preview & generator',
-  'regex-tester': 'Regex pattern testing & live match highlighter',
-  'uuid-generator': 'v4 UUIDs & Random API Keys generator',
-  'color-converter': 'HEX, RGB, HSL & OKLCH with contrast checks'
+  'json-minifier': 'Remove whitespace and compact JSON size',
+  'json-to-csv': 'Convert API arrays to CSV tables & back',
+  'csv-to-excel': 'Convert CSV & TSV data into .xlsx sheets',
+  'excel-to-csv': 'Extract CSV files from .xlsx/.xls workbooks',
+  'xml-to-json': 'Parse XML markup into clean JSON',
+  'json-to-xml': 'Transform JSON payloads into XML documents',
+  'split-csv': 'Split large CSVs by row or file count into ZIP',
+  'diff-checker': 'Compare snippets side by side with diff highlighting',
+  'base64': 'Encode / decode UTF-8 text and binary assets',
+  'jwt-decoder': 'Inspect header, claims, and expiry timestamps',
+  'hash-generator': 'Compute MD5 and SHA digests locally',
+  'pdf-to-markdown': 'Extract text and headings from PDF to Markdown',
+  'html-to-markdown': 'Convert HTML fragments into clean Markdown',
+  'readme-generator': 'Draft and preview repository README files',
+  'regex-tester': 'Match regex patterns with flag and group inspection',
+  'uuid-generator': 'Generate UUID v4 identifiers and random API keys',
+  'color-converter': 'Convert HEX, RGB, HSL & OKLCH with contrast checks',
 };
 
-const pageTitle = "Developer Core Utilities Suite — Bugsnip | 100% Private Client-Side Tools";
-const pageDescription = "Explore Bugsnip's Developer Utilities: JSON Formatter, JSON Minifier, JSON to CSV, Code Diff Checker, Base64, JWT Decoder, Hash Generator, PDF to Markdown, Readme Generator, Regex Tester, and UUID Generator. 100% client-side WebAssembly execution.";
+const pageTitle = 'Developer Core Utilities Suite — Bugsnip | 100% Private Client-Side Tools';
+const pageDescription =
+  "Explore Bugsnip's Developer Utilities: JSON Formatter, JSON Minifier, JSON to CSV, Code Diff Checker, Base64, JWT Decoder, Hash Generator, PDF to Markdown, Readme Generator, Regex Tester, and UUID Generator. 100% client-side execution.";
 ---
 
 <Layout
@@ -127,107 +108,13 @@ const pageDescription = "Explore Bugsnip's Developer Utilities: JSON Formatter, 
   description={pageDescription}
   canonicalUrl="https://bugsnip.com/dev"
 >
-  <!-- Dev Suite Hero Section -->
-  <section class="py-16 md:py-24 bg-[#060b17] border-b border-white/5 relative overflow-hidden">
-    <!-- Ambient Spotlight Glow -->
-    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[380px] bg-[#FF5722]/15 blur-[160px] rounded-full pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8 text-center">
-      
-      <!-- Top Badge -->
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider shadow-lg">
-        <Terminal size={16} strokeWidth={2} className="text-[#FF5722]" />
-        <span>DEVELOPER UTILITIES</span>
-      </div>
-
-      <!-- H1 Title -->
-      <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.1] max-w-4xl mx-auto">
-        Developer <span class="text-[#FF5722]">Core Suite</span>
-      </h1>
-
-      <!-- Description -->
-      <p class="text-slate-300 text-base sm:text-xl max-w-3xl mx-auto font-normal leading-relaxed">
-        Essential, zero-server developer utilities designed to solve daily engineering chores. 100% client-side WebAssembly processing with complete data privacy.
-      </p>
-
-      <!-- Trust Badges Bar -->
-      <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 font-mono pt-2">
-        <span class="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-          <ShieldCheck size={14} strokeWidth={2} className="text-emerald-400" />
-          <span>Zero Server Uploads</span>
-        </span>
-        <span class="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-          <Cpu size={14} strokeWidth={2} className="text-blue-400" />
-          <span>Browser WebAssembly</span>
-        </span>
-        <span class="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-          <Lock size={14} strokeWidth={2} className="text-amber-400" />
-          <span>100% Offline Capable</span>
-        </span>
-      </div>
-
-      <!-- Quick Subcategory Jump Filter Bar -->
-      <div class="flex flex-wrap items-center justify-center gap-2 pt-4">
-        {devSubCategories.map((cat) => (
-          <a 
-            href={`#${cat.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-            class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d162a] border border-white/10 text-xs font-medium text-slate-300 hover:text-white hover:border-[#FF5722]/50 hover:bg-[#121f3d] transition-all"
-          >
-            <span>{cat.name}</span>
-            <span class="px-1.5 py-0.2 rounded-full bg-white/10 text-[10px] font-mono text-slate-400">
-              {cat.tools.length}
-            </span>
-          </a>
-        ))}
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Tools Subcategories List Section -->
-  <section class="py-16 sm:py-20 bg-[#060b17] min-h-screen">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-      
-      {devSubCategories.map((subCat) => {
-        const SubCatIcon = subCat.icon;
-        return (
-          <div id={subCat.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')} class="space-y-6 scroll-mt-24">
-            
-            <!-- Category Header Row -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/10 pb-4 gap-2">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722] shrink-0">
-                  <SubCatIcon size={22} strokeWidth={1.75} />
-                </div>
-                <div>
-                  <h2 class="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-                    <span>{subCat.name}</span>
-                    <span class={`px-2.5 py-0.5 rounded-full text-xs font-mono border ${subCat.badgeColor}`}>
-                      {subCat.tools.length} utilities
-                    </span>
-                  </h2>
-                  <p class="text-slate-400 text-xs sm:text-sm mt-0.5">
-                    {subCat.description}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Grid of Tool Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {subCat.tools.map((tool) => (
-                <ToolCard 
-                  tool={tool} 
-                  purposeNote={purposeNotes[tool.id]} 
-                  iconMap={iconMap} 
-                />
-              ))}
-            </div>
-
-          </div>
-        );
-      })}
-
-    </div>
-  </section>
+  <CategorySuitePage
+    eyebrow="Dev Suite"
+    breadcrumbLabel="Dev Suite"
+    heading="Developer Core Suite"
+    description="Client-side utilities for JSON inspection, token decoding, hashing, diff comparison, and format conversion without remote server uploads."
+    subCategories={devSubCategories}
+    purposeNotes={purposeNotes}
+    iconMap={iconMap}
+  />
 </Layout>

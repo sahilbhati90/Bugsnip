@@ -202,30 +202,30 @@ const relatedTools = [
   type="website"
   jsonLd={jsonLdSchema}
 >
-  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+  <section class="py-8 sm:py-10 bg-[var(--color-canvas)] min-h-[90vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-10">
       
       <!-- Semantic Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
-        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+        <ol class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)]">
           <li class="inline-flex items-center">
-            <a href="/" class="hover:text-[#FFB900] transition-colors flex items-center gap-1">
+            <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
               <span>Home</span>
             </a>
           </li>
-          <li class="text-slate-600">/</li>
+          <li class="text-[var(--color-text-subtle-aa)]">/</li>
           <li class="inline-flex items-center">
-            <a href="/media" class="hover:text-[#FFB900] transition-colors">
+            <a href="/media" class="hover:text-[var(--color-accent)] transition-colors">
               <span>Media Utilities</span>
             </a>
           </li>
-          <li class="text-slate-600">/</li>
+          <li class="text-[var(--color-text-subtle-aa)]">/</li>
           <li class="inline-flex items-center">
-            <span class="text-[#FFB900] font-semibold" aria-current="page">Color Picker & Gradient Generator</span>
+            <span class="text-[var(--color-text-muted)] font-semibold" aria-current="page">Color Picker & Gradient Generator</span>
           </li>
         </ol>
 
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-mono font-semibold text-purple-400 uppercase tracking-wider">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
           <Palette size={14} strokeWidth={2} />
           <span>Media Suite • Client-Side Color & Gradient Studio</span>
         </div>
@@ -233,35 +233,35 @@ const relatedTools = [
 
       <!-- Hero Header Section with Single H1 -->
       <header class="space-y-4 max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB900]/10 border border-[#FFB900]/20 text-xs font-mono font-semibold text-[#FFB900] uppercase tracking-wider">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
           <Sparkles size={14} strokeWidth={2} />
           <span>Free Browser-Based Design Utility</span>
         </div>
         
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-semibold text-[var(--color-text)] tracking-tight">
           Color Picker & Gradient Generator
         </h1>
         
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+        <p class="text-sm sm:text-base text-[var(--color-text-muted)] leading-relaxed">
           Pick colors, explore 10-step shades and harmonious palettes, build multi-stop linear & radial CSS gradients, and copy production-ready code directly in your browser with zero server uploads.
         </p>
 
         <!-- Feature Highlights Pills -->
         <div class="flex flex-wrap items-center gap-3 pt-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
-            <ShieldCheck size={14} className="text-emerald-400" />
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)]">
+            <ShieldCheck size={14} className="text-[var(--color-text-muted)]" />
             100% Client-Side
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
-            <Copy size={14} className="text-amber-400" />
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)]">
+            <Copy size={14} className="text-[var(--color-text-muted)]" />
             Instant CSS Code Export
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
-            <Sliders size={14} className="text-purple-400" />
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)]">
+            <Sliders size={14} className="text-[var(--color-text-muted)]" />
             HEX, RGB, HSL & OKLCH
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
-            <Zap size={14} className="text-[#FFB900]" />
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)]">
+            <Zap size={14} className="text-[var(--color-text-muted)]" />
             No Sign-Up Required
           </span>
         </div>
@@ -271,54 +271,54 @@ const relatedTools = [
       <ColorPickerGradientTool />
 
       <!-- Section 1: Key Features & Benefits (h2) -->
-      <div class="pt-8 border-t border-white/10 space-y-6">
+      <div class="pt-8 border-t border-[var(--color-border)] space-y-6">
         <div class="text-center max-w-3xl mx-auto space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             Why Choose Bugsnip Color Picker & Gradient Generator?
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)]">
             A fast, private, and precise browser-based color studio for UI/UX designers, frontend developers, and digital creators.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Lock size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">100% Client-Side Privacy</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               All color inspecting, EyeDropper sampling, mathematical conversions, and CSS gradient computations occur locally in your browser sandbox. No telemetry or server uploads.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Sliders size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Multi-Format & OKLCH Support</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Inspect and convert colors instantly across HEX, RGB, HSL, and modern CSS OKLCH color spaces with individual one-click copy buttons for seamless coding.
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Multi-Format & OKLCH Support</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
+              Inspect and convert colors instantly across HEX, RGB, HSL, and modern CSS OKLCH color spaces with individual one-click copy buttons for direct coding.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Layers size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Multi-Stop Gradient Builder</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Multi-Stop Gradient Builder</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Design multi-stop linear and radial gradients with an interactive stop bar, customizable angles (0°–360°), angle direction presets, and 8 curated visual presets.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Sparkles size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Harmonic Palettes & 10-Step Shades</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Harmonic Palettes & 10-Step Shades</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Generate 10 lightness steps (tints and shades) plus algorithmic Complementary, Analogous, and Triadic color harmonies in real-time.
             </p>
           </div>
@@ -327,12 +327,12 @@ const relatedTools = [
       </div>
 
       <!-- Section 2: Informative Guide / How It Works (h2) -->
-      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+      <div class="p-6 sm:p-8 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
         <div class="space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             How to Pick Colors and Build CSS Gradients
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
             Follow these straightforward steps to inspect color values, generate matching palettes, and build clean CSS gradient rules for your web projects.
           </p>
         </div>
@@ -340,34 +340,34 @@ const relatedTools = [
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
           
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Step 1</span>
-              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">1. Inspect & Convert Color Formats</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">1. Inspect & Convert Color Formats</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Select a color using the interactive color swatch, type a 6-character HEX code, or use the desktop EyeDropper tool to sample screen pixels. View real-time HEX, RGB, HSL, and OKLCH values.
             </p>
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Step 2</span>
-              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">2. Explore Harmonic Palettes & Shades</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">2. Explore Harmonic Palettes & Shades</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Browse the automatically calculated 10-step shades and tints to find matching dark or light accents. Copy harmonious Complementary, Analogous, or Triadic palette codes with a single click.
             </p>
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Step 3</span>
-              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">3. Build & Export CSS Gradients</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">3. Build & Export CSS Gradients</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Switch to the CSS Gradient Generator tab, choose Linear or Radial mode, place custom color stops along the interactive timeline bar, adjust angle directions, and click "Copy CSS" to paste into your stylesheet.
             </p>
           </div>
@@ -376,48 +376,48 @@ const relatedTools = [
       </div>
 
       <!-- Section 3: Technical Color & Gradient Guide (h2) -->
-      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+      <div class="p-6 sm:p-8 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
         <div class="space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             CSS Color Spaces and Gradient Guide
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
             Understanding digital color models and CSS background gradients helps you create accessible, high-performance web experiences.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
           
-          <div class="space-y-3 p-5 rounded-2xl bg-[#060b17] border border-white/10">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">
-              <Sliders size={16} className="text-[#FFB900]" />
+          <div class="space-y-3 p-5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)]">
+            <h3 class="text-sm font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Sliders size={16} className="text-[var(--color-text-muted)]" />
               <span>Supported Color Spaces</span>
             </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              <strong>HEX:</strong> 6-character hexadecimal notation (<code class="text-amber-400 font-mono">#6366F1</code>) widely used in web stylesheets. <br />
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
+              <strong>HEX:</strong> 6-character hexadecimal notation (<code class="text-[var(--color-text)] font-mono">#6366F1</code>) widely used in web stylesheets. <br />
               <strong>RGB:</strong> Red, Green, and Blue channels from 0 to 255. <br />
               <strong>HSL:</strong> Hue (0°–360°), Saturation (%), and Lightness (%), ideal for programmatic adjustments. <br />
               <strong>OKLCH:</strong> Modern CSS color function offering perceptually uniform lightness and chroma for wide-gamut displays.
             </p>
           </div>
 
-          <div class="space-y-3 p-5 rounded-2xl bg-[#060b17] border border-white/10">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">
-              <Layers size={16} className="text-purple-400" />
+          <div class="space-y-3 p-5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)]">
+            <h3 class="text-sm font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Layers size={16} className="text-[var(--color-text-muted)]" />
               <span>Linear vs. Radial Gradients</span>
             </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               <strong>Linear Gradients:</strong> Blend colors along a straight directional line defined by degrees (such as 90° for horizontal or 135° for diagonal transitions). <br />
               <strong>Radial Gradients:</strong> Radiate colors outward from a central origin point in circular or elliptical patterns, creating soft spotlights and spherical highlights.
             </p>
           </div>
 
-          <div class="space-y-3 p-5 rounded-2xl bg-[#060b17] border border-white/10">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">
-              <Sparkles size={16} className="text-emerald-400" />
+          <div class="space-y-3 p-5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)]">
+            <h3 class="text-sm font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Sparkles size={16} className="text-[var(--color-text-muted)]" />
               <span>UI Design Best Practices</span>
             </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               When styling web backgrounds, buttons, and hero cards, pair analogous hues for gentle subtle gradients or high-contrast complementary stops for vibrant call-to-actions. Always ensure foreground text maintains sufficient legibility against gradient backdrops.
             </p>
           </div>
@@ -429,16 +429,16 @@ const relatedTools = [
       <div class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Related Free Design & Developer Tools
             </h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
               Explore more browser-based utilities with 100% private, client-side processing. If you need to optimize web graphics after generating CSS gradient backgrounds, try Bugsnip's Image Compressor or Image Format Converter.
             </p>
           </div>
           <a
             href="/media"
-            class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] hover:underline shrink-0"
+            class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:underline shrink-0"
           >
             <span>View all media tools</span>
             <ChevronRight size={14} />
@@ -451,26 +451,26 @@ const relatedTools = [
             return (
               <a
                 href={toolItem.href}
-                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FFB900]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] transition-all group flex flex-col justify-between space-y-4"
               >
                 <div class="space-y-3">
                   <div class="flex items-center justify-between">
-                    <div class="w-9 h-9 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900] group-hover:scale-105 transition-transform">
+                    <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-colors">
                       <Icon size={18} />
                     </div>
-                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                    <span class="text-[10px] font-mono text-[var(--color-text-muted)] px-2 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
                       {toolItem.badge}
                     </span>
                   </div>
-                  <h3 class="text-sm font-bold text-white group-hover:text-[#FFB900] transition-colors">
+                  <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
                     {toolItem.title}
                   </h3>
-                  <p class="text-xs text-slate-400 leading-relaxed">
+                  <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
                     {toolItem.description}
                   </p>
                 </div>
 
-                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] group-hover:translate-x-1 transition-transform">
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] transition-colors">
                   <span>Open tool</span>
                   <ArrowRight size={12} />
                 </div>

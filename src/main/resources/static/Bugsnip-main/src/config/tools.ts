@@ -1217,7 +1217,7 @@ export const toolsConfig: Tool[] = [
       },
       {
         question: 'Can I convert code identifiers (like camelCase or snake_case) into plain text or other formats?',
-        answer: 'Yes! Our intelligent tokenizer recognizes word boundaries from camelCase, PascalCase, snake_case, kebab-case, acronyms (such as HTMLParser), and underscores, enabling seamless conversions between coding and prose formats.'
+        answer: 'Yes. The tokenizer recognizes word boundaries from camelCase, PascalCase, snake_case, kebab-case, acronyms (such as HTMLParser), and underscores to convert accurately between coding and prose formats.'
       },
       {
         question: 'How does Sentence case handle punctuation and multiple lines?',
@@ -1633,7 +1633,7 @@ export const toolsConfig: Tool[] = [
       },
       {
         question: 'Can I reorder or swap photos between collage slots?',
-        answer: 'Yes. You can assign any uploaded photo to specific template slots using slot dropdown menus or click the "Swap" button on any slot to interchange images between two grid positions seamlessly.'
+        answer: 'Yes. You can assign any uploaded photo to specific template slots using slot dropdown menus or click the "Swap" button on any slot to interchange images between two grid positions.'
       },
       {
         question: 'Which image formats can I upload and export?',
@@ -2246,7 +2246,7 @@ export const toolsConfig: Tool[] = [
       },
       {
         question: 'Can I adjust the filter strength and intensity?',
-        answer: 'Yes! You can use the Filter Intensity slider (0% to 100%) to seamlessly blend the black and white effect with your original photo for subtle monochrome desaturation.'
+        answer: 'Yes. You can use the Filter Intensity slider (0% to 100%) to blend the black and white effect evenly with your original photo for subtle monochrome desaturation.'
       },
       {
         question: 'Which image formats are supported for input and export?',

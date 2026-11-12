@@ -16,28 +16,29 @@ import {
   ArrowRightLeft,
   Share2
 } from 'lucide-react';
+import { Trash2 as LucideTrash2 } from 'lucide-astro';
 ---
 
 <div class="w-full space-y-8" id="color-gradient-app">
   <!-- Toast Notification Container -->
   <div 
     id="toast-notification" 
-    class="fixed bottom-6 right-6 z-50 transform translate-y-12 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900/95 border border-emerald-500/40 text-white shadow-2xl backdrop-blur-md"
+    class="fixed bottom-6 right-6 z-50 transform translate-y-12 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 px-4 py-3 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-accent)] text-[var(--color-text)]"
   >
-    <div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+    <div class="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--color-accent)]/20 border border-[var(--color-accent)] flex items-center justify-center text-emerald-400 shrink-0">
       <Check size={16} strokeWidth={2.5} />
     </div>
     <div>
-      <p id="toast-message" class="text-xs font-mono font-medium text-slate-100">Copied to clipboard!</p>
+      <p id="toast-message" class="text-xs font-mono font-medium text-[var(--color-text)]">Copied to clipboard!</p>
     </div>
   </div>
 
   <!-- Mode Toggle / Tab Bar -->
   <div class="flex items-center justify-center">
-    <div class="inline-flex p-1.5 rounded-2xl bg-[#091124] border border-white/10 shadow-2xl backdrop-blur-xl">
+    <div class="inline-flex p-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)]">
       <button 
         id="tab-btn-single" 
-        class="tab-btn flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200 bg-[#FFB900] text-slate-950 shadow-lg shadow-[#FFB900]/20"
+        class="tab-btn flex items-center gap-2.5 px-6 py-3 rounded-[var(--radius-card)] text-sm font-semibold transition-all duration-200 bg-[var(--color-accent)] text-[var(--color-on-accent)]"
         data-tab="single"
       >
         <Palette size={18} strokeWidth={2.2} />
@@ -45,7 +46,7 @@ import {
       </button>
       <button 
         id="tab-btn-gradient" 
-        class="tab-btn flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white hover:bg-white/5"
+        class="tab-btn flex items-center gap-2.5 px-6 py-3 rounded-[var(--radius-card)] text-sm font-semibold transition-all duration-200 text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]"
         data-tab="gradient"
       >
         <Layers size={18} strokeWidth={2.2} />
@@ -60,16 +61,16 @@ import {
       
       <!-- Left Panel: Main Color Picker & Controls -->
       <div class="lg:col-span-5 space-y-6">
-        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-6 shadow-xl relative overflow-hidden">
+        <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6 relative overflow-hidden">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <Palette size={18} className="text-[#FFB900]" />
+            <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Palette size={18} className="text-[var(--color-accent)]" />
               Visual Color Inspector
             </h3>
             
             <button 
               id="btn-eyedropper" 
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 text-xs font-mono font-medium transition-all"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 text-xs font-mono font-medium transition-all"
               title="Pick color from anywhere on your screen"
               aria-label="Pick color from screen using EyeDropper"
             >
@@ -82,7 +83,7 @@ import {
           <div class="relative group">
             <div 
               id="color-preview-box" 
-              class="w-full h-44 rounded-xl border border-white/20 shadow-2xl transition-all flex flex-col justify-between p-4 relative overflow-hidden cursor-pointer group"
+              class="w-full h-44 rounded-[var(--radius-card)] border border-[var(--color-border-strong)] transition-all flex flex-col justify-between p-4 relative overflow-hidden cursor-pointer group"
               style="background-color: #6366F1;"
             >
               <!-- Ambient Glow overlay -->
@@ -90,10 +91,10 @@ import {
 
               <!-- Top Row Info -->
               <div class="relative z-10 flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded-md bg-black/40 backdrop-blur-md text-[11px] font-mono text-white/90 border border-white/10 uppercase tracking-wider">
+                <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-black/40 text-[11px] font-mono text-white/90 border border-[var(--color-border)] uppercase tracking-wider">
                   Active Swatch
                 </span>
-                <span id="eyedropper-badge" class="px-2.5 py-1 rounded-md bg-emerald-500/20 backdrop-blur-md text-[10px] font-mono text-emerald-300 border border-emerald-500/30 hidden">
+                <span id="eyedropper-badge" class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/20 text-[10px] font-mono text-emerald-300 border border-[var(--color-accent)] hidden">
                   EyeDropper Ready
                 </span>
               </div>
@@ -102,10 +103,10 @@ import {
               <div class="relative z-10 flex items-end justify-between">
                 <div>
                   <p class="text-xs font-mono text-white/70 uppercase">HEX CODE</p>
-                  <p id="main-hex-display" class="text-2xl font-mono font-bold text-white drop-shadow-md">#6366F1</p>
+                  <p id="main-hex-display" class="text-2xl font-mono font-semibold text-[var(--color-text)] drop-shadow-md">#6366F1</p>
                 </div>
 
-                <label class="relative inline-flex items-center justify-center p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white cursor-pointer backdrop-blur-md transition-all">
+                <label class="relative inline-flex items-center justify-center p-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-white/20 border border-[var(--color-border-strong)] text-[var(--color-text)] cursor-pointer transition-all">
                   <Palette size={20} />
                   <input 
                     type="color" 
@@ -120,22 +121,22 @@ import {
 
           <!-- Hex Input & Quick Controls -->
           <div class="space-y-2">
-            <label class="block text-xs font-mono text-slate-400">Manual Hex Entry</label>
+            <label class="block text-xs font-mono text-[var(--color-text-muted)]">Manual Hex Entry</label>
             <div class="flex items-center gap-3">
               <div class="relative flex-1">
-                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-mono text-sm">#</span>
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-subtle-aa)] font-mono text-sm">#</span>
                 <input 
                   type="text" 
                   id="hex-text-input" 
                   value="6366F1" 
                   maxlength="7"
-                  class="w-full pl-7 pr-4 py-2.5 rounded-xl bg-[#060b17] border border-white/10 text-white font-mono text-sm uppercase focus:outline-none focus:border-[#FFB900]"
+                  class="w-full pl-7 pr-4 py-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-sm uppercase focus:outline-none focus:border-[var(--color-accent)]"
                 />
               </div>
 
               <button 
                 id="btn-random-color"
-                class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 text-xs font-mono transition-all"
+                class="px-4 py-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] text-xs font-mono transition-all"
                 title="Randomize Color"
                 aria-label="Generate random color"
                 onclick="window.randomizeSingleColor()"
@@ -146,7 +147,7 @@ import {
           </div>
 
           <!-- EyeDropper API Info Box -->
-          <div id="eyedropper-notice" class="p-3 rounded-xl bg-white/5 border border-white/5 text-[11px] font-mono text-slate-400 flex items-start gap-2.5">
+          <div id="eyedropper-notice" class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)] flex items-start gap-2.5">
             <Eye size={16} className="text-amber-400 shrink-0 mt-0.5" />
             <p>Use the EyeDropper tool to sample exact pixel colors anywhere on your monitor screen (Chrome, Edge, Opera).</p>
           </div>
@@ -158,70 +159,70 @@ import {
       <div class="lg:col-span-7 space-y-6">
         
         <!-- Format Conversions (HEX, RGB, HSL, OKLCH) -->
-        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+        <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <Sliders size={18} className="text-[#FFB900]" />
+            <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Sliders size={18} className="text-[var(--color-accent)]" />
               <span>Color Format Conversions</span>
             </h3>
-            <span class="text-xs font-mono text-slate-400">Click to Copy</span>
+            <span class="text-xs font-mono text-[var(--color-text-muted)]">Click to Copy</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- HEX Card -->
-            <div class="p-3.5 rounded-xl bg-[#060b17] border border-white/10 space-y-1 hover:border-[#FFB900]/40 transition-all group">
-              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+            <div class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-1 hover:border-[var(--color-accent)] transition-all group">
+              <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
                 <span>HEX</span>
-                <button class="btn-copy-format text-slate-400 hover:text-[#FFB900] transition-colors" data-format="hex">
+                <button class="btn-copy-format text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors" data-format="hex">
                   <Copy size={14} />
                 </button>
               </div>
-              <p id="fmt-hex" class="text-sm font-mono font-bold text-white select-all">#6366F1</p>
+              <p id="fmt-hex" class="text-sm font-mono font-semibold text-[var(--color-text)] select-all">#6366F1</p>
             </div>
 
             <!-- RGB Card -->
-            <div class="p-3.5 rounded-xl bg-[#060b17] border border-white/10 space-y-1 hover:border-[#FFB900]/40 transition-all group">
-              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+            <div class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-1 hover:border-[var(--color-accent)] transition-all group">
+              <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
                 <span>RGB</span>
-                <button class="btn-copy-format text-slate-400 hover:text-[#FFB900] transition-colors" data-format="rgb">
+                <button class="btn-copy-format text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors" data-format="rgb">
                   <Copy size={14} />
                 </button>
               </div>
-              <p id="fmt-rgb" class="text-sm font-mono font-bold text-white select-all">rgb(99, 102, 241)</p>
+              <p id="fmt-rgb" class="text-sm font-mono font-semibold text-[var(--color-text)] select-all">rgb(99, 102, 241)</p>
             </div>
 
             <!-- HSL Card -->
-            <div class="p-3.5 rounded-xl bg-[#060b17] border border-white/10 space-y-1 hover:border-[#FFB900]/40 transition-all group">
-              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+            <div class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-1 hover:border-[var(--color-accent)] transition-all group">
+              <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
                 <span>HSL</span>
-                <button class="btn-copy-format text-slate-400 hover:text-[#FFB900] transition-colors" data-format="hsl">
+                <button class="btn-copy-format text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors" data-format="hsl">
                   <Copy size={14} />
                 </button>
               </div>
-              <p id="fmt-hsl" class="text-sm font-mono font-bold text-white select-all">hsl(239, 84%, 67%)</p>
+              <p id="fmt-hsl" class="text-sm font-mono font-semibold text-[var(--color-text)] select-all">hsl(239, 84%, 67%)</p>
             </div>
 
             <!-- OKLCH Card -->
-            <div class="p-3.5 rounded-xl bg-[#060b17] border border-white/10 space-y-1 hover:border-[#FFB900]/40 transition-all group">
-              <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+            <div class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-1 hover:border-[var(--color-accent)] transition-all group">
+              <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
                 <span>OKLCH (Modern CSS)</span>
-                <button class="btn-copy-format text-slate-400 hover:text-[#FFB900] transition-colors" data-format="oklch">
+                <button class="btn-copy-format text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors" data-format="oklch">
                   <Copy size={14} />
                 </button>
               </div>
-              <p id="fmt-oklch" class="text-sm font-mono font-bold text-white select-all">oklch(0.57 0.22 268.4)</p>
+              <p id="fmt-oklch" class="text-sm font-mono font-semibold text-[var(--color-text)] select-all">oklch(0.57 0.22 268.4)</p>
             </div>
           </div>
         </div>
 
         <!-- Shades & Tints 10-Step Palette -->
-        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+        <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <Sparkles size={18} className="text-[#FFB900]" />
+            <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Sparkles size={18} className="text-[var(--color-accent)]" />
               10-Step Shades & Tints
             </h3>
-            <span class="text-xs font-mono text-slate-400">Lighter → Darker</span>
+            <span class="text-xs font-mono text-[var(--color-text-muted)]">Lighter → Darker</span>
           </div>
 
           <div id="shades-tints-container" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
@@ -230,33 +231,33 @@ import {
         </div>
 
         <!-- Harmonious Color Schemes -->
-        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
-          <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <Share2 size={18} className="text-[#FFB900]" />
+        <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
+          <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
+            <Share2 size={18} className="text-[var(--color-accent)]" />
             Harmonious Color Palettes
           </h3>
 
           <div class="space-y-5">
             <!-- Complementary -->
             <div class="space-y-2">
-              <span class="text-xs font-mono text-slate-300 font-semibold uppercase tracking-wider">Complementary (180°)</span>
-              <div id="palette-complementary" class="grid grid-cols-2 gap-3">
+              <span class="text-xs font-mono text-[var(--color-text-muted)] font-semibold uppercase tracking-wider">Complementary (180°)</span>
+              <div id="palette-complementary" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- Dynamic -->
               </div>
             </div>
 
             <!-- Analogous -->
             <div class="space-y-2">
-              <span class="text-xs font-mono text-slate-300 font-semibold uppercase tracking-wider">Analogous (-30°, 0°, +30°)</span>
-              <div id="palette-analogous" class="grid grid-cols-3 gap-3">
+              <span class="text-xs font-mono text-[var(--color-text-muted)] font-semibold uppercase tracking-wider">Analogous (-30°, 0°, +30°)</span>
+              <div id="palette-analogous" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <!-- Dynamic -->
               </div>
             </div>
 
             <!-- Triadic -->
             <div class="space-y-2">
-              <span class="text-xs font-mono text-slate-300 font-semibold uppercase tracking-wider">Triadic (0°, 120°, 240°)</span>
-              <div id="palette-triadic" class="grid grid-cols-3 gap-3">
+              <span class="text-xs font-mono text-[var(--color-text-muted)] font-semibold uppercase tracking-wider">Triadic (0°, 120°, 240°)</span>
+              <div id="palette-triadic" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <!-- Dynamic -->
               </div>
             </div>
@@ -275,16 +276,16 @@ import {
       <div class="lg:col-span-6 space-y-6">
         
         <!-- Gradient Mode & Angle Controls -->
-        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
           
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <Sliders size={18} className="text-[#FFB800]" />
+            <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Sliders size={18} className="text-[var(--color-accent)]" />
               Gradient Type & Angle
             </h3>
             <button 
               id="btn-reverse-stops" 
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-mono transition-all border border-white/10"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] text-xs font-mono transition-all border border-[var(--color-border)]"
               title="Reverse Color Stop Positions"
               aria-label="Reverse color stop positions"
             >
@@ -294,17 +295,17 @@ import {
           </div>
 
           <!-- Type Selection Toggle -->
-          <div class="grid grid-cols-2 gap-3 p-1 rounded-xl bg-[#060b17] border border-white/10">
+          <div class="grid grid-cols-2 gap-3 p-1 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)]">
             <button 
               id="grad-type-linear" 
-              class="grad-type-btn py-2 rounded-lg text-xs font-mono font-semibold transition-all bg-[#FFB800] text-black shadow"
+              class="grad-type-btn py-2 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] shadow"
               data-type="linear"
             >
               Linear Gradient
             </button>
             <button 
               id="grad-type-radial" 
-              class="grad-type-btn py-2 rounded-lg text-xs font-mono font-semibold transition-all text-slate-400 hover:text-white"
+              class="grad-type-btn py-2 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
               data-type="radial"
             >
               Radial Gradient
@@ -314,8 +315,8 @@ import {
           <!-- Angle Slider (For Linear) -->
           <div id="angle-control-container" class="space-y-4">
             <div class="flex items-center justify-between">
-              <label class="text-xs font-mono text-slate-300">Angle Direction</label>
-              <span id="angle-value-display" class="px-2.5 py-1 rounded-md bg-[#FFB800]/20 text-[#FFB800] font-mono text-xs font-bold border border-[#FFB800]/30">135°</span>
+              <label class="text-xs font-mono text-[var(--color-text-muted)]">Angle Direction</label>
+              <span id="angle-value-display" class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/20 text-[var(--color-accent)] font-mono text-xs font-semibold border border-[var(--color-accent)]">135°</span>
             </div>
 
             <input 
@@ -324,31 +325,31 @@ import {
               min="0" 
               max="360" 
               value="135" 
-              class="w-full accent-[#FFB800] h-2 rounded-lg bg-[#060b17] cursor-pointer"
+              class="w-full accent-[var(--color-accent)] h-2 rounded-[var(--radius-control)] bg-[var(--color-canvas)] cursor-pointer"
             />
 
             <!-- Preset Angle Direction Buttons -->
             <div class="grid grid-cols-4 gap-2">
-              <button class="btn-angle-preset px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-[11px] font-mono border border-white/5 transition-all" data-angle="180">↓ 180°</button>
-              <button class="btn-angle-preset px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-[11px] font-mono border border-white/5 transition-all" data-angle="90">→ 90°</button>
-              <button class="btn-angle-preset px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-[11px] font-mono border border-white/5 transition-all" data-angle="45">↗ 45°</button>
-              <button class="btn-angle-preset px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-[11px] font-mono border border-white/5 transition-all" data-angle="135">↘ 135°</button>
+              <button class="btn-angle-preset px-2 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] text-[11px] font-mono border border-[var(--color-border)] transition-all" data-angle="180">↓ 180°</button>
+              <button class="btn-angle-preset px-2 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] text-[11px] font-mono border border-[var(--color-border)] transition-all" data-angle="90">→ 90°</button>
+              <button class="btn-angle-preset px-2 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] text-[11px] font-mono border border-[var(--color-border)] transition-all" data-angle="45">↗ 45°</button>
+              <button class="btn-angle-preset px-2 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] text-[11px] font-mono border border-[var(--color-border)] transition-all" data-angle="135">↘ 135°</button>
             </div>
           </div>
 
         </div>
 
         <!-- Color Stop Management -->
-        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+        <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
           
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <Layers size={18} className="text-[#FFB800]" />
+            <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Layers size={18} className="text-[var(--color-accent)]" />
               Color Stops ({'<'}stops{'>'})
             </h3>
             <button 
               id="btn-add-stop" 
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFB800] hover:bg-[#e5a900] text-black text-xs font-mono font-semibold transition-all shadow-md shadow-[#FFB800]/20"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] text-xs font-mono font-semibold transition-all"
             >
               <Plus size={14} />
               <span>Add Stop</span>
@@ -357,10 +358,10 @@ import {
 
           <!-- Interactive Stop Bar Preview -->
           <div class="space-y-2">
-            <span class="text-[11px] font-mono text-slate-400">Click bar to add color stop at position</span>
+            <span class="text-[11px] font-mono text-[var(--color-text-muted)]">Click bar to add color stop at position</span>
             <div 
               id="interactive-stop-bar" 
-              class="w-full h-8 rounded-xl border border-white/20 relative cursor-pointer shadow-inner overflow-hidden"
+              class="w-full h-8 rounded-[var(--radius-card)] border border-[var(--color-border-strong)] relative cursor-pointer overflow-hidden"
               style="background: linear-gradient(90deg, #6366F1 0%, #A855F7 100%);"
             >
               <!-- Dynamic Stop Markers Rendered Here -->
@@ -380,31 +381,31 @@ import {
       <div class="lg:col-span-6 space-y-6">
         
         <!-- Live Preview Card -->
-        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+        <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <Eye size={18} className="text-[#FFB800]" />
+            <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Eye size={18} className="text-[var(--color-accent)]" />
               Live Gradient Canvas
             </h3>
-            <span class="text-xs font-mono text-slate-400">Real-time Preview</span>
+            <span class="text-xs font-mono text-[var(--color-text-muted)]">Real-time Preview</span>
           </div>
 
           <div 
             id="gradient-preview-canvas" 
-            class="w-full h-64 sm:h-72 rounded-2xl border border-white/20 shadow-2xl transition-all p-6 flex flex-col justify-between relative overflow-hidden"
+            class="w-full h-64 sm:h-72 rounded-[var(--radius-card)] border border-[var(--color-border-strong)] transition-all p-6 flex flex-col justify-between relative overflow-hidden"
             style="background: linear-gradient(135deg, #6366F1 0%, #A855F7 100%);"
           >
             <div class="relative z-10 flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-xs font-mono text-white/90 border border-white/20">
+              <span class="px-3 py-1 rounded-[var(--radius-control)] bg-black/40 text-xs font-mono text-white/90 border border-[var(--color-border-strong)]">
                 CSS3 Gradient Preview
               </span>
-              <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-mono text-white font-semibold">
+              <span class="px-3 py-1 rounded-[var(--radius-control)] bg-white/20 text-xs font-mono text-[var(--color-text)] font-semibold">
                 Bugsnip Studio
               </span>
             </div>
 
             <div class="relative z-10 max-w-sm space-y-2">
-              <div class="text-xl sm:text-2xl font-extrabold text-white drop-shadow-md">Modern Web Gradients</div>
+              <div class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] drop-shadow-md">Modern Web Gradients</div>
               <p class="text-xs text-white/80 leading-relaxed drop-shadow">
                 Production-ready multi-stop CSS background code for modern landing pages, cards, and UI components.
               </p>
@@ -413,35 +414,35 @@ import {
         </div>
 
         <!-- Generated CSS Code Export Box -->
-        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+        <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <Copy size={18} className="text-[#FFB800]" />
+            <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Copy size={18} className="text-[var(--color-accent)]" />
               Export CSS Code
             </h3>
 
             <button 
               id="btn-copy-css" 
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFB800] hover:bg-[#e5a900] text-black text-xs font-mono font-bold transition-all shadow-lg shadow-[#FFB800]/30"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] text-xs font-mono font-semibold transition-all"
             >
               <Copy size={14} />
               <span>Copy CSS</span>
             </button>
           </div>
 
-          <div class="p-4 rounded-xl bg-[#060b17] border border-white/10 font-mono text-xs text-[#FFB800] leading-relaxed overflow-x-auto relative group">
+          <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] font-mono text-xs text-[var(--color-accent)] leading-relaxed overflow-x-auto relative group">
             <pre id="css-code-display" class="whitespace-pre-wrap break-all select-all">background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);</pre>
           </div>
         </div>
 
         <!-- Trendy Gradient Presets Grid -->
-        <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
+        <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <Sparkles size={18} className="text-[#FFB800]" />
+            <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Sparkles size={18} className="text-[var(--color-accent)]" />
               Trendy Gradient Presets
             </h3>
-            <span class="text-xs font-mono text-slate-400">Click to apply</span>
+            <span class="text-xs font-mono text-[var(--color-text-muted)]">Click to apply</span>
           </div>
 
           <div id="gradient-presets-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -454,6 +455,8 @@ import {
     </div>
   </div>
 </div>
+
+<template id="cpg-tpl-trash"><LucideTrash2 size={14} stroke-width={1.5} aria-hidden="true" /></template>
 
 <script>
   // Color Conversion Math Utilities
@@ -616,11 +619,11 @@ import {
       btn.addEventListener('click', () => {
         const tab = btn.getAttribute('data-tab');
         tabBtns.forEach(b => {
-          b.classList.remove('bg-[#FFB900]', 'text-slate-950', 'shadow-lg', 'shadow-[#FFB900]/20');
-          b.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+          b.classList.remove('bg-[var(--color-accent)]', 'text-[var(--color-on-accent)]');
+          b.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-white/5');
         });
-        btn.classList.add('bg-[#FFB900]', 'text-slate-950', 'shadow-lg', 'shadow-[#FFB900]/20');
-        btn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+        btn.classList.add('bg-[var(--color-accent)]', 'text-[var(--color-on-accent)]');
+        btn.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-white/5');
 
         document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
         const activePanel = document.getElementById(`tab-content-${tab}`);
@@ -684,7 +687,7 @@ import {
       div.className = 'group relative flex flex-col items-center cursor-pointer';
       div.innerHTML = `
         <div class="w-full h-12 rounded-lg border border-white/10 shadow-sm transition-transform group-hover:scale-105" style="background-color: ${stepHex};"></div>
-        <span class="text-[10px] font-mono text-slate-400 mt-1 opacity-80 group-hover:opacity-100 group-hover:text-white transition-all">${stepHex}</span>
+        <span class="text-[10px] font-mono text-[var(--color-text-muted)] mt-1 opacity-80 group-hover:opacity-100 group-hover:text-[var(--color-text)] transition-all">${stepHex}</span>
       `;
       div.addEventListener('click', () => {
         copyToClipboard(stepHex, 'Copied Hex');
@@ -727,17 +730,17 @@ import {
     if (!el) return;
     el.innerHTML = items.map(item => `
       <div 
-        class="palette-card p-2.5 rounded-xl bg-[#060b17] border border-white/10 flex items-center justify-between hover:border-[#FFB900]/40 transition-all cursor-pointer group"
+        class="palette-card p-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] flex items-center justify-between gap-2 hover:border-[var(--color-accent)]/40 transition-all cursor-pointer group"
         onclick="navigator.clipboard.writeText('${item.hex}'); window.showToastNotification('Copied ${item.hex}');"
       >
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-lg border border-white/20 shadow-sm" style="background-color: ${item.hex};"></div>
-          <div>
-            <p class="text-[11px] font-mono text-slate-400">${item.name}</p>
-            <p class="text-xs font-mono font-bold text-white group-hover:text-[#FFB900] transition-colors">${item.hex}</p>
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-8 h-8 rounded-[var(--radius-control)] border border-[var(--color-border-strong)] shrink-0" style="background-color: ${item.hex};"></div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-mono text-[var(--color-text-muted)] truncate">${item.name}</p>
+            <p class="text-xs font-mono font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">${item.hex}</p>
           </div>
         </div>
-        <span class="text-slate-500 group-hover:text-[#FFB900] transition-colors text-xs font-mono">Copy</span>
+        <span class="text-[var(--color-text-subtle-aa)] group-hover:text-[var(--color-accent)] transition-colors text-xs font-mono shrink-0">Copy</span>
       </div>
     `).join('');
   }
@@ -808,7 +811,7 @@ import {
 
     sortedStops.forEach((stop, index) => {
       const item = document.createElement('div');
-      item.className = 'p-3.5 rounded-xl bg-[#060b17] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md';
+      item.className = 'p-3.5 rounded-xl bg-[var(--color-canvas)] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md';
       
       const disableDelete = colorStops.length <= 2;
 
@@ -823,12 +826,12 @@ import {
             />
           </label>
           <div>
-            <span class="text-[10px] font-mono text-slate-400 uppercase">Stop #${index + 1}</span>
+            <span class="text-[10px] font-mono text-[var(--color-text-muted)] uppercase">Stop #${index + 1}</span>
             <input 
               type="text" 
               value="${stop.color.toUpperCase()}" 
               maxlength="7"
-              class="stop-hex-input block w-24 bg-transparent border-none p-0 text-xs font-mono font-bold text-white uppercase focus:outline-none focus:text-[#FFB800]"
+              class="stop-hex-input block w-24 bg-transparent border-none p-0 text-xs font-mono font-semibold text-white uppercase focus:outline-none focus:text-[var(--color-accent)]"
               data-id="${stop.id}"
             />
           </div>
@@ -840,19 +843,19 @@ import {
             min="0" 
             max="100" 
             value="${stop.position}" 
-            class="stop-pos-slider w-full accent-[#FFB800] h-1.5 rounded-lg bg-white/10 cursor-pointer"
+            class="stop-pos-slider w-full accent-[var(--color-accent)] h-1.5 rounded-lg bg-white/10 cursor-pointer"
             data-id="${stop.id}"
           />
-          <span class="text-xs font-mono font-bold text-slate-300 w-10 text-right">${stop.position}%</span>
+          <span class="text-xs font-mono font-semibold text-[var(--color-text-muted)] w-10 text-right">${stop.position}%</span>
         </div>
 
         <button 
-          class="btn-delete-stop p-2 rounded-lg bg-white/5 hover:bg-red-500/20 text-slate-400 hover:text-red-400 transition-all ${disableDelete ? 'opacity-30 cursor-not-allowed' : ''}"
+          class="btn-delete-stop p-2 rounded-lg bg-white/5 hover:bg-red-500/20 text-[var(--color-text-muted)] hover:text-red-400 transition-all ${disableDelete ? 'opacity-30 cursor-not-allowed' : ''}"
           data-id="${stop.id}"
           ${disableDelete ? 'disabled' : ''}
           title="Remove color stop"
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          ${document.getElementById('cpg-tpl-trash')?.innerHTML || ''}
         </button>
       `;
 
@@ -919,11 +922,11 @@ import {
 
       return `
         <button 
-          class="preset-card group p-2.5 rounded-xl bg-[#060b17] border border-white/10 hover:border-[#FFB800]/50 transition-all flex flex-col gap-2 text-left"
+          class="preset-card group p-2.5 rounded-xl bg-[var(--color-canvas)] border border-white/10 hover:border-[var(--color-accent)]/50 transition-all flex flex-col gap-2 text-left"
           data-preset-idx="${idx}"
         >
           <div class="w-full h-14 rounded-lg border border-white/10 shadow-md group-hover:scale-102 transition-transform" style="background: ${css};"></div>
-          <span class="text-xs font-mono font-semibold text-slate-300 group-hover:text-white transition-colors">${p.name}</span>
+          <span class="text-xs font-mono font-semibold text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] transition-colors">${p.name}</span>
         </button>
       `;
     }).join('');
@@ -939,13 +942,13 @@ import {
           
           // Update type buttons UI
           document.querySelectorAll('.grad-type-btn').forEach(b => {
-            b.classList.remove('bg-[#FFB800]', 'text-black');
-            b.classList.add('text-slate-400');
+            b.classList.remove('bg-[var(--color-accent)]', 'text-black');
+            b.classList.add('text-[var(--color-text-muted)]');
           });
           const activeTypeBtn = document.getElementById(`grad-type-${gradientType}`);
           if (activeTypeBtn) {
-            activeTypeBtn.classList.add('bg-[#FFB800]', 'text-black');
-            activeTypeBtn.classList.remove('text-slate-400');
+            activeTypeBtn.classList.add('bg-[var(--color-accent)]', 'text-black');
+            activeTypeBtn.classList.remove('text-[var(--color-text-muted)]');
           }
 
           // Update angle slider UI
@@ -1026,11 +1029,11 @@ import {
         const type = btn.getAttribute('data-type');
         gradientType = type;
         document.querySelectorAll('.grad-type-btn').forEach(b => {
-          b.classList.remove('bg-[#FFB800]', 'text-black');
-          b.classList.add('text-slate-400');
+          b.classList.remove('bg-[var(--color-accent)]', 'text-black');
+          b.classList.add('text-[var(--color-text-muted)]');
         });
-        btn.classList.add('bg-[#FFB800]', 'text-black');
-        btn.classList.remove('text-slate-400');
+        btn.classList.add('bg-[var(--color-accent)]', 'text-black');
+        btn.classList.remove('text-[var(--color-text-muted)]');
 
         const angleContainer = document.getElementById('angle-control-container');
         if (angleContainer) {

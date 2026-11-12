@@ -1,5 +1,5 @@
 ---
-import { Bug } from 'lucide-react';
+import { Bug } from 'lucide-astro';
 
 interface Props {
   size?: 'sm' | 'md' | 'lg';
@@ -9,32 +9,27 @@ interface Props {
 const { size = 'md', showText = true } = Astro.props;
 
 const pixelSizes = {
-  sm: 18,
-  md: 24,
-  lg: 32
+  sm: 16,
+  md: 20,
+  lg: 24,
 };
 
 const textSizes = {
-  sm: 'text-base',
-  md: 'text-lg',
-  lg: 'text-2xl'
+  sm: 'text-sm',
+  md: 'text-base',
+  lg: 'text-xl',
 };
 ---
 
-<div class="inline-flex items-center gap-2.5 group cursor-pointer select-none">
-  <!-- Minimalist Orange Bug Icon -->
-  <div class="relative flex items-center justify-center">
-    <Bug 
-      size={pixelSizes[size]} 
-      strokeWidth={2} 
-      className="text-orange-500 transition-transform duration-300 group-hover:scale-110" 
-    />
-    <!-- Soft Glow behind icon -->
-    <div class="absolute inset-0 bg-orange-500 blur-md opacity-20 group-hover:opacity-40 transition-opacity"></div>
-  </div>
-
+<div class="inline-flex items-center gap-2 select-none">
+  <Bug
+    size={pixelSizes[size]}
+    stroke-width={1.75}
+    class="text-[var(--color-accent)] shrink-0"
+    aria-hidden="true"
+  />
   {showText && (
-    <span class={`font-bold tracking-tight text-white ${textSizes[size]}`}>
+    <span class={`font-semibold tracking-tight text-[var(--color-text)] ${textSizes[size]}`}>
       Bugsnip
     </span>
   )}

@@ -62,7 +62,7 @@ const tool = toolsConfig.find((t) => t.slug === "text-case-converter" || t.id ==
     },
     {
       question: "Can I convert code identifiers (like camelCase or snake_case) into plain text or other formats?",
-      answer: "Yes! Our intelligent tokenizer recognizes word boundaries from camelCase, PascalCase, snake_case, kebab-case, acronyms (such as HTMLParser), and underscores, enabling seamless conversions between coding and prose formats."
+      answer: "Yes. The tokenizer recognizes word boundaries from camelCase, PascalCase, snake_case, kebab-case, acronyms (such as HTMLParser), and underscores to convert accurately between coding and prose formats."
     },
     {
       question: "How does Sentence case handle punctuation and multiple lines?",
@@ -281,38 +281,38 @@ const caseFormats = [
   type="website"
   jsonLd={jsonLdSchema}
 >
-  <section class="py-10 bg-[#080c14] min-h-[90vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+  <section class="py-10 bg-[var(--color-canvas)] min-h-[90vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-8">
       
       <!-- Semantic Breadcrumb Navigation -->
-      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
-        <a href="/" class="hover:text-emerald-400 transition-colors flex items-center gap-1">
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-[var(--color-text-muted)]">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
           <span>Home</span>
         </a>
-        <ChevronRight size={12} className="text-slate-600" />
-        <a href="/student" class="hover:text-emerald-400 transition-colors">
+        <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
+        <a href="/student" class="hover:text-[var(--color-accent)] transition-colors">
           Student & Academic Utilities
         </a>
-        <ChevronRight size={12} className="text-slate-600" />
-        <span class="text-emerald-400 font-semibold truncate" aria-current="page">
+        <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
+        <span class="text-[var(--color-text-muted)] font-semibold truncate" aria-current="page">
           Text Case Converter
         </span>
       </nav>
 
       <!-- Primary Heading & Detailed Tool Intro -->
       <div class="space-y-4 max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
-          <ShieldCheck size={14} className="text-emerald-400" />
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[var(--color-text-muted)]" />
           <span>Real-Time Case Transformer • 100% Client-Side</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+        <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--color-text)] tracking-tight">
           Text Case Converter Online
         </h1>
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        <p class="text-[var(--color-text-muted)] text-base sm:text-lg leading-relaxed">
           Bugsnip’s free online <strong>Text Case Converter</strong> allows writers, students, copywriters, and software developers to transform text capitalization instantly. Convert between 12 distinct case formats including UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, and kebab-case directly in your browser with zero server uploads.
         </p>
-        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-          Need to clean up whitespace or count words in your converted text? You can sanitize duplicated spaces using our <a href="/student/clean-text" class="text-emerald-400 hover:underline">Clean Text Sanitizer</a>, check word and character counts with the <a href="/student/word-counter" class="text-emerald-400 hover:underline">Word Counter</a>, or export notes into Word using the <a href="/student/pdf-word-converter" class="text-emerald-400 hover:underline">PDF to Word Converter</a>.
+        <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
+          Need to clean up whitespace or count words in your converted text? You can sanitize duplicated spaces using our <a href="/student/clean-text" class="text-[var(--color-accent)] hover:underline">Clean Text Sanitizer</a>, check word and character counts with the <a href="/student/word-counter" class="text-[var(--color-accent)] hover:underline">Word Counter</a>, or export notes into Word using the <a href="/student/pdf-word-converter" class="text-[var(--color-accent)] hover:underline">PDF to Word Converter</a>.
         </p>
       </div>
 
@@ -320,46 +320,46 @@ const caseFormats = [
       <TextCaseConverterTool />
 
       <!-- SEO Content Section: Guides, Supported Cases, Value Props, Related Tools & FAQs -->
-      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+      <div class="mt-16 pt-12 border-t border-[var(--color-border)] space-y-16">
         
         <!-- How-To Guide Section -->
         <div class="space-y-6">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               How to Use the Free Text Case Converter
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
               Transform text capitalization and code identifier casing in three simple steps:
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 1
               </div>
-              <h3 class="text-base font-bold text-slate-100">Enter or Paste Text</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Enter or Paste Text</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Type or paste your text, paragraphs, or code variables into the Input Text editor, or click "Sample Text" to load a demonstration passage.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 2
               </div>
-              <h3 class="text-base font-bold text-slate-100">Choose Desired Case Format</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Choose Desired Case Format</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Click any of the 12 case buttons (such as UPPERCASE, Title Case, camelCase, or snake_case). The converted text updates instantly in real time.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 3
               </div>
-              <h3 class="text-base font-bold text-slate-100">Copy or Export Result</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Copy or Export Result</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Click "Copy Result" to send the output to your clipboard, click "Swap" to chain another conversion, or click "Export .txt" to download a file.
               </p>
             </div>
@@ -369,29 +369,29 @@ const caseFormats = [
         <!-- 12 Supported Case Formats Breakdown -->
         <div class="space-y-6">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               Supported Text Case Formats & Styles
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
               Explore the 12 text case transformations supported by Bugsnip for academic writing, content formatting, and software programming:
             </p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {caseFormats.map((c) => (
-              <div class="p-5 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-2.5 flex flex-col justify-between">
+              <div class="p-5 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-2.5 flex flex-col justify-between">
                 <div class="space-y-2">
                   <div class="flex items-center justify-between">
-                    <h3 class="text-sm font-bold text-emerald-400 font-mono">{c.name}</h3>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700/60">
+                    <h3 class="text-sm font-semibold text-[var(--color-text-muted)] font-mono">{c.name}</h3>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--color-surface-raised)] text-[var(--color-text-muted)] border border-[var(--color-border)]">
                       {c.category}
                     </span>
                   </div>
-                  <p class="text-xs text-slate-300 leading-relaxed">
+                  <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
                     {c.description}
                   </p>
                 </div>
-                <div class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 text-[11px] font-mono text-slate-400 truncate">
+                <div class="p-2.5 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)] truncate">
                   {c.example}
                 </div>
               </div>
@@ -402,41 +402,41 @@ const caseFormats = [
         <!-- Key Features & Value Proposition Grid -->
         <div class="space-y-6">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               Why Use Bugsnip's Client-Side Case Converter?
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
               Engineered for lightning speed, data privacy, and accurate Unicode character preservation.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <Zap size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">Debounced Real-Time Engine</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Debounced Real-Time Engine</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Transformations execute instantly on keystroke with zero UI stutter. Efficient debouncing processes 20,000+ words of text and multi-line code smoothly.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <Lock size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">100% Client-Side Privacy</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">100% Client-Side Privacy</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 All tokenization and case conversion happen locally in your web browser memory. Confidential documents, passwords, and source code never leave your machine.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <Code size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">Intelligent Word Tokenizer</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Intelligent Word Tokenizer</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Recognizes acronyms (e.g. HTMLParser), camelCase boundaries, underscores, and hyphens without corrupting numbers, punctuation, or multi-byte emojis.
               </p>
             </div>
@@ -444,19 +444,19 @@ const caseFormats = [
         </div>
 
         <!-- Contextual Internal Linking: Related Tools -->
-        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+        <div class="space-y-6 border-t border-[var(--color-border)] pt-12">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 class="text-xl font-bold text-white tracking-tight">
+              <h2 class="text-xl font-semibold text-[var(--color-text)] tracking-tight">
                 Related Academic & Document Utilities
               </h2>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
                 Explore complementary tools in the Bugsnip Student Suite.
               </p>
             </div>
             <a
               href="/student"
-              class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors shrink-0"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors shrink-0"
             >
               <span>View all student tools</span>
               <ChevronRight size={14} />
@@ -469,28 +469,28 @@ const caseFormats = [
               return (
                 <a
                   href={relTool.href}
-                  class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-emerald-500/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                  class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] transition-all group flex flex-col justify-between space-y-4"
                 >
                   <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                      <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                      <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-colors">
                         <IconComponent size={18} />
                       </div>
-                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--color-surface-raised)] text-[var(--color-text-muted)]">
                         {relTool.badge}
                       </span>
                     </div>
                     <div>
-                      <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
+                      <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
                         {relTool.title}
                       </h3>
-                      <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                      <p class="text-xs text-[var(--color-text-muted)] mt-1 line-clamp-2 leading-relaxed">
                         {relTool.description}
                       </p>
                     </div>
                   </div>
 
-                  <div class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 group-hover:translate-x-1 transition-transform">
+                  <div class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] transition-colors">
                     <span>Open tool</span>
                     <ArrowRight size={12} />
                   </div>
@@ -501,30 +501,30 @@ const caseFormats = [
         </div>
 
         <!-- FAQ Accordion (Positioned last before footer) -->
-        <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+        <div class="space-y-6 max-w-4xl mx-auto border-t border-[var(--color-border)] pt-12">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
-              <HelpCircle size={28} className="text-emerald-400" />
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight flex items-center gap-3">
+              <HelpCircle size={28} className="text-[var(--color-text-muted)]" />
               <span>Frequently Asked Questions</span>
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
               Find answers to common questions about text case conversions, supported formats, and client-side privacy.
             </p>
           </div>
 
           <div class="space-y-3">
             {tool.faqs?.map((faq, index) => (
-              <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
-                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+              <details class="group rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden transition-all duration-200 hover:border-[var(--color-border-strong)]">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] transition-colors font-semibold text-[var(--color-text)] text-sm sm:text-base select-none list-none">
                   <span class="flex items-center gap-3 pr-4 text-left">
-                    <span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 shrink-0">
+                    <span class="text-xs font-mono text-[var(--color-text-muted)] font-semibold bg-[var(--color-surface-raised)] px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)] shrink-0">
                       Q{index + 1}
                     </span>
                     <span>{faq.question}</span>
                   </span>
-                  <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                  <ChevronDown size={18} className="text-[var(--color-text-muted)] shrink-0 transition-colors duration-300 group-open:rotate-180 ml-2" />
                 </summary>
-                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+                <div class="text-[var(--color-text-muted)] font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-[var(--color-border)] bg-[var(--color-canvas)]">
                   {faq.answer}
                 </div>
               </details>

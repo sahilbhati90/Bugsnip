@@ -200,30 +200,30 @@ const relatedTools = [
   type="website"
   jsonLd={jsonLdSchema}
 >
-  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+  <section class="py-8 sm:py-10 bg-[var(--color-canvas)] min-h-[90vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-10">
       
       <!-- Semantic Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
-        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+        <ol class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)]">
           <li class="inline-flex items-center">
-            <a href="/" class="hover:text-[#EAB308] transition-colors flex items-center gap-1">
+            <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
               <span>Home</span>
             </a>
           </li>
-          <li class="text-slate-600">/</li>
+          <li class="text-[var(--color-text-subtle-aa)]">/</li>
           <li class="inline-flex items-center">
-            <a href="/media" class="hover:text-[#EAB308] transition-colors">
+            <a href="/media" class="hover:text-[var(--color-accent)] transition-colors">
               <span>Media Utilities</span>
             </a>
           </li>
-          <li class="text-slate-600">/</li>
+          <li class="text-[var(--color-text-subtle-aa)]">/</li>
           <li class="inline-flex items-center">
-            <span class="text-[#EAB308] font-semibold" aria-current="page">SVG to PNG / PNG to SVG</span>
+            <span class="text-[var(--color-text-muted)] font-semibold" aria-current="page">SVG to PNG / PNG to SVG</span>
           </li>
         </ol>
 
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAB308]/10 border border-[#EAB308]/20 text-xs font-mono font-semibold text-[#EAB308] uppercase tracking-wider">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
           <FileType2 size={14} strokeWidth={2} />
           <span>Media Utilities • Sharp & Potrace Engine</span>
         </div>
@@ -233,54 +233,54 @@ const relatedTools = [
       <SvgPngConvertComponent defaultMode="svg-to-png" />
 
       <!-- Section 1: Key Features & Benefits (h2) -->
-      <div class="pt-8 border-t border-white/10 space-y-6">
+      <div class="pt-8 border-t border-[var(--color-border)] space-y-6">
         <div class="text-center max-w-3xl mx-auto space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             Why Choose Bugsnip SVG & PNG Converter?
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)]">
             A fast, bidirectional image conversion utility for rasterizing vector graphics and vectorizing bitmap graphics.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-[#EAB308]/10 border border-[#EAB308]/20 flex items-center justify-center text-[#EAB308]">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Cpu size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Sharp Vector Rasterization</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Sharp Vector Rasterization</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Render vector SVG files into crisp, pixel-perfect PNG images at any resolution up to 4096px with 300 DPI density and full transparency preservation.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-[#EAB308]/10 border border-[#EAB308]/20 flex items-center justify-center text-[#EAB308]">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Sparkles size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Potrace Vector Tracing</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Potrace Vector Tracing</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Trace bitmap PNG logos, icons, and silhouettes into scalable SVG bezier curves with customizable luminance thresholds and fill colors.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Lock size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Private & Ephemeral</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Private & Ephemeral</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Conversions process in isolated temporary memory buffers and are purged immediately after rendering. Zero data tracking and zero disk storage.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Zap size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Instant Copy & Download</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Instant Copy & Download</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Preview rendered PNG images and SVG vectors live. Download high-res PNGs or copy generated SVG vector markup directly to your clipboard.
             </p>
           </div>
@@ -289,12 +289,12 @@ const relatedTools = [
       </div>
 
       <!-- Section 2: How It Works Guide (h2) -->
-      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+      <div class="p-6 sm:p-8 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
         <div class="space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             How to Convert SVG to PNG and PNG to SVG Online
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
             Follow these simple steps to switch between vector rasterization and bitmap vector tracing based on your project requirements.
           </p>
         </div>
@@ -302,34 +302,34 @@ const relatedTools = [
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
           
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Mode 1</span>
-              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">SVG to PNG Rasterization</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Upload your vector <code class="text-amber-300 font-mono text-[11px]">.svg</code> file (up to 15MB), set optional custom pixel width and height dimensions or select presets (512px, 1024px, 2048px), and click <strong>Convert to PNG</strong> to render a transparent raster graphic.
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">SVG to PNG Rasterization</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
+              Upload your vector <code class="text-[var(--color-text)] font-mono text-[11px]">.svg</code> file (up to 15MB), set optional custom pixel width and height dimensions or select presets (512px, 1024px, 2048px), and click <strong>Convert to PNG</strong> to render a transparent raster graphic.
             </p>
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Mode 2</span>
-              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">PNG to SVG Vector Tracing</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Switch to the PNG to SVG tab and upload your <code class="text-amber-300 font-mono text-[11px]">.png</code> bitmap icon or logo. Adjust the luminance threshold slider (0–255) and select a vector fill color to generate clean bezier curve paths.
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">PNG to SVG Vector Tracing</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
+              Switch to the PNG to SVG tab and upload your <code class="text-[var(--color-text)] font-mono text-[11px]">.png</code> bitmap icon or logo. Adjust the luminance threshold slider (0–255) and select a vector fill color to generate clean bezier curve paths.
             </p>
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Step 3</span>
-              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">Preview, Copy & Export</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">Preview, Copy & Export</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Review your conversion preview instantly. Download your rendered PNG file or click <strong>Copy SVG</strong> to paste clean XML vector code directly into your React, Vue, HTML, or CSS codebase.
             </p>
           </div>
@@ -338,69 +338,69 @@ const relatedTools = [
       </div>
 
       <!-- Section 3: In-Depth Technical Guide: SVG vs PNG (h2) -->
-      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+      <div class="p-6 sm:p-8 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
         <div class="space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             SVG vs PNG: Understanding Vector and Raster Image Formats
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
             Knowing when to use scalable vector graphics (SVG) versus raster bitmap images (PNG) is essential for web performance and responsive design.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-          <div class="p-5 rounded-2xl bg-[#060b17] border border-white/10 space-y-3">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase">
+          <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-3">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase">
               <FileCode size={16} />
               <span>Scalable Vector Graphics (SVG)</span>
             </div>
-            <h3 class="text-sm font-bold text-white">Resolution-Independent Vector Curves</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">Resolution-Independent Vector Curves</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               SVG is an XML-based vector format that uses mathematical formulas (paths, polygons, circles, and bezier curves) to render graphics. Because SVGs are vectors, they scale infinitely to any screen size or DPI without pixelation. They are lightweight and ideal for UI icons, company logos, geometric illustrations, and responsive charts.
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-[#060b17] border border-white/10 space-y-3">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-blue-400 uppercase">
+          <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-3">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase">
               <ImageIcon size={16} />
               <span>Portable Network Graphics (PNG)</span>
             </div>
-            <h3 class="text-sm font-bold text-white">Lossless Raster Pixel Grid with Alpha Transparency</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">Lossless Raster Pixel Grid with Alpha Transparency</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               PNG is a lossless bitmap format composed of a fixed grid of pixels with 8-bit or 24-bit color depth and full alpha channel transparency. PNG is universally supported across all browsers, mobile apps, email clients, and social media platforms where raw SVG markup may not be accepted.
             </p>
           </div>
         </div>
 
         <!-- Best Practices & Use Cases -->
-        <div class="pt-4 border-t border-white/10 space-y-4">
-          <h3 class="text-base font-bold text-white">When to Convert SVG to PNG vs PNG to SVG</h3>
+        <div class="pt-4 border-t border-[var(--color-border)] space-y-4">
+          <h3 class="text-base font-semibold text-[var(--color-text)]">When to Convert SVG to PNG vs PNG to SVG</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
-              <h4 class="text-xs font-bold text-slate-200">Exporting Social & App Icons</h4>
-              <p class="text-[11px] text-slate-400 leading-relaxed">
+            <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-2">
+              <h4 class="text-xs font-semibold text-[var(--color-text)]">Exporting Social & App Icons</h4>
+              <p class="text-[11px] text-[var(--color-text-muted)] leading-relaxed">
                 Platforms like Twitter, LinkedIn, iOS, and Android require PNG image files. Convert your master SVG logo to 512px or 1024px PNGs with preserved transparency.
               </p>
             </div>
 
-            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
-              <h4 class="text-xs font-bold text-slate-200">Vectorizing Bitmap Graphics</h4>
-              <p class="text-[11px] text-slate-400 leading-relaxed">
+            <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-2">
+              <h4 class="text-xs font-semibold text-[var(--color-text)]">Vectorizing Bitmap Graphics</h4>
+              <p class="text-[11px] text-[var(--color-text-muted)] leading-relaxed">
                 Transform scanned black-and-white drawings, PNG silhouettes, and flat icon graphics into scalable SVG paths that can be edited in Figma or Illustrator.
               </p>
             </div>
 
-            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
-              <h4 class="text-xs font-bold text-slate-200">Optimizing Output Files</h4>
-              <p class="text-[11px] text-slate-400 leading-relaxed">
-                If you need to reduce the size of exported PNG files, you can compress them without visual loss using Bugsnip's <a href="/media/image-compressor" class="text-[#EAB308] hover:underline">Image Compressor</a>.
+            <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-2">
+              <h4 class="text-xs font-semibold text-[var(--color-text)]">Optimizing Output Files</h4>
+              <p class="text-[11px] text-[var(--color-text-muted)] leading-relaxed">
+                If you need to reduce the size of exported PNG files, you can compress them without visual loss using Bugsnip's <a href="/media/image-compressor" class="text-[var(--color-accent)] hover:underline">Image Compressor</a>.
               </p>
             </div>
 
-            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
-              <h4 class="text-xs font-bold text-slate-200">Next-Gen Web Formats</h4>
-              <p class="text-[11px] text-slate-400 leading-relaxed">
-                To convert images between WebP, JPG, PNG, and AVIF, explore our <a href="/media/image-format-converter" class="text-[#EAB308] hover:underline">Image Format Converter</a> or crop images with <a href="/media/crop-resize-image" class="text-[#EAB308] hover:underline">Crop & Resize Image</a>.
+            <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-2">
+              <h4 class="text-xs font-semibold text-[var(--color-text)]">Next-Gen Web Formats</h4>
+              <p class="text-[11px] text-[var(--color-text-muted)] leading-relaxed">
+                To convert images between WebP, JPG, PNG, and AVIF, explore our <a href="/media/image-format-converter" class="text-[var(--color-accent)] hover:underline">Image Format Converter</a> or crop images with <a href="/media/crop-resize-image" class="text-[var(--color-accent)] hover:underline">Crop & Resize Image</a>.
               </p>
             </div>
           </div>
@@ -411,16 +411,16 @@ const relatedTools = [
       <div class="space-y-6">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Related Free Media Utilities
             </h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
               Explore more graphics and image utilities for web designers and developers.
             </p>
           </div>
           <a
             href="/media"
-            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#EAB308] hover:underline"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:underline"
           >
             <span>View all media tools</span>
             <ChevronRight size={14} />
@@ -433,26 +433,26 @@ const relatedTools = [
             return (
               <a
                 href={toolItem.href}
-                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#EAB308]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+                class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] transition-all group flex flex-col justify-between space-y-4"
               >
                 <div class="space-y-3">
                   <div class="flex items-center justify-between">
-                    <div class="w-9 h-9 rounded-xl bg-[#EAB308]/10 border border-[#EAB308]/20 flex items-center justify-center text-[#EAB308] group-hover:scale-105 transition-transform">
+                    <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-colors">
                       <Icon size={18} />
                     </div>
-                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                    <span class="text-[10px] font-mono text-[var(--color-text-muted)] px-2 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
                       {toolItem.badge}
                     </span>
                   </div>
-                  <h3 class="text-sm font-bold text-white group-hover:text-[#EAB308] transition-colors">
+                  <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
                     {toolItem.title}
                   </h3>
-                  <p class="text-xs text-slate-400 leading-relaxed">
+                  <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
                     {toolItem.description}
                   </p>
                 </div>
 
-                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#EAB308] group-hover:translate-x-1 transition-transform">
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] transition-colors">
                   <span>Open tool</span>
                   <ArrowRight size={12} />
                 </div>

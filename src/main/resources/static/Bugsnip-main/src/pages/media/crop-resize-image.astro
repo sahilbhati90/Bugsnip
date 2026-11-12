@@ -164,30 +164,30 @@ const relatedTools = [
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" />
   <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
 
-  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+  <section class="py-8 sm:py-10 bg-[var(--color-canvas)] min-h-[90vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-10">
       
       <!-- Semantic Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
-        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+        <ol class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)]">
           <li class="inline-flex items-center">
-            <a href="/" class="hover:text-[#FFB900] transition-colors flex items-center gap-1">
+            <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
               <span>Home</span>
             </a>
           </li>
-          <li class="text-slate-600">/</li>
+          <li class="text-[var(--color-text-subtle-aa)]">/</li>
           <li class="inline-flex items-center">
-            <a href="/media" class="hover:text-[#FFB900] transition-colors">
+            <a href="/media" class="hover:text-[var(--color-accent)] transition-colors">
               <span>Media Utilities</span>
             </a>
           </li>
-          <li class="text-slate-600">/</li>
+          <li class="text-[var(--color-text-subtle-aa)]">/</li>
           <li class="inline-flex items-center">
-            <span class="text-[#FFB900] font-semibold" aria-current="page">Crop & Resize Image</span>
+            <span class="text-[var(--color-text-muted)] font-semibold" aria-current="page">Crop & Resize Image</span>
           </li>
         </ol>
 
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB900]/10 border border-[#FFB900]/20 text-xs font-mono font-semibold text-[#FFB900] uppercase tracking-wider">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
           <Scissors size={14} strokeWidth={2} />
           <span>Media Utilities • Cropper.js & HTML5 Canvas Engine</span>
         </div>
@@ -197,54 +197,54 @@ const relatedTools = [
       <CropResizeImageTool />
 
       <!-- Section 1: Key Features & Benefits (h2) -->
-      <div class="pt-8 border-t border-white/10 space-y-6">
+      <div class="pt-8 border-t border-[var(--color-border)] space-y-6">
         <div class="text-center max-w-3xl mx-auto space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             Why Choose Bugsnip Crop & Resize Image?
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)]">
             A fast, private, and precise browser-based photo editor for cropping, resizing, and transforming images.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Lock size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">100% Client-Side Privacy</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               All pixel scaling, cropping, and canvas re-encoding happen directly in your browser. Your images and documents are never uploaded to remote servers.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900]">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Cpu size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Bicubic Pixel Resizing</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Bicubic Pixel Resizing</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Uses high-precision HTML5 Canvas pixel interpolation to upscale or downscale dimensions cleanly while preserving sharpness and detail.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Scissors size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Aspect Ratio Presets</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Aspect Ratio Presets</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Quickly lock your selection to Square (1:1), Widescreen (16:9), 4:3, 3:2, 9:16 Story, or official Passport Photo (3.5×4.5 cm / 7:9) proportions.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Zap size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Multi-Format Export</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Multi-Format Export</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Export edited graphics to transparent PNG, high-quality JPEG with adjustable compression, or ultra-fast next-gen WebP format instantly.
             </p>
           </div>
@@ -253,12 +253,12 @@ const relatedTools = [
       </div>
 
       <!-- Section 2: Informative Guide / How It Works (h2) -->
-      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+      <div class="p-6 sm:p-8 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
         <div class="space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             How to Crop and Resize Images in Your Browser
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
             Easily crop photo regions, adjust pixel width and height, lock aspect ratios, and export clean graphics for web pages, social media, and avatars.
           </p>
         </div>
@@ -266,34 +266,34 @@ const relatedTools = [
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
           
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Step 1</span>
-              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">1. Upload & Select Crop Region</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">1. Upload & Select Crop Region</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Drag and drop any PNG, JPG, WebP, or SVG file. Use the interactive bounding box to crop freeform or snap to predefined aspect ratios like Square or Passport size.
             </p>
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Step 2</span>
-              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">2. Adjust Dimensions & Transforms</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">2. Adjust Dimensions & Transforms</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Specify exact pixel width and height or use the percentage slider to scale the image. Lock aspect ratios to prevent distortion, and rotate or flip as needed.
             </p>
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Step 3</span>
-              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">3. Choose Format & Download</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">3. Choose Format & Download</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Select your desired export format (PNG, JPEG, or WebP), adjust image quality, and click Download to save the newly cropped and resized graphic immediately.
             </p>
           </div>
@@ -305,16 +305,16 @@ const relatedTools = [
       <div class="space-y-6">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Related Free Media & Developer Tools
             </h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
               Explore more browser-based utilities with 100% private, client-side processing. If you need to reduce file size after resizing, try Bugsnip's Image Compressor.
             </p>
           </div>
           <a
             href="/media"
-            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] hover:underline"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:underline"
           >
             <span>View all media tools</span>
             <ChevronRight size={14} />
@@ -327,26 +327,26 @@ const relatedTools = [
             return (
               <a
                 href={toolItem.href}
-                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FFB900]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+                class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] transition-all group flex flex-col justify-between space-y-4"
               >
                 <div class="space-y-3">
                   <div class="flex items-center justify-between">
-                    <div class="w-9 h-9 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900] group-hover:scale-105 transition-transform">
+                    <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-colors">
                       <Icon size={18} />
                     </div>
-                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                    <span class="text-[10px] font-mono text-[var(--color-text-muted)] px-2 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
                       {toolItem.badge}
                     </span>
                   </div>
-                  <h3 class="text-sm font-bold text-white group-hover:text-[#FFB900] transition-colors">
+                  <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
                     {toolItem.title}
                   </h3>
-                  <p class="text-xs text-slate-400 leading-relaxed">
+                  <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
                     {toolItem.description}
                   </p>
                 </div>
 
-                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] group-hover:translate-x-1 transition-transform">
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] transition-colors">
                   <span>Open tool</span>
                   <ArrowRight size={12} />
                 </div>

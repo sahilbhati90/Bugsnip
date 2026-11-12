@@ -1,83 +1,322 @@
 ---
-import { Bug, Search, Command, Code2, Image, FileType2, KeyRound, Zap } from 'lucide-react';
+import { ArrowRight, Search, Terminal, Braces, Copy, Check } from 'lucide-astro';
+import { toolsConfig } from '../../config/tools';
+
+const totalTools = toolsConfig.length;
+const quickTools = [
+  { label: 'JSON Formatter', href: '/dev/json-formatter' },
+  { label: 'JWT Decoder', href: '/dev/jwt-decoder-encoder' },
+  { label: 'Regex Tester', href: '/dev/regex-tester' },
+  { label: 'Image Compressor', href: '/media/image-compressor' },
+  { label: 'Merge & Split PDF', href: '/student/merge-split-pdf' },
+];
 ---
 
-<section class="relative pt-20 pb-28 md:pt-28 md:pb-36 overflow-hidden bg-grid-hero border-b border-white/5">
-  <!-- Radial Glow Spotlight -->
-  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#FF5722]/10 blur-[120px] rounded-full pointer-events-none"></div>
+<section class="w-full bg-[var(--color-canvas)] border-b border-[var(--color-border)]">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Column: Positioning & Actions -->
+      <div class="lg:col-span-6 space-y-6">
+        <p class="font-mono text-[12px] leading-4 uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+          Client-side workspace · Zero uploads
+        </p>
 
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-    
-    <!-- Top Pill Badge -->
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d162b]/90 border border-white/10 text-xs text-slate-300 font-medium tracking-wide shadow-lg mb-8 hover:border-[#FF5722]/40 transition-colors cursor-default">
-      <Bug size={16} strokeWidth={2} className="text-orange-500" />
-      <span>62 utilities · zero servers</span>
-    </div>
+        <h1 class="text-[36px] sm:text-[48px] font-semibold tracking-[-0.04em] leading-[1.1] text-[var(--color-text)]">
+          Developer utilities and coding practice in one local workspace.
+        </h1>
 
-    <!-- H1 Main Heading -->
-    <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-6 max-w-4xl mx-auto">
-      Every Web Utility Tool You Need. <span class="text-white">Blazing Fast</span> & Client-Side.
-    </h1>
+        <p class="text-[16px] sm:text-[18px] leading-[28px] text-[var(--color-text-muted)] max-w-[520px]">
+          Run {totalTools} browser utilities—JSON formatting, JWT inspection, regex testing, image compression, and PDF merging—without sending files to a server, alongside a structured problems IDE.
+        </p>
 
-    <!-- Subheading (Orange Accented) -->
-    <p class="text-lg sm:text-xl text-[#FF5722] max-w-2xl mx-auto font-medium leading-relaxed mb-10">
-      Format, compress, and edit instantly. 100% free, private, and powered by browser-level processing.
-    </p>
+        <!-- Primary / Secondary / Command Bar Actions -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="#tools-directory"
+            class="h-11 px-5 rounded-[6px] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] text-[14px] font-medium inline-flex items-center gap-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+          >
+            <span>Browse tools</span>
+            <ArrowRight size={16} strokeWidth={1.75} />
+          </a>
 
-    <!-- Hero Search Bar (Central Interactive Search Input) -->
-    <div class="max-w-2xl mx-auto mb-8">
-      <button 
-        id="hero-search-btn"
-        class="w-full flex items-center justify-between px-5 py-4 rounded-xl bg-[#0b1328]/90 hover:bg-[#0e1833] border border-white/15 hover:border-[#FF5722]/60 text-left transition-all duration-200 group shadow-2xl hover:shadow-[0_0_30px_rgba(255,87,34,0.15)] cursor-pointer"
-      >
-        <div class="flex items-center gap-3.5 text-slate-400 group-hover:text-slate-200 text-sm sm:text-base">
-          <Search size={20} strokeWidth={1.75} className="text-slate-400 group-hover:text-[#FF5722] transition-colors" />
-          <span class="font-normal">Search all utilities — try &ldquo;<span class="text-slate-300">compress image</span>&rdquo;</span>
+          <a
+            href="/problems"
+            class="h-11 px-5 rounded-[6px] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-[var(--color-text)] text-[14px] font-medium inline-flex items-center gap-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+          >
+            <Terminal size={16} strokeWidth={1.5} class="text-[var(--color-text-muted)]" />
+            <span>Coding problems</span>
+          </a>
+
+          <button
+            id="hero-search-btn"
+            type="button"
+            class="h-11 px-3.5 rounded-[6px] bg-[var(--color-surface)] hover:bg-[var(--color-surface-raised)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] text-[14px] inline-flex items-center gap-2.5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+          >
+            <Search size={15} strokeWidth={1.5} />
+            <span>Quick find</span>
+            <kbd class="font-mono text-[12px] text-[var(--color-text-subtle-aa)] px-1.5 py-0.5 rounded-[4px] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
+              Ctrl+K
+            </kbd>
+          </button>
         </div>
-        <kbd class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-medium text-slate-300 bg-white/10 border border-white/15 rounded-md shadow-inner group-hover:border-white/30 transition-colors">
-          <Command size={12} strokeWidth={1.75} /> K
-        </kbd>
-      </button>
-    </div>
 
-    <!-- Quick Filter Tag Pills -->
-    <div class="flex flex-wrap items-center justify-center gap-2.5 max-w-3xl mx-auto text-xs sm:text-sm">
-      <button 
-        data-open-tool="json-formatter"
-        class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d162a] border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 hover:bg-[#121f3d] transition-all cursor-pointer"
-      >
-        <Code2 size={16} strokeWidth={1.75} className="text-[#FF5722]" />
-        <span>JSON Formatter</span>
-      </button>
-      <button 
-        data-open-tool="image-compressor"
-        class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d162a] border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 hover:bg-[#121f3d] transition-all cursor-pointer"
-      >
-        <Image size={16} strokeWidth={1.75} className="text-[#EAB308]" />
-        <span>Image Compressor</span>
-      </button>
-      <button 
-        data-open-tool="pdf-merger"
-        class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d162a] border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 hover:bg-[#121f3d] transition-all cursor-pointer"
-      >
-        <FileType2 size={16} strokeWidth={1.75} className="text-[#22C55E]" />
-        <span>PDF to Word</span>
-      </button>
-      <button 
-        data-open-tool="jwt-decoder"
-        class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d162a] border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 hover:bg-[#121f3d] transition-all cursor-pointer"
-      >
-        <KeyRound size={16} strokeWidth={1.75} className="text-[#FF5722]" />
-        <span>JWT Decoder</span>
-      </button>
-      <button 
-        data-open-tool="color-converter"
-        class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d162a] border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 hover:bg-[#121f3d] transition-all cursor-pointer"
-      >
-        <Zap size={16} strokeWidth={1.75} className="text-purple-400" />
-        <span>CSS Gradient</span>
-      </button>
-    </div>
+        <!-- Direct Quick Links -->
+        <div class="pt-2 flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[12px] text-[var(--color-text-subtle-aa)] mr-1">
+            Direct:
+          </span>
+          {quickTools.map((item) => (
+            <a
+              href={item.href}
+              class="px-2.5 py-1 rounded-[6px] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-raised)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-mono text-[12px] leading-4 transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
 
+      <!-- Right Column: Live Interactive Tool Preview Panel -->
+      <div class="lg:col-span-6">
+        <div class="rounded-[12px] bg-[var(--color-surface)] border border-[var(--color-border)] overflow-hidden">
+          <!-- Panel Header & Mode Tabs -->
+          <div class="px-4 py-2.5 border-b border-[var(--color-border)] bg-[var(--color-surface-raised)] flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-1" role="tablist" aria-label="Workspace preview tabs">
+              <button
+                type="button"
+                id="hero-tab-json"
+                role="tab"
+                aria-selected="true"
+                aria-controls="hero-panel-json"
+                class="hero-preview-tab h-7 px-3 rounded-[6px] font-mono text-[12px] border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-text)] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                data-hero-tab="json"
+              >
+                <Braces size={13} strokeWidth={1.5} class="text-[var(--color-accent)]" />
+                <span>json_formatter</span>
+              </button>
+              <button
+                type="button"
+                id="hero-tab-problem"
+                role="tab"
+                aria-selected="false"
+                aria-controls="hero-panel-problem"
+                class="hero-preview-tab h-7 px-3 rounded-[6px] font-mono text-[12px] border border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                data-hero-tab="problem"
+              >
+                <Terminal size={13} strokeWidth={1.5} />
+                <span>two_sum.py</span>
+              </button>
+            </div>
+
+            <span class="font-mono text-[12px] text-[var(--color-text-subtle-aa)]">
+              local runtime · 0 B sent
+            </span>
+          </div>
+
+          <!-- Panel 1: Interactive JSON Formatter Sandbox -->
+          <div id="hero-panel-json" role="tabpanel" aria-labelledby="hero-tab-json" class="p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[12px] text-[var(--color-text-muted)]">
+                Try live JSON formatting in the preview
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  id="hero-json-beautify"
+                  class="h-7 px-2.5 rounded-[6px] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-[12px] transition-colors cursor-pointer"
+                >
+                  Format
+                </button>
+                <button
+                  type="button"
+                  id="hero-json-minify"
+                  class="h-7 px-2.5 rounded-[6px] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-mono text-[12px] transition-colors cursor-pointer"
+                >
+                  Minify
+                </button>
+                <button
+                  type="button"
+                  id="hero-json-copy"
+                  class="h-7 px-2 rounded-[6px] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] inline-flex items-center justify-center transition-colors cursor-pointer"
+                  aria-label="Copy JSON sample"
+                  title="Copy JSON sample"
+                >
+                  <Copy id="hero-copy-icon" size={13} strokeWidth={1.5} />
+                  <Check id="hero-check-icon" size={13} strokeWidth={1.75} class="hidden text-[var(--color-success)]" />
+                </button>
+              </div>
+            </div>
+
+            <textarea
+              id="hero-json-editor"
+              spellcheck="false"
+              rows={9}
+              aria-label="Interactive JSON preview editor"
+              class="w-full rounded-[6px] bg-[var(--color-canvas)] border border-[var(--color-border)] focus:border-[var(--color-accent)] focus:outline-none p-3 font-mono text-[13px] leading-[20px] text-[var(--color-text)] resize-none"
+            >{`{
+  "service": "bugsnip-runtime",
+  "mode": "client-side",
+  "tools": 43,
+  "networkUploads": false,
+  "formats": ["json", "jwt", "pdf", "webp"]
+}`}</textarea>
+
+            <div class="flex items-center justify-between text-[12px] font-mono">
+              <span id="hero-json-status" class="text-[var(--color-success)]">
+                Valid JSON · 5 keys
+              </span>
+              <a
+                href="/dev/json-formatter"
+                class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] inline-flex items-center gap-1 transition-colors"
+              >
+                <span>Open full formatter</span>
+                <ArrowRight size={13} strokeWidth={1.5} />
+              </a>
+            </div>
+          </div>
+
+          <!-- Panel 2: Coding Problem & AI Hint Preview -->
+          <div id="hero-panel-problem" role="tabpanel" aria-labelledby="hero-tab-problem" class="hidden p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[12px] text-[var(--color-text-subtle-aa)]">#01</span>
+                <span class="text-[14px] font-semibold text-[var(--color-text)]">Two Sum</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-[9999px] bg-[var(--color-diff-easy-bg)] text-[var(--color-diff-easy)] font-mono text-[12px] font-medium">
+                Easy
+              </span>
+            </div>
+
+            <pre class="rounded-[6px] bg-[var(--color-canvas)] border border-[var(--color-border)] p-3 font-mono text-[13px] leading-[20px] text-[var(--color-text)] overflow-x-auto"><code><span class="text-[var(--color-text-subtle-aa)]"># O(n) single-pass index lookup</span>
+def two_sum(nums: list[int], target: int) -&gt; list[int]:
+    seen: dict[int, int] = &#123;&#125;
+    for i, value in enumerate(nums):
+        need = target - value
+        if need in seen:
+            return [seen[need], i]
+        seen[value] = i
+    return []</code></pre>
+
+            <div class="rounded-[6px] bg-[var(--color-surface-raised)] border border-[var(--color-border)] p-3 space-y-1">
+              <p class="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+                Complexity check
+              </p>
+              <p class="text-[13px] leading-[20px] text-[var(--color-text-muted)]">
+                Time: <span class="font-mono text-[var(--color-text)]">O(n)</span> · Space: <span class="font-mono text-[var(--color-text)]">O(n)</span>. Avoid nested loops by storing visited value indices as keys.
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between text-[12px] font-mono">
+              <span class="text-[var(--color-text-subtle-aa)]">
+                Multi-language execution IDE
+              </span>
+              <a
+                href="/problems/two-sum"
+                class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] inline-flex items-center gap-1 transition-colors"
+              >
+                <span>Open problem</span>
+                <ArrowRight size={13} strokeWidth={1.5} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.hero-preview-tab');
+  const jsonPanel = document.getElementById('hero-panel-json');
+  const problemPanel = document.getElementById('hero-panel-problem');
+
+  function activateTab(name: string) {
+    tabs.forEach((btn) => {
+      const isSelected = btn.getAttribute('data-hero-tab') === name;
+      btn.setAttribute('aria-selected', String(isSelected));
+      if (isSelected) {
+        btn.classList.add('border-[var(--color-border-strong)]', 'bg-[var(--color-surface)]', 'text-[var(--color-text)]');
+        btn.classList.remove('border-transparent', 'text-[var(--color-text-muted)]');
+      } else {
+        btn.classList.remove('border-[var(--color-border-strong)]', 'bg-[var(--color-surface)]', 'text-[var(--color-text)]');
+        btn.classList.add('border-transparent', 'text-[var(--color-text-muted)]');
+      }
+    });
+
+    if (name === 'problem') {
+      jsonPanel?.classList.add('hidden');
+      problemPanel?.classList.remove('hidden');
+    } else {
+      problemPanel?.classList.add('hidden');
+      jsonPanel?.classList.remove('hidden');
+    }
+  }
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activateTab(btn.getAttribute('data-hero-tab') || 'json');
+    });
+  });
+
+  const editor = document.getElementById('hero-json-editor') as HTMLTextAreaElement | null;
+  const statusEl = document.getElementById('hero-json-status');
+  const beautifyBtn = document.getElementById('hero-json-beautify');
+  const minifyBtn = document.getElementById('hero-json-minify');
+  const copyBtn = document.getElementById('hero-json-copy');
+  const copyIcon = document.getElementById('hero-copy-icon');
+  const checkIcon = document.getElementById('hero-check-icon');
+
+  function setStatus(ok: boolean, msg: string) {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.className = ok ? 'text-[var(--color-success)]' : 'text-[var(--color-error)]';
+  }
+
+  function validateEditor(): any | null {
+    if (!editor) return null;
+    try {
+      const parsed = JSON.parse(editor.value);
+      const count = Array.isArray(parsed)
+        ? `${parsed.length} items`
+        : parsed && typeof parsed === 'object'
+          ? `${Object.keys(parsed).length} keys`
+          : typeof parsed;
+      setStatus(true, `Valid JSON · ${count}`);
+      return parsed;
+    } catch (err: any) {
+      setStatus(false, `Syntax error: ${err?.message || 'Invalid JSON'}`);
+      return null;
+    }
+  }
+
+  editor?.addEventListener('input', validateEditor);
+
+  beautifyBtn?.addEventListener('click', () => {
+    const parsed = validateEditor();
+    if (parsed !== null && editor) {
+      editor.value = JSON.stringify(parsed, null, 2);
+    }
+  });
+
+  minifyBtn?.addEventListener('click', () => {
+    const parsed = validateEditor();
+    if (parsed !== null && editor) {
+      editor.value = JSON.stringify(parsed);
+    }
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!editor) return;
+    try {
+      await navigator.clipboard.writeText(editor.value);
+      copyIcon?.classList.add('hidden');
+      checkIcon?.classList.remove('hidden');
+      setTimeout(() => {
+        checkIcon?.classList.add('hidden');
+        copyIcon?.classList.remove('hidden');
+      }, 1500);
+    } catch {
+      // Clipboard unavailable in restricted context
+    }
+  });
+</script>

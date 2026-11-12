@@ -142,13 +142,13 @@ const IconComponent = toolIcons[tool.id] || Code2;
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdSchema)} />
   )}
 
-  <section class="py-12 bg-[#060b17] min-h-[70vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="py-10 sm:py-12 bg-[var(--color-canvas)] min-h-[70vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
       
       <!-- Back Navigation -->
-      <a href="/" class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-[#FF5722] mb-6 transition-colors">
-        <ArrowLeft size={14} strokeWidth={2} />
-        <span>Back to Directory</span>
+      <a href="/" class="inline-flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] mb-6 transition-colors">
+        <ArrowLeft size={14} strokeWidth={1.5} />
+        <span>Back to directory</span>
       </a>
 
       {isJsonFormatter ? (
@@ -157,9 +157,9 @@ const IconComponent = toolIcons[tool.id] || Code2;
         <JsonFormatterTool
           defaultAction="minify"
           defaultRightTab="editor"
-          headingTitle="Fast Client-Side JSON Minifier & Payload Compressor"
-          seoParagraph1="Minifying JSON payloads is an essential optimization for modern API endpoints, web applications, and cloud microservices. By removing unnecessary whitespace, tabs, and line breaks, minification significantly decreases payload file size. This reduction minimizes network latency, speeds up data transmission over HTTP, and optimizes overall API bandwidth usage."
-          seoParagraph2="Bugsnip’s online JSON Minifier operates 100% client-side inside your browser runtime. Your raw JSON strings, private configuration files, and payload data are compressed locally without ever being transmitted to external servers. Experience instant, zero-latency payload minification with total privacy."
+          headingTitle="Client-Side JSON Minifier & Payload Compressor"
+          seoParagraph1="Minifying JSON payloads is a practical optimization for API endpoints, web applications, and cloud services. By removing unnecessary whitespace, tabs, and line breaks, minification decreases payload file size and reduces HTTP transfer time."
+          seoParagraph2="Bugsnip’s online JSON Minifier operates 100% client-side inside your browser runtime. Your raw JSON strings, configuration files, and payload data are compressed locally without leaving your machine."
           faqs={[
             {
               question: "Why should I minify JSON payloads?",
@@ -176,28 +176,28 @@ const IconComponent = toolIcons[tool.id] || Code2;
       ) : (
         <>
           <!-- Tool Header Banner -->
-          <div class="p-8 rounded-3xl bg-[#091124] border border-white/10 mb-8 shadow-2xl">
-            <div class="flex items-center gap-4 mb-4">
-              <div class="w-12 h-12 rounded-2xl bg-[#FF5722]/20 border border-[#FF5722]/40 flex items-center justify-center text-[#FF5722] shrink-0">
-                <IconComponent size={24} strokeWidth={1.75} />
+          <div class="p-6 sm:p-8 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] mb-6">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)] shrink-0 mt-0.5">
+                <IconComponent size={20} strokeWidth={1.5} />
               </div>
               <div>
-                <span class="text-xs font-mono font-semibold uppercase tracking-widest text-[#FF5722]">
-                  {tool.category} Suite
+                <span class="block text-xs font-mono font-medium uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-1">
+                  {tool.category} suite
                 </span>
-                <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                <h1 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
                   {tool.title}
                 </h1>
               </div>
             </div>
 
-            <p class="text-slate-300 text-base leading-relaxed max-w-3xl">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed max-w-3xl">
               {tool.fullDescription}
             </p>
 
-            <div class="mt-6 flex flex-wrap gap-2">
+            <div class="mt-5 flex flex-wrap gap-2">
               {tool.keywords.map((kw) => (
-                <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-slate-400 font-mono">
+                <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)] font-mono">
                   #{kw}
                 </span>
               ))}
@@ -205,17 +205,17 @@ const IconComponent = toolIcons[tool.id] || Code2;
           </div>
 
           <!-- Interactive Tool Trigger CTA -->
-          <div class="p-10 rounded-3xl bg-[#0b142b] border border-white/10 text-center space-y-4">
-            <h2 class="text-2xl font-bold text-white">Launch Tool Instance</h2>
-            <p class="text-sm text-slate-400 max-w-md mx-auto">
-              Execute this utility 100% offline inside your browser sandbox.
+          <div class="p-8 sm:p-10 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] text-center space-y-4">
+            <h2 class="text-xl font-semibold text-[var(--color-text)]">Launch Tool Instance</h2>
+            <p class="text-sm text-[var(--color-text-muted)] max-w-md mx-auto">
+              Execute this utility offline inside your browser sandbox.
             </p>
             <button 
               data-open-tool={tool.id}
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5722] text-white font-bold text-sm hover:bg-[#ff6c3b] transition-all cursor-pointer shadow-lg shadow-[#FF5722]/20"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-on-accent)] font-medium text-sm hover:bg-[var(--color-accent-hover)] transition-colors cursor-pointer"
             >
               <span>Open {tool.title}</span>
-              <ChevronRight size={16} strokeWidth={2} />
+              <ChevronRight size={16} strokeWidth={1.5} />
             </button>
           </div>
 

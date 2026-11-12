@@ -37,24 +37,24 @@ import {
 <div id="email-signature-app" class="space-y-8">
   
   <!-- Header Control Card -->
-  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+  <div class="p-5 sm:p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] transition-all">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       
       <!-- Title & Badges -->
       <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-[#A855F7]/15 border border-[#A855F7]/30 flex items-center justify-center text-[#A855F7] shrink-0 shadow-lg shadow-[#A855F7]/10">
+        <div class="w-12 h-12 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] shrink-0">
           <Mail size={24} strokeWidth={1.75} />
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h1 class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Email Signature Generator
             </h1>
-            <span class="px-2.5 py-0.5 rounded-full bg-[#A855F7]/10 border border-[#A855F7]/25 text-[10px] font-mono font-semibold text-[#A855F7] uppercase tracking-wider flex items-center gap-1">
+            <span class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[10px] font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider flex items-center gap-1">
               <Sparkles size={10} /> AI SUITE
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">
+          <p class="text-xs text-[var(--color-text-muted)] mt-1">
             Design professional, responsive HTML email signatures with live preview & 100% email client compatibility.
           </p>
         </div>
@@ -62,15 +62,15 @@ import {
 
       <!-- Header Quick Badges & Preset Controls -->
       <div class="flex flex-wrap items-center gap-2">
-        <button id="esg-btn-sample" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#A855F7]/15 hover:bg-[#A855F7]/25 border border-[#A855F7]/30 text-xs font-mono font-semibold text-[#A855F7] transition-all cursor-pointer">
+        <button id="esg-btn-sample" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-accent)]/15 hover:bg-[var(--color-accent)]/25 border border-[var(--color-accent)] text-xs font-mono font-semibold text-[var(--color-accent)] transition-all cursor-pointer">
           <Sparkles size={13} />
           <span>Load Sample Data</span>
         </button>
-        <button id="esg-btn-clear" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 transition-all cursor-pointer">
+        <button id="esg-btn-clear" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] transition-all cursor-pointer">
           <RefreshCw size={13} />
           <span>Reset</span>
         </button>
-        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-emerald-400 font-mono">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-emerald-400 font-mono">
           <ShieldCheck size={14} />
           <span>100% Private Engine</span>
         </div>
@@ -80,12 +80,12 @@ import {
   </div>
 
   <!-- Validation / Toast Alert Banner -->
-  <div id="esg-toast-banner" class="hidden p-4 rounded-2xl transition-all duration-300 flex items-center justify-between gap-4 font-mono text-xs shadow-lg">
+  <div id="esg-toast-banner" class="hidden p-4 rounded-[var(--radius-card)] transition-all duration-300 flex items-center justify-between gap-4 font-mono text-xs">
     <div class="flex items-center gap-3">
       <span id="esg-toast-icon"></span>
       <span id="esg-toast-msg" class="font-medium"></span>
     </div>
-    <button id="esg-toast-close" type="button" class="text-current opacity-70 hover:opacity-100 text-sm font-bold">&times;</button>
+    <button id="esg-toast-close" type="button" class="text-current opacity-70 hover:opacity-100 text-sm font-semibold">&times;</button>
   </div>
 
   <!-- Workspace Grid: 2 Columns -->
@@ -95,51 +95,51 @@ import {
     <div class="lg:col-span-5 space-y-6">
       
       <!-- Section 1: Template Picker -->
-      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
-        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2 border-b border-white/10 pb-3">
-          <LayoutGrid size={15} className="text-[#A855F7]" />
+      <div class="p-5 sm:p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
+        <h2 class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center gap-2 border-b border-[var(--color-border)] pb-3">
+          <LayoutGrid size={15} className="text-[var(--color-accent)]" />
           <span>1. Select Layout Template</span>
         </h2>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" data-template="classic" class="esg-tpl-btn active p-3 rounded-xl border bg-white/5 text-left transition-all cursor-pointer flex flex-col justify-between">
+          <button type="button" data-template="classic" class="esg-tpl-btn active p-3 rounded-[var(--radius-card)] border bg-[var(--color-surface-raised)] text-left transition-all cursor-pointer flex flex-col justify-between">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-mono font-bold text-white">Classic</span>
-              <span class="esg-tpl-check w-4 h-4 rounded-full bg-[#A855F7] text-white flex items-center justify-center text-[10px]"><Check size={10} /></span>
+              <span class="text-xs font-mono font-semibold text-[var(--color-text)]">Classic</span>
+              <span class="esg-tpl-check w-4 h-4 rounded-full bg-[var(--color-accent)] text-[var(--color-on-accent)] flex items-center justify-center text-[10px]"><Check size={10} /></span>
             </div>
-            <p class="text-[11px] text-slate-400">Photo left, vertical divider line</p>
+            <p class="text-[11px] text-[var(--color-text-muted)]">Photo left, vertical divider line</p>
           </button>
 
-          <button type="button" data-template="modern" class="esg-tpl-btn p-3 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer flex flex-col justify-between">
+          <button type="button" data-template="modern" class="esg-tpl-btn p-3 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] text-left transition-all cursor-pointer flex flex-col justify-between">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-mono font-bold text-white">Modern</span>
-              <span class="esg-tpl-check hidden w-4 h-4 rounded-full bg-[#A855F7] text-white flex items-center justify-center text-[10px]"><Check size={10} /></span>
+              <span class="text-xs font-mono font-semibold text-[var(--color-text)]">Modern</span>
+              <span class="esg-tpl-check hidden w-4 h-4 rounded-full bg-[var(--color-accent)] text-[var(--color-on-accent)] flex items-center justify-center text-[10px]"><Check size={10} /></span>
             </div>
-            <p class="text-[11px] text-slate-400">Horizontal bar, top header style</p>
+            <p class="text-[11px] text-[var(--color-text-muted)]">Horizontal bar, top header style</p>
           </button>
 
-          <button type="button" data-template="minimal" class="esg-tpl-btn p-3 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer flex flex-col justify-between">
+          <button type="button" data-template="minimal" class="esg-tpl-btn p-3 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] text-left transition-all cursor-pointer flex flex-col justify-between">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-mono font-bold text-white">Minimal</span>
-              <span class="esg-tpl-check hidden w-4 h-4 rounded-full bg-[#A855F7] text-white flex items-center justify-center text-[10px]"><Check size={10} /></span>
+              <span class="text-xs font-mono font-semibold text-[var(--color-text)]">Minimal</span>
+              <span class="esg-tpl-check hidden w-4 h-4 rounded-full bg-[var(--color-accent)] text-[var(--color-on-accent)] flex items-center justify-center text-[10px]"><Check size={10} /></span>
             </div>
-            <p class="text-[11px] text-slate-400">Text-focused, clean left accent</p>
+            <p class="text-[11px] text-[var(--color-text-muted)]">Text-focused, clean left accent</p>
           </button>
 
-          <button type="button" data-template="compact" class="esg-tpl-btn p-3 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer flex flex-col justify-between">
+          <button type="button" data-template="compact" class="esg-tpl-btn p-3 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] text-left transition-all cursor-pointer flex flex-col justify-between">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-mono font-bold text-white">Compact</span>
-              <span class="esg-tpl-check hidden w-4 h-4 rounded-full bg-[#A855F7] text-white flex items-center justify-center text-[10px]"><Check size={10} /></span>
+              <span class="text-xs font-mono font-semibold text-[var(--color-text)]">Compact</span>
+              <span class="esg-tpl-check hidden w-4 h-4 rounded-full bg-[var(--color-accent)] text-[var(--color-on-accent)] flex items-center justify-center text-[10px]"><Check size={10} /></span>
             </div>
-            <p class="text-[11px] text-slate-400">2-line inline layout, small space</p>
+            <p class="text-[11px] text-[var(--color-text-muted)]">2-line inline layout, small space</p>
           </button>
         </div>
       </div>
 
       <!-- Section 2: Personal & Contact Details -->
-      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
-        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2 border-b border-white/10 pb-3">
-          <User size={15} className="text-[#A855F7]" />
+      <div class="p-5 sm:p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
+        <h2 class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center gap-2 border-b border-[var(--color-border)] pb-3">
+          <User size={15} className="text-[var(--color-accent)]" />
           <span>2. Personal & Contact Details</span>
         </h2>
 
@@ -147,81 +147,81 @@ import {
           <!-- Full Name -->
           <div>
             <div class="flex justify-between items-center mb-1">
-              <label for="esg-input-name" class="block text-xs font-mono text-slate-300">
-                Full Name <span class="text-rose-400 font-bold">*</span>
+              <label for="esg-input-name" class="block text-xs font-mono text-[var(--color-text-muted)]">
+                Full Name <span class="text-rose-400 font-semibold">*</span>
               </label>
-              <span id="esg-name-warn" class="hidden text-[10px] font-mono text-rose-400 font-bold">Required field</span>
+              <span id="esg-name-warn" class="hidden text-[10px] font-mono text-rose-400 font-semibold">Required field</span>
             </div>
             <div class="relative">
-              <input id="esg-input-name" type="text" placeholder="e.g. Sarah Jenkins" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+              <input id="esg-input-name" type="text" placeholder="e.g. Sarah Jenkins" class="w-full px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-sm focus:outline-none focus:border-[var(--color-accent)] transition-all" />
             </div>
           </div>
 
           <!-- Job Title & Company -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="esg-input-title" class="block text-xs font-mono text-slate-300 mb-1">Job Title</label>
-              <input id="esg-input-title" type="text" placeholder="e.g. Lead Designer" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+              <label for="esg-input-title" class="block text-xs font-mono text-[var(--color-text-muted)] mb-1">Job Title</label>
+              <input id="esg-input-title" type="text" placeholder="e.g. Lead Designer" class="w-full px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-sm focus:outline-none focus:border-[var(--color-accent)] transition-all" />
             </div>
             <div>
-              <label for="esg-input-company" class="block text-xs font-mono text-slate-300 mb-1">Company Name</label>
-              <input id="esg-input-company" type="text" placeholder="e.g. Acme Studio" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+              <label for="esg-input-company" class="block text-xs font-mono text-[var(--color-text-muted)] mb-1">Company Name</label>
+              <input id="esg-input-company" type="text" placeholder="e.g. Acme Studio" class="w-full px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-sm focus:outline-none focus:border-[var(--color-accent)] transition-all" />
             </div>
           </div>
 
           <!-- Phone & Email -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="esg-input-phone" class="block text-xs font-mono text-slate-300 mb-1">Phone Number</label>
-              <input id="esg-input-phone" type="text" placeholder="+1 (555) 019-2834" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+              <label for="esg-input-phone" class="block text-xs font-mono text-[var(--color-text-muted)] mb-1">Phone Number</label>
+              <input id="esg-input-phone" type="text" placeholder="+1 (555) 019-2834" class="w-full px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-sm focus:outline-none focus:border-[var(--color-accent)] transition-all" />
             </div>
             <div>
-              <label for="esg-input-email" class="block text-xs font-mono text-slate-300 mb-1">Email Address</label>
-              <input id="esg-input-email" type="email" placeholder="sarah@acmestudio.com" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+              <label for="esg-input-email" class="block text-xs font-mono text-[var(--color-text-muted)] mb-1">Email Address</label>
+              <input id="esg-input-email" type="email" placeholder="sarah@acmestudio.com" class="w-full px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-sm focus:outline-none focus:border-[var(--color-accent)] transition-all" />
             </div>
           </div>
 
           <!-- Website & Address -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="esg-input-website" class="block text-xs font-mono text-slate-300 mb-1">Website URL</label>
-              <input id="esg-input-website" type="text" placeholder="https://acmestudio.com" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+              <label for="esg-input-website" class="block text-xs font-mono text-[var(--color-text-muted)] mb-1">Website URL</label>
+              <input id="esg-input-website" type="text" placeholder="https://acmestudio.com" class="w-full px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-sm focus:outline-none focus:border-[var(--color-accent)] transition-all" />
             </div>
             <div>
-              <label for="esg-input-address" class="block text-xs font-mono text-slate-300 mb-1">Office Address</label>
-              <input id="esg-input-address" type="text" placeholder="New York, NY 10001" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-sm focus:outline-none focus:border-[#A855F7] transition-all" />
+              <label for="esg-input-address" class="block text-xs font-mono text-[var(--color-text-muted)] mb-1">Office Address</label>
+              <input id="esg-input-address" type="text" placeholder="New York, NY 10001" class="w-full px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-sm focus:outline-none focus:border-[var(--color-accent)] transition-all" />
             </div>
           </div>
         </div>
       </div>
 
       <!-- Section 3: Media Images (Photo & Logo) -->
-      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
-        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center justify-between border-b border-white/10 pb-3">
+      <div class="p-5 sm:p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
+        <h2 class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center justify-between border-b border-[var(--color-border)] pb-3">
           <span class="flex items-center gap-2">
-            <ImageIcon size={15} className="text-[#A855F7]" />
+            <ImageIcon size={15} className="text-[var(--color-accent)]" />
             <span>3. Images (Photo & Logo)</span>
           </span>
-          <span class="text-[10px] text-slate-400 normal-case font-sans">Optional</span>
+          <span class="text-[10px] text-[var(--color-text-muted)] normal-case font-sans">Optional</span>
         </h2>
 
         <!-- Profile Photo -->
         <div class="space-y-2">
-          <label class="block text-xs font-mono text-slate-300">Profile Photo</label>
+          <label class="block text-xs font-mono text-[var(--color-text-muted)]">Profile Photo</label>
           <div class="flex items-center gap-2">
-            <div id="esg-thumb-photo-container" class="w-9 h-9 rounded-xl bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center text-slate-500">
+            <div id="esg-thumb-photo-container" class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] overflow-hidden shrink-0 flex items-center justify-center text-[var(--color-text-subtle-aa)]">
               <img id="esg-thumb-photo" src="" class="hidden w-full h-full object-cover" alt="Photo Preview" />
               <User id="esg-thumb-photo-icon" size={16} />
             </div>
-            <input id="esg-input-photo-url" type="text" placeholder="Image URL (e.g. https://...)" class="flex-1 px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+            <input id="esg-input-photo-url" type="text" placeholder="Image URL (e.g. https://...)" class="min-w-0 flex-1 px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs focus:outline-none focus:border-[var(--color-accent)] transition-all" />
             
-            <label for="esg-file-photo" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs cursor-pointer shrink-0 transition-colors flex items-center gap-1">
+            <label for="esg-file-photo" class="px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs cursor-pointer shrink-0 transition-colors flex items-center gap-1">
               <Upload size={12} />
               <span>Upload</span>
             </label>
             <input id="esg-file-photo" type="file" accept="image/*" class="hidden" />
 
-            <button id="esg-btn-photo-clear" type="button" title="Remove photo" class="p-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border border-white/10 transition-colors">
+            <button id="esg-btn-photo-clear" type="button" title="Remove photo" class="p-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-rose-500/20 text-[var(--color-text-muted)] hover:text-rose-400 border border-[var(--color-border)] transition-colors">
               <Trash2 size={14} />
             </button>
           </div>
@@ -229,84 +229,84 @@ import {
 
         <!-- Company Logo -->
         <div class="space-y-2">
-          <label class="block text-xs font-mono text-slate-300">Company Logo</label>
+          <label class="block text-xs font-mono text-[var(--color-text-muted)]">Company Logo</label>
           <div class="flex items-center gap-2">
-            <div id="esg-thumb-logo-container" class="w-9 h-9 rounded-xl bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center text-slate-500">
+            <div id="esg-thumb-logo-container" class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] overflow-hidden shrink-0 flex items-center justify-center text-[var(--color-text-subtle-aa)]">
               <img id="esg-thumb-logo" src="" class="hidden w-full h-full object-contain p-1" alt="Logo Preview" />
               <Building id="esg-thumb-logo-icon" size={16} />
             </div>
-            <input id="esg-input-logo-url" type="text" placeholder="Logo URL (e.g. https://...)" class="flex-1 px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+            <input id="esg-input-logo-url" type="text" placeholder="Logo URL (e.g. https://...)" class="min-w-0 flex-1 px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs focus:outline-none focus:border-[var(--color-accent)] transition-all" />
             
-            <label for="esg-file-logo" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs cursor-pointer shrink-0 transition-colors flex items-center gap-1">
+            <label for="esg-file-logo" class="px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs cursor-pointer shrink-0 transition-colors flex items-center gap-1">
               <Upload size={12} />
               <span>Upload</span>
             </label>
             <input id="esg-file-logo" type="file" accept="image/*" class="hidden" />
 
-            <button id="esg-btn-logo-clear" type="button" title="Remove logo" class="p-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border border-white/10 transition-colors">
+            <button id="esg-btn-logo-clear" type="button" title="Remove logo" class="p-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-rose-500/20 text-[var(--color-text-muted)] hover:text-rose-400 border border-[var(--color-border)] transition-colors">
               <Trash2 size={14} />
             </button>
           </div>
         </div>
 
-        <div class="p-3 rounded-xl bg-purple-950/30 border border-purple-800/40 text-[11px] text-purple-200 leading-relaxed font-sans flex items-start gap-2">
-          <HelpCircle size={14} className="shrink-0 text-[#A855F7] mt-0.5" />
+        <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[11px] text-[var(--color-text-muted)] leading-relaxed font-sans flex items-start gap-2">
+          <HelpCircle size={14} className="shrink-0 text-[var(--color-accent)] mt-0.5" />
           <span><strong>Deliverability Tip:</strong> Publicly hosted image URLs work reliably in Microsoft Outlook and Gmail. Uploaded files use embedded base64 data URLs.</span>
         </div>
       </div>
 
       <!-- Section 4: Social Media Links -->
-      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
-          <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
-            <Share2 size={15} className="text-[#A855F7]" />
+      <div class="p-5 sm:p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
+        <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
+          <h2 class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center gap-2">
+            <Share2 size={15} className="text-[var(--color-accent)]" />
             <span>4. Social Media Links</span>
           </h2>
 
           <!-- Toggle switch -->
           <label class="relative inline-flex items-center cursor-pointer">
             <input id="esg-toggle-social" type="checkbox" checked class="sr-only peer" />
-            <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#A855F7]"></div>
-            <span class="ml-2 text-xs font-mono text-slate-300">Show Icons</span>
+            <div class="w-9 h-5 bg-[var(--color-surface-raised)] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[var(--color-border)] after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[var(--color-accent)]"></div>
+            <span class="ml-2 text-xs font-mono text-[var(--color-text-muted)]">Show Icons</span>
           </label>
         </div>
 
         <div id="esg-social-inputs-container" class="space-y-2.5 transition-opacity">
           <div>
-            <label class="block text-[11px] font-mono text-slate-400 mb-1">LinkedIn URL</label>
-            <input id="esg-social-linkedin" type="text" placeholder="https://linkedin.com/in/username" class="w-full px-3 py-1.5 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+            <label class="block text-[11px] font-mono text-[var(--color-text-muted)] mb-1">LinkedIn URL</label>
+            <input id="esg-social-linkedin" type="text" placeholder="https://linkedin.com/in/username" class="w-full px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-xs focus:outline-none focus:border-[var(--color-accent)] transition-all" />
           </div>
           <div>
-            <label class="block text-[11px] font-mono text-slate-400 mb-1">Twitter / X URL</label>
-            <input id="esg-social-twitter" type="text" placeholder="https://x.com/username" class="w-full px-3 py-1.5 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+            <label class="block text-[11px] font-mono text-[var(--color-text-muted)] mb-1">Twitter / X URL</label>
+            <input id="esg-social-twitter" type="text" placeholder="https://x.com/username" class="w-full px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-xs focus:outline-none focus:border-[var(--color-accent)] transition-all" />
           </div>
           <div>
-            <label class="block text-[11px] font-mono text-slate-400 mb-1">Instagram URL</label>
-            <input id="esg-social-instagram" type="text" placeholder="https://instagram.com/username" class="w-full px-3 py-1.5 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+            <label class="block text-[11px] font-mono text-[var(--color-text-muted)] mb-1">Instagram URL</label>
+            <input id="esg-social-instagram" type="text" placeholder="https://instagram.com/username" class="w-full px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-xs focus:outline-none focus:border-[var(--color-accent)] transition-all" />
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] font-mono text-slate-400 mb-1">Facebook URL</label>
-              <input id="esg-social-facebook" type="text" placeholder="https://facebook.com/page" class="w-full px-3 py-1.5 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+              <label class="block text-[11px] font-mono text-[var(--color-text-muted)] mb-1">Facebook URL</label>
+              <input id="esg-social-facebook" type="text" placeholder="https://facebook.com/page" class="w-full px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-xs focus:outline-none focus:border-[var(--color-accent)] transition-all" />
             </div>
             <div>
-              <label class="block text-[11px] font-mono text-slate-400 mb-1">GitHub URL</label>
-              <input id="esg-social-github" type="text" placeholder="https://github.com/username" class="w-full px-3 py-1.5 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+              <label class="block text-[11px] font-mono text-[var(--color-text-muted)] mb-1">GitHub URL</label>
+              <input id="esg-social-github" type="text" placeholder="https://github.com/username" class="w-full px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-xs focus:outline-none focus:border-[var(--color-accent)] transition-all" />
             </div>
           </div>
         </div>
       </div>
 
       <!-- Section 5: Brand Styling (Color & Font) -->
-      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
-        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2 border-b border-white/10 pb-3">
-          <Palette size={15} className="text-[#A855F7]" />
+      <div class="p-5 sm:p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
+        <h2 class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center gap-2 border-b border-[var(--color-border)] pb-3">
+          <Palette size={15} className="text-[var(--color-accent)]" />
           <span>5. Design Customization</span>
         </h2>
 
         <!-- Accent Color Picker -->
         <div>
-          <label class="block text-xs font-mono text-slate-300 mb-2">Accent & Brand Color</label>
+          <label class="block text-xs font-mono text-[var(--color-text-muted)] mb-2">Accent & Brand Color</label>
           <div class="flex items-center gap-2.5 flex-wrap">
             <button type="button" data-color="#A855F7" class="esg-color-swatch active w-7 h-7 rounded-full bg-[#A855F7] border-2 border-white ring-2 ring-[#A855F7] transition-transform hover:scale-110 cursor-pointer"></button>
             <button type="button" data-color="#2563EB" class="esg-color-swatch w-7 h-7 rounded-full bg-[#2563EB] border-2 border-transparent transition-transform hover:scale-110 cursor-pointer"></button>
@@ -316,17 +316,17 @@ import {
             <button type="button" data-color="#0F172A" class="esg-color-swatch w-7 h-7 rounded-full bg-[#0F172A] border-2 border-slate-600 transition-transform hover:scale-110 cursor-pointer"></button>
             
             <!-- Custom HTML Color Picker -->
-            <div class="relative flex items-center gap-1 pl-2 border-l border-white/10">
-              <input id="esg-input-custom-color" type="color" value="#A855F7" class="w-8 h-8 rounded-lg bg-transparent border-0 cursor-pointer" />
-              <span class="text-[11px] font-mono text-slate-400">Custom</span>
+            <div class="relative flex items-center gap-1 pl-2 border-l border-[var(--color-border)]">
+              <input id="esg-input-custom-color" type="color" value="#A855F7" class="w-8 h-8 rounded-[var(--radius-control)] bg-transparent border-0 cursor-pointer" />
+              <span class="text-[11px] font-mono text-[var(--color-text-muted)]">Custom</span>
             </div>
           </div>
         </div>
 
         <!-- Font Choice -->
         <div>
-          <label for="esg-select-font" class="block text-xs font-mono text-slate-300 mb-1">Email-Safe Font Family</label>
-          <select id="esg-select-font" class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 text-white font-sans text-xs focus:outline-none focus:border-[#A855F7] transition-all">
+          <label for="esg-select-font" class="block text-xs font-mono text-[var(--color-text-muted)] mb-1">Email-Safe Font Family</label>
+          <select id="esg-select-font" class="w-full px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-xs focus:outline-none focus:border-[var(--color-accent)] transition-all">
             <option value="Arial, Helvetica, sans-serif">Arial / Helvetica (Sans-Serif - Recommended)</option>
             <option value="Georgia, 'Times New Roman', serif">Georgia (Serif - Elegant & Formal)</option>
             <option value="Verdana, Geneva, sans-serif">Verdana (Sans-Serif - High Legibility)</option>
@@ -341,42 +341,42 @@ import {
     <div class="lg:col-span-7 space-y-6 lg:sticky lg:top-6">
       
       <!-- Primary Preview Card -->
-      <div class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-6">
+      <div class="p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
         
-        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
           <div class="flex items-center gap-2">
-            <Mail size={18} className="text-[#A855F7]" />
-            <h2 class="text-sm font-mono font-bold text-white uppercase tracking-wider">
+            <Mail size={18} className="text-[var(--color-accent)]" />
+            <h2 class="text-sm font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider">
               Live Signature Preview
             </h2>
           </div>
 
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] flex items-center gap-1 font-semibold">
+            <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)] text-[var(--color-accent)] font-mono text-[10px] flex items-center gap-1 font-semibold">
               <CheckCircle2 size={12} /> Live Render
             </span>
           </div>
         </div>
 
         <!-- Email Reader Mockup Container -->
-        <div class="rounded-2xl border border-slate-700 bg-slate-900 overflow-hidden shadow-2xl">
+        <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden">
           <!-- Envelope Toolbar Header -->
-          <div class="bg-slate-800 px-4 py-2.5 border-b border-slate-700 flex items-center justify-between text-xs font-sans text-slate-300">
+          <div class="bg-[var(--color-surface-raised)] px-4 py-2.5 border-b border-[var(--color-border)] flex items-center justify-between text-xs font-sans text-[var(--color-text-muted)]">
             <div class="flex items-center gap-2">
               <div class="flex gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
               </div>
-              <span class="ml-2 font-mono text-[11px] text-slate-400">New Message &bull; Email Client View</span>
+              <span class="ml-2 font-mono text-[11px] text-[var(--color-text-muted)]">New Message &bull; Email Client View</span>
             </div>
-            <span class="text-[10px] font-mono text-slate-400">Gmail / Outlook Compatible</span>
+            <span class="text-[10px] font-mono text-[var(--color-text-muted)]">Gmail / Outlook Compatible</span>
           </div>
 
           <!-- Email Client Message Body -->
           <div class="p-6 sm:p-8 bg-white text-slate-900 min-h-[220px] flex flex-col justify-between select-text overflow-x-auto">
             <!-- Dummy email text body -->
-            <div class="text-xs text-slate-500 space-y-2 mb-6 font-sans border-b border-slate-100 pb-4">
+            <div class="text-xs text-[var(--color-text-subtle-aa)] space-y-2 mb-6 font-sans border-b border-slate-100 pb-4">
               <p>Hi Team,</p>
               <p>Please find attached the updated project specifications for review.</p>
               <p>Best regards,</p>
@@ -392,23 +392,23 @@ import {
         <!-- Output Action Buttons -->
         <div class="space-y-3 pt-2">
           
-          <button id="esg-btn-copy-rich" type="button" class="w-full py-3.5 rounded-2xl bg-[#A855F7] hover:bg-[#9333ea] text-white font-bold text-xs font-mono uppercase tracking-wider transition-all shadow-lg shadow-[#A855F7]/25 cursor-pointer flex items-center justify-center gap-2">
+          <button id="esg-btn-copy-rich" type="button" class="w-full py-3.5 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-semibold text-xs font-mono uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2">
             <Copy size={16} />
             <span>Copy Signature to Clipboard (Rich Text)</span>
           </button>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button id="esg-btn-copy-html" type="button" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors">
-              <FileCode size={14} className="text-[#A855F7]" />
+            <button id="esg-btn-copy-html" type="button" class="py-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors">
+              <FileCode size={14} className="text-[var(--color-accent)]" />
               <span>Copy Raw HTML</span>
             </button>
-            <button id="esg-btn-download-html" type="button" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors">
+            <button id="esg-btn-download-html" type="button" class="py-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors">
               <Download size={14} className="text-emerald-400" />
               <span>Download .html File</span>
             </button>
           </div>
 
-          <p class="text-[11px] text-slate-400 font-sans text-center">
+          <p class="text-[11px] text-[var(--color-text-muted)] font-sans text-center">
             💡 <strong>Pro Tip:</strong> Click "Copy Signature to Clipboard" to paste directly into Gmail or Outlook settings without touching code!
           </p>
         </div>
@@ -416,17 +416,17 @@ import {
       </div>
 
       <!-- Raw HTML Drawer Accordion -->
-      <div class="rounded-2xl bg-[#091124] border border-white/10 overflow-hidden">
-        <button id="esg-toggle-code-view" type="button" class="w-full p-4 flex items-center justify-between text-left text-xs font-mono font-bold text-white hover:bg-white/5 transition-colors">
+      <div class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] overflow-hidden">
+        <button id="esg-toggle-code-view" type="button" class="w-full p-4 flex items-center justify-between text-left text-xs font-mono font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors">
           <span class="flex items-center gap-2">
-            <FileCode size={15} className="text-[#A855F7]" />
+            <FileCode size={15} className="text-[var(--color-accent)]" />
             <span>View Generated HTML Code</span>
           </span>
-          <ChevronDown id="esg-code-chevron" size={16} className="text-slate-400 transition-transform" />
+          <ChevronDown id="esg-code-chevron" size={16} className="text-[var(--color-text-muted)] transition-transform" />
         </button>
 
-        <div id="esg-code-view-container" class="hidden p-4 bg-[#030712] border-t border-white/10 font-mono text-xs text-slate-300 overflow-x-auto max-h-64">
-          <pre id="esg-code-output" class="whitespace-pre-wrap break-all text-[11px] leading-relaxed text-slate-400"></pre>
+        <div id="esg-code-view-container" class="hidden p-4 bg-[var(--color-canvas)] border-t border-[var(--color-border)] font-mono text-xs text-[var(--color-text-muted)] overflow-x-auto max-h-64">
+          <pre id="esg-code-output" class="whitespace-pre-wrap break-all text-[11px] leading-relaxed text-[var(--color-text-muted)]"></pre>
         </div>
       </div>
 
@@ -435,54 +435,54 @@ import {
   </div>
 
   <!-- Instruction Guides (Gmail, Outlook, Apple Mail Accordion) -->
-  <div class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-6">
-    <div class="flex items-center gap-3 border-b border-white/10 pb-4">
-      <HelpCircle size={20} className="text-[#A855F7]" />
+  <div class="p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
+    <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
+      <HelpCircle size={20} className="text-[var(--color-accent)]" />
       <div>
-        <h2 class="text-base font-bold text-white">How to Install Your Signature in Email Clients</h2>
-        <p class="text-xs text-slate-400">Step-by-step setup instructions for major email providers</p>
+        <h2 class="text-base font-semibold text-[var(--color-text)]">How to Install Your Signature in Email Clients</h2>
+        <p class="text-xs text-[var(--color-text-muted)]">Step-by-step setup instructions for major email providers</p>
       </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       
       <!-- Gmail Guide -->
-      <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+      <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold text-xs flex items-center justify-center font-mono">G</span>
-          <h3 class="text-xs font-bold text-white font-mono">Gmail</h3>
+          <span class="w-6 h-6 rounded-[var(--radius-control)] bg-rose-500/20 border border-rose-500/40 text-rose-400 font-semibold text-xs flex items-center justify-center font-mono">G</span>
+          <h3 class="text-xs font-semibold text-[var(--color-text)] font-mono">Gmail</h3>
         </div>
-        <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside font-sans leading-relaxed">
+        <ol class="text-xs text-[var(--color-text-muted)] space-y-1.5 list-decimal list-inside font-sans leading-relaxed">
           <li>Click <strong>"Copy Signature to Clipboard"</strong> above.</li>
           <li>Open Gmail &rarr; click gear icon ⚙️ &rarr; <strong>"See all settings"</strong>.</li>
           <li>Scroll down to the <strong>"Signature"</strong> section.</li>
-          <li>Click <strong>"+ Create new"</strong>, then paste (<kbd class="px-1 py-0.5 rounded bg-slate-800 text-[10px] font-mono">Ctrl+V</kbd> / <kbd class="px-1 py-0.5 rounded bg-slate-800 text-[10px] font-mono">⌘+V</kbd>).</li>
+          <li>Click <strong>"+ Create new"</strong>, then paste (<kbd class="px-1 py-0.5 rounded bg-[var(--color-surface-raised)] text-[10px] font-mono">Ctrl+V</kbd> / <kbd class="px-1 py-0.5 rounded bg-[var(--color-surface-raised)] text-[10px] font-mono">⌘+V</kbd>).</li>
           <li>Scroll to bottom and click <strong>"Save Changes"</strong>.</li>
         </ol>
       </div>
 
       <!-- Outlook Guide -->
-      <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+      <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-lg bg-blue-500/20 border border-blue-500/40 text-blue-400 font-bold text-xs flex items-center justify-center font-mono">O</span>
-          <h3 class="text-xs font-bold text-white font-mono">Outlook (Web & App)</h3>
+          <span class="w-6 h-6 rounded-[var(--radius-control)] bg-blue-500/20 border border-blue-500/40 text-blue-400 font-semibold text-xs flex items-center justify-center font-mono">O</span>
+          <h3 class="text-xs font-semibold text-[var(--color-text)] font-mono">Outlook (Web & App)</h3>
         </div>
-        <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside font-sans leading-relaxed">
+        <ol class="text-xs text-[var(--color-text-muted)] space-y-1.5 list-decimal list-inside font-sans leading-relaxed">
           <li>Click <strong>"Copy Signature to Clipboard"</strong> above.</li>
           <li>In Outlook, go to <strong>Settings ⚙️ &rarr; Mail &rarr; Signatures</strong>.</li>
           <li>Create a new signature entry.</li>
-          <li>Paste signature into the edit box (<kbd class="px-1 py-0.5 rounded bg-slate-800 text-[10px] font-mono">Ctrl+V</kbd>).</li>
+          <li>Paste signature into the edit box (<kbd class="px-1 py-0.5 rounded bg-[var(--color-surface-raised)] text-[10px] font-mono">Ctrl+V</kbd>).</li>
           <li>Set as default for new messages & click <strong>Save</strong>.</li>
         </ol>
       </div>
 
       <!-- Apple Mail Guide -->
-      <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+      <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-400 font-bold text-xs flex items-center justify-center font-mono">A</span>
-          <h3 class="text-xs font-bold text-white font-mono">Apple Mail</h3>
+          <span class="w-6 h-6 rounded-[var(--radius-control)] bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/30 text-[var(--color-accent)] font-semibold text-xs flex items-center justify-center font-mono">A</span>
+          <h3 class="text-xs font-semibold text-[var(--color-text)] font-mono">Apple Mail</h3>
         </div>
-        <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside font-sans leading-relaxed">
+        <ol class="text-xs text-[var(--color-text-muted)] space-y-1.5 list-decimal list-inside font-sans leading-relaxed">
           <li>Click <strong>"Copy Signature to Clipboard"</strong> above.</li>
           <li>Open Apple Mail &rarr; <strong>Settings &rarr; Signatures</strong>.</li>
           <li>Create a signature and paste your signature.</li>
@@ -698,9 +698,9 @@ import {
     swatches.forEach(swatch => {
       const color = swatch.getAttribute('data-color');
       if (color && color.toLowerCase() === state.accentColor.toLowerCase()) {
-        swatch.classList.add('active', 'ring-2', 'ring-[#A855F7]', 'border-white');
+        swatch.classList.add('active', 'ring-2', 'ring-[var(--color-accent)]', 'border-white');
       } else {
-        swatch.classList.remove('active', 'ring-2', 'ring-[#A855F7]', 'border-white');
+        swatch.classList.remove('active', 'ring-2', 'ring-[var(--color-accent)]', 'border-white');
       }
     });
 
@@ -711,11 +711,11 @@ import {
       const check = btn.querySelector('.esg-tpl-check');
       if (tpl === state.template) {
         btn.classList.add('active', 'bg-white/5');
-        btn.classList.remove('bg-slate-900/50');
+        btn.classList.remove('bg-[var(--color-surface)]');
         if (check) check.classList.remove('hidden');
       } else {
         btn.classList.remove('active', 'bg-white/5');
-        btn.classList.add('border-white/10', 'bg-slate-900/50');
+        btn.classList.add('border-white/10', 'bg-[var(--color-surface)]');
         if (check) check.classList.add('hidden');
       }
     });
@@ -1009,8 +1009,8 @@ import {
           state.accentColor = color;
           customColorInput.value = color;
 
-          swatches.forEach(s => s.classList.remove('active', 'ring-2', 'ring-[#A855F7]', 'border-white'));
-          btn.classList.add('active', 'ring-2', 'ring-[#A855F7]', 'border-white');
+          swatches.forEach(s => s.classList.remove('active', 'ring-2', 'ring-[var(--color-accent)]', 'border-white'));
+          btn.classList.add('active', 'ring-2', 'ring-[var(--color-accent)]', 'border-white');
 
           render();
         }
@@ -1020,7 +1020,7 @@ import {
     if (customColorInput) {
       customColorInput.addEventListener('input', () => {
         state.accentColor = customColorInput.value;
-        swatches.forEach(s => s.classList.remove('active', 'ring-2', 'ring-[#A855F7]', 'border-white'));
+        swatches.forEach(s => s.classList.remove('active', 'ring-2', 'ring-[var(--color-accent)]', 'border-white'));
         render();
       });
     }

@@ -1,15 +1,16 @@
 ---
 // CitationBuilderTool.astro - 100% Client-Side Citation Builder Component
+import { Users, Plus, Copy, Download, Trash2, BookOpen, Check, X } from 'lucide-astro';
 ---
 
 <div class="w-full max-w-6xl mx-auto space-y-8 font-sans">
   
   <!-- Header / Subtitle -->
   <div class="text-center space-y-3">
-    <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-      Client-Side <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">Citation Builder</span>
+    <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--color-text)] tracking-tight">
+      Client-Side <span class="bg-clip-text text-transparent">Citation Builder</span>
     </h1>
-    <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+    <p class="text-[var(--color-text-muted)] max-w-2xl mx-auto text-sm sm:text-base">
       Generate accurate APA 7th, MLA 9th, and Chicago 17th bibliography references and in-text citations in real time. 100% private & browser-based.
     </p>
   </div>
@@ -18,27 +19,27 @@
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
     
     <!-- LEFT PANEL: Dynamic Inputs (7 cols) -->
-    <div class="lg:col-span-7 bg-[#0d1527] border border-slate-800 rounded-2xl p-6 sm:p-7 shadow-xl space-y-6">
+    <div class="lg:col-span-7 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] p-6 sm:p-7 space-y-6">
       
       <!-- STEP 1: CITATION STYLE SELECTOR -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
-          <label class="text-xs font-mono font-bold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
-            <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-[10px] font-bold">1</span>
+          <label class="text-xs font-mono font-semibold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent)] flex items-center justify-center text-[10px] font-semibold">1</span>
             Select Citation Style
           </label>
         </div>
 
-        <div class="grid grid-cols-3 gap-2 p-1.5 bg-[#060b17] border border-slate-800 rounded-xl" id="style-selector">
+        <div class="grid grid-cols-3 gap-2 p-1.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)]" id="style-selector">
           <button
             type="button"
             data-style="apa"
-            class="style-tab relative px-3 py-2.5 rounded-lg text-xs font-semibold text-white bg-emerald-600 shadow-md transition-all flex flex-col items-center justify-center gap-1 group"
+            class="style-tab relative px-3 py-2.5 rounded-[var(--radius-control)] text-xs font-semibold text-[var(--color-on-accent)] bg-[var(--color-accent)] transition-all flex flex-col items-center justify-center gap-1 group"
           >
             <span>APA 7th</span>
             <span class="text-[10px] text-emerald-200 opacity-80 font-normal hidden sm:inline">Sciences & Social</span>
             <!-- Tooltip -->
-            <div class="absolute bottom-full mb-2 hidden group-hover:block z-20 w-48 p-2 text-[11px] text-slate-200 bg-slate-900 border border-slate-700 rounded-lg shadow-xl text-center">
+            <div class="absolute bottom-full mb-2 hidden group-hover:block z-20 w-48 p-2 text-[11px] text-[var(--color-text)] bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-control)] text-center">
               APA (7th ed.): Common in Psychology, Education, Nursing, & Social Sciences.
             </div>
           </button>
@@ -46,12 +47,12 @@
           <button
             type="button"
             data-style="mla"
-            class="style-tab relative px-3 py-2.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all flex flex-col items-center justify-center gap-1 group"
+            class="style-tab relative px-3 py-2.5 rounded-[var(--radius-control)] text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-all flex flex-col items-center justify-center gap-1 group"
           >
             <span>MLA 9th</span>
-            <span class="text-[10px] text-slate-500 opacity-80 font-normal hidden sm:inline">Humanities & Arts</span>
+            <span class="text-[10px] text-[var(--color-text-subtle-aa)] opacity-80 font-normal hidden sm:inline">Humanities & Arts</span>
             <!-- Tooltip -->
-            <div class="absolute bottom-full mb-2 hidden group-hover:block z-20 w-48 p-2 text-[11px] text-slate-200 bg-slate-900 border border-slate-700 rounded-lg shadow-xl text-center">
+            <div class="absolute bottom-full mb-2 hidden group-hover:block z-20 w-48 p-2 text-[11px] text-[var(--color-text)] bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-control)] text-center">
               MLA (9th ed.): Common in English, Literature, Cultural Studies, & Humanities.
             </div>
           </button>
@@ -59,12 +60,12 @@
           <button
             type="button"
             data-style="chicago"
-            class="style-tab relative px-3 py-2.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all flex flex-col items-center justify-center gap-1 group"
+            class="style-tab relative px-3 py-2.5 rounded-[var(--radius-control)] text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-all flex flex-col items-center justify-center gap-1 group"
           >
             <span>Chicago 17th</span>
-            <span class="text-[10px] text-slate-500 opacity-80 font-normal hidden sm:inline">History & Notes</span>
+            <span class="text-[10px] text-[var(--color-text-subtle-aa)] opacity-80 font-normal hidden sm:inline">History & Notes</span>
             <!-- Tooltip -->
-            <div class="absolute bottom-full mb-2 hidden group-hover:block z-20 w-48 p-2 text-[11px] text-slate-200 bg-slate-900 border border-slate-700 rounded-lg shadow-xl text-center">
+            <div class="absolute bottom-full mb-2 hidden group-hover:block z-20 w-48 p-2 text-[11px] text-[var(--color-text)] bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-control)] text-center">
               Chicago (17th ed.): Notes & Bibliography format for History, Arts, & Fine Literature.
             </div>
           </button>
@@ -73,21 +74,21 @@
 
       <!-- STEP 2: SOURCE TYPE SELECTOR -->
       <div class="space-y-3">
-        <label class="text-xs font-mono font-bold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
-          <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-[10px] font-bold">2</span>
+        <label class="text-xs font-mono font-semibold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent)] flex items-center justify-center text-[10px] font-semibold">2</span>
           Select Source Type
         </label>
         
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="source-selector">
-          <button type="button" data-source="book" class="source-tab py-2 px-2 text-xs font-medium rounded-lg border transition-all text-emerald-400 border-emerald-500/40 bg-emerald-500/10">Book</button>
-          <button type="button" data-source="journal" class="source-tab py-2 px-2 text-xs font-medium rounded-lg border transition-all text-slate-400 border-slate-800 bg-[#060b17] hover:border-slate-700 hover:text-white">Journal</button>
-          <button type="button" data-source="website" class="source-tab py-2 px-2 text-xs font-medium rounded-lg border transition-all text-slate-400 border-slate-800 bg-[#060b17] hover:border-slate-700 hover:text-white">Website</button>
-          <button type="button" data-source="newspaper" class="source-tab py-2 px-2 text-xs font-medium rounded-lg border transition-all text-slate-400 border-slate-800 bg-[#060b17] hover:border-slate-700 hover:text-white">Newspaper</button>
-          <button type="button" data-source="video" class="source-tab py-2 px-2 text-xs font-medium rounded-lg border transition-all text-slate-400 border-slate-800 bg-[#060b17] hover:border-slate-700 hover:text-white col-span-2 sm:col-span-1">YouTube</button>
+          <button type="button" data-source="book" class="source-tab py-2 px-2 text-xs font-medium rounded-[var(--radius-control)] border transition-all text-emerald-400 border-[var(--color-accent)] bg-[var(--color-accent)]/10">Book</button>
+          <button type="button" data-source="journal" class="source-tab py-2 px-2 text-xs font-medium rounded-[var(--radius-control)] border transition-all text-[var(--color-text-muted)] border-[var(--color-border)] bg-[var(--color-canvas)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]">Journal</button>
+          <button type="button" data-source="website" class="source-tab py-2 px-2 text-xs font-medium rounded-[var(--radius-control)] border transition-all text-[var(--color-text-muted)] border-[var(--color-border)] bg-[var(--color-canvas)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]">Website</button>
+          <button type="button" data-source="newspaper" class="source-tab py-2 px-2 text-xs font-medium rounded-[var(--radius-control)] border transition-all text-[var(--color-text-muted)] border-[var(--color-border)] bg-[var(--color-canvas)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]">Newspaper</button>
+          <button type="button" data-source="video" class="source-tab py-2 px-2 text-xs font-medium rounded-[var(--radius-control)] border transition-all text-[var(--color-text-muted)] border-[var(--color-border)] bg-[var(--color-canvas)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] col-span-2 sm:col-span-1">YouTube</button>
         </div>
       </div>
 
-      <div class="h-px bg-slate-800/80 my-2"></div>
+      <div class="h-px bg-[var(--color-surface-raised)] my-2"></div>
 
       <!-- STEP 3: DYNAMIC FORM FIELDS -->
       <form id="citation-form" class="space-y-5" onsubmit="return false;">
@@ -95,14 +96,14 @@
         <!-- AUTHORS SECTION -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-mono font-bold tracking-wider text-slate-300 uppercase flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-              Author(s) <span class="text-slate-500 font-normal text-[11px] lowercase">(leave blank if no author)</span>
+            <label class="text-xs font-mono font-semibold tracking-wider text-[var(--color-text-muted)] uppercase flex items-center gap-1.5">
+              <Users size={14} stroke-width={1.5} class="text-emerald-400" aria-hidden="true" />
+              Author(s) <span class="text-[var(--color-text-subtle-aa)] font-normal text-[11px] lowercase">(leave blank if no author)</span>
             </label>
             <button
               type="button"
               id="add-author-btn"
-              class="text-xs font-medium text-emerald-400 hover:text-emerald-300 hover:underline inline-flex items-center gap-1"
+              class="text-xs font-medium text-[var(--color-accent)] hover:text-[var(--color-accent)] hover:underline inline-flex items-center gap-1"
             >
               + Add Author
             </button>
@@ -125,41 +126,41 @@
     <div class="lg:col-span-5 space-y-6">
       
       <!-- Live Preview Card -->
-      <div class="bg-[#0d1527] border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5 sticky top-6">
-        <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
-          <h2 class="text-sm font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <div class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] p-6 space-y-5 sticky top-6">
+        <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
+          <h2 class="text-sm font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             Real-time Preview
           </h2>
-          <span id="preview-style-badge" class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 uppercase">
+          <span id="preview-style-badge" class="px-2 py-0.5 rounded text-[11px] font-mono bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)] uppercase">
             APA 7th
           </span>
         </div>
 
         <!-- In-Text Citation Preview -->
         <div class="space-y-1.5">
-          <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider flex items-center justify-between">
+          <div class="text-[11px] font-mono text-[var(--color-text-muted)] uppercase tracking-wider flex items-center justify-between">
             <span>In-Text / Parenthetical Citation</span>
             <button id="copy-intext-btn" type="button" class="text-[10px] text-emerald-400 hover:underline">Copy</button>
           </div>
-          <div id="intext-preview" class="p-3 bg-[#060b17] border border-slate-800 rounded-xl text-sm font-mono text-emerald-300 break-words min-h-[42px] flex items-center">
+          <div id="intext-preview" class="p-3 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-sm font-mono text-emerald-300 break-words min-h-[42px] flex items-center">
             (Smith, 2023)
           </div>
         </div>
 
         <!-- Full Bibliography Entry Preview -->
         <div class="space-y-1.5">
-          <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider flex items-center justify-between">
+          <div class="text-[11px] font-mono text-[var(--color-text-muted)] uppercase tracking-wider flex items-center justify-between">
             <span>Full Reference List Entry</span>
             <div class="flex gap-2">
               <button id="copy-text-btn" type="button" class="text-[10px] text-emerald-400 hover:underline">Copy Plain Text</button>
               <button id="copy-html-btn" type="button" class="text-[10px] text-cyan-400 hover:underline">Copy Formatted</button>
             </div>
           </div>
-          <div id="full-reference-preview" class="p-4 bg-[#060b17] border border-slate-800 rounded-xl text-sm font-serif text-slate-200 leading-relaxed break-words min-h-[90px] select-all">
+          <div id="full-reference-preview" class="p-4 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-sm font-serif text-[var(--color-text)] leading-relaxed break-words min-h-[90px] select-all">
             Smith, J. A. (2023). <em>Understanding Client-Side Algorithms</em>. Tech Press.
           </div>
-          <p class="text-[11px] text-slate-500 italic">
+          <p class="text-[11px] text-[var(--color-text-subtle-aa)] italic">
             * Titles with italicization are rendered with HTML &lt;em&gt; tags. Plain text copies format titles with *asterisks*.
           </p>
         </div>
@@ -168,9 +169,9 @@
         <button
           type="button"
           id="add-to-list-btn"
-          class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-semibold text-sm shadow-lg shadow-emerald-950/40 transition-all flex items-center justify-center gap-2"
+          class="w-full py-3 px-4 rounded-[var(--radius-card)] hover:from-emerald-400 hover:to-teal-500 text-[var(--color-text)] font-semibold text-sm shadow-emerald-950/40 transition-all flex items-center justify-center gap-2"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          <Plus size={16} stroke-width={1.5} aria-hidden="true" />
           Add to Bibliography List
         </button>
 
@@ -179,18 +180,18 @@
   </div>
 
   <!-- BIBLIOGRAPHY MANAGEMENT LIST SECTION -->
-  <div class="bg-[#0d1527] border border-slate-800 rounded-2xl p-6 sm:p-7 shadow-xl space-y-6">
+  <div class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] p-6 sm:p-7 space-y-6">
     
     <!-- Top Action Bar -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--color-border)] pb-4">
       <div>
-        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+        <h2 class="text-lg font-semibold text-[var(--color-text)] flex items-center gap-2">
           <span>Saved Bibliography List</span>
-          <span id="bib-count" class="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-300">
+          <span id="bib-count" class="px-2 py-0.5 rounded-[var(--radius-control)] text-xs font-mono bg-[var(--color-surface-raised)] text-[var(--color-text-muted)]">
             0 entries
           </span>
         </h2>
-        <p class="text-xs text-slate-400 mt-0.5">
+        <p class="text-xs text-[var(--color-text-muted)] mt-0.5">
           Citations are automatically alphabetized by author last name or title per official style rules.
         </p>
       </div>
@@ -199,27 +200,27 @@
         <button
           type="button"
           id="copy-all-btn"
-          class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition-colors flex items-center gap-1.5"
+          class="px-3.5 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text)] transition-colors flex items-center gap-1.5"
         >
-          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+          <Copy size={14} stroke-width={1.5} class="text-emerald-400" aria-hidden="true" />
           Copy Full List
         </button>
 
         <button
           type="button"
           id="export-txt-btn"
-          class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition-colors flex items-center gap-1.5"
+          class="px-3.5 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text)] transition-colors flex items-center gap-1.5"
         >
-          <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          <Download size={14} stroke-width={1.5} class="text-cyan-400" aria-hidden="true" />
           Export TXT
         </button>
 
         <button
           type="button"
           id="clear-all-btn"
-          class="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs font-medium text-rose-300 transition-colors flex items-center gap-1.5"
+          class="px-3.5 py-2 rounded-[var(--radius-card)] bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs font-medium text-rose-300 transition-colors flex items-center gap-1.5"
         >
-          <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+          <Trash2 size={14} stroke-width={1.5} class="text-rose-400" aria-hidden="true" />
           Clear All
         </button>
       </div>
@@ -228,23 +229,27 @@
     <!-- Bibliography Cards Container -->
     <div id="bibliography-list" class="space-y-3">
       <!-- Empty state -->
-      <div id="bib-empty-state" class="py-12 text-center text-slate-500 space-y-2">
-        <svg class="w-10 h-10 mx-auto text-slate-600 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+      <div id="bib-empty-state" class="py-12 text-center text-[var(--color-text-subtle-aa)] space-y-2">
+        <BookOpen size={40} stroke-width={1.5} class="mx-auto text-[var(--color-text-subtle-aa)]" aria-hidden="true" />
         <p class="text-sm">No saved citations yet.</p>
-        <p class="text-xs text-slate-600">Fill out the fields above and click "Add to Bibliography List" to build your reference list.</p>
+        <p class="text-xs text-[var(--color-text-subtle-aa)]">Fill out the fields above and click "Add to Bibliography List" to build your reference list.</p>
       </div>
     </div>
   </div>
 
   <!-- Notification Toast -->
   <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="px-4 py-3 rounded-xl bg-slate-900 border border-emerald-500/40 text-emerald-300 text-xs font-mono shadow-2xl flex items-center gap-2">
-      <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+    <div class="px-4 py-3 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-accent)] text-emerald-300 text-xs font-mono flex items-center gap-2">
+      <Check size={16} stroke-width={1.5} class="text-emerald-400" aria-hidden="true" />
       <span id="toast-message">Copied to clipboard!</span>
     </div>
   </div>
 
 </div>
+
+<template id="cb-tpl-x"><X size={16} stroke-width={1.5} aria-hidden="true" /></template>
+<template id="cb-tpl-copy-sm"><Copy size={12} stroke-width={1.5} class="text-emerald-400" aria-hidden="true" /></template>
+<template id="cb-tpl-trash"><Trash2 size={16} stroke-width={1.5} aria-hidden="true" /></template>
 
 <!-- CLIENT SIDE SCRIPT -->
 <script>
@@ -339,11 +344,11 @@
     styleTabs.forEach(tab => {
       tab.addEventListener('click', () => {
         styleTabs.forEach(t => {
-          t.classList.remove('bg-emerald-600', 'text-white', 'shadow-md');
-          t.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-slate-800/60');
+          t.classList.remove('bg-[var(--color-accent)]', 'text-white', 'shadow-md');
+          t.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-[var(--color-surface-raised)]');
         });
-        tab.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-slate-800/60');
-        tab.classList.add('bg-emerald-600', 'text-white', 'shadow-md');
+        tab.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-[var(--color-surface-raised)]');
+        tab.classList.add('bg-[var(--color-accent)]', 'text-white', 'shadow-md');
 
         activeStyle = (tab.getAttribute('data-style') as CitationStyle) || 'apa';
         previewStyleBadge.textContent = `${activeStyle.toUpperCase()} ${activeStyle === 'apa' ? '7th' : activeStyle === 'mla' ? '9th' : '17th'}`;
@@ -355,9 +360,9 @@
     sourceTabs.forEach(tab => {
       tab.addEventListener('click', () => {
         sourceTabs.forEach(t => {
-          t.className = 'source-tab py-2 px-2 text-xs font-medium rounded-lg border transition-all text-slate-400 border-slate-800 bg-[#060b17] hover:border-slate-700 hover:text-white';
+          t.className = 'source-tab py-2 px-2 text-xs font-medium rounded-[var(--radius-control)] border transition-all text-[var(--color-text-muted)] border-[var(--color-border)] bg-[var(--color-canvas)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]';
         });
-        tab.className = 'source-tab py-2 px-2 text-xs font-medium rounded-lg border transition-all text-emerald-400 border-emerald-500/40 bg-emerald-500/10';
+        tab.className = 'source-tab py-2 px-2 text-xs font-medium rounded-[var(--radius-control)] border transition-all text-[var(--color-accent)] border-[var(--color-accent)] bg-[var(--color-accent)]/10';
         activeSourceType = (tab.getAttribute('data-source') as SourceType) || 'book';
         renderFormFields();
         updatePreview();
@@ -458,7 +463,7 @@
             value="${author.firstName}"
             data-author-index="${index}"
             data-author-field="firstName"
-            class="author-input w-full px-3 py-2 bg-[#060b17] border border-slate-800 rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60"
+            class="author-input w-full px-3 py-2 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60"
           />
         </div>
         <div class="col-span-3">
@@ -468,7 +473,7 @@
             value="${author.middleName || ''}"
             data-author-index="${index}"
             data-author-field="middleName"
-            class="author-input w-full px-3 py-2 bg-[#060b17] border border-slate-800 rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60"
+            class="author-input w-full px-3 py-2 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60"
           />
         </div>
         <div class="col-span-4">
@@ -478,7 +483,7 @@
             value="${author.lastName}"
             data-author-index="${index}"
             data-author-field="lastName"
-            class="author-input w-full px-3 py-2 bg-[#060b17] border border-slate-800 rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60"
+            class="author-input w-full px-3 py-2 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60"
           />
         </div>
         <div class="col-span-1 flex justify-center">
@@ -486,10 +491,10 @@
             <button
               type="button"
               data-remove-author="${index}"
-              class="text-slate-500 hover:text-rose-400 p-1 transition-colors"
+              class="text-[var(--color-text-subtle-aa)] hover:text-rose-400 p-1 transition-colors"
               title="Remove author"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+              ${document.getElementById('cb-tpl-x')?.innerHTML || ''}
             </button>
           ` : ''}
         </div>
@@ -528,7 +533,7 @@
       fieldWrapper.className = field.fullWidth ? 'col-span-1 sm:col-span-2 space-y-1.5' : 'col-span-1 space-y-1.5';
 
       fieldWrapper.innerHTML = `
-        <label for="field-${field.id}" class="block text-xs font-medium text-slate-300">
+        <label for="field-${field.id}" class="block text-xs font-medium text-[var(--color-text-muted)]">
           ${field.label} ${field.required ? '<span class="text-emerald-400">*</span>' : ''}
         </label>
         <input
@@ -536,7 +541,7 @@
           id="field-${field.id}"
           name="${field.id}"
           placeholder="${field.placeholder}"
-          class="field-input w-full px-3.5 py-2.5 bg-[#060b17] border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 transition-all"
+          class="field-input w-full px-3.5 py-2.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 transition-all"
         />
       `;
       fieldsContainer.appendChild(fieldWrapper);
@@ -569,7 +574,7 @@
     const data = getFormData();
     const result = generateCitation(data);
 
-    intextPreview.innerHTML = result.inTextCitation || '<span class="text-slate-600 italic">Complete fields above...</span>';
+    intextPreview.innerHTML = result.inTextCitation || '<span class="text-[var(--color-text-subtle-aa)] italic">Complete fields above...</span>';
     fullReferencePreview.innerHTML = result.fullReferenceHtml;
     fullReferencePreview.setAttribute('data-plain-text', result.fullReferenceText);
   }
@@ -597,14 +602,14 @@
       const id = originalItem ? originalItem.id : `bib-${index}`;
 
       const card = document.createElement('div');
-      card.className = 'p-4 bg-[#060b17] border border-slate-800/80 rounded-xl space-y-3 hover:border-slate-700 transition-all';
+      card.className = 'p-4 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-xl space-y-3 hover:border-[var(--color-border)] transition-all';
       card.innerHTML = `
-        <div class="flex items-center justify-between gap-2 border-b border-slate-800/60 pb-2">
+        <div class="flex items-center justify-between gap-2 border-b border-[var(--color-border)] pb-2">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               ${data.style}
             </span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-slate-800 text-slate-400">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-[var(--color-surface-raised)] text-[var(--color-text-muted)]">
               ${data.sourceType}
             </span>
           </div>
@@ -613,28 +618,28 @@
             <button
               type="button"
               data-copy-bib-id="${id}"
-              class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-medium transition-colors flex items-center gap-1"
+              class="px-2.5 py-1 rounded bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] text-[11px] font-medium transition-colors flex items-center gap-1"
             >
-              <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              ${document.getElementById('cb-tpl-copy-sm')?.innerHTML || ''}
               Copy
             </button>
             <button
               type="button"
               data-remove-bib-id="${id}"
-              class="p-1 text-slate-500 hover:text-rose-400 transition-colors"
+              class="p-1 text-[var(--color-text-subtle-aa)] hover:text-rose-400 transition-colors"
               title="Remove entry"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+              ${document.getElementById('cb-tpl-trash')?.innerHTML || ''}
             </button>
           </div>
         </div>
 
-        <div class="text-sm font-serif text-slate-200 leading-relaxed break-words">
+        <div class="text-sm font-serif text-[var(--color-text)] leading-relaxed break-words">
           ${result.fullReferenceHtml}
         </div>
 
-        <div class="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
-          <span class="text-slate-500">In-text:</span>
+        <div class="text-[11px] font-mono text-[var(--color-text-muted)] flex items-center gap-1.5">
+          <span class="text-[var(--color-text-subtle-aa)]">In-text:</span>
           <span class="text-emerald-300 font-semibold">${result.inTextCitation}</span>
         </div>
       `;

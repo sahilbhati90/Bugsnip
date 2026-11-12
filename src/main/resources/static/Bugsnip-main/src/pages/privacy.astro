@@ -1,8 +1,49 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const pageTitle = "Privacy Policy — Bugsnip | 100% Client-Side Data Security";
-const pageDescription = "Bugsnip's privacy policy explains our 100% client-side architecture. We do not collect, store, transmit, or monetize your files, code snippets, or personal data.";
+const pageTitle = 'Privacy Policy — Bugsnip | 100% Client-Side Data Security';
+const pageDescription =
+  "Bugsnip's privacy policy explains our client-side architecture. We do not collect, store, or transmit your utility files or code snippets.";
+
+const sections = [
+  {
+    num: '01',
+    title: 'Client-side utility execution',
+    body: 'All file parsing, JSON validation, JWT inspection, PDF merging, and image conversions execute locally inside browser memory using JavaScript, Canvas, Web Crypto, and WebAssembly.',
+    bullets: [
+      'Developer tools (JSON, JWT, Regex, Base64) execute on local JS threads.',
+      'Media and document utilities process binary buffers in client memory.',
+    ],
+  },
+  {
+    num: '02',
+    title: 'Data collection & storage',
+    body: 'Bugsnip does not record file contents or code payloads pasted into client-side utilities.',
+    bullets: [
+      'No server payload logs for client-side tool inputs or exports.',
+      'Client-side utilities operate without requiring account registration.',
+      'Local editor preferences use browser localStorage strictly on your device.',
+    ],
+  },
+  {
+    num: '03',
+    title: 'Cookies & sessions',
+    body: 'Session cookies and minimal authentication metadata are used solely when you sign in to save coding problem progress or run problem submissions.',
+    bullets: [],
+  },
+  {
+    num: '04',
+    title: 'Third-party links',
+    body: 'Pages may link to external documentation sites or OAuth sign-in providers (Google/GitHub). We are not responsible for external site policies.',
+    bullets: [],
+  },
+  {
+    num: '05',
+    title: 'Updates & contact',
+    body: 'We update this policy when architecture changes warrant clarification. Questions can be sent via support@bugsnip.com or our Contact page.',
+    bullets: [],
+  },
+];
 ---
 
 <Layout
@@ -10,107 +51,54 @@ const pageDescription = "Bugsnip's privacy policy explains our 100% client-side 
   description={pageDescription}
   canonicalUrl="https://bugsnip.com/privacy"
 >
-  <!-- Hero Banner -->
-  <section class="py-16 bg-[#060b17] border-b border-white/5 relative overflow-hidden">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-emerald-500/10 blur-[140px] rounded-full pointer-events-none"></div>
-    
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
-        <span>🛡️</span>
-        <span>CLIENT-SIDE PRIVACY GUARANTEE</span>
+  <section class="w-full py-14 sm:py-20 bg-[var(--color-canvas)] border-b border-[var(--color-border)]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+          Privacy architecture
+        </p>
+        <span class="font-mono text-[12px] text-[var(--color-text-subtle-aa)]">
+          Updated July 2026
+        </span>
       </div>
-      <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+      <h1 class="text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.15] text-[var(--color-text)]">
         Privacy Policy
       </h1>
-      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        At Bugsnip, privacy isn't just a policy—it is built into our core architecture. Your data never leaves your browser.
+      <p class="text-[16px] leading-[26px] text-[var(--color-text-muted)] max-w-[680px]">
+        Client-side utilities keep uploaded files and text inputs in local browser memory with zero remote storage.
       </p>
-      <div class="text-xs font-mono text-slate-400 pt-2">
-        Last Updated: July 2026
-      </div>
     </div>
   </section>
 
-  <!-- Main Content -->
-  <section class="py-16 bg-[#060b17] min-h-screen">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-slate-300 leading-relaxed text-sm sm:text-base">
-      
-      <!-- Quick Summary Alert Box -->
-      <div class="p-6 rounded-2xl bg-emerald-950/20 border border-emerald-500/20 space-y-2">
-        <h2 class="text-base font-bold text-emerald-400 flex items-center gap-2">
-          <span>⚡</span>
-          <span>TL;DR — Privacy in a Nutshell</span>
+  <section class="w-full py-14 sm:py-16 bg-[var(--color-canvas)]">
+    <div class="max-w-[880px] mx-auto px-4 sm:px-6 space-y-6">
+      <div class="p-6 rounded-[8px] bg-[var(--color-success-bg)] border border-[var(--color-border)] space-y-2">
+        <h2 class="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-success)]">
+          Summary
         </h2>
-        <p class="text-slate-300 text-xs sm:text-sm">
-          Bugsnip operates 100% inside your local web browser using Web APIs and WebAssembly (Wasm). We <strong>do not upload, store, log, or transmit</strong> your JSON strings, JWT tokens, PDF files, images, or audio clips to any remote server. There are no account sign-ups, no user tracking databases, and no sale of user data.
+        <p class="text-[14px] leading-[22px] text-[var(--color-text)]">
+          Bugsnip client-side utilities run inside your browser using Web APIs and WebAssembly. Your JSON inputs, tokens, PDFs, images, and audio clips are never uploaded to Bugsnip servers.
         </p>
       </div>
 
-      <!-- Section 1 -->
-      <article class="p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-          <span class="text-emerald-400 font-mono text-base">01.</span>
-          100% Client-Side Processing Architecture
-        </h2>
-        <p class="text-slate-400">
-          Unlike conventional web utility sites that require sending your input data to a back-end server for parsing or transformation, Bugsnip processes all payloads locally within your browser sandbox.
-        </p>
-        <ul class="list-disc list-inside space-y-2 text-slate-300 pl-2">
-          <li><strong>Developer Tools (JSON, JWT, Regex, Base64):</strong> Processed using standard JavaScript execution threads on your device.</li>
-          <li><strong>Media Utilities (Image Compression, Video Trimming):</strong> Compiled directly to WebAssembly (Wasm) and executed on your machine's CPU/GPU.</li>
-          <li><strong>Document Tools (PDF Merger):</strong> Operates strictly via client-side WebAssembly binary streams.</li>
-        </ul>
-      </article>
-
-      <!-- Section 2 -->
-      <article class="p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-          <span class="text-emerald-400 font-mono text-base">02.</span>
-          Data Collection & Storage
-        </h2>
-        <p class="text-slate-400">
-          Because Bugsnip has no backend database infrastructure for data processing:
-        </p>
-        <ul class="list-disc list-inside space-y-2 text-slate-300 pl-2">
-          <li><strong>No Server Logs:</strong> We do not capture or record the contents of files or code snippets pasted into our applications.</li>
-          <li><strong>No User Accounts:</strong> You do not need to register, provide an email address, or log in to use any tool.</li>
-          <li><strong>Local Browser Storage:</strong> Preference settings (such as local tool options) are saved locally in your browser's <code class="text-emerald-400 font-mono text-xs">localStorage</code> and never sent externally.</li>
-        </ul>
-      </article>
-
-      <!-- Section 3 -->
-      <article class="p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-          <span class="text-emerald-400 font-mono text-base">03.</span>
-          Cookies & Analytics
-        </h2>
-        <p class="text-slate-400">
-          Bugsnip uses minimal, privacy-focused website performance metrics strictly to monitor website uptime and page speed performance. We do not perform cross-site tracking or create behavioral ad profiling fingerprints.
-        </p>
-      </article>
-
-      <!-- Section 4 -->
-      <article class="p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-          <span class="text-emerald-400 font-mono text-base">04.</span>
-          Third-Party Links & External Resources
-        </h2>
-        <p class="text-slate-400">
-          Bugsnip may contain reference links to official documentation (such as MDN or specification guides). We are not responsible for the privacy practices of third-party external sites.
-        </p>
-      </article>
-
-      <!-- Section 5 -->
-      <article class="p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-4 shadow-xl">
-        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-          <span class="text-emerald-400 font-mono text-base">05.</span>
-          Policy Updates & Contact
-        </h2>
-        <p class="text-slate-400">
-          We may update this Privacy Policy from time to time to reflect technological improvements. If you have questions about our privacy commitment, please reach out via our <a href="/contact" class="text-emerald-400 hover:underline font-medium">Contact Us page</a>.
-        </p>
-      </article>
-
+      {sections.map((sec) => (
+        <article class="p-6 sm:p-8 rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3">
+          <h2 class="text-[18px] sm:text-[20px] font-semibold text-[var(--color-text)] flex items-baseline gap-3">
+            <span class="font-mono text-[12px] text-[var(--color-text-subtle-aa)]">{sec.num}</span>
+            <span>{sec.title}</span>
+          </h2>
+          <p class="text-[14px] leading-[22px] text-[var(--color-text-muted)]">
+            {sec.body}
+          </p>
+          {sec.bullets.length > 0 && (
+            <ul class="list-disc list-inside space-y-1.5 text-[14px] text-[var(--color-text-muted)] pt-1">
+              {sec.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))}
     </div>
   </section>
 </Layout>

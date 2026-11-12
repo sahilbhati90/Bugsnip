@@ -1,99 +1,63 @@
 ---
-import { ShieldCheck, Lock, Cpu, Zap } from 'lucide-react';
+import { Lock, Cpu, ShieldCheck, Layers } from 'lucide-astro';
+
+const architectureCards = [
+  {
+    icon: Lock,
+    title: 'Zero file uploads for utilities',
+    description:
+      'PDFs, images, JSON payloads, and audio clips stay inside your browser tab memory. Nothing crosses the network when running client-side tools.',
+  },
+  {
+    icon: Cpu,
+    title: 'Browser-native WebAssembly & Web APIs',
+    description:
+      'Compression, parsing, cryptographic hashing, and canvas rendering execute on your CPU instead of queuing behind remote worker limits.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Inspectable in DevTools',
+    description:
+      'Open the Network tab while decoding a JWT or formatting confidential config files and confirm zero payload requests leave your machine.',
+  },
+  {
+    icon: Layers,
+    title: 'Unified coding workspace alongside',
+    description:
+      'Switch from utility tasks to the algorithm problems workspace with multi-language code execution and persisted panel state.',
+  },
+];
 ---
 
-<section class="py-24 bg-[#060b17] border-b border-white/5 relative overflow-hidden">
-  <!-- Subtle Gradient Accent in Background -->
-  <div class="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none"></div>
+<section class="w-full bg-[var(--color-canvas)] border-b border-[var(--color-border)] py-16 lg:py-24">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-10">
+    <div class="space-y-2 max-w-[680px]">
+      <p class="font-mono text-[12px] leading-4 uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+        Architecture
+      </p>
+      <h2 class="text-[28px] sm:text-[32px] font-semibold tracking-[-0.02em] leading-[1.2] text-[var(--color-text)]">
+        Built to process sensitive inputs locally
+      </h2>
+      <p class="text-[15px] leading-[24px] text-[var(--color-text-muted)]">
+        Standard utilities should not require account walls or remote file retention. Everything possible runs directly in the browser runtime.
+      </p>
+    </div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-      
-      <!-- Left Column: Title & Intro -->
-      <div class="lg:col-span-5 space-y-6">
-        <!-- Badge -->
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
-          <ShieldCheck size={16} strokeWidth={2} className="text-emerald-400" />
-          <span>WEBASSEMBLY</span>
-        </div>
-
-        <!-- H2 Title -->
-        <h2 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.1]">
-          Zero Server.<br />
-          <span class="text-emerald-400">100% Private.</span>
-        </h2>
-
-        <!-- Description Paragraph -->
-        <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-md">
-          Every Bugsnip utility compiles to WebAssembly and executes inside your browser sandbox. Your data has nowhere to travel.
-        </p>
-      </div>
-
-      <!-- Right Column: 2x2 Grid Panel -->
-      <div class="lg:col-span-7">
-        <div class="rounded-3xl border border-white/10 bg-[#091124] grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-white/10 overflow-hidden shadow-2xl">
-          
-          <!-- Column 1 (Item 1 & Item 3) -->
-          <div class="divide-y divide-white/10">
-            <!-- Item 1: Nothing is uploaded -->
-            <div class="p-8 space-y-3 hover:bg-white/[0.02] transition-colors">
-              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-                <Lock size={20} strokeWidth={2} />
-              </div>
-              <h3 class="text-lg font-bold text-white">
-                Nothing is uploaded
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Files never leave the tab. There is no upload endpoint to leak from.
-              </p>
-            </div>
-
-            <!-- Item 3: No accounts, no tracking -->
-            <div class="p-8 space-y-3 hover:bg-white/[0.02] transition-colors">
-              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-                <ShieldCheck size={20} strokeWidth={2} />
-              </div>
-              <h3 class="text-lg font-bold text-white">
-                No accounts, no tracking
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                No sign-up, no analytics fingerprinting, no stored history.
-              </p>
-            </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {architectureCards.map((item) => {
+        const Icon = item.icon;
+        return (
+          <div class="rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 space-y-3">
+            <Icon size={20} strokeWidth={1.5} class="text-[var(--color-text-muted)]" />
+            <h3 class="text-[16px] font-semibold leading-[1.4] text-[var(--color-text)]">
+              {item.title}
+            </h3>
+            <p class="text-[14px] leading-[22px] text-[var(--color-text-muted)]">
+              {item.description}
+            </p>
           </div>
-
-          <!-- Column 2 (Item 2 & Item 4) -->
-          <div class="divide-y divide-white/10">
-            <!-- Item 2: WebAssembly runtime -->
-            <div class="p-8 space-y-3 hover:bg-white/[0.02] transition-colors">
-              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-                <Cpu size={20} strokeWidth={2} />
-              </div>
-              <h3 class="text-lg font-bold text-white">
-                WebAssembly runtime
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Heavy encoding and parsing runs on your own CPU, at native speed.
-              </p>
-            </div>
-
-            <!-- Item 4: Works offline -->
-            <div class="p-8 space-y-3 hover:bg-white/[0.02] transition-colors">
-              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-                <Zap size={20} strokeWidth={2} />
-              </div>
-              <h3 class="text-lg font-bold text-white">
-                Works offline
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Once a tool loads it keeps working with the network switched off.
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
+        );
+      })}
     </div>
   </div>
 </section>

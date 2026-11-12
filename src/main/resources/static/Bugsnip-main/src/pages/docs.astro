@@ -2,8 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import SeoContentSection from '../components/home/SeoContentSection.astro';
 
-const pageTitle = "Free Online Developer Tools Documentation — Bugsnip | 100% Private & Client-Side";
-const pageDescription = "Comprehensive documentation for Bugsnip's free online developer tools and client-side web utilities. Learn how WASM enables 100% private JSON formatting, JWT decoding, regex testing, PDF merging, image compression, and video trimming.";
+const pageTitle = 'Free Online Developer Tools Documentation — Bugsnip | 100% Private & Client-Side';
+const pageDescription =
+  "Documentation for Bugsnip's client-side web utilities covering JSON formatting, JWT decoding, regex testing, PDF processing, image compression, and coding problems.";
 ---
 
 <Layout
@@ -11,8 +12,22 @@ const pageDescription = "Comprehensive documentation for Bugsnip's free online d
   description={pageDescription}
   canonicalUrl="https://bugsnip.com/docs"
 >
-  <section class="py-16 bg-[#060b17] min-h-screen">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="w-full py-14 sm:py-20 bg-[var(--color-canvas)] border-b border-[var(--color-border)]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-3">
+      <p class="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+        Documentation
+      </p>
+      <h1 class="text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.15] text-[var(--color-text)]">
+        Bugsnip utilities reference
+      </h1>
+      <p class="text-[16px] leading-[26px] text-[var(--color-text-muted)] max-w-[660px]">
+        Overview of client-side runtime capabilities and supported utility categories.
+      </p>
+    </div>
+  </section>
+
+  <section class="w-full py-14 sm:py-16 bg-[var(--color-canvas)] min-h-[60vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
       <SeoContentSection />
     </div>
   </section>

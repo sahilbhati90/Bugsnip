@@ -1,277 +1,101 @@
 ---
 import type { Tool } from '../../config/tools';
-import { 
-  Code2, 
-  Minimize2, 
-  ArrowLeftRight, 
-  GitCompare, 
-  Type, 
-  KeyRound, 
-  Hash, 
-  FileType2, 
-  Code, 
-  BookOpen, 
-  Regex, 
-  Key, 
-  Zap, 
-  FileText,
-  Image,
-  Scissors,
-  ChevronRight, 
-  Sparkles,
-  Server,
-  Clock,
-  Mail,
-  Calculator,
-  Bot,
-  FileSearch,
-  FlipHorizontal,
-  Moon,
-  Square
-} from 'lucide-react';
+import { ArrowRight, Clock, Wrench } from 'lucide-astro';
 
 interface Props {
-  tool: Tool;
+  tool: Tool & { href?: string };
   purposeNote?: string;
   accentColor?: string;
   iconMap?: Record<string, any>;
   customBadgeText?: string;
 }
 
-const defaultIconMap: Record<string, any> = {
-  Code2,
-  Minimize2,
-  ArrowLeftRight,
-  GitCompare,
-  Type,
-  KeyRound,
-  Hash,
-  FileType2,
-  Code,
-  BookOpen,
-  Regex,
-  Key,
-  Zap,
-  FileText,
-  Image,
-  Scissors,
-  Mail,
-  Calculator,
-  Sparkles,
-  Bot,
-  FileSearch,
-  FlipHorizontal,
-  Moon,
-  Square
-};
+const { tool, purposeNote, iconMap, customBadgeText } = Astro.props;
 
-const { 
-  tool, 
-  purposeNote, 
-  accentColor, 
-  iconMap = defaultIconMap,
-  customBadgeText = 'Server-side'
-} = Astro.props;
-
-const IconComponent = iconMap[tool.icon] || defaultIconMap[tool.icon] || Code2;
-const isServerPending = tool.status === 'server-pending';
-
-const categoryThemes: Record<string, {
-  hoverBorder: string;
-  glow: string;
-  iconBox: string;
-  titleHover: string;
-  subCategoryText: string;
-  purposeText: string;
-  ctaHover: string;
-  tagBorder: string;
-  tagHover: string;
-  tagHash: string;
-}> = {
-  dev: {
-    hoverBorder: 'hover:border-[#FF5722]/60',
-    glow: 'bg-[#FF5722]/10 group-hover:bg-[#FF5722]/25',
-    iconBox: 'bg-[#FF5722]/15 border border-[#FF5722]/30 text-[#FF5722]',
-    titleHover: 'group-hover:text-[#FF5722]',
-    subCategoryText: 'text-[#FF5722]',
-    purposeText: 'text-[#FF5722]',
-    ctaHover: 'group-hover:text-[#FF5722]',
-    tagBorder: 'border-white/[0.07]',
-    tagHover: 'hover:border-[#FF5722]/40 hover:bg-[#FF5722]/10 hover:text-white',
-    tagHash: 'text-[#FF5722]/70 group-hover/tag:text-[#FF5722]'
-  },
-  student: {
-    hoverBorder: 'hover:border-[#22C55E]/60',
-    glow: 'bg-[#22C55E]/10 group-hover:bg-[#22C55E]/25',
-    iconBox: 'bg-[#22C55E]/15 border border-[#22C55E]/30 text-[#22C55E]',
-    titleHover: 'group-hover:text-[#22C55E]',
-    subCategoryText: 'text-[#22C55E]',
-    purposeText: 'text-[#22C55E]',
-    ctaHover: 'group-hover:text-[#22C55E]',
-    tagBorder: 'border-white/[0.07]',
-    tagHover: 'hover:border-[#22C55E]/40 hover:bg-[#22C55E]/10 hover:text-white',
-    tagHash: 'text-[#22C55E]/70 group-hover/tag:text-[#22C55E]'
-  },
-  media: {
-    hoverBorder: 'hover:border-[#FFB800]/60',
-    glow: 'bg-[#FFB800]/10 group-hover:bg-[#FFB800]/25',
-    iconBox: 'bg-[#FFB800]/15 border border-[#FFB800]/30 text-[#FFB800]',
-    titleHover: 'group-hover:text-[#FFB800]',
-    subCategoryText: 'text-[#FFB800]',
-    purposeText: 'text-[#FFB800]',
-    ctaHover: 'group-hover:text-[#FFB800]',
-    tagBorder: 'border-white/[0.07]',
-    tagHover: 'hover:border-[#FFB800]/40 hover:bg-[#FFB800]/10 hover:text-white',
-    tagHash: 'text-[#FFB800]/70 group-hover/tag:text-[#FFB800]'
-  },
-  ai: {
-    hoverBorder: 'hover:border-[#A855F7]/60',
-    glow: 'bg-[#A855F7]/10 group-hover:bg-[#A855F7]/25',
-    iconBox: 'bg-[#A855F7]/15 border border-[#A855F7]/30 text-[#A855F7]',
-    titleHover: 'group-hover:text-[#A855F7]',
-    subCategoryText: 'text-[#A855F7]',
-    purposeText: 'text-[#A855F7]',
-    ctaHover: 'group-hover:text-[#A855F7]',
-    tagBorder: 'border-white/[0.07]',
-    tagHover: 'hover:border-[#A855F7]/40 hover:bg-[#A855F7]/10 hover:text-white',
-    tagHash: 'text-[#A855F7]/70 group-hover/tag:text-[#A855F7]'
-  }
-};
-
-const theme = categoryThemes[tool.category] || categoryThemes.dev;
+const IconComponent = iconMap?.[tool.icon] || Wrench;
+const isServerPending = Boolean(tool.serverPending);
+const targetHref = tool.href || `/${tool.category}/${tool.slug}`;
+const displayBadge = customBadgeText || tool.subCategory;
 ---
 
 {isServerPending ? (
-  <div 
-    class="group relative rounded-2xl bg-[#091124] border border-red-500/30 hover:border-red-500/50 p-6 transition-all duration-200 shadow-xl flex flex-col justify-between overflow-hidden cursor-not-allowed opacity-95"
-  >
-    <!-- Server-Side Top-Right Badge -->
-    <div class="absolute top-4 right-4 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-[11px] font-mono font-semibold text-red-400 shadow-sm">
-      <Server size={12} strokeWidth={2.2} className="text-red-400 animate-pulse" />
-      <span>{customBadgeText}</span>
-    </div>
-
-    <!-- Corner Ambient Red Glow -->
-    <div class="absolute -top-10 -right-10 w-24 h-24 bg-red-500/10 rounded-full blur-xl group-hover:bg-red-500/20 transition-colors"></div>
-
-    <div class="space-y-4 relative z-10 pr-20">
-      <!-- Card Top Header: Icon + Title -->
-      <div class="flex items-start gap-4">
-        <div class="w-11 h-11 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
-          <IconComponent size={24} strokeWidth={1.75} />
-        </div>
-        <div>
-          <h3 class="text-base font-bold text-white leading-snug">
-            {tool.title}
-          </h3>
-          <span class="inline-block text-[11px] font-mono text-red-400/90 font-semibold mt-0.5 uppercase tracking-wider">
-            {tool.subCategory || tool.category}
-          </span>
-        </div>
+  <div class="rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 flex flex-col justify-between gap-4 opacity-80">
+    <div class="space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <IconComponent size={20} strokeWidth={1.5} class="text-[var(--color-text-subtle-aa)]" />
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[9999px] bg-[var(--color-surface-raised)] border border-[var(--color-border)] font-mono text-[12px] text-[var(--color-text-muted)]">
+          <Clock size={12} strokeWidth={1.5} />
+          <span>Server-side</span>
+        </span>
       </div>
 
-      <!-- Short Description -->
-      <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-        {tool.shortDescription}
-      </p>
-
-      <!-- Purpose Highlight Note -->
-      {purposeNote && (
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-500/10 border border-red-500/20 text-[11px] font-medium text-red-300">
-          <Sparkles size={12} strokeWidth={2} className="text-red-400 shrink-0" />
-          <span>{purposeNote}</span>
-        </div>
-      )}
-
-      <!-- Keywords Tags (2x2 Grid) -->
-      <div class="grid grid-cols-2 gap-1.5 pt-1">
-        {tool.keywords.slice(0, 4).map((kw) => {
-          const cleanKw = kw.replace(/^#+/, '').trim();
-          return (
-            <span 
-              class="group/tag flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.07] text-[11px] font-mono text-slate-400 min-w-0"
-              title={`#${cleanKw}`}
-            >
-              <span class="text-[10px] font-mono font-bold text-red-400/70 shrink-0 select-none">#</span>
-              <span class="truncate">{cleanKw}</span>
-            </span>
-          );
-        })}
+      <div class="space-y-1.5">
+        <h3 class="text-[16px] font-semibold leading-[1.4] text-[var(--color-text)]">
+          {tool.title}
+        </h3>
+        <p class="text-[14px] leading-[21px] text-[var(--color-text-muted)] line-clamp-2">
+          {tool.shortDescription}
+        </p>
       </div>
     </div>
 
-    <!-- Bottom CTA Bar (Disabled / Coming Soon) -->
-    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-slate-500 relative z-10">
-      <span class="inline-flex items-center gap-1.5 text-xs text-red-400/80 font-medium">
-        <Clock size={13} strokeWidth={2} />
-        Backend in development
-      </span>
-      <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-400 font-semibold text-[11px] cursor-not-allowed">
-        Coming Soon
-      </span>
+    <div class="pt-3 border-t border-[var(--color-border)] flex items-center justify-between font-mono text-[12px] text-[var(--color-text-subtle-aa)]">
+      <span>{displayBadge}</span>
+      <span>Pending worker</span>
     </div>
-
   </div>
 ) : (
-  <a 
-    href={tool.href || `/${tool.category}/${tool.slug}`}
-    class={`group relative rounded-2xl bg-[#091124] border border-white/10 p-6 ${theme.hoverBorder} hover:bg-[#0c162e] transition-all duration-200 cursor-pointer shadow-xl flex flex-col justify-between overflow-hidden`}
+  <a
+    href={targetHref}
+    class="group rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-raised)] p-5 flex flex-col justify-between gap-4 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
   >
-    <!-- Corner Ambient Glow -->
-    <div class={`absolute -top-10 -right-10 w-24 h-24 ${theme.glow} rounded-full blur-xl transition-colors`}></div>
-
-    <div class="space-y-4 relative z-10">
-      <!-- Card Top Header: Icon + Title -->
-      <div class="flex items-start gap-4">
-        <div class={`w-11 h-11 rounded-xl ${theme.iconBox} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
-          <IconComponent size={24} strokeWidth={1.75} />
-        </div>
-        <div>
-          <h3 class={`text-base font-bold text-white ${theme.titleHover} transition-colors leading-snug`}>
-            {tool.title}
-          </h3>
-          <span class={`inline-block text-[11px] font-mono ${theme.subCategoryText} font-semibold mt-0.5 uppercase tracking-wider`}>
-            {tool.subCategory || tool.category}
-          </span>
-        </div>
+    <div class="space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <IconComponent
+          size={20}
+          strokeWidth={1.5}
+          class="text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] transition-colors"
+        />
+        <span class="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-subtle-aa)] truncate">
+          {displayBadge}
+        </span>
       </div>
 
-      <!-- Short Description -->
-      <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-        {tool.shortDescription}
-      </p>
+      <div class="space-y-1.5">
+        <h3 class="text-[16px] font-semibold leading-[1.4] text-[var(--color-text)]">
+          {tool.title}
+        </h3>
+        <p class="text-[14px] leading-[21px] text-[var(--color-text-muted)] line-clamp-2">
+          {tool.shortDescription}
+        </p>
+      </div>
 
-      <!-- Purpose Highlight Note -->
       {purposeNote && (
-        <div class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-medium ${theme.purposeText}`}>
-          <Sparkles size={12} strokeWidth={2} className={`${theme.purposeText} shrink-0`} />
-          <span>{purposeNote}</span>
-        </div>
+        <p class="text-[12px] leading-[18px] text-[var(--color-text-subtle-aa)] border-l-2 border-[var(--color-border-strong)] pl-2.5">
+          {purposeNote}
+        </p>
       )}
 
-      <!-- Keywords Tags (2x2 Grid) -->
-      <div class="grid grid-cols-2 gap-1.5 pt-1">
-        {tool.keywords.slice(0, 4).map((kw) => {
-          const cleanKw = kw.replace(/^#+/, '').trim();
-          return (
-            <span 
-              class={`group/tag flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/[0.03] border ${theme.tagBorder} ${theme.tagHover} text-[11px] font-mono text-slate-400 transition-all duration-150 min-w-0`}
-              title={`#${cleanKw}`}
-            >
-              <span class={`text-[10px] font-mono font-bold ${theme.tagHash} shrink-0 select-none transition-colors`}>#</span>
-              <span class="truncate">{cleanKw}</span>
+      {tool.keywords && tool.keywords.length > 0 && (
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          {tool.keywords.slice(0, 3).map((kw) => (
+            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--color-surface-raised)] border border-[var(--color-border)] font-mono text-[12px] leading-4 text-[var(--color-text-subtle-aa)]">
+              {kw}
             </span>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
 
-    <!-- Bottom CTA Bar -->
-    <div class={`mt-6 pt-4 border-t border-white/5 flex items-center justify-end text-xs font-mono text-slate-400 ${theme.ctaHover} transition-colors relative z-10`}>
-      <span class="inline-flex items-center gap-1 font-bold group-hover:translate-x-1 transition-transform">
-        Launch Utility <ChevronRight size={14} strokeWidth={2} />
+    <div class="pt-3 border-t border-[var(--color-border)] flex items-center justify-between text-[13px] font-medium text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] transition-colors">
+      <span class="font-mono text-[12px] text-[var(--color-text-subtle-aa)] group-hover:text-[var(--color-text-muted)]">
+        Open tool
       </span>
+      <ArrowRight
+        size={15}
+        strokeWidth={1.5}
+        class="group-hover:translate-x-0.5 transition-transform duration-150"
+      />
     </div>
-
   </a>
 )}

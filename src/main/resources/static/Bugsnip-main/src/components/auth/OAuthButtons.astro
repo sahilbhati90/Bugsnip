@@ -62,20 +62,45 @@ const githubText = mode === 'login' ? 'Sign in with GitHub' : 'Sign up with GitH
   </a>
 </div>
 
+<script is:inline>
+  (function () {
+    ['oauth-btn-google', 'oauth-btn-github'].forEach(function (id) {
+      var btn = document.getElementById(id);
+      if (!btn || btn.dataset.oauthSyncListener) return;
+      btn.dataset.oauthSyncListener = 'true';
+      btn.addEventListener('click', function () {
+        try {
+          window.sessionStorage.setItem('bugsnip_oauth_pending', String(Date.now()));
+        } catch (e) {}
+      });
+    });
+  })();
+</script>
+
 <script>
+  import { markOAuthPending } from '../../lib/auth';
+
   function updateOAuthRedirects() {
     const params = new URLSearchParams(window.location.search);
     const next = params.get('next');
-    if (!next) return;
 
-    ['oauth-btn-google', 'oauth-btn-github'].forEach(id => {
+    ['oauth-btn-google', 'oauth-btn-github'].forEach((id) => {
       const btn = document.getElementById(id) as HTMLAnchorElement | null;
-      if (btn && btn.href) {
+      if (!btn) return;
+
+      if (next && btn.href) {
         try {
           const u = new URL(btn.href);
           u.searchParams.set('redirect_uri', next);
           btn.href = u.toString();
         } catch {}
+      }
+
+      if (!btn.dataset.oauthListener) {
+        btn.dataset.oauthListener = 'true';
+        btn.addEventListener('click', () => {
+          markOAuthPending();
+        });
       }
     });
   }

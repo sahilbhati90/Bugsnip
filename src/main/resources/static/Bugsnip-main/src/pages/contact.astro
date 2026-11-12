@@ -1,8 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { Mail, Clock, BookOpen, Check, ArrowRight } from 'lucide-astro';
 
-const pageTitle = "Contact Us — Bugsnip | Developer Support & Feedback";
-const pageDescription = "Get in touch with the Bugsnip team for tool requests, feedback, bug reports, or general developer inquiries.";
+const pageTitle = 'Contact Us — Bugsnip | Developer Support & Feedback';
+const pageDescription =
+  'Get in touch with the Bugsnip team for tool requests, feedback, bug reports, or general developer inquiries.';
 ---
 
 <Layout
@@ -10,149 +12,140 @@ const pageDescription = "Get in touch with the Bugsnip team for tool requests, f
   description={pageDescription}
   canonicalUrl="https://bugsnip.com/contact"
 >
-  <!-- Hero Banner -->
-  <section class="py-16 bg-[#060b17] border-b border-white/5 relative overflow-hidden">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-purple-500/10 blur-[140px] rounded-full pointer-events-none"></div>
-    
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-mono font-semibold text-purple-400 uppercase tracking-wider">
-        <span>💬</span>
-        <span>GET IN TOUCH</span>
-      </div>
-      <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-        Contact Us
+  <section class="w-full py-14 sm:py-20 bg-[var(--color-canvas)] border-b border-[var(--color-border)]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-4">
+      <p class="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+        Support & feedback
+      </p>
+      <h1 class="text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.15] text-[var(--color-text)]">
+        Contact Bugsnip
       </h1>
-      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        Have a feature request, bug report, or idea for a new client-side tool? We'd love to hear from you.
+      <p class="text-[16px] leading-[26px] text-[var(--color-text-muted)] max-w-[640px]">
+        Share a feature request, bug report, or suggestion for a new client-side browser utility.
       </p>
     </div>
   </section>
 
-  <!-- Contact Form & Info Grid -->
-  <section class="py-16 bg-[#060b17] min-h-screen">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+  <section class="w-full py-14 sm:py-16 bg-[var(--color-canvas)]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        
         <!-- Left Info Column -->
-        <div class="lg:col-span-5 space-y-8">
-          <div class="space-y-4">
-            <h2 class="text-2xl font-extrabold text-white tracking-tight">
-              Let's Connect
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-[24px] font-semibold tracking-[-0.02em] text-[var(--color-text)]">
+              Reach the maintainers
             </h2>
-            <p class="text-slate-400 text-sm leading-relaxed">
-              Bugsnip is continuously evolving. Whether you need a specific developer utility, discovered an issue, or want to contribute, drop us a line below.
+            <p class="text-[14px] leading-[22px] text-[var(--color-text-muted)]">
+              Report broken parsing edge cases, suggest a format converter, or reach out with general technical questions.
             </p>
           </div>
 
-          <!-- Contact Cards -->
-          <div class="space-y-4 text-sm">
-            <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] shrink-0 font-bold">
-                ✉️
-              </div>
+          <div class="space-y-3">
+            <div class="p-4 rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] flex items-start gap-3.5">
+              <Mail size={18} strokeWidth={1.5} class="text-[var(--color-text-muted)] shrink-0 mt-0.5" />
               <div>
-                <div class="font-bold text-white">Direct Email</div>
-                <div class="text-xs text-slate-400">support@bugsnip.com</div>
+                <div class="text-[14px] font-semibold text-[var(--color-text)]">Direct email</div>
+                <div class="font-mono text-[12px] text-[var(--color-text-muted)]">support@bugsnip.com</div>
               </div>
             </div>
 
-            <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0 font-bold">
-                ⚡
-              </div>
+            <div class="p-4 rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] flex items-start gap-3.5">
+              <Clock size={18} strokeWidth={1.5} class="text-[var(--color-text-muted)] shrink-0 mt-0.5" />
               <div>
-                <div class="font-bold text-white">Response Time</div>
-                <div class="text-xs text-slate-400">We typically reply within 24 hours</div>
+                <div class="text-[14px] font-semibold text-[var(--color-text)]">Response cadence</div>
+                <div class="text-[13px] text-[var(--color-text-muted)]">Typically within 24 hours on business days</div>
               </div>
             </div>
 
-            <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0 font-bold">
-                📖
-              </div>
+            <div class="p-4 rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] flex items-start gap-3.5">
+              <BookOpen size={18} strokeWidth={1.5} class="text-[var(--color-text-muted)] shrink-0 mt-0.5" />
               <div>
-                <div class="font-bold text-white">Documentation</div>
-                <div class="text-xs text-slate-400">Check our <a href="/docs" class="text-cyan-400 hover:underline">Official Docs</a> or <a href="/#faq-section" class="text-cyan-400 hover:underline">FAQs</a></div>
+                <div class="text-[14px] font-semibold text-[var(--color-text)]">Documentation</div>
+                <div class="text-[13px] text-[var(--color-text-muted)]">
+                  Read <a href="/docs" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)]">Docs</a> or{' '}
+                  <a href="/#faq-section" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)]">FAQs</a>
+                </div>
               </div>
             </div>
           </div>
-
         </div>
 
         <!-- Right Form Column -->
         <div class="lg:col-span-7">
-          <div class="p-8 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-6">
-            
-            <div id="contact-success-alert" class="hidden p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-sm space-y-1">
-              <div class="font-bold flex items-center gap-2">
-                <span>✓</span> Message Received!
+          <div class="p-6 sm:p-8 rounded-[12px] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
+            <div
+              id="contact-success-alert"
+              class="hidden p-4 rounded-[8px] bg-[var(--color-success-bg)] border border-[var(--color-border)] text-[var(--color-success)] text-[14px] space-y-1"
+            >
+              <div class="font-semibold flex items-center gap-2">
+                <Check size={16} strokeWidth={2} />
+                <span>Message received</span>
               </div>
-              <div>Thank you for reaching out to Bugsnip. We will review your submission shortly.</div>
+              <p class="text-[13px] text-[var(--color-text-muted)]">
+                Thank you for reaching out to Bugsnip. We will review your note shortly.
+              </p>
             </div>
 
-            <form id="contact-form" class="space-y-4 text-xs sm:text-sm">
+            <form id="contact-form" class="space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="space-y-1.5">
-                  <label for="contact-name" class="block font-medium text-slate-300">Your Name</label>
-                  <input 
-                    type="text" 
-                    id="contact-name" 
-                    required 
+                  <label for="contact-name" class="block text-[13px] font-medium text-[var(--color-text)]">Your name</label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    required
                     placeholder="Jane Doe"
-                    class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-[#FF5722] transition-colors"
+                    class="w-full h-10 px-3 rounded-[6px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[14px] text-[var(--color-text)] placeholder:text-[var(--color-text-subtle-aa)] focus:outline-none focus:border-[var(--color-accent)] transition-colors"
                   />
                 </div>
 
                 <div class="space-y-1.5">
-                  <label for="contact-email" class="block font-medium text-slate-300">Your Email</label>
-                  <input 
-                    type="email" 
-                    id="contact-email" 
-                    required 
+                  <label for="contact-email" class="block text-[13px] font-medium text-[var(--color-text)]">Your email</label>
+                  <input
+                    type="email"
+                    id="contact-email"
+                    required
                     placeholder="jane@example.com"
-                    class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-[#FF5722] transition-colors"
+                    class="w-full h-10 px-3 rounded-[6px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[14px] text-[var(--color-text)] placeholder:text-[var(--color-text-subtle-aa)] focus:outline-none focus:border-[var(--color-accent)] transition-colors"
                   />
                 </div>
               </div>
 
               <div class="space-y-1.5">
-                <label for="contact-topic" class="block font-medium text-slate-300">Topic / Category</label>
-                <select 
+                <label for="contact-topic" class="block text-[13px] font-medium text-[var(--color-text)]">Topic</label>
+                <select
                   id="contact-topic"
-                  class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 focus:outline-none focus:border-[#FF5722] transition-colors cursor-pointer"
+                  class="w-full h-10 px-3 rounded-[6px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[14px] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)] transition-colors cursor-pointer"
                 >
-                  <option value="tool-request" class="bg-slate-900 text-slate-100">Request a New Tool</option>
-                  <option value="bug-report" class="bg-slate-900 text-slate-100">Report a Bug</option>
-                  <option value="feedback" class="bg-slate-900 text-slate-100">General Feedback</option>
-                  <option value="other" class="bg-slate-900 text-slate-100">Other Inquiry</option>
+                  <option value="tool-request">Request a new tool</option>
+                  <option value="bug-report">Report a bug</option>
+                  <option value="feedback">General feedback</option>
+                  <option value="other">Other inquiry</option>
                 </select>
               </div>
 
               <div class="space-y-1.5">
-                <label for="contact-message" class="block font-medium text-slate-300">Message</label>
-                <textarea 
-                  id="contact-message" 
-                  rows="5" 
-                  required 
-                  placeholder="Describe your suggestion or feedback in detail..."
-                  class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-[#FF5722] transition-colors resize-none"
+                <label for="contact-message" class="block text-[13px] font-medium text-[var(--color-text)]">Message</label>
+                <textarea
+                  id="contact-message"
+                  rows={5}
+                  required
+                  placeholder="Describe your suggestion or bug reproduction steps..."
+                  class="w-full p-3 rounded-[6px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[14px] text-[var(--color-text)] placeholder:text-[var(--color-text-subtle-aa)] focus:outline-none focus:border-[var(--color-accent)] transition-colors resize-none"
                 ></textarea>
               </div>
 
-              <button 
+              <button
                 type="submit"
-                class="w-full py-3.5 rounded-xl bg-[#FF5722] text-white font-bold text-sm hover:bg-[#ff6c3b] transition-all cursor-pointer shadow-lg shadow-[#FF5722]/20"
+                class="w-full h-11 rounded-[6px] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-medium text-[14px] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
-                Send Message &rarr;
+                <span>Send message</span>
+                <ArrowRight size={15} strokeWidth={1.75} />
               </button>
             </form>
-
           </div>
         </div>
-
       </div>
-
     </div>
   </section>
 </Layout>
@@ -163,7 +156,7 @@ const pageDescription = "Get in touch with the Bugsnip team for tool requests, f
     const alertBox = document.getElementById('contact-success-alert');
 
     if (form && alertBox) {
-      form.addEventListener('submit', function(e) {
+      form.addEventListener('submit', function (e) {
         e.preventDefault();
         alertBox.classList.remove('hidden');
         form.reset();

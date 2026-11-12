@@ -30,24 +30,24 @@ import {
 <div id="flip-image-app" class="space-y-8 select-none-children">
   
   <!-- Header Control Card -->
-  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+  <div class="p-5 sm:p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] transition-all">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       
       <!-- Title & Badges -->
       <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-[#FFB800]/15 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0 shadow-lg shadow-[#FFB800]/10">
+        <div class="w-12 h-12 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] shrink-0">
           <FlipHorizontal size={24} strokeWidth={1.75} />
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h2 class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Flip Image Online
             </h2>
-            <span class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/25 text-[10px] font-mono font-semibold text-[#FFB800] uppercase tracking-wider">
+            <span class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[10px] font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider">
               Horizontal • Vertical • Mirror
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">
+          <p class="text-xs text-[var(--color-text-muted)] mt-1">
             Mirror and flip photos, graphics, or logos horizontally or vertically with instant browser rendering. Zero server uploads.
           </p>
         </div>
@@ -55,7 +55,7 @@ import {
 
       <!-- Header Action / Info Badges -->
       <div class="flex items-center gap-2">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)] font-mono">
           <ShieldCheck size={14} className="text-emerald-400" />
           <span>100% Client-Side</span>
         </div>
@@ -63,9 +63,9 @@ import {
         <button
           id="new-upload-btn"
           type="button"
-          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer"
         >
-          <RotateCcw size={13} className="text-[#FFB800]" />
+          <RotateCcw size={13} className="text-[var(--color-accent)]" />
           <span>Upload Another Image</span>
         </button>
       </div>
@@ -76,13 +76,13 @@ import {
   <!-- Inline Error / Alert Banner -->
   <div 
     id="error-banner" 
-    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+    class="hidden p-4 rounded-[var(--radius-card)] bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
   >
     <div class="flex items-center gap-3">
       <AlertCircle size={18} className="shrink-0 text-red-400" />
       <span id="error-message">Invalid file type. Please upload a valid PNG, JPG, JPEG, or WebP image.</span>
     </div>
-    <button id="dismiss-error-btn" type="button" class="text-red-400 hover:text-white p-1 cursor-pointer">
+    <button id="dismiss-error-btn" type="button" class="text-red-400 hover:text-[var(--color-text)] p-1 cursor-pointer">
       ✕
     </button>
   </div>
@@ -90,7 +90,7 @@ import {
   <!-- Drag-and-Drop Upload Dropzone -->
   <div 
     id="dropzone" 
-    class="relative p-10 sm:p-14 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB800] transition-all cursor-pointer group text-center space-y-4 overflow-hidden shadow-2xl"
+    class="relative p-10 sm:p-14 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all cursor-pointer group text-center space-y-4 overflow-hidden"
   >
     <input 
       type="file" 
@@ -99,27 +99,27 @@ import {
       class="hidden" 
     />
 
-    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] group-hover:scale-110 transition-transform duration-300 shadow-xl shadow-[#FFB800]/10">
+    <div class="w-16 h-16 mx-auto rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-transform duration-300">
       <Upload size={30} strokeWidth={1.75} />
     </div>
 
     <div class="space-y-1 relative z-10">
-      <h3 class="text-lg font-bold text-white tracking-tight">
+      <h3 class="text-lg font-semibold text-[var(--color-text)] tracking-tight">
         Drag & Drop Image Here to Flip & Mirror
       </h3>
-      <p class="text-xs text-slate-400 max-w-md mx-auto">
+      <p class="text-xs text-[var(--color-text-muted)] max-w-md mx-auto">
         Flip PNG, JPG, or WEBP graphics horizontally or vertically. Transparency is preserved automatically.
       </p>
     </div>
 
     <div class="flex flex-wrap items-center justify-center gap-2 pt-2 relative z-10">
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .PNG
       </span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .JPG / .JPEG
       </span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .WEBP
       </span>
     </div>
@@ -129,7 +129,7 @@ import {
       <button 
         id="demo-photo-btn"
         type="button" 
-        class="inline-flex items-center gap-1.5 text-xs text-[#FFB800] hover:text-amber-300 hover:underline font-mono cursor-pointer"
+        class="inline-flex items-center gap-1.5 text-xs text-[var(--color-accent)] hover:text-[var(--color-accent)] hover:underline font-mono cursor-pointer"
       >
         <Sparkles size={12} />
         <span>Try with sample graphic</span>
@@ -139,8 +139,8 @@ import {
 
   <!-- Loading Spinner -->
   <div id="loading-indicator" class="hidden py-12 text-center space-y-3">
-    <div class="w-10 h-10 border-3 border-[#FFB800] border-t-transparent rounded-full animate-spin mx-auto"></div>
-    <p class="text-xs font-mono text-slate-400">Validating image data & initializing canvas...</p>
+    <div class="w-10 h-10 border-3 border-[var(--color-accent)] border-t-transparent rounded-full animate-spin mx-auto"></div>
+    <p class="text-xs font-mono text-[var(--color-text-muted)]">Validating image data & initializing canvas...</p>
   </div>
 
   <!-- Main Flip Workspace (Hidden until image loaded) -->
@@ -150,41 +150,41 @@ import {
     <div class="lg:col-span-7 xl:col-span-8 space-y-6">
       
       <!-- Interactive Flip Preview Box -->
-      <div class="p-5 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between px-1 py-1 border-b border-white/5">
+      <div class="p-5 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
+        <div class="flex items-center justify-between px-1 py-1 border-b border-[var(--color-border)]">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#FFB800] animate-pulse"></span>
-            <span class="text-xs font-mono text-slate-300 font-semibold">Live Render Canvas</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-accent)]"></span>
+            <span class="text-xs font-mono text-[var(--color-text-muted)] font-semibold">Live Render Canvas</span>
           </div>
 
           <div class="flex items-center gap-2">
-            <span id="flip-status-badge" class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/15 border border-[#FFB800]/30 text-[10px] font-mono font-bold text-[#FFB800] uppercase">
+            <span id="flip-status-badge" class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/15 border border-[var(--color-accent)] text-[10px] font-mono font-semibold text-[var(--color-accent)] uppercase">
               Original Orientation
             </span>
-            <span id="file-info-badge" class="text-[11px] font-mono text-slate-400 truncate max-w-[180px]">
+            <span id="file-info-badge" class="text-[11px] font-mono text-[var(--color-text-muted)] truncate max-w-[180px]">
               image.png
             </span>
           </div>
         </div>
 
         <!-- Checkerboard Background Box for Alpha Transparency -->
-        <div class="relative w-full min-h-[350px] max-h-[550px] rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center p-4 bg-[radial-gradient(#ffffff0f_1px,transparent_1px)] [background-size:16px_16px] bg-[#030712]">
-          <canvas id="flip-canvas" class="max-w-full max-h-[500px] object-contain shadow-2xl rounded-lg"></canvas>
+        <div class="relative w-full min-h-[350px] max-h-[550px] rounded-[var(--radius-card)] border border-[var(--color-border)] overflow-hidden flex items-center justify-center p-4 bg-[radial-gradient(#ffffff0f_1px,transparent_1px)] [background-size:16px_16px] bg-[var(--color-canvas)]">
+          <canvas id="flip-canvas" class="max-w-full max-h-[500px] object-contain rounded-[var(--radius-control)]"></canvas>
         </div>
 
         <!-- Dynamic Specs Footer -->
         <div class="grid grid-cols-3 gap-3 text-xs font-mono pt-1">
-          <div class="p-3 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
-            <span class="text-[10px] text-slate-400 uppercase block">Dimensions</span>
-            <span id="spec-dimensions" class="font-semibold text-white text-xs block">-</span>
+          <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-0.5">
+            <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Dimensions</span>
+            <span id="spec-dimensions" class="font-semibold text-[var(--color-text)] text-xs block">-</span>
           </div>
-          <div class="p-3 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
-            <span class="text-[10px] text-slate-400 uppercase block">File Format</span>
-            <span id="spec-format" class="font-semibold text-white text-xs block">-</span>
+          <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-0.5">
+            <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">File Format</span>
+            <span id="spec-format" class="font-semibold text-[var(--color-text)] text-xs block">-</span>
           </div>
-          <div class="p-3 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
-            <span class="text-[10px] text-slate-400 uppercase block">File Size</span>
-            <span id="spec-size" class="font-semibold text-white text-xs block">-</span>
+          <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-0.5">
+            <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">File Size</span>
+            <span id="spec-size" class="font-semibold text-[var(--color-text)] text-xs block">-</span>
           </div>
         </div>
 
@@ -196,13 +196,13 @@ import {
     <div class="lg:col-span-5 xl:col-span-4 space-y-6">
       
       <!-- Primary Flip Controls Panel -->
-      <div class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-6">
+      <div class="p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
         
-        <div class="flex items-center justify-between border-b border-white/5 pb-3">
-          <h3 class="text-sm font-bold text-white flex items-center gap-2">
-            <Sliders size={16} className="text-[#FFB800]" /> Flip Controls
+        <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
+          <h3 class="text-sm font-semibold text-[var(--color-text)] flex items-center gap-2">
+            <Sliders size={16} className="text-[var(--color-accent)]" /> Flip Controls
           </h3>
-          <span class="text-[11px] font-mono text-slate-400">Click to Toggle</span>
+          <span class="text-[11px] font-mono text-[var(--color-text-muted)]">Click to Toggle</span>
         </div>
 
         <!-- Flip Action Buttons -->
@@ -212,63 +212,63 @@ import {
           <button 
             id="toggle-flip-h-btn"
             type="button" 
-            class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition-all flex flex-col items-center justify-center gap-2 group cursor-pointer"
+            class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text)] transition-all flex flex-col items-center justify-center gap-2 group cursor-pointer"
           >
-            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:text-[#FFB800] group-hover:border-[#FFB800]/40 transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)] group-hover:border-[var(--color-accent)]/40 transition-all">
               <FlipHorizontal size={20} />
             </div>
-            <span class="text-xs font-bold text-white">Flip Horizontal</span>
-            <span id="label-flip-h-state" class="text-[10px] font-mono text-slate-400">Off</span>
+            <span class="text-xs font-semibold text-[var(--color-text)]">Flip Horizontal</span>
+            <span id="label-flip-h-state" class="text-[10px] font-mono text-[var(--color-text-muted)]">Off</span>
           </button>
 
           <!-- Flip Vertical Button -->
           <button 
             id="toggle-flip-v-btn"
             type="button" 
-            class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition-all flex flex-col items-center justify-center gap-2 group cursor-pointer"
+            class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text)] transition-all flex flex-col items-center justify-center gap-2 group cursor-pointer"
           >
-            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 group-hover:text-[#FFB800] group-hover:border-[#FFB800]/40 transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)] group-hover:border-[var(--color-accent)]/40 transition-all">
               <FlipVertical size={20} />
             </div>
-            <span class="text-xs font-bold text-white">Flip Vertical</span>
-            <span id="label-flip-v-state" class="text-[10px] font-mono text-slate-400">Off</span>
+            <span class="text-xs font-semibold text-[var(--color-text)]">Flip Vertical</span>
+            <span id="label-flip-v-state" class="text-[10px] font-mono text-[var(--color-text-muted)]">Off</span>
           </button>
 
         </div>
 
         <!-- Quick Combination Presets -->
-        <div class="space-y-2 pt-2 border-t border-white/5">
-          <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">Quick Presets</span>
+        <div class="space-y-2 pt-2 border-t border-[var(--color-border)]">
+          <span class="text-[11px] font-mono text-[var(--color-text-muted)] uppercase tracking-wider block">Quick Presets</span>
           <div class="grid grid-cols-2 gap-2 text-xs font-mono">
             <button 
               id="preset-both-btn"
               type="button" 
-              class="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all text-[11px] flex items-center justify-center gap-1.5 cursor-pointer"
+              class="py-2 px-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all text-[11px] flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span>Both (180° Flip)</span>
             </button>
             <button 
               id="preset-reset-btn"
               type="button" 
-              class="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all text-[11px] flex items-center justify-center gap-1.5 cursor-pointer"
+              class="py-2 px-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all text-[11px] flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <RotateCcw size={12} className="text-[#FFB800]" />
+              <RotateCcw size={12} className="text-[var(--color-accent)]" />
               <span>Reset Orientation</span>
             </button>
           </div>
         </div>
 
         <!-- Download Action Button -->
-        <div class="pt-4 border-t border-white/5 space-y-3">
+        <div class="pt-4 border-t border-[var(--color-border)] space-y-3">
           <button 
             id="download-btn"
             type="button" 
-            class="w-full py-3.5 px-5 rounded-2xl bg-[#FFB800] hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-wide transition-all shadow-xl shadow-[#FFB800]/20 flex items-center justify-center gap-2 cursor-pointer"
+            class="w-full py-3.5 px-5 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-semibold text-xs tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Download size={16} />
             <span>Download Flipped Image</span>
           </button>
-          <p class="text-[11px] text-slate-400 text-center font-mono">
+          <p class="text-[11px] text-[var(--color-text-muted)] text-center font-mono">
             Output format & resolution match your original image.
           </p>
         </div>
@@ -282,9 +282,9 @@ import {
   <!-- Download Toast -->
   <div 
     id="download-toast"
-    class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-2xl bg-[#091124] border border-[#FFB800]/40 text-[#FFB800] text-xs font-mono shadow-2xl flex items-center gap-2.5 animate-fadeIn"
+    class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-accent)] text-[var(--color-accent)] text-xs font-mono flex items-center gap-2.5 animate-fadeIn"
   >
-    <CheckCircle2 size={16} className="text-[#FFB800]" />
+    <CheckCircle2 size={16} className="text-[var(--color-accent)]" />
     <span>Flipped image saved to downloads!</span>
   </div>
 
@@ -351,17 +351,17 @@ import {
     // Drag & Drop events
     dropzone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropzone.classList.add('border-[#FFB800]', 'bg-white/5');
+      dropzone.classList.add('border-[var(--color-accent)]', 'bg-white/5');
     });
 
     dropzone.addEventListener('dragleave', (e) => {
       e.preventDefault();
-      dropzone.classList.remove('border-[#FFB800]', 'bg-white/5');
+      dropzone.classList.remove('border-[var(--color-accent)]', 'bg-white/5');
     });
 
     dropzone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropzone.classList.remove('border-[#FFB800]', 'bg-white/5');
+      dropzone.classList.remove('border-[var(--color-accent)]', 'bg-white/5');
       if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
         processFile(e.dataTransfer.files[0]);
       }
@@ -504,32 +504,32 @@ import {
   function updateFlipUI() {
     // Horizontal Toggle UI
     if (isFlipH) {
-      toggleFlipHBtn.classList.add('bg-[#FFB800]/15', 'border-[#FFB800]/50');
+      toggleFlipHBtn.classList.add('bg-[var(--color-accent)]/15', 'border-[var(--color-accent)]/50');
       toggleFlipHBtn.classList.remove('bg-white/5', 'border-white/10');
       labelFlipHState.textContent = 'Active (H)';
-      labelFlipHState.classList.add('text-[#FFB800]', 'font-bold');
-      labelFlipHState.classList.remove('text-slate-400');
+      labelFlipHState.classList.add('text-[var(--color-accent)]', 'font-semibold');
+      labelFlipHState.classList.remove('text-[var(--color-text-muted)]');
     } else {
-      toggleFlipHBtn.classList.remove('bg-[#FFB800]/15', 'border-[#FFB800]/50');
+      toggleFlipHBtn.classList.remove('bg-[var(--color-accent)]/15', 'border-[var(--color-accent)]/50');
       toggleFlipHBtn.classList.add('bg-white/5', 'border-white/10');
       labelFlipHState.textContent = 'Off';
-      labelFlipHState.classList.remove('text-[#FFB800]', 'font-bold');
-      labelFlipHState.classList.add('text-slate-400');
+      labelFlipHState.classList.remove('text-[var(--color-accent)]', 'font-semibold');
+      labelFlipHState.classList.add('text-[var(--color-text-muted)]');
     }
 
     // Vertical Toggle UI
     if (isFlipV) {
-      toggleFlipVBtn.classList.add('bg-[#FFB800]/15', 'border-[#FFB800]/50');
+      toggleFlipVBtn.classList.add('bg-[var(--color-accent)]/15', 'border-[var(--color-accent)]/50');
       toggleFlipVBtn.classList.remove('bg-white/5', 'border-white/10');
       labelFlipVState.textContent = 'Active (V)';
-      labelFlipVState.classList.add('text-[#FFB800]', 'font-bold');
-      labelFlipVState.classList.remove('text-slate-400');
+      labelFlipVState.classList.add('text-[var(--color-accent)]', 'font-semibold');
+      labelFlipVState.classList.remove('text-[var(--color-text-muted)]');
     } else {
-      toggleFlipVBtn.classList.remove('bg-[#FFB800]/15', 'border-[#FFB800]/50');
+      toggleFlipVBtn.classList.remove('bg-[var(--color-accent)]/15', 'border-[var(--color-accent)]/50');
       toggleFlipVBtn.classList.add('bg-white/5', 'border-white/10');
       labelFlipVState.textContent = 'Off';
-      labelFlipVState.classList.remove('text-[#FFB800]', 'font-bold');
-      labelFlipVState.classList.add('text-slate-400');
+      labelFlipVState.classList.remove('text-[var(--color-accent)]', 'font-semibold');
+      labelFlipVState.classList.add('text-[var(--color-text-muted)]');
     }
 
     // Status Badge
@@ -631,18 +631,18 @@ import {
     canvas.height = 630;
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      // Create modern gradient banner with text arrow to make flip obvious
+      // Create dark neutral banner with text arrow to make flip obvious
       const grad = ctx.createLinearGradient(0, 0, 1200, 630);
-      grad.addColorStop(0, '#091124');
-      grad.addColorStop(1, '#1e293b');
+      grad.addColorStop(0, '#0a0a0a');
+      grad.addColorStop(1, '#171717');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1200, 630);
 
-      ctx.fillStyle = '#FFB800';
+      ctx.fillStyle = '#ff5722';
       ctx.font = 'bold 54px sans-serif';
       ctx.fillText('Bugsnip Flip Tool ➔', 150, 300);
 
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#a1a1a1';
       ctx.font = '28px monospace';
       ctx.fillText('Left-to-Right Vector Arrow Test', 150, 360);
     }

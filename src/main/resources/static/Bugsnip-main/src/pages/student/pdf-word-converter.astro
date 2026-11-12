@@ -23,6 +23,13 @@ import {
   Download,
   AlertCircle
 } from "lucide-react";
+import {
+  FileText as LucideFileText,
+  File as LucideFile,
+  UploadCloud,
+  Copy as LucideCopy,
+  Download as LucideDownload,
+} from "lucide-astro";
 
 const tool = toolsConfig.find((t) => t.slug === "pdf-word-converter" || t.id === "pdf-word-converter") || {
   id: "pdf-word-converter",
@@ -203,48 +210,44 @@ const relatedTools = [
   <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script is:inline src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
 
-  <section class="py-10 bg-[#080c14] min-h-[90vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+  <section class="py-10 bg-[var(--color-canvas)] min-h-[90vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-8">
       
       <!-- Semantic Breadcrumb Navigation -->
-      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
-        <a href="/" class="hover:text-emerald-400 transition-colors flex items-center gap-1">
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-[var(--color-text-muted)]">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
           <span>Home</span>
         </a>
-        <ChevronRight size={12} className="text-slate-600" />
-        <a href="/student" class="hover:text-emerald-400 transition-colors">
+        <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
+        <a href="/student" class="hover:text-[var(--color-accent)] transition-colors">
           Student & Academic Utilities
         </a>
-        <ChevronRight size={12} className="text-slate-600" />
-        <span class="text-emerald-400 font-semibold truncate" aria-current="page">
+        <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
+        <span class="text-[var(--color-accent)] font-semibold truncate" aria-current="page">
           PDF to Word & DOCX Converter
         </span>
       </nav>
 
       <!-- Main Tool Workspace Container Card -->
-      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-panel)] p-6 sm:p-8 space-y-6">
         
         <!-- Tab Mode Switcher (PDF to DOCX vs DOCX to PDF) -->
-        <div class="flex items-center gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800 max-w-md mx-auto">
+        <div class="flex items-center gap-2 bg-[var(--color-canvas)] p-1.5 rounded-[var(--radius-card)] border border-[var(--color-border)] max-w-md mx-auto">
           <button 
-            id="tab-btn-pdf2word"
-            type="button"
-            class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-md"
+            id="tab-btn-pdf2word" 
+            type="button" 
+            class="flex-1 py-3 px-4 rounded-[var(--radius-card)] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]"
           >
-            <svg class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-            </svg>
+            <LucideFileText size={20} stroke-width={1.5} class="min-w-[20px] min-h-[20px] shrink-0" aria-hidden="true" />
             <span>PDF to Word (.docx)</span>
           </button>
 
           <button 
-            id="tab-btn-word2pdf"
-            type="button"
-            class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-slate-200"
+            id="tab-btn-word2pdf" 
+            type="button" 
+            class="flex-1 py-3 px-4 rounded-[var(--radius-card)] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[var(--color-surface)] text-[var(--color-text-muted)] border border-[var(--color-border)] hover:text-[var(--color-text)]"
           >
-            <svg class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-            </svg>
+            <LucideFile size={20} stroke-width={1.5} class="min-w-[20px] min-h-[20px] shrink-0" aria-hidden="true" />
             <span>Word (.docx) to PDF</span>
           </button>
         </div>
@@ -254,20 +257,18 @@ const relatedTools = [
           <!-- Dropzone -->
           <div 
             id="pdf2word-dropzone"
-            class="border-2 border-dashed border-slate-700 hover:border-emerald-500 bg-slate-950/60 rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 relative group"
+            class="border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] bg-[var(--color-canvas)] rounded-[var(--radius-card)] p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 relative group"
           >
             <input type="file" id="pdf2word-file-input" accept=".pdf" class="hidden" />
             <div class="space-y-4 pointer-events-none">
-              <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto group-hover:scale-110 transition-transform">
-                <svg class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
-                </svg>
+              <div class="w-14 h-14 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] mx-auto transition-transform">
+                <UploadCloud size={20} stroke-width={1.5} class="min-w-[20px] min-h-[20px] shrink-0" aria-hidden="true" />
               </div>
               <div>
-                <p class="text-base sm:text-lg font-bold text-slate-100">
-                  Drag & drop a PDF file to convert to Word, or <span class="text-emerald-400 underline">browse</span>
+                <p class="text-base sm:text-lg font-semibold text-[var(--color-text)]">
+                  Drag & drop a PDF file to convert to Word, or <span class="text-[var(--color-accent)] underline">browse</span>
                 </p>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
                   Extract PDF text natively into an editable Word document workspace.
                 </p>
               </div>
@@ -278,7 +279,7 @@ const relatedTools = [
           <div id="pdf2word-workspace" class="space-y-4 hidden">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-2">
-                <span id="pdf2word-meta" class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
+                <span id="pdf2word-meta" class="text-xs font-mono text-[var(--color-accent)] bg-[var(--color-accent)]/10 px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--color-accent)]/25">
                   Extracted 0 pages
                 </span>
               </div>
@@ -287,18 +288,18 @@ const relatedTools = [
                 <button 
                   id="pdf2word-copy-btn" 
                   type="button" 
-                  class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-mono text-slate-300 hover:bg-slate-700 transition-colors flex items-center gap-1.5"
+                  class="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] text-xs font-mono text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] transition-colors flex items-center gap-1.5"
                 >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                  <LucideCopy size={16} stroke-width={1.5} aria-hidden="true" />
                   <span>Copy Text</span>
                 </button>
                 
                 <button 
                   id="pdf2word-download-docx-btn" 
                   type="button" 
-                  class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-500 transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
+                  class="px-4 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-on-accent)] font-semibold text-xs hover:bg-[var(--color-accent-hover)] transition-all flex items-center gap-1.5 cursor-pointer"
                 >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                  <LucideDownload size={16} stroke-width={1.5} aria-hidden="true" />
                   <span>Download as .docx</span>
                 </button>
               </div>
@@ -309,7 +310,7 @@ const relatedTools = [
               id="pdf2word-textarea" 
               rows="14" 
               placeholder="Extracted text will appear here..." 
-              class="w-full bg-slate-900 text-slate-100 border border-slate-800 rounded-xl p-4 font-mono text-sm focus:outline-none focus:border-emerald-500 leading-relaxed shadow-inner"
+              class="w-full bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-card)] p-4 font-mono text-sm focus:outline-none focus:border-[var(--color-accent)] leading-relaxed"
             ></textarea>
           </div>
         </div>
@@ -319,20 +320,18 @@ const relatedTools = [
           <!-- Dropzone -->
           <div 
             id="word2pdf-dropzone"
-            class="border-2 border-dashed border-slate-700 hover:border-emerald-500 bg-slate-950/60 rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 relative group"
+            class="border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] bg-[var(--color-canvas)] rounded-[var(--radius-card)] p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 relative group"
           >
             <input type="file" id="docx-file-input" accept=".docx" class="hidden" />
             <div class="space-y-4 pointer-events-none">
-              <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto group-hover:scale-110 transition-transform">
-                <svg class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                </svg>
+              <div class="w-14 h-14 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] mx-auto transition-transform">
+                <LucideFile size={20} stroke-width={1.5} class="min-w-[20px] min-h-[20px] shrink-0" aria-hidden="true" />
               </div>
               <div>
-                <p class="text-base sm:text-lg font-bold text-slate-100">
-                  Drag & drop a Word (.docx) document here, or <span class="text-emerald-400 underline">browse</span>
+                <p class="text-base sm:text-lg font-semibold text-[var(--color-text)]">
+                  Drag & drop a Word (.docx) document here, or <span class="text-[var(--color-accent)] underline">browse</span>
                 </p>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
                   Parse DOCX files into formatted HTML preview & printable PDF export.
                 </p>
               </div>
@@ -342,16 +341,16 @@ const relatedTools = [
           <!-- Word Workspace (Hidden until file selected) -->
           <div id="word2pdf-workspace" class="space-y-4 hidden">
             <div class="flex items-center justify-between">
-              <span id="word2pdf-meta" class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
+              <span id="word2pdf-meta" class="text-xs font-mono text-[var(--color-accent)] bg-[var(--color-accent)]/10 px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--color-accent)]/25">
                 Loaded .docx Document
               </span>
 
               <button 
                 id="download-pdf-btn" 
                 type="button" 
-                class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-500 transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
+                class="px-4 py-2 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-on-accent)] font-semibold text-xs hover:bg-[var(--color-accent-hover)] transition-all flex items-center gap-1.5 cursor-pointer"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <LucideDownload size={16} stroke-width={1.5} aria-hidden="true" />
                 <span>Download as PDF</span>
               </button>
             </div>
@@ -359,9 +358,9 @@ const relatedTools = [
             <!-- HTML Rendered Preview Box -->
             <div 
               id="docx-preview-container" 
-              class="w-full bg-slate-900 border border-slate-800 text-slate-200 p-6 rounded-2xl max-h-[500px] overflow-y-auto font-sans leading-relaxed text-sm space-y-3 shadow-inner"
+              class="w-full bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] p-6 rounded-[var(--radius-card)] max-h-[500px] overflow-y-auto font-sans leading-relaxed text-sm space-y-3"
             >
-              <p class="text-slate-500 text-xs">Parsing Word document layout...</p>
+              <p class="text-[var(--color-text-subtle-aa)] text-xs">Parsing Word document layout...</p>
             </div>
           </div>
         </div>
@@ -375,59 +374,59 @@ const relatedTools = [
       
       <!-- Primary Heading & Detailed Tool Intro -->
       <div class="space-y-4 max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
           <ShieldCheck size={14} className="text-emerald-400" />
           <span>Client-Side Document Conversion • 100% Private</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+        <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--color-text)] tracking-tight">
           PDF to Word & DOCX Converter Online
         </h1>
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-          Bugsnip’s online <strong>PDF to Word & DOCX Converter</strong> enables students, researchers, and developers to transform non-editable PDF files into editable Microsoft Word (<code class="text-emerald-400 bg-slate-900 px-1.5 py-0.5 rounded text-sm">.docx</code>) documents directly in your web browser. All text parsing and document generation execute 100% client-side with zero server uploads, keeping your assignments, research drafts, and private notes completely confidential.
+        <p class="text-[var(--color-text-muted)] text-base sm:text-lg leading-relaxed">
+          Bugsnip’s online <strong>PDF to Word & DOCX Converter</strong> enables students, researchers, and developers to transform non-editable PDF files into editable Microsoft Word (<code class="text-emerald-400 bg-[var(--color-surface)] px-1.5 py-0.5 rounded text-sm">.docx</code>) documents directly in your web browser. All text parsing and document generation execute 100% client-side with zero server uploads, keeping your assignments, research drafts, and private notes completely confidential.
         </p>
-        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-          Need to prepare documents for academic submissions or convert drafts back to PDF format? You can also use the integrated <strong>Word (.docx) to PDF</strong> mode to render Word files into formatted, printable PDFs offline. If your source PDF is too large to share, you can easily compress it beforehand with our free <a href="/student/compress-pdf" class="text-emerald-400 hover:underline">Compress PDF Size</a> tool, or combine multiple lecture notes using the <a href="/student/merge-split-pdf" class="text-emerald-400 hover:underline">Merge & Split PDF</a> utility.
+        <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
+          Need to prepare documents for academic submissions or convert drafts back to PDF format? You can also use the integrated <strong>Word (.docx) to PDF</strong> mode to render Word files into formatted, printable PDFs offline. If your source PDF is too large to share, you can easily compress it beforehand with our free <a href="/student/compress-pdf" class="text-[var(--color-accent)] hover:underline">Compress PDF Size</a> tool, or combine multiple lecture notes using the <a href="/student/merge-split-pdf" class="text-[var(--color-accent)] hover:underline">Merge & Split PDF</a> utility.
         </p>
       </div>
 
       <!-- How-To Guide Section -->
       <div class="space-y-6">
         <div class="space-y-2">
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+          <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
             How to Convert PDF to Word (.docx) Online
           </h2>
-          <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+          <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
             Follow these straightforward steps to extract PDF text and export an editable Microsoft Word document in seconds:
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+          <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
               1
             </div>
-            <h3 class="text-base font-bold text-slate-100">Upload or Select Your PDF</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Upload or Select Your PDF</h3>
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
               Drag and drop your PDF assignment or lecture note into the dropzone, or click browse to choose a file from your device.
             </p>
           </div>
 
-          <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+          <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
               2
             </div>
-            <h3 class="text-base font-bold text-slate-100">Review & Edit in Sandbox</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Review & Edit in Sandbox</h3>
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
               PDF.js extracts text streams and detected paragraph breaks into an interactive editor where you can refine, copy, or polish the text.
             </p>
           </div>
 
-          <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono font-bold text-base">
+          <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
               3
             </div>
-            <h3 class="text-base font-bold text-slate-100">Download as Word (.docx)</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Download as Word (.docx)</h3>
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
               Click "Download as .docx" to generate a genuine Microsoft Word document containing your structured text, headers, and hyperlinks.
             </p>
           </div>
@@ -437,41 +436,41 @@ const relatedTools = [
       <!-- Key Features & Value Proposition Grid -->
       <div class="space-y-6">
         <div class="space-y-2">
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+          <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
             Why Convert PDF to Word Documents?
           </h2>
-          <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+          <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
             Unlocking static PDF text into editable word processor formats makes updating essays, repurposing research citations, and revising class notes effortless.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+          <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <ArrowLeftRight size={20} />
             </div>
-            <h3 class="text-base font-bold text-slate-100">Bi-Directional Conversion</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Seamlessly convert PDF documents into editable Word text or render .docx documents into formatted PDF files offline without switching tools.
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Bi-Directional Conversion</h3>
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+              Directly convert PDF documents into editable Word text or render .docx documents into formatted PDF files offline without switching tools.
             </p>
           </div>
 
-          <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+          <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Lock size={20} />
             </div>
-            <h3 class="text-base font-bold text-slate-100">100% Private & Client-Side</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">100% Private & Client-Side</h3>
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
               All text parsing and document rendering occur in local browser memory. Homework, research drafts, and notes remain strictly confidential.
             </p>
           </div>
 
-          <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+          <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Edit3 size={20} />
             </div>
-            <h3 class="text-base font-bold text-slate-100">Editable Text Sandbox</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Editable Text Sandbox</h3>
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
               Edit and refine extracted text directly inside the browser editor before downloading as a ready-to-use .docx file or copying to your clipboard.
             </p>
           </div>
@@ -481,61 +480,61 @@ const relatedTools = [
       <!-- Technical Fidelity & Format Guide -->
       <div class="space-y-6">
         <div class="space-y-2">
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+          <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
             Understanding PDF to DOCX Conversion Fidelity & Limitations
           </h2>
-          <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+          <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
             To ensure clear expectations, here is how Bugsnip processes document contents across different PDF types:
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="p-6 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-3">
+          <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
             <div class="flex items-center gap-2 text-emerald-400">
               <Zap size={18} />
-              <h3 class="text-sm font-bold text-slate-100">Native Text vs Scanned PDFs</h3>
+              <h3 class="text-sm font-semibold text-[var(--color-text)]">Native Text vs Scanned PDFs</h3>
             </div>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
               The converter extracts native digital text embedded in standard PDFs. Image-only scans require Optical Character Recognition (OCR), which is not performed client-side.
             </p>
           </div>
 
-          <div class="p-6 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-3">
+          <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
             <div class="flex items-center gap-2 text-emerald-400">
               <Layers size={18} />
-              <h3 class="text-sm font-bold text-slate-100">Document Layout Flow</h3>
+              <h3 class="text-sm font-semibold text-[var(--color-text)]">Document Layout Flow</h3>
             </div>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
               Extracted text streams are organized sequentially by page coordinates into clean paragraphs and heading structures, making the resulting document easy to edit in Word.
             </p>
           </div>
 
-          <div class="p-6 bg-slate-900/70 border border-slate-800/80 rounded-2xl space-y-3">
+          <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
             <div class="flex items-center gap-2 text-emerald-400">
               <FileText size={18} />
-              <h3 class="text-sm font-bold text-slate-100">Modern DOCX Standard</h3>
+              <h3 class="text-sm font-semibold text-[var(--color-text)]">Modern DOCX Standard</h3>
             </div>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              The tool exports standard Microsoft Word (<code class="text-emerald-400 bg-slate-950 px-1 py-0.5 rounded text-xs">.docx</code>) XML files compatible with Office 365, Google Docs, Apple Pages, and LibreOffice.
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+              The tool exports standard Microsoft Word (<code class="text-emerald-400 bg-[var(--color-canvas)] px-1 py-0.5 rounded text-xs">.docx</code>) XML files compatible with Office 365, Google Docs, Apple Pages, and LibreOffice.
             </p>
           </div>
         </div>
       </div>
 
       <!-- Contextual Internal Linking: Related Tools -->
-      <div class="space-y-6 border-t border-slate-800/80 pt-12">
+      <div class="space-y-6 border-t border-[var(--color-border)] pt-12">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-xl font-bold text-white tracking-tight">
+            <h2 class="text-xl font-semibold text-[var(--color-text)] tracking-tight">
               Related Academic & Document Utilities
             </h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
               Explore complementary tools in the Bugsnip Student Suite.
             </p>
           </div>
           <a
             href="/student"
-            class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors shrink-0"
+            class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors shrink-0"
           >
             <span>View all student tools</span>
             <ChevronRight size={14} />
@@ -548,28 +547,28 @@ const relatedTools = [
             return (
               <a
                 href={relTool.href}
-                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-emerald-500/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-hover)] transition-all group flex flex-col justify-between space-y-4"
               >
                 <div class="space-y-3">
                   <div class="flex items-center justify-between">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                    <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-accent)]/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 transition-transform">
                       <IconComponent size={18} />
                     </div>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--color-surface-raised)] text-[var(--color-text-muted)]">
                       {relTool.badge}
                     </span>
                   </div>
                   <div>
-                    <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
+                    <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
                       {relTool.title}
                     </h3>
-                    <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                    <p class="text-xs text-[var(--color-text-muted)] mt-1 line-clamp-2 leading-relaxed">
                       {relTool.description}
                     </p>
                   </div>
                 </div>
 
-                <div class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 group-hover:translate-x-1 transition-transform">
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 transition-transform">
                   <span>Open tool</span>
                   <ArrowRight size={12} />
                 </div>
@@ -580,30 +579,30 @@ const relatedTools = [
       </div>
 
       <!-- FAQ Accordion -->
-      <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+      <div class="space-y-6 max-w-4xl mx-auto border-t border-[var(--color-border)] pt-12">
         <div class="space-y-2">
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
+          <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight flex items-center gap-3">
             <HelpCircle size={28} className="text-emerald-400" />
             <span>Frequently Asked Questions</span>
           </h2>
-          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
             Find answers to common questions about PDF to Word conversion, privacy, and supported document formats.
           </p>
         </div>
 
         <div class="space-y-3">
           {tool.faqs?.map((faq, index) => (
-            <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
-              <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+            <details class="group rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden transition-all duration-200 hover:border-[var(--color-border-strong)]">
+              <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] transition-colors font-semibold text-[var(--color-text)] text-sm sm:text-base select-none list-none">
                 <span class="flex items-center gap-3 pr-4 text-left">
-                  <span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 shrink-0">
+                  <span class="text-xs font-mono text-[var(--color-accent)] font-semibold bg-[var(--color-accent)]/10 px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--color-accent)]/25 shrink-0">
                     Q{index + 1}
                   </span>
                   <span>{faq.question}</span>
                 </span>
-                <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                <ChevronDown size={18} className="text-[var(--color-text-muted)] shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
               </summary>
-              <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+              <div class="text-[var(--color-text-muted)] font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-[var(--color-border)] bg-[var(--color-canvas)]">
                 {faq.answer}
               </div>
             </details>
@@ -613,6 +612,8 @@ const relatedTools = [
 
     </div>
   </section>
+
+  <template id="pwc-tpl-copy"><LucideCopy size={16} stroke-width={1.5} aria-hidden="true" /></template>
 
   <!-- Dynamic Client-Side Logic Script -->
   <script type="module">
@@ -654,15 +655,15 @@ const relatedTools = [
     // Tab Switcher
     if (btnPdf2WordTab && btnWord2PdfTab && panelPdf2Word && panelWord2Pdf) {
       btnPdf2WordTab.addEventListener('click', () => {
-        btnPdf2WordTab.className = 'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-md';
-        btnWord2PdfTab.className = 'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-slate-200';
+        btnPdf2WordTab.className = 'flex-1 py-3 px-4 rounded-[var(--radius-card)] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]';
+        btnWord2PdfTab.className = 'flex-1 py-3 px-4 rounded-[var(--radius-card)] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[var(--color-surface)] text-[var(--color-text-muted)] border border-[var(--color-border)] hover:text-[var(--color-text)]';
         panelPdf2Word.classList.remove('hidden');
         panelWord2Pdf.classList.add('hidden');
       });
 
       btnWord2PdfTab.addEventListener('click', () => {
-        btnWord2PdfTab.className = 'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-md';
-        btnPdf2WordTab.className = 'flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-slate-200';
+        btnWord2PdfTab.className = 'flex-1 py-3 px-4 rounded-[var(--radius-card)] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]';
+        btnPdf2WordTab.className = 'flex-1 py-3 px-4 rounded-[var(--radius-card)] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[var(--color-surface)] text-[var(--color-text-muted)] border border-[var(--color-border)] hover:text-[var(--color-text)]';
         panelWord2Pdf.classList.remove('hidden');
         panelPdf2Word.classList.add('hidden');
       });
@@ -673,14 +674,14 @@ const relatedTools = [
       pdf2wordDropzone.addEventListener('click', () => pdf2wordFileInput.click());
       pdf2wordDropzone.addEventListener('dragover', (e) => {
         e.preventDefault();
-        pdf2wordDropzone.classList.add('border-emerald-500', 'bg-emerald-500/5');
+        pdf2wordDropzone.classList.add('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
       });
       pdf2wordDropzone.addEventListener('dragleave', () => {
-        pdf2wordDropzone.classList.remove('border-emerald-500', 'bg-emerald-500/5');
+        pdf2wordDropzone.classList.remove('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
       });
       pdf2wordDropzone.addEventListener('drop', async (e) => {
         e.preventDefault();
-        pdf2wordDropzone.classList.remove('border-emerald-500', 'bg-emerald-500/5');
+        pdf2wordDropzone.classList.remove('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
         if (e.dataTransfer.files.length) {
           const file = e.dataTransfer.files[0];
           if (file.type === 'application/pdf' || (file.name || '').endsWith('.pdf')) {
@@ -750,7 +751,7 @@ const relatedTools = [
           navigator.clipboard.writeText(pdf2wordTextarea.value || '');
           pdf2wordCopyBtn.innerText = 'Copied!';
           setTimeout(() => {
-            pdf2wordCopyBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><span>Copy Text</span>`;
+            pdf2wordCopyBtn.innerHTML = `${document.getElementById('pwc-tpl-copy')?.innerHTML || ''}<span>Copy Text</span>`;
           }, 2000);
         });
       }
@@ -877,7 +878,7 @@ const relatedTools = [
       if (!file) return;
 
       const statusArea = document.getElementById('docx-preview-container');
-      if (statusArea) statusArea.innerHTML = '<p class="text-slate-400">Parsing Word Document...</p>';
+      if (statusArea) statusArea.innerHTML = '<p class="text-[var(--color-text-muted)]">Parsing Word Document...</p>';
 
       if (word2pdfWorkspace) word2pdfWorkspace.classList.remove('hidden');
 
@@ -930,14 +931,14 @@ const relatedTools = [
       word2pdfDropzone.addEventListener('click', () => docxInput.click());
       word2pdfDropzone.addEventListener('dragover', (e) => {
         e.preventDefault();
-        word2pdfDropzone.classList.add('border-emerald-500', 'bg-emerald-500/5');
+        word2pdfDropzone.classList.add('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
       });
       word2pdfDropzone.addEventListener('dragleave', () => {
-        word2pdfDropzone.classList.remove('border-emerald-500', 'bg-emerald-500/5');
+        word2pdfDropzone.classList.remove('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
       });
       word2pdfDropzone.addEventListener('drop', async (e) => {
         e.preventDefault();
-        word2pdfDropzone.classList.remove('border-emerald-500', 'bg-emerald-500/5');
+        word2pdfDropzone.classList.remove('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
         if (e.dataTransfer.files.length) {
           await processDocxFile(e.dataTransfer.files[0]);
         }

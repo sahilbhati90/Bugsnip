@@ -1,109 +1,116 @@
 ---
-import { Zap } from 'lucide-react';
+import { toolsConfig } from '../../config/tools';
+
+const totalTools = toolsConfig.length;
+const devCount = toolsConfig.filter((t) => t.category === 'dev').length;
+const studentCount = toolsConfig.filter((t) => t.category === 'student').length;
+const mediaCount = toolsConfig.filter((t) => t.category === 'media').length;
+const aiCount = toolsConfig.filter((t) => t.category === 'ai').length;
 ---
 
-<div id="about-bugsnip" class="space-y-8">
-  
-  <!-- Section Header -->
-  <div class="border-b border-white/10 pb-6 space-y-3">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
-      <Zap size={14} strokeWidth={2} className="text-emerald-400" />
-      <span>BROWSER-BASED SUITE</span>
-    </div>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-      Free Online Developer Tools & Client-Side Web Utilities
+<article id="about-bugsnip" class="space-y-8">
+  <div class="space-y-2 max-w-[680px]">
+    <p class="font-mono text-[12px] leading-4 uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+      Workspace overview
+    </p>
+    <h2 class="text-[28px] sm:text-[32px] font-semibold tracking-[-0.02em] leading-[1.2] text-[var(--color-text)]">
+      Client-side developer utilities and document processing
     </h2>
-    <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-3xl">
-      Welcome to Bugsnip — the premier platform for <strong>free online developer tools</strong> and <strong>client side web utilities</strong> built specifically for developers, engineering teams, students, and digital creators.
+    <p class="text-[15px] leading-[24px] text-[var(--color-text-muted)]">
+      Bugsnip packages {totalTools} single-purpose web utilities alongside an interactive problem-solving IDE in a uniform keyboard-accessible interface.
     </p>
   </div>
 
-  <!-- Main Content Grid / Articles -->
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 text-slate-400 text-xs sm:text-sm leading-relaxed">
-    
-    <!-- Article Column 1 -->
-    <div class="space-y-6">
-      <div class="space-y-2">
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <span class="text-emerald-400 font-mono text-sm">01.</span>
-          Zero-Server Upload & 100% Privacy Focused
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[16px] font-semibold text-[var(--color-text)]">
+          Developer Suite
         </h3>
-        <p class="text-slate-400">
-          Unlike traditional cloud tools that transmit sensitive data over external API endpoints, Bugsnip delivers <strong>privacy focused online tools</strong> operating entirely inside your web browser. Powered by cutting-edge WebAssembly (WASM) and local JavaScript engines, our <strong>fast web utilities no server</strong> architecture ensures zero data leakage. Whether you need <strong>no signup dev utilities</strong> or <strong>zero server upload developer tools</strong>, your files, API keys, and credentials never touch an external server.
-        </p>
+        <span class="font-mono text-[12px] text-[var(--color-text-subtle-aa)]">{devCount} tools</span>
       </div>
-
-      <div class="space-y-2">
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <span class="text-emerald-400 font-mono text-sm">02.</span>
-          Developer & Data Utilities (JSON, JWT, Regex & Base64)
-        </h3>
-        <p class="text-slate-400">
-          Our developer suite equips engineers with <strong>instant browser tools for devs</strong> that run with zero latency:
-        </p>
-        <ul class="list-disc list-inside space-y-1.5 text-slate-300 pl-1">
-          <li>
-            <strong>JSON Tools:</strong> Use our <a href="/dev/json-formatter" class="text-emerald-400 hover:underline font-medium">json formatter online</a> to <strong class="text-white">beautify json</strong>, inspect structured trees with <strong>json tree view online</strong>, or use our <strong>json validator client side</strong> to <strong>check json syntax errors</strong>, <strong>minify json online</strong>, and <strong>format json offline</strong>.
-          </li>
-          <li>
-            <strong>JWT Inspection:</strong> Security specialists rely on our <a href="/dev/jwt-decoder-encoder" class="text-emerald-400 hover:underline font-medium">jwt decoder online</a> to <strong>decode jwt token</strong> structures, <strong>parse jwt header payload</strong> claims, and <strong>check jwt token expiration</strong> with a <strong>secure jwt decoder no upload</strong> built for <strong>jwt debugger browser</strong> inspection.
-          </li>
-          <li>
-            <strong>Regex Playground:</strong> Test complex patterns instantly using our <a href="/dev/regex-tester" class="text-emerald-400 hover:underline font-medium">regex tester online</a> featuring a live <strong>regex match highlighter</strong>, <strong>javascript regex tester</strong> rules, and an <strong>instant regex debugger</strong>.
-          </li>
-        </ul>
-      </div>
+      <p class="text-[14px] leading-[22px] text-[var(--color-text-muted)]">
+        Inspect payloads and transform structured formats offline with our{' '}
+        <a href="/dev/json-formatter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          JSON formatter
+        </a>,{' '}
+        <a href="/dev/jwt-decoder-encoder" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          JWT decoder
+        </a>,{' '}
+        <a href="/dev/regex-tester" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          regex tester
+        </a>, and{' '}
+        <a href="/dev/diff-checker" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          diff checker
+        </a>.
+      </p>
     </div>
 
-    <!-- Article Column 2 -->
-    <div class="space-y-6">
-      <div class="space-y-2">
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <span class="text-emerald-400 font-mono text-sm">03.</span>
-          Document, Student & Text Utilities
+    <div class="rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[16px] font-semibold text-[var(--color-text)]">
+          Student & Document Utilities
         </h3>
-        <p class="text-slate-400">
-          Manage documents and text formatting seamlessly with <strong>offline capable web utilities</strong> and <strong>free web apps for developers</strong>:
-        </p>
-        <ul class="list-disc list-inside space-y-1.5 text-slate-300 pl-1">
-          <li>
-            <strong>PDF Processing:</strong> Need to <strong>merge pdf online free</strong> or <strong>split pdf pages</strong>? Our <strong>fast pdf joiner zero server</strong> lets you <strong>combine pdf files without uploading</strong>, <strong>reduce pdf file size offline</strong>, and <strong>compress pdf in browser</strong> via a <strong>safe pdf editor free</strong>.
-          </li>
-          <li>
-            <strong>Text & Case Utilities:</strong> Analyze content effortlessly with our <strong>word count checker</strong> and <strong>character count tool</strong>. Easily <strong>convert text uppercase lowercase</strong> using our <strong>case converter online</strong>, apply <strong>title case converter</strong> rules, or <strong>strip line breaks from text</strong> to <strong>clean text formatting online</strong>.
-          </li>
-        </ul>
+        <span class="font-mono text-[12px] text-[var(--color-text-subtle-aa)]">{studentCount} tools</span>
       </div>
-
-      <div class="space-y-2">
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <span class="text-emerald-400 font-mono text-sm">04.</span>
-          Media Suite: Image & Audio Editing in Browser
-        </h3>
-        <p class="text-slate-400">
-          Optimize media files directly on your device without compromising quality:
-        </p>
-        <ul class="list-disc list-inside space-y-1.5 text-slate-300 pl-1">
-          <li>
-            <strong>Image Optimization:</strong> Easily <strong>compress image online free</strong>, <strong>reduce image size in browser</strong>, or <strong>convert png to webp</strong>. Perform <strong>bulk image compressor client side</strong> tasks, <strong>convert jpg to png without quality loss</strong>, and use an <strong>image resizer zero upload</strong> powered by a <strong>privacy image optimizer</strong>.
-          </li>
-          <li>
-            <strong>Audio Editing:</strong> Trim tracks with our <strong>mp3 trimmer online</strong> and <strong>audio cutter browser</strong>. Enjoy a <strong>browser based audio editor</strong> to <strong>trim audio file free</strong>, <strong>cut mp3 fast no server</strong>, or create sound clips with an <strong>instant ringtone maker online</strong>.
-          </li>
-        </ul>
-      </div>
+      <p class="text-[14px] leading-[22px] text-[var(--color-text-muted)]">
+        Handle document edits locally via our{' '}
+        <a href="/student/merge-split-pdf" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          PDF merger and splitter
+        </a>,{' '}
+        <a href="/student/compress-pdf" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          PDF compressor
+        </a>,{' '}
+        <a href="/student/word-counter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          word counter
+        </a>, and{' '}
+        <a href="/student/citation-builder" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          citation builder
+        </a>.
+      </p>
     </div>
 
-  </div>
+    <div class="rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[16px] font-semibold text-[var(--color-text)]">
+          Media & Image Processing
+        </h3>
+        <span class="font-mono text-[12px] text-[var(--color-text-subtle-aa)]">{mediaCount} tools</span>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[var(--color-text-muted)]">
+        Optimize assets in browser memory using{' '}
+        <a href="/media/image-compressor" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          image compression
+        </a>,{' '}
+        <a href="/media/heic-to-jpg-png" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          HEIC conversion
+        </a>,{' '}
+        <a href="/media/svg-png-converter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          SVG to PNG rasterization
+        </a>, and{' '}
+        <a href="/media/exif-viewer" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          EXIF inspection
+        </a>.
+      </p>
+    </div>
 
-  <!-- Bottom SEO Summary Paragraph -->
-  <div class="pt-4 border-t border-white/10 space-y-1">
-    <h4 class="text-sm font-semibold text-white">
-      Why Engineers Choose Bugsnip's Free Online Developer Tools
-    </h4>
-    <p class="text-slate-400 text-xs leading-relaxed">
-      Bugsnip represents the next evolution of <strong>browser based dev tools</strong>. By combining zero-latency execution, WebAssembly sandboxing, offline availability, and modern dark aesthetics, we eliminate server dependencies while guaranteeing total data confidentiality. Bookmark Bugsnip today for instant access to the web's best <strong>free online developer tools</strong>.
-    </p>
+    <div class="rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[16px] font-semibold text-[var(--color-text)]">
+          AI Helpers & Coding Problems
+        </h3>
+        <span class="font-mono text-[12px] text-[var(--color-text-subtle-aa)]">{aiCount} AI tools + IDE</span>
+      </div>
+      <p class="text-[14px] leading-[22px] text-[var(--color-text-muted)]">
+        Generate signatures and cost estimates in the{' '}
+        <a href="/ai" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          AI utilities suite
+        </a>{' '}
+        or practice algorithmic data structures in the{' '}
+        <a href="/problems" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-accent)] transition-colors">
+          Coding Problems workspace
+        </a>.
+      </p>
+    </div>
   </div>
-
-</div>
+</article>

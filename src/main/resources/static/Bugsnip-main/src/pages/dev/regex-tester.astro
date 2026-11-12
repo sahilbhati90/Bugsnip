@@ -232,34 +232,34 @@ const flagBreakdown = [
   type="website"
   jsonLd={jsonLdSchema}
 >
-  <section class="py-10 bg-[#060b17] min-h-[90vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+  <section class="py-10 bg-[var(--color-canvas)] min-h-[90vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-8">
       
       <!-- Semantic Breadcrumb Navigation -->
-      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
-        <a href="/" class="hover:text-[#FF5722] transition-colors flex items-center gap-1">
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-[var(--color-text-muted)]">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
           <span>Home</span>
         </a>
-        <ChevronRight size={12} className="text-slate-600" />
-        <a href="/dev" class="hover:text-[#FF5722] transition-colors">
+        <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
+        <a href="/dev" class="hover:text-[var(--color-accent)] transition-colors">
           Developer Tools
         </a>
-        <ChevronRight size={12} className="text-slate-600" />
-        <span class="text-[#FF5722] font-semibold truncate" aria-current="page">
+        <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
+        <span class="text-[var(--color-text-muted)] font-semibold truncate" aria-current="page">
           Regex Tester &amp; Live Match Highlighter
         </span>
       </nav>
 
       <!-- Primary Heading & Detailed Tool Intro -->
       <div class="space-y-4 max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
-          <ShieldCheck size={14} className="text-[#FF5722]" />
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[var(--color-text-muted)]" />
           <span>Regex &amp; Strings • 100% Client-Side Engine</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+        <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--color-text)] tracking-tight">
           Regex Tester &amp; Live Match Highlighter
         </h1>
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+        <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed max-w-3xl">
           Test regular expressions online and highlight matching substrings in real time. Inspect capture groups, toggle regex flags (g, i, m, s, u, y), load instant presets, and validate complex patterns locally in your browser with 100% privacy and zero server uploads.
         </p>
       </div>
@@ -268,57 +268,57 @@ const flagBreakdown = [
       <RegexTesterTool />
 
       <!-- Below-the-Fold SEO Content Sections -->
-      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+      <div class="mt-16 pt-12 border-t border-[var(--color-border)] space-y-16">
         
         <!-- How-To Guide Section -->
         <div class="space-y-6">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               How to Test Regular Expressions Online
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
               Debug, refine, and extract regular expression matches in four straightforward steps:
             </p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 1
               </div>
-              <h3 class="text-base font-bold text-slate-100">Select Preset or Write Regex</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Select Preset or Write Regex</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Click a quick preset (Email, URL, IPv4, ISO Date, Slug, Phone) or enter your custom regex pattern directly into the pattern input field.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 2
               </div>
-              <h3 class="text-base font-bold text-slate-100">Configure Regex Flags</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Toggle essential modifiers: <code class="text-[#FF5722] text-xs">g</code> (Global), <code class="text-[#FF5722] text-xs">i</code> (Case-insensitive), <code class="text-[#FF5722] text-xs">m</code> (Multiline), <code class="text-[#FF5722] text-xs">s</code> (Single-line), <code class="text-[#FF5722] text-xs">u</code> (Unicode), or <code class="text-[#FF5722] text-xs">y</code> (Sticky).
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Configure Regex Flags</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Toggle essential modifiers: <code class="text-[var(--color-text)] text-xs">g</code> (Global), <code class="text-[var(--color-text)] text-xs">i</code> (Case-insensitive), <code class="text-[var(--color-text)] text-xs">m</code> (Multiline), <code class="text-[var(--color-text)] text-xs">s</code> (Single-line), <code class="text-[var(--color-text)] text-xs">u</code> (Unicode), or <code class="text-[var(--color-text)] text-xs">y</code> (Sticky).
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 3
               </div>
-              <h3 class="text-base font-bold text-slate-100">Enter Sample Test String</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Enter Sample Test String</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Type or paste test strings, server logs, or JSON snippets into the left editor. The real-time engine highlights all matching text in the preview panel instantly.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 4
               </div>
-              <h3 class="text-base font-bold text-slate-100">Inspect Groups &amp; Export</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Review the capture groups table with start/end character index offsets. Click <strong class="text-slate-300">Copy Regex</strong> or <strong class="text-slate-300">Copy Matches</strong> to copy results to your clipboard.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Inspect Groups &amp; Export</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Review the capture groups table with start/end character index offsets. Click <strong class="text-[var(--color-text)]">Copy Regex</strong> or <strong class="text-[var(--color-text)]">Copy Matches</strong> to copy results to your clipboard.
               </p>
             </div>
           </div>
@@ -327,41 +327,41 @@ const flagBreakdown = [
         <!-- Key Features & Privacy Architecture Grid -->
         <div class="space-y-6">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               Key Features of Bugsnip's Regex Tester
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
               Engineered for developer productivity, zero-latency feedback, and guaranteed data security.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <Lock size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">100% Client-Side Privacy</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">100% Client-Side Privacy</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 RegExp execution and pattern parsing run entirely in your local browser JavaScript runtime. Proprietary server logs, tokens, and credentials are never uploaded to remote servers.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <Zap size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">Instant Live Highlighting</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Instant Live Highlighting</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Matches are highlighted visually as you type with color-coded badges, character index ranges, and real-time syntax error validation banners.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <Layers size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">Capture Group Extraction</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Capture Group Extraction</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Inspect every numbered capturing group individually. View exact start and end string offsets for robust parsing across JavaScript, Python, and PCRE regexes.
               </p>
             </div>
@@ -371,27 +371,27 @@ const flagBreakdown = [
         <!-- Supported Regex Flags & Modifiers Breakdown Grid -->
         <div class="space-y-6">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               Supported Regex Flags &amp; Modifiers
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
               Standard regular expression flags modify pattern matching behavior across strings and lines:
             </p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {flagBreakdown.map((item) => (
-              <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3">
+              <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
                 <div class="flex items-center justify-between">
-                  <div class="w-9 h-9 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-sm">
+                  <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-sm">
                     {item.flag}
                   </div>
-                  <code class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-xs font-mono text-[#FF5722] font-bold">
+                  <code class="px-2 py-0.5 rounded bg-[var(--color-canvas)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text)] font-semibold">
                     {item.tag}
                   </code>
                 </div>
-                <h3 class="text-base font-bold text-slate-100">{item.name}</h3>
-                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                <h3 class="text-base font-semibold text-[var(--color-text)]">{item.name}</h3>
+                <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                   {item.description}
                 </p>
               </div>
@@ -400,55 +400,55 @@ const flagBreakdown = [
         </div>
 
         <!-- Educational / Security Section: Client-Side Safety & ReDoS Protection -->
-        <div class="space-y-6 bg-slate-900/40 border border-slate-800/80 rounded-3xl p-8 sm:p-10">
+        <div class="space-y-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-panel)] p-8 sm:p-10">
           <div class="space-y-3 max-w-3xl">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               Why In-Browser Client-Side Regex Testing Matters
             </h2>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Testing regular expressions on server-based testing services carries two major risks: <strong class="text-slate-100">data privacy leakage</strong> and <strong class="text-slate-100">ReDoS vulnerabilities</strong>:
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
+              Testing regular expressions on server-based testing services carries two major risks: <strong class="text-[var(--color-text)]">data privacy leakage</strong> and <strong class="text-[var(--color-text)]">ReDoS vulnerabilities</strong>:
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
-              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] bg-[#FF5722]/10 px-3 py-1 rounded-md border border-[#FF5722]/20">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] px-3 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)]">
                 <ShieldCheck size={14} />
                 <span>Zero Server Uploads</span>
               </div>
-              <h3 class="text-base font-bold text-slate-100">Confidentiality of Logs &amp; Credentials</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Confidentiality of Logs &amp; Credentials</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Developers frequently test regular expressions against real-world production logs, API responses, authorization headers, and personally identifiable information (PII). By running pattern evaluation exclusively in your local browser sandbox, your sensitive data never touches an external cloud server.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
-              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-sky-400 bg-sky-500/10 px-3 py-1 rounded-md border border-sky-500/20">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] px-3 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)]">
                 <Zap size={14} />
                 <span>ReDoS Vulnerability Isolation</span>
               </div>
-              <h3 class="text-base font-bold text-slate-100">Protection Against Catastrophic Backtracking</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Regular Expression Denial of Service (ReDoS) occurs when nested quantifiers (e.g. <code class="text-sky-300 text-xs">^(a+)+$</code>) cause exponential backtracking. Evaluating regex patterns client-side isolates computational work to your device, protecting cloud infrastructure from thread exhaustion while safe timeout safeguards keep your browser responsive.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Protection Against Catastrophic Backtracking</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Regular Expression Denial of Service (ReDoS) occurs when nested quantifiers (e.g. <code class="text-[var(--color-text)] text-xs">^(a+)+$</code>) cause exponential backtracking. Evaluating regex patterns client-side isolates computational work to your device, protecting cloud infrastructure from thread exhaustion while safe timeout safeguards keep your browser responsive.
               </p>
             </div>
           </div>
         </div>
 
         <!-- Contextual Internal Linking: Related Tools -->
-        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+        <div class="space-y-6 border-t border-[var(--color-border)] pt-12">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 class="text-xl font-bold text-white tracking-tight">
+              <h2 class="text-xl font-semibold text-[var(--color-text)] tracking-tight">
                 Related Developer Utilities
               </h2>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                Explore complementary utilities like our <a href="/dev/base64-encoder-decoder" class="text-[#FF5722] hover:underline">Base64 Encoder &amp; Decoder</a> and <a href="/dev/json-formatter" class="text-[#FF5722] hover:underline">JSON Formatter &amp; Validator</a> in the Developer Suite.
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
+                Explore complementary utilities like our <a href="/dev/base64-encoder-decoder" class="text-[var(--color-accent)] hover:underline">Base64 Encoder &amp; Decoder</a> and <a href="/dev/json-formatter" class="text-[var(--color-accent)] hover:underline">JSON Formatter &amp; Validator</a> in the Developer Suite.
               </p>
             </div>
             <a
               href="/dev"
-              class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] hover:text-[#ff6c3b] transition-colors shrink-0"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors shrink-0"
             >
               <span>View all developer tools</span>
               <ChevronRight size={14} />
@@ -461,28 +461,28 @@ const flagBreakdown = [
               return (
                 <a
                   href={relTool.href}
-                  class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FF5722]/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                  class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] transition-all group flex flex-col justify-between space-y-4"
                 >
                   <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                      <div class="w-9 h-9 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] group-hover:scale-105 transition-transform">
+                      <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-colors">
                         <IconComponent size={18} />
                       </div>
-                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--color-surface-raised)] text-[var(--color-text-muted)]">
                         {relTool.badge}
                       </span>
                     </div>
                     <div>
-                      <h3 class="text-sm font-bold text-white group-hover:text-[#FF5722] transition-colors">
+                      <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
                         {relTool.title}
                       </h3>
-                      <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                      <p class="text-xs text-[var(--color-text-muted)] mt-1 line-clamp-2 leading-relaxed">
                         {relTool.description}
                       </p>
                     </div>
                   </div>
 
-                  <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] group-hover:translate-x-1 transition-transform">
+                  <div class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] transition-colors">
                     <span>Open tool</span>
                     <ArrowRight size={12} />
                   </div>
@@ -493,30 +493,30 @@ const flagBreakdown = [
         </div>
 
         <!-- FAQ Accordion Section -->
-        <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+        <div class="space-y-6 max-w-4xl mx-auto border-t border-[var(--color-border)] pt-12">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
-              <HelpCircle size={28} className="text-[#FF5722]" />
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight flex items-center gap-3">
+              <HelpCircle size={28} className="text-[var(--color-text-muted)]" />
               <span>Frequently Asked Questions</span>
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
               Find answers to common questions about regex flags, capture groups, JavaScript engine behavior, and ReDoS security.
             </p>
           </div>
 
           <div class="space-y-3">
             {tool.faqs?.map((faq, index) => (
-              <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
-                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+              <details class="group rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden transition-all duration-200 hover:border-[var(--color-border-strong)]">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] transition-colors font-semibold text-[var(--color-text)] text-sm sm:text-base select-none list-none">
                   <span class="flex items-center gap-3 pr-4 text-left">
-                    <span class="text-xs font-mono text-[#FF5722] font-bold bg-[#FF5722]/10 px-2.5 py-1 rounded-md border border-[#FF5722]/20 shrink-0">
+                    <span class="text-xs font-mono text-[var(--color-text-muted)] font-semibold bg-[var(--color-surface-raised)] px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)] shrink-0">
                       Q{index + 1}
                     </span>
                     <span>{faq.question}</span>
                   </span>
-                  <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                  <ChevronDown size={18} className="text-[var(--color-text-muted)] shrink-0 transition-colors duration-300 group-open:rotate-180 ml-2" />
                 </summary>
-                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+                <div class="text-[var(--color-text-muted)] font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-[var(--color-border)] bg-[var(--color-canvas)]">
                   {faq.answer}
                 </div>
               </details>

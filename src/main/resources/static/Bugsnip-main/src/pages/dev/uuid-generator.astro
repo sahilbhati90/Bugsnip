@@ -241,35 +241,35 @@ const formatBreakdown = [
   type="website"
   jsonLd={jsonLdSchema}
 >
-  <section class="py-10 bg-[#060b17] min-h-[90vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+  <section class="py-10 bg-[var(--color-canvas)] min-h-[90vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-8">
       
       <!-- Semantic Breadcrumb Navigation -->
-      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
-        <a href="/" class="hover:text-[#FF5722] transition-colors flex items-center gap-1">
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-[var(--color-text-muted)]">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
           <span>Home</span>
         </a>
-        <ChevronRight size={12} className="text-slate-600" />
-        <a href="/dev" class="hover:text-[#FF5722] transition-colors">
+        <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
+        <a href="/dev" class="hover:text-[var(--color-accent)] transition-colors">
           Developer Tools
         </a>
-        <ChevronRight size={12} className="text-slate-600" />
-        <span class="text-[#FF5722] font-semibold truncate" aria-current="page">
+        <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
+        <span class="text-[var(--color-text-muted)] font-semibold truncate" aria-current="page">
           UUID &amp; API Key Generator
         </span>
       </nav>
 
       <!-- Primary Heading & Detailed Tool Intro -->
       <div class="space-y-4 max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
-          <ShieldCheck size={14} className="text-[#FF5722]" />
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[var(--color-text-muted)]" />
           <span>Web Crypto CSPRNG • 100% Client-Side</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+        <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--color-text)] tracking-tight">
           UUID &amp; API Key Generator
         </h1>
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
-          Generate cryptographically secure <strong class="text-slate-100">RFC 4122 v4 UUIDs</strong>, random <strong class="text-slate-100">API keys</strong>, Hex secrets, and high-entropy authentication tokens in bulk. Powered by the native Web Crypto API (<code class="text-[#FF5722] text-xs font-mono">crypto.getRandomValues</code>) with 100% client-side execution and zero server-side logging.
+        <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed max-w-3xl">
+          Generate cryptographically secure <strong class="text-[var(--color-text)]">RFC 4122 v4 UUIDs</strong>, random <strong class="text-[var(--color-text)]">API keys</strong>, Hex secrets, and high-entropy authentication tokens in bulk. Powered by the native Web Crypto API (<code class="text-[var(--color-text)] text-xs font-mono">crypto.getRandomValues</code>) with 100% client-side execution and zero server-side logging.
         </p>
       </div>
 
@@ -277,57 +277,57 @@ const formatBreakdown = [
       <UuidGeneratorTool />
 
       <!-- Below-the-Fold SEO Content Sections -->
-      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+      <div class="mt-16 pt-12 border-t border-[var(--color-border)] space-y-16">
         
         <!-- How-To Guide Section -->
         <div class="space-y-6">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               How to Generate Secure UUIDs &amp; Keys Online
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
               Create production-ready random tokens and identifiers in four simple steps:
             </p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 1
               </div>
-              <h3 class="text-base font-bold text-slate-100">Select Generation Mode</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Choose between standard <strong class="text-slate-200">RFC4122 v4 UUID</strong>, <strong class="text-slate-200">Hex Secret</strong>, <strong class="text-slate-200">AlphaNumeric</strong>, <strong class="text-slate-200">Base64 Secret</strong>, or <strong class="text-slate-200">High Entropy</strong> modes.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Select Generation Mode</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Choose between standard <strong class="text-[var(--color-text)]">RFC4122 v4 UUID</strong>, <strong class="text-[var(--color-text)]">Hex Secret</strong>, <strong class="text-[var(--color-text)]">AlphaNumeric</strong>, <strong class="text-[var(--color-text)]">Base64 Secret</strong>, or <strong class="text-[var(--color-text)]">High Entropy</strong> modes.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 2
               </div>
-              <h3 class="text-base font-bold text-slate-100">Customize Batch &amp; Format</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Set batch quantity (1–100), adjust key length (8–128 chars), toggle hyphens or uppercase formatting, and add custom prefixes like <code class="text-[#FF5722] text-xs">sk_live_</code>.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Customize Batch &amp; Format</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Set batch quantity (1–100), adjust key length (8–128 chars), toggle hyphens or uppercase formatting, and add custom prefixes like <code class="text-[var(--color-text)] text-xs">sk_live_</code>.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 3
               </div>
-              <h3 class="text-base font-bold text-slate-100">Instant Hardware Generation</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Instant Hardware Generation</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 The generator harvests entropy from your operating system's CSPRNG directly inside browser memory, recalculating instantly with zero network delay.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 4
               </div>
-              <h3 class="text-base font-bold text-slate-100">Copy or Export Files</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Copy individual keys, copy the full newline-separated batch with <strong class="text-slate-200">Copy All</strong>, or export formatted <strong class="text-slate-200">.TXT</strong> and <strong class="text-slate-200">.JSON</strong> files.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Copy or Export Files</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Copy individual keys, copy the full newline-separated batch with <strong class="text-[var(--color-text)]">Copy All</strong>, or export formatted <strong class="text-[var(--color-text)]">.TXT</strong> and <strong class="text-[var(--color-text)]">.JSON</strong> files.
               </p>
             </div>
           </div>
@@ -336,42 +336,42 @@ const formatBreakdown = [
         <!-- Key Features Grid -->
         <div class="space-y-6">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               Key Features of Bugsnip's UUID &amp; Key Generator
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
               Designed for backend engineers, DevOps specialists, and security teams needing fast, uncompromised token generation:
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <Lock size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">100% Private Hardware CSPRNG</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                All random bytes are collected via <code class="text-[#FF5722] text-xs font-mono">window.crypto.getRandomValues()</code>. Your generated secrets never leave your device and are never sent to external servers.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">100% Private Hardware CSPRNG</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                All random bytes are collected via <code class="text-[var(--color-text)] text-xs font-mono">window.crypto.getRandomValues()</code>. Your generated secrets never leave your device and are never sent to external servers.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <Zap size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">Bulk Batch Generation</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Bulk Batch Generation</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Generate up to 100 unique UUIDs or secret API keys simultaneously. Customize length, hyphen inclusion, capitalization, and prefixes with live re-rendering.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <Layers size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">Multi-Format Batch Export</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Seamlessly copy all tokens to your clipboard or download pre-formatted <code class="text-[#FF5722] text-xs">.txt</code> and <code class="text-[#FF5722] text-xs">.json</code> data payloads for environment configuration and database seeds.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Multi-Format Batch Export</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Directly copy all tokens to your clipboard or download pre-formatted <code class="text-[var(--color-text)] text-xs">.txt</code> and <code class="text-[var(--color-text)] text-xs">.json</code> data payloads for environment configuration and database seeds.
               </p>
             </div>
           </div>
@@ -380,34 +380,34 @@ const formatBreakdown = [
         <!-- Token Formats Breakdown Section -->
         <div class="space-y-6">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               UUID v4 vs. Custom API Key Formats
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
               Understand the structure, entropy density, and primary use cases for each supported generation format:
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {formatBreakdown.map((item) => (
-              <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 flex flex-col justify-between">
+              <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 flex flex-col justify-between">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between">
-                    <span class="px-2.5 py-1 rounded-md bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-bold text-[#FF5722]">
+                    <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-mono font-semibold text-[var(--color-text-muted)]">
                       {item.badge}
                     </span>
-                    <span class="text-[11px] font-mono text-slate-500 font-semibold">
+                    <span class="text-[11px] font-mono text-[var(--color-text-subtle-aa)] font-semibold">
                       {item.entropy}
                     </span>
                   </div>
-                  <h3 class="text-base font-bold text-slate-100">{item.name}</h3>
-                  <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  <h3 class="text-base font-semibold text-[var(--color-text)]">{item.name}</h3>
+                  <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                     {item.description}
                   </p>
                 </div>
-                <div class="pt-3 border-t border-slate-800/80">
-                  <div class="text-[11px] font-mono text-slate-500 mb-1">Example Structure:</div>
-                  <code class="block text-xs font-mono text-slate-300 bg-slate-950 p-2 rounded border border-slate-800/80 truncate">
+                <div class="pt-3 border-t border-[var(--color-border)]">
+                  <div class="text-[11px] font-mono text-[var(--color-text-subtle-aa)] mb-1">Example Structure:</div>
+                  <code class="block text-xs font-mono text-[var(--color-text-muted)] bg-[var(--color-canvas)] p-2 rounded border border-[var(--color-border)] truncate">
                     {item.pattern}
                   </code>
                 </div>
@@ -417,48 +417,48 @@ const formatBreakdown = [
         </div>
 
         <!-- Educational / Security Section: Cryptographic Randomness vs Math.random() -->
-        <div class="space-y-6 bg-slate-900/40 border border-slate-800/80 rounded-3xl p-8 sm:p-10">
+        <div class="space-y-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-panel)] p-8 sm:p-10">
           <div class="space-y-3 max-w-3xl">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               Cryptographic Security &amp; Web Crypto CSPRNG Architecture
             </h2>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
               Generating API keys, session secrets, and database identifiers requires true non-deterministic randomness. Here is why Bugsnip relies strictly on the browser's native Web Crypto API:
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
-              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FF5722] bg-[#FF5722]/10 px-3 py-1 rounded-md border border-[#FF5722]/20">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] px-3 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)]">
                 <Cpu size={14} />
                 <span>Web Crypto API (CSPRNG)</span>
               </div>
-              <h3 class="text-base font-bold text-slate-100">Hardware-Seeded Entropy Pool</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                The <code class="text-[#FF5722] text-xs font-mono">crypto.getRandomValues()</code> interface accesses your operating system's cryptographic pseudo-random number generator (e.g., <code class="text-slate-300 text-xs">/dev/urandom</code> on Linux/macOS, <code class="text-slate-300 text-xs">CryptGenRandom / BCryptGenRandom</code> on Windows). It gathers entropy from physical hardware fluctuations and CPU timing jitter, ensuring values cannot be predicted even if an attacker observes previous outputs.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Hardware-Seeded Entropy Pool</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                The <code class="text-[var(--color-text)] text-xs font-mono">crypto.getRandomValues()</code> interface accesses your operating system's cryptographic pseudo-random number generator (e.g., <code class="text-[var(--color-text-muted)] text-xs">/dev/urandom</code> on Linux/macOS, <code class="text-[var(--color-text-muted)] text-xs">CryptGenRandom / BCryptGenRandom</code> on Windows). It gathers entropy from physical hardware fluctuations and CPU timing jitter, ensuring values cannot be predicted even if an attacker observes previous outputs.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
-              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-rose-400 bg-rose-500/10 px-3 py-1 rounded-md border border-rose-500/20">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] px-3 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)]">
                 <Binary size={14} />
                 <span>Why Math.random() is Insecure</span>
               </div>
-              <h3 class="text-base font-bold text-slate-100">Vulnerability of PRNG Algorithms</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                JavaScript's standard <code class="text-rose-400 text-xs font-mono">Math.random()</code> uses algorithms like xorshift128+. Because it maintains a small deterministic internal state, observing just a few generated numbers allows an adversary to reverse-engineer the seed and predict all future keys. For API authentication and secrets, <code class="text-slate-300 text-xs">Math.random()</code> is strictly prohibited by security standards.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Vulnerability of PRNG Algorithms</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                JavaScript's standard <code class="text-[var(--color-text)] text-xs font-mono">Math.random()</code> uses algorithms like xorshift128+. Because it maintains a small deterministic internal state, observing just a few generated numbers allows an adversary to reverse-engineer the seed and predict all future keys. For API authentication and secrets, <code class="text-[var(--color-text-muted)] text-xs">Math.random()</code> is strictly prohibited by security standards.
               </p>
             </div>
           </div>
 
           <!-- Collision Probability Explainer -->
-          <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 mt-4">
-            <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
-              <Database class="w-5 h-5 text-[#FF5722]" />
+          <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 mt-4">
+            <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Database class="w-5 h-5 text-[var(--color-text-muted)]" />
               <span>UUID v4 Collision Probability &amp; Birthday Paradox</span>
             </h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              A version 4 UUID contains 122 bits of pure random entropy (with 6 fixed version/variant bits), yielding <strong class="text-[#FF5722] font-mono">2^122 ≈ 5.3 × 10^36</strong> total possibilities. According to the Birthday Paradox formula, to have a 50% chance of experiencing a single duplicate UUID v4, you would have to generate <strong class="text-slate-100">2.71 × 10^18 (2.71 quintillion)</strong> UUIDs. For virtually all practical database architectures and microservice clusters, UUID v4 collisions are mathematically impossible.
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+              A version 4 UUID contains 122 bits of pure random entropy (with 6 fixed version/variant bits), yielding <strong class="text-[var(--color-text-muted)] font-mono">2^122 ≈ 5.3 × 10^36</strong> total possibilities. According to the Birthday Paradox formula, to have a 50% chance of experiencing a single duplicate UUID v4, you would have to generate <strong class="text-[var(--color-text)]">2.71 × 10^18 (2.71 quintillion)</strong> UUIDs. For virtually all practical database architectures and microservice clusters, UUID v4 collisions are mathematically impossible.
             </p>
           </div>
         </div>
@@ -466,23 +466,23 @@ const formatBreakdown = [
         <!-- FAQ Accordion Section -->
         <div class="space-y-6 max-w-4xl mx-auto">
           <div class="space-y-2 text-center sm:text-left">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 flex items-center justify-center sm:justify-start gap-2">
-              <HelpCircle class="w-6 h-6 text-[#FF5722] shrink-0" />
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] flex items-center justify-center sm:justify-start gap-2">
+              <HelpCircle class="w-6 h-6 text-[var(--color-text-muted)] shrink-0" />
               <span>Frequently Asked Questions</span>
             </h2>
-            <p class="text-slate-400 text-sm leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm leading-relaxed">
               Common questions about UUID v4 standards, cryptographic security, and key export options.
             </p>
           </div>
 
           <div class="space-y-3 pt-2">
             {tool.faqs.map((faq) => (
-              <details class="group rounded-xl border border-slate-800 bg-slate-900 overflow-hidden transition-all">
-                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 border border-slate-800 rounded-xl transition-all font-semibold text-slate-100 text-sm select-none">
-                  <h3 class="text-sm font-semibold text-slate-100 pr-4">{faq.question}</h3>
-                  <ChevronDown class="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+              <details class="group rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden transition-all">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] rounded-[var(--radius-card)] transition-all font-semibold text-[var(--color-text)] text-sm select-none">
+                  <h3 class="text-sm font-semibold text-[var(--color-text)] pr-4">{faq.question}</h3>
+                  <ChevronDown class="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0 transition-colors duration-300 group-open:rotate-180 ml-2" />
                 </summary>
-                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm">
+                <div class="text-[var(--color-text-muted)] font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm">
                   {faq.answer}
                 </div>
               </details>
@@ -491,19 +491,19 @@ const formatBreakdown = [
         </div>
 
         <!-- Contextual Internal Linking: Related Tools -->
-        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+        <div class="space-y-6 border-t border-[var(--color-border)] pt-12">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 class="text-xl font-bold text-white tracking-tight">
+              <h2 class="text-xl font-semibold text-[var(--color-text)] tracking-tight">
                 Related Developer Utilities
               </h2>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                Explore complementary security and data processing tools in the Bugsnip suite, including our <a href="/dev/hash-generator" class="text-[#FF5722] hover:underline">Hash Generator</a>, <a href="/dev/jwt-decoder-encoder" class="text-[#FF5722] hover:underline">Token Decoder &amp; Debugger</a>, and <a href="/dev/base64-encoder-decoder" class="text-[#FF5722] hover:underline">Base64 Encoder &amp; Decoder</a>.
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
+                Explore complementary security and data processing tools in the Bugsnip suite, including our <a href="/dev/hash-generator" class="text-[var(--color-accent)] hover:underline">Hash Generator</a>, <a href="/dev/jwt-decoder-encoder" class="text-[var(--color-accent)] hover:underline">Token Decoder &amp; Debugger</a>, and <a href="/dev/base64-encoder-decoder" class="text-[var(--color-accent)] hover:underline">Base64 Encoder &amp; Decoder</a>.
               </p>
             </div>
             <a
               href="/dev"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs font-mono hover:text-[#FF5722] hover:border-[#FF5722]/30 transition-all shrink-0 self-start sm:self-auto"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-mono hover:text-[var(--color-accent)] hover:border-[var(--color-border-strong)] transition-all shrink-0 self-start sm:self-auto"
             >
               <span>View All Dev Tools</span>
               <ArrowRight size={14} />
@@ -516,20 +516,20 @@ const formatBreakdown = [
               return (
                 <a
                   href={relTool.href}
-                  class="p-6 bg-slate-900 border border-slate-800 rounded-2xl hover:border-[#FF5722]/40 hover:bg-slate-800/60 transition-all group block space-y-3"
+                  class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] transition-all group block space-y-3"
                 >
                   <div class="flex items-center justify-between">
-                    <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] group-hover:bg-[#FF5722]/20 transition-colors">
+                    <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] group-hover:border-[var(--color-border-strong)] group-hover:text-[var(--color-accent)] transition-colors">
                       <Icon size={20} />
                     </div>
-                    <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-400 group-hover:text-[#FF5722] transition-colors">
+                    <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)] transition-colors">
                       {relTool.badge}
                     </span>
                   </div>
-                  <h3 class="text-base font-bold text-slate-100 group-hover:text-[#FF5722] transition-colors">
+                  <h3 class="text-base font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
                     {relTool.title}
                   </h3>
-                  <p class="text-xs text-slate-400 leading-relaxed">
+                  <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
                     {relTool.description}
                   </p>
                 </a>

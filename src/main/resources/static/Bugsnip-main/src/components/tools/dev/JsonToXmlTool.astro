@@ -23,14 +23,14 @@ const { hideSeoSection = false } = Astro.props;
 
 <div class="space-y-8 min-h-[500px]">
   <!-- Main Tool Container -->
-  <div class="rounded-2xl bg-[#091124] border border-white/10 p-4 sm:p-6 shadow-2xl space-y-6">
+  <div class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-4 sm:p-6 space-y-6">
     
     <!-- Top Action & Controls Header -->
-    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-[var(--color-border)] pb-5">
       
       <!-- Tool Title -->
-      <div class="flex items-center gap-2 text-white font-bold text-sm shrink-0">
-        <Code2 className="text-[#FF5722]" size={20} />
+      <div class="flex items-center gap-2 text-[var(--color-text)] font-semibold text-sm shrink-0">
+        <Code2 className="text-[var(--color-accent)]" size={20} />
         <span>JSON to XML Converter</span>
       </div>
 
@@ -38,12 +38,12 @@ const { hideSeoSection = false } = Astro.props;
       <div class="flex flex-wrap items-center gap-3 text-xs font-mono w-full lg:w-auto justify-start lg:justify-end">
         
         <!-- Indent Size Selector -->
-        <div class="flex items-center gap-2 bg-[#060b17] border border-white/10 px-3 py-1.5 rounded-lg text-slate-300">
-          <label for="indent-select-json2xml" class="text-slate-400 font-semibold">Indent:</label>
-          <select id="indent-select-json2xml" class="bg-slate-900 text-slate-100 focus:outline-none cursor-pointer border border-slate-800 rounded px-1.5 py-0.5">
-            <option value="2" selected class="bg-slate-900 text-slate-100">2 Spaces</option>
-            <option value="4" class="bg-slate-900 text-slate-100">4 Spaces</option>
-            <option value="minified" class="bg-slate-900 text-slate-100">Minified (1 Line)</option>
+        <div class="flex items-center gap-2 bg-[var(--color-canvas)] border border-[var(--color-border)] px-3 py-1.5 rounded-[var(--radius-control)] text-[var(--color-text-muted)]">
+          <label for="indent-select-json2xml" class="text-[var(--color-text-muted)] font-semibold">Indent:</label>
+          <select id="indent-select-json2xml" class="bg-[var(--color-surface)] text-[var(--color-text)] focus:outline-none cursor-pointer border border-[var(--color-border)] rounded px-1.5 py-0.5">
+            <option value="2" selected class="bg-[var(--color-surface)] text-[var(--color-text)]">2 Spaces</option>
+            <option value="4" class="bg-[var(--color-surface)] text-[var(--color-text)]">4 Spaces</option>
+            <option value="minified" class="bg-[var(--color-surface)] text-[var(--color-text)]">Minified (1 Line)</option>
           </select>
         </div>
 
@@ -51,7 +51,7 @@ const { hideSeoSection = false } = Astro.props;
         <button
           type="button"
           id="btn-sample-json2xml"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
         >
           <Sparkles size={13} className="text-amber-400" />
           <span>Sample JSON</span>
@@ -61,7 +61,7 @@ const { hideSeoSection = false } = Astro.props;
         <button
           type="button"
           id="btn-upload-json2xml"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-[#FF5722]/50 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
         >
           <Upload size={13} className="text-blue-400" />
           <span>Upload JSON</span>
@@ -72,7 +72,7 @@ const { hideSeoSection = false } = Astro.props;
         <button
           type="button"
           id="btn-clear-json2xml"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-red-400 hover:border-red-500/30 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-red-400 hover:border-red-500/30 transition-colors cursor-pointer"
         >
           <Trash2 size={13} />
           <span>Clear</span>
@@ -83,37 +83,37 @@ const { hideSeoSection = false } = Astro.props;
     </div>
 
     <!-- Error Alert Banner -->
-    <div id="alert-error-json2xml" class="hidden p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-xs font-mono flex items-start gap-3">
+    <div id="alert-error-json2xml" class="hidden p-4 bg-red-500/10 border border-red-500/30 rounded-[var(--radius-card)] text-red-400 text-xs font-mono flex items-start gap-3">
       <AlertTriangle size={18} className="shrink-0 mt-0.5 text-red-400" />
       <div id="alert-error-msg-json2xml" class="leading-relaxed"></div>
     </div>
 
     <!-- Soft Warning Banner for Large Datasets -->
-    <div id="alert-warn-json2xml" class="hidden p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-300 text-xs font-mono flex items-start gap-3">
+    <div id="alert-warn-json2xml" class="hidden p-4 bg-amber-500/10 border border-amber-500/30 rounded-[var(--radius-card)] text-[var(--color-accent)] text-xs font-mono flex items-start gap-3">
       <Info size={18} className="shrink-0 mt-0.5 text-amber-400" />
       <div id="alert-warn-msg-json2xml" class="leading-relaxed"></div>
     </div>
 
     <!-- Auto Root Wrapper Notice Banner -->
-    <div id="alert-auto-root-json2xml" class="hidden p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-300 text-xs font-mono flex items-start gap-2.5">
+    <div id="alert-auto-root-json2xml" class="hidden p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-[var(--radius-card)] text-[var(--color-accent)] text-xs font-mono flex items-start gap-2.5">
       <Info size={16} className="shrink-0 mt-0.5 text-amber-400" />
       <div class="leading-relaxed">
-        <strong class="text-amber-200 font-bold block">Auto-added XML Root Notice:</strong>
-        <span id="alert-auto-root-msg-json2xml">XML requires a single top-level root element. The input JSON was automatically wrapped inside a <code class="text-amber-200 font-bold">&lt;root&gt;</code> tag.</span>
+        <strong class="text-amber-200 font-semibold block">Auto-added XML Root Notice:</strong>
+        <span id="alert-auto-root-msg-json2xml">XML requires a single top-level root element. The input JSON was automatically wrapped inside a <code class="text-amber-200 font-semibold">&lt;root&gt;</code> tag.</span>
       </div>
     </div>
 
     <!-- Info Note on JSON → XML Conversion Conventions -->
-    <div class="p-3.5 bg-blue-500/10 border border-blue-500/20 rounded-xl text-blue-300 text-xs font-mono flex items-start gap-2.5">
+    <div class="p-3.5 bg-blue-500/10 border border-blue-500/20 rounded-[var(--radius-card)] text-blue-300 text-xs font-mono flex items-start gap-2.5">
       <Info size={16} className="shrink-0 mt-0.5 text-blue-400" />
       <div class="leading-relaxed space-y-1">
-        <strong class="text-blue-200 font-bold block">JSON to XML Conversion Conventions & Rules:</strong>
-        <ul class="list-disc list-inside space-y-0.5 text-slate-300">
+        <strong class="text-blue-200 font-semibold block">JSON to XML Conversion Conventions & Rules:</strong>
+        <ul class="list-disc list-inside space-y-0.5 text-[var(--color-text-muted)]">
           <li><strong>Element Tags:</strong> Standard JSON object keys become XML tag names (e.g. <code class="text-blue-300">&#123; "title": "Clean Code" &#125;</code> &rarr; <code class="text-blue-300">&lt;title&gt;Clean Code&lt;/title&gt;</code>)</li>
-          <li><strong>XML Attributes:</strong> Keys prefixed with <code class="text-blue-300 font-bold">@_</code> become attributes on the parent element (e.g. <code class="text-blue-300">&#123; "@_id": "b101" &#125;</code> &rarr; <code class="text-blue-300">id="b101"</code>)</li>
-          <li><strong>Text Content:</strong> A <code class="text-blue-300 font-bold">#text</code> property represents the element's direct inner text content</li>
+          <li><strong>XML Attributes:</strong> Keys prefixed with <code class="text-blue-300 font-semibold">@_</code> become attributes on the parent element (e.g. <code class="text-blue-300">&#123; "@_id": "b101" &#125;</code> &rarr; <code class="text-blue-300">id="b101"</code>)</li>
+          <li><strong>Text Content:</strong> A <code class="text-blue-300 font-semibold">#text</code> property represents the element's direct inner text content</li>
           <li><strong>Arrays:</strong> Array items repeat their parent tag key as sibling elements (e.g. <code class="text-blue-300">&#123; "item": [1, 2] &#125;</code> &rarr; <code class="text-blue-300">&lt;item&gt;1&lt;/item&gt;&lt;item&gt;2&lt;/item&gt;</code>)</li>
-          <li><strong>Single Root Requirement:</strong> Requires a single top-level JSON key. Payloads with multiple keys or arrays are wrapped in <code class="text-blue-300 font-bold">&lt;root&gt;</code></li>
+          <li><strong>Single Root Requirement:</strong> Requires a single top-level JSON key. Payloads with multiple keys or arrays are wrapped in <code class="text-blue-300 font-semibold">&lt;root&gt;</code></li>
           <li><strong>Tag Sanitization:</strong> Spaces and invalid XML characters are converted to underscores (<code class="text-blue-300">_</code>), and numeric start characters are prefixed</li>
           <li><strong>Null Values:</strong> Converted to empty XML elements (e.g. <code class="text-blue-300">&lt;key/&gt;</code>)</li>
         </ul>
@@ -125,27 +125,27 @@ const { hideSeoSection = false } = Astro.props;
       
       <!-- Left Pane: Input JSON Textarea & Drag-and-Drop Dropzone -->
       <div class="flex flex-col space-y-3">
-        <div class="flex items-center justify-between text-xs font-mono text-slate-400">
-          <span class="flex items-center gap-1.5 font-bold text-slate-200">
-            <Code2 size={14} className="text-[#FF5722]" />
+        <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
+          <span class="flex items-center gap-1.5 font-semibold text-[var(--color-text)]">
+            <Code2 size={14} className="text-[var(--color-accent)]" />
             Input JSON Payload
           </span>
           <span id="char-count-json2xml">0 chars • 0 lines</span>
         </div>
 
-        <div id="dropzone-json2xml" class="relative flex-1 group min-h-[360px] lg:min-h-[420px] flex flex-col rounded-xl border border-white/10 bg-[#060b17] overflow-hidden focus-within:border-[#FF5722]/60 transition-all">
+        <div id="dropzone-json2xml" class="relative flex-1 group min-h-[360px] lg:min-h-[420px] flex flex-col rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-canvas)] overflow-hidden focus-within:border-[#FF5722]/60 transition-all">
           <textarea
             id="json-input-area"
-            class="w-full h-full p-4 bg-transparent text-slate-200 font-mono text-xs leading-relaxed focus:outline-none resize-none overflow-y-auto"
+            class="w-full h-full p-4 bg-transparent text-[var(--color-text)] font-mono text-xs leading-relaxed focus:outline-none resize-none overflow-y-auto"
             placeholder='Paste your JSON payload here, or drag & drop a .json file... (Attributes use @_prefix, text content uses #text)'
             spellcheck="false"
           ></textarea>
 
           <!-- Drag & Drop Overlay -->
-          <div id="drop-overlay-json2xml" class="absolute inset-0 bg-[#FF5722]/20 backdrop-blur-sm border-2 border-dashed border-[#FF5722] rounded-xl flex items-center justify-center pointer-events-none opacity-0 transition-opacity">
+          <div id="drop-overlay-json2xml" class="absolute inset-0 bg-[var(--color-accent)]/20 border-2 border-dashed border-[var(--color-accent)] rounded-[var(--radius-card)] flex items-center justify-center pointer-events-none opacity-0 transition-opacity">
             <div class="text-center space-y-2">
-              <Upload size={32} className="text-white mx-auto animate-bounce" />
-              <p class="text-sm font-mono font-bold text-white">Drop JSON File to Convert</p>
+              <Upload size={32} className="text-[var(--color-text)] mx-auto" />
+              <p class="text-sm font-mono font-semibold text-[var(--color-text)]">Drop JSON File to Convert</p>
             </div>
           </div>
         </div>
@@ -153,8 +153,8 @@ const { hideSeoSection = false } = Astro.props;
 
       <!-- Right Pane: Formatted XML Output with Syntax Highlighting -->
       <div class="flex flex-col space-y-3">
-        <div class="flex items-center justify-between text-xs font-mono text-slate-400">
-          <span class="flex items-center gap-1.5 font-bold text-slate-200">
+        <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
+          <span class="flex items-center gap-1.5 font-semibold text-[var(--color-text)]">
             <FileCode size={14} className="text-emerald-400" />
             Syntax-Highlighted XML Result
           </span>
@@ -167,19 +167,19 @@ const { hideSeoSection = false } = Astro.props;
           </div>
         </div>
 
-        <div class="relative flex-1 bg-[#060b17] border border-white/10 rounded-xl overflow-hidden min-h-[360px] lg:min-h-[420px] flex flex-col">
+        <div class="relative flex-1 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] overflow-hidden min-h-[360px] lg:min-h-[420px] flex flex-col">
           <pre 
             id="xml-output-area" 
-            class="flex-1 w-full h-full p-4 overflow-auto text-slate-200 font-mono text-xs leading-relaxed whitespace-pre-wrap select-text"
-          ><span class="text-slate-600 italic">Formatted XML will appear here...</span></pre>
+            class="flex-1 w-full h-full p-4 overflow-auto text-[var(--color-text)] font-mono text-xs leading-relaxed whitespace-pre-wrap select-text"
+          ><span class="text-[var(--color-text-subtle-aa)] italic">Formatted XML will appear here...</span></pre>
         </div>
       </div>
 
     </div>
 
     <!-- Bottom Action Bar -->
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-5">
-      <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[var(--color-border)] pt-5">
+      <div class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)]">
         <ShieldCheck size={16} className="text-emerald-400" />
         <span>100% Private Client-Side Conversion • Fast XML Builder Engine</span>
       </div>
@@ -189,7 +189,7 @@ const { hideSeoSection = false } = Astro.props;
           type="button"
           id="btn-copy-xml-json2xml"
           disabled
-          class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 text-slate-200 font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          class="flex-1 sm:flex-initial px-5 py-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-[var(--color-text)] font-mono font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <Copy size={15} id="icon-copy-json2xml" />
           <Check size={15} id="icon-check-json2xml" class="hidden text-emerald-400" />
@@ -200,7 +200,7 @@ const { hideSeoSection = false } = Astro.props;
           type="button"
           id="btn-download-xml-json2xml"
           disabled
-          class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-[#FF5722] hover:bg-[#ff6c3b] text-white font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-lg hover:shadow-orange-500/20 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          class="flex-1 sm:flex-initial px-6 py-2.5 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-mono font-semibold text-xs flex items-center justify-center gap-2 hover:shadow-orange-500/20 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <Download size={15} />
           <span id="text-download-json2xml">Download as .xml</span>
@@ -363,22 +363,22 @@ const { hideSeoSection = false } = Astro.props;
         /(&lt;\?xml.*?\?&gt;)|(&lt;!--.*?--&gt;)|(&lt;\/?[\w-.:]+)|(\/?&gt;)|([\w-.:]+)=(&quot;.*?&quot;|&#39;.*?&#39;)/g,
         (match, decl, comment, tag, closeTag, attrName, attrVal) => {
           if (decl) {
-            return `<span class="text-purple-400 font-semibold">${decl}</span>`;
+            return `<span class="text-[var(--color-accent)] font-semibold">${decl}</span>`;
           }
           if (comment) {
-            return `<span class="text-slate-500 italic">${comment}</span>`;
+            return `<span class="text-[var(--color-text-subtle-aa)] italic">${comment}</span>`;
           }
           if (tag) {
             const isClosing = tag.startsWith('&lt;/');
             const tagName = tag.replace(/^&lt;\/?/, '');
             const bracket = isClosing ? '&lt;/' : '&lt;';
-            return `<span class="text-slate-500">${bracket}</span><span class="text-sky-400 font-bold">${tagName}</span>`;
+            return `<span class="text-[var(--color-text-subtle-aa)]">${bracket}</span><span class="text-sky-400 font-semibold">${tagName}</span>`;
           }
           if (closeTag) {
-            return `<span class="text-slate-500">${closeTag}</span>`;
+            return `<span class="text-[var(--color-text-subtle-aa)]">${closeTag}</span>`;
           }
           if (attrName && attrVal) {
-            return `<span class="text-amber-400 font-semibold">${attrName}</span><span class="text-slate-400">=</span><span class="text-emerald-400">${attrVal}</span>`;
+            return `<span class="text-amber-400 font-semibold">${attrName}</span><span class="text-[var(--color-text-muted)]">=</span><span class="text-emerald-400">${attrVal}</span>`;
           }
           return match;
         }
@@ -462,7 +462,7 @@ const { hideSeoSection = false } = Astro.props;
       }
 
       if (!rawText.trim()) {
-        xmlOutput.innerHTML = '<span class="text-slate-600 italic">Formatted XML will appear here...</span>';
+        xmlOutput.innerHTML = '<span class="text-[var(--color-text-subtle-aa)] italic">Formatted XML will appear here...</span>';
         currentXmlString = '';
         currentParsedJson = null;
         showAutoRootNotice(false);

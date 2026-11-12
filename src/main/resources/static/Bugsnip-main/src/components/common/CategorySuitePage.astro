@@ -1,0 +1,123 @@
+---
+import type { Tool } from '../../config/tools';
+import ToolCard from './ToolCard.astro';
+
+export interface SubCategoryGroup {
+  name: string;
+  description: string;
+  icon: any;
+  tools: Tool[];
+}
+
+interface Props {
+  eyebrow: string;
+  breadcrumbLabel: string;
+  heading: string;
+  description: string;
+  subCategories: SubCategoryGroup[];
+  purposeNotes: Record<string, string>;
+  iconMap: Record<string, any>;
+}
+
+const {
+  eyebrow,
+  breadcrumbLabel,
+  heading,
+  description,
+  subCategories,
+  purposeNotes,
+  iconMap,
+} = Astro.props;
+
+const totalTools = subCategories.reduce((acc, sub) => acc + sub.tools.length, 0);
+---
+
+<section class="w-full py-14 sm:py-20 bg-[var(--color-canvas)] border-b border-[var(--color-border)]">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6">
+    <!-- Breadcrumb + Eyebrow -->
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-[12px] text-[var(--color-text-subtle-aa)]">
+        <a href="/" class="hover:text-[var(--color-text)] transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-[var(--color-text-muted)]">{breadcrumbLabel}</span>
+      </nav>
+      <span class="font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-text-subtle-aa)]">
+        {eyebrow} · {totalTools} utilities
+      </span>
+    </div>
+
+    <!-- Header Title & Description -->
+    <div class="space-y-3 max-w-[720px]">
+      <h1 class="text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.15] text-[var(--color-text)]">
+        {heading}
+      </h1>
+      <p class="text-[16px] leading-[26px] text-[var(--color-text-muted)]">
+        {description}
+      </p>
+    </div>
+
+    <!-- Subcategory Jump Links (Rectangular Controls) -->
+    {subCategories.length > 1 && (
+      <div class="flex flex-wrap items-center gap-2 pt-2">
+        {subCategories.map((subCat) => {
+          const Icon = subCat.icon;
+          const anchor = subCat.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          return (
+            <a
+              href={`#${anchor}`}
+              class="h-8 px-3 rounded-[6px] bg-[var(--color-surface)] hover:bg-[var(--color-surface-raised)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-[13px] font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] inline-flex items-center gap-2 transition-colors"
+            >
+              <Icon size={14} strokeWidth={1.5} />
+              <span>{subCat.name}</span>
+              <span class="font-mono text-[12px] text-[var(--color-text-subtle-aa)]">
+                {subCat.tools.length}
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    )}
+  </div>
+</section>
+
+<section class="w-full py-12 sm:py-16 bg-[var(--color-canvas)] min-h-[60vh]">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-14">
+    {subCategories.map((subCat) => {
+      const SubCatIcon = subCat.icon;
+      const anchor = subCat.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      return (
+        <div id={anchor} class="space-y-6 scroll-mt-24">
+          <!-- Subcategory Header -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[var(--color-border)] pb-4 gap-2">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2.5">
+                <SubCatIcon size={18} strokeWidth={1.5} class="text-[var(--color-text-muted)] shrink-0" />
+                <h2 class="text-[20px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[var(--color-text)]">
+                  {subCat.name}
+                </h2>
+              </div>
+              <p class="text-[14px] text-[var(--color-text-muted)] max-w-[680px]">
+                {subCat.description}
+              </p>
+            </div>
+            <span class="font-mono text-[12px] text-[var(--color-text-subtle-aa)] shrink-0">
+              {subCat.tools.length} {subCat.tools.length === 1 ? 'utility' : 'utilities'}
+            </span>
+          </div>
+
+          <!-- Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {subCat.tools.map((tool) => (
+              <ToolCard
+                tool={tool}
+                purposeNote={purposeNotes[tool.id]}
+                iconMap={iconMap}
+              />
+            ))}
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>
+

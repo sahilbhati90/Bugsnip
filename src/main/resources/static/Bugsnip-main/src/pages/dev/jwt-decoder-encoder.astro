@@ -193,35 +193,35 @@ const relatedTools = [
   type="website"
   jsonLd={jsonLdSchema}
 >
-  <section class="py-10 bg-[#060b17] min-h-[90vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+  <section class="py-10 bg-[var(--color-canvas)] min-h-[90vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-8">
       
       <!-- Semantic Breadcrumb Navigation -->
-      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-slate-400">
-        <a href="/" class="hover:text-[#FF5722] transition-colors flex items-center gap-1">
+      <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-[var(--color-text-muted)]">
+        <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
           <span>Home</span>
         </a>
-        <ChevronRight size={12} className="text-slate-600" />
-        <a href="/dev" class="hover:text-[#FF5722] transition-colors">
+        <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
+        <a href="/dev" class="hover:text-[var(--color-accent)] transition-colors">
           Developer Tools
         </a>
-        <ChevronRight size={12} className="text-slate-600" />
-        <span class="text-[#FF5722] font-semibold truncate" aria-current="page">
+        <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
+        <span class="text-[var(--color-text-muted)] font-semibold truncate" aria-current="page">
           Token Decoder & Debugger
         </span>
       </nav>
 
       <!-- Primary Heading & Detailed Tool Intro -->
       <div class="space-y-4 max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
-          <ShieldCheck size={14} className="text-[#FF5722]" />
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
+          <ShieldCheck size={14} className="text-[var(--color-text-muted)]" />
           <span>Security Utilities • 100% Client-Side Engine</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
+        <h1 class="text-3xl sm:text-4xl font-semibold text-[var(--color-text)] tracking-tight">
           Token Decoder & Debugger
         </h1>
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
-          Decode and debug JWT tokens instantly online. Inspect payload claims, headers, expiration timestamps (<code class="text-[#FF5722] text-xs font-mono">exp</code>, <code class="text-[#FF5722] text-xs font-mono">iat</code>, <code class="text-[#FF5722] text-xs font-mono">nbf</code>), and verify HMAC-SHA256 signatures 100% client-side — your secret authentication tokens never touch an external server.
+        <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed max-w-3xl">
+          Decode and debug JWT tokens instantly online. Inspect payload claims, headers, expiration timestamps (<code class="text-[var(--color-text)] text-xs font-mono">exp</code>, <code class="text-[var(--color-text)] text-xs font-mono">iat</code>, <code class="text-[var(--color-text)] text-xs font-mono">nbf</code>), and verify HMAC-SHA256 signatures 100% client-side — your secret authentication tokens never touch an external server.
         </p>
       </div>
 
@@ -229,56 +229,56 @@ const relatedTools = [
       <JwtDecoderTool hideSeoSection={true} />
 
       <!-- Below-the-Fold SEO Content Sections -->
-      <div class="mt-16 pt-12 border-t border-slate-800/80 space-y-16">
+      <div class="mt-16 pt-12 border-t border-[var(--color-border)] space-y-16">
         
         <!-- How-To Guide Section -->
         <div class="space-y-6">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               How to Decode & Debug JWT Tokens Online
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
               Inspect, analyze, and verify JSON Web Tokens in four straightforward steps:
             </p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 1
               </div>
-              <h3 class="text-base font-bold text-slate-100">Paste Encoded Token</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Paste Encoded Token</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Paste your raw encoded JWT string into the input panel, or load sample active or expired tokens to test parsing.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 2
               </div>
-              <h3 class="text-base font-bold text-slate-100">Inspect Header & Algorithm</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Review the decoded header to identify the cryptographic signing algorithm (such as <code class="text-rose-400 text-xs">HS256</code> or <code class="text-rose-400 text-xs">RS256</code>) and token type.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Inspect Header & Algorithm</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Review the decoded header to identify the cryptographic signing algorithm (such as <code class="text-[var(--color-text)] text-xs">HS256</code> or <code class="text-[var(--color-text)] text-xs">RS256</code>) and token type.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 3
               </div>
-              <h3 class="text-base font-bold text-slate-100">Analyze Claims & Expiration</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Analyze Claims & Expiration</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Examine payload claims (subject, role, permissions) and check the real-time status banner for active or expired token alerts.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl space-y-3 relative overflow-hidden">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] font-mono font-bold text-base">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 relative overflow-hidden">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] font-mono font-semibold text-base">
                 4
               </div>
-              <h3 class="text-base font-bold text-slate-100">Verify Signature Locally</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Verify Signature Locally</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 Enter your secret key in the verification panel to validate HMAC-SHA256 integrity client-side via the browser Web Crypto API.
               </p>
             </div>
@@ -288,118 +288,118 @@ const relatedTools = [
         <!-- Key Features & Privacy Architecture Grid -->
         <div class="space-y-6">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               Key Features of Bugsnip's JWT Token Decoder
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base max-w-3xl leading-relaxed">
               Designed for full-stack developers, security engineers, and DevOps professionals requiring zero-latency inspection and absolute privacy.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <ShieldCheck size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">100% Client-Side Privacy</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">100% Client-Side Privacy</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 All token parsing, Base64Url decoding, and HMAC signature verifications execute locally within your browser sandbox. Confidential bearer tokens and secret keys are never transmitted across the network.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-[#FF5722]/15 border border-[#FF5722]/30 flex items-center justify-center text-[#FF5722]">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <Clock size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">Real-Time Expiration Audit</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Automated auditing of numeric UNIX timestamps (<code class="text-[#FF5722] text-xs font-mono">exp</code>, <code class="text-[#FF5722] text-xs font-mono">iat</code>, <code class="text-[#FF5722] text-xs font-mono">nbf</code>). Visual indicators indicate whether a token is valid, active, or expired with exact countdown metrics.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Real-Time Expiration Audit</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Automated auditing of numeric UNIX timestamps (<code class="text-[var(--color-text)] text-xs font-mono">exp</code>, <code class="text-[var(--color-text)] text-xs font-mono">iat</code>, <code class="text-[var(--color-text)] text-xs font-mono">nbf</code>). Visual indicators indicate whether a token is valid, active, or expired with exact countdown metrics.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-3">
+              <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                 <Lock size={20} />
               </div>
-              <h3 class="text-base font-bold text-slate-100">Web Crypto Signature Verification</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Verify HMAC-SHA256 signatures client-side using the native W3C Web Crypto API (<code class="text-cyan-300 text-xs font-mono">crypto.subtle</code>). Test pre-signed tokens and validate secret matching with immediate feedback.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Web Crypto Signature Verification</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                Verify HMAC-SHA256 signatures client-side using the native W3C Web Crypto API (<code class="text-[var(--color-text)] text-xs font-mono">crypto.subtle</code>). Test pre-signed tokens and validate secret matching with immediate feedback.
               </p>
             </div>
           </div>
         </div>
 
         <!-- Educational / Architecture Section: Understanding JWT Structure -->
-        <div class="space-y-6 bg-slate-900/40 border border-slate-800/80 rounded-3xl p-8 sm:p-10">
+        <div class="space-y-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-panel)] p-8 sm:p-10">
           <div class="space-y-3 max-w-3xl">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight">
               Understanding JWT Architecture: Header, Payload &amp; Signature
             </h2>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              A <strong class="text-slate-100">JSON Web Token (RFC 7519)</strong> is composed of three distinct Base64Url-encoded segments joined by dot (<code class="text-[#FF5722] font-mono font-bold">.</code>) separators:
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
+              A <strong class="text-[var(--color-text)]">JSON Web Token (RFC 7519)</strong> is composed of three distinct Base64Url-encoded segments joined by dot (<code class="text-[var(--color-text)] font-mono font-semibold">.</code>) separators:
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-            <div class="p-6 bg-slate-900/80 border border-rose-500/30 rounded-2xl space-y-3">
-              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-rose-400 bg-rose-500/10 px-3 py-1 rounded-md border border-rose-500/20">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] px-3 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)]">
                 <Code size={14} />
                 <span>Segment 1: Header</span>
               </div>
-              <h3 class="text-base font-bold text-slate-100">Algorithm &amp; Token Type</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                The header typically consists of two parts: the token type (<code class="text-rose-300 text-xs">"typ": "JWT"</code>) and the cryptographic signing algorithm being used (<code class="text-rose-300 text-xs">"alg": "HS256"</code>, <code class="text-rose-300 text-xs">"RS256"</code>, or <code class="text-rose-300 text-xs">"ES256"</code>).
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Algorithm &amp; Token Type</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                The header typically consists of two parts: the token type (<code class="text-[var(--color-text)] text-xs">"typ": "JWT"</code>) and the cryptographic signing algorithm being used (<code class="text-[var(--color-text)] text-xs">"alg": "HS256"</code>, <code class="text-[var(--color-text)] text-xs">"RS256"</code>, or <code class="text-[var(--color-text)] text-xs">"ES256"</code>).
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/80 border border-purple-500/30 rounded-2xl space-y-3">
-              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-purple-300 bg-purple-500/10 px-3 py-1 rounded-md border border-purple-500/20">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] px-3 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)]">
                 <Layers size={14} />
                 <span>Segment 2: Payload</span>
               </div>
-              <h3 class="text-base font-bold text-slate-100">Claims &amp; Entity Data</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                The payload contains standard registered claims (<code class="text-purple-300 text-xs">iss</code>, <code class="text-purple-300 text-xs">sub</code>, <code class="text-purple-300 text-xs">aud</code>, <code class="text-purple-300 text-xs">exp</code>, <code class="text-purple-300 text-xs">nbf</code>, <code class="text-purple-300 text-xs">iat</code>) and custom application claims (user IDs, emails, roles, permissions) formatted as JSON.
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Claims &amp; Entity Data</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+                The payload contains standard registered claims (<code class="text-[var(--color-text)] text-xs">iss</code>, <code class="text-[var(--color-text)] text-xs">sub</code>, <code class="text-[var(--color-text)] text-xs">aud</code>, <code class="text-[var(--color-text)] text-xs">exp</code>, <code class="text-[var(--color-text)] text-xs">nbf</code>, <code class="text-[var(--color-text)] text-xs">iat</code>) and custom application claims (user IDs, emails, roles, permissions) formatted as JSON.
               </p>
             </div>
 
-            <div class="p-6 bg-slate-900/80 border border-cyan-500/30 rounded-2xl space-y-3">
-              <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-300 bg-cyan-500/10 px-3 py-1 rounded-md border border-cyan-500/20">
+            <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] px-3 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)]">
                 <Key size={14} />
                 <span>Segment 3: Signature</span>
               </div>
-              <h3 class="text-base font-bold text-slate-100">Cryptographic Integrity</h3>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <h3 class="text-base font-semibold text-[var(--color-text)]">Cryptographic Integrity</h3>
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                 The signature is calculated by taking the encoded header, encoded payload, secret or private key, and signing them with the algorithm specified in the header to ensure message tampering prevention.
               </p>
             </div>
           </div>
 
-          <div class="mt-6 p-5 bg-slate-950/60 border border-slate-800 rounded-2xl text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2">
-            <h3 class="text-sm font-bold text-slate-100 flex items-center gap-2">
-              <ShieldCheck size={16} className="text-emerald-400" />
+          <div class="mt-6 p-5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed space-y-2">
+            <h3 class="text-sm font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <ShieldCheck size={16} className="text-[var(--color-text-muted)]" />
               <span>Why Client-Side Parsing is Critical for Security Tokens</span>
             </h3>
-            <p class="text-slate-400 text-xs sm:text-sm">
-              JSON Web Tokens are commonly used as <strong class="text-slate-200">OAuth 2.0 Bearer tokens</strong>, <strong class="text-slate-200">OpenID Connect identity tokens</strong>, and API session keys. Pasting live production tokens into remote servers can expose active session credentials to third-party logs. Bugsnip parses tokens and runs HMAC signature calculations strictly in your local browser memory via Web Crypto, eliminating credential exposure risks.
+            <p class="text-[var(--color-text-muted)] text-xs sm:text-sm">
+              JSON Web Tokens are commonly used as <strong class="text-[var(--color-text)]">OAuth 2.0 Bearer tokens</strong>, <strong class="text-[var(--color-text)]">OpenID Connect identity tokens</strong>, and API session keys. Pasting live production tokens into remote servers can expose active session credentials to third-party logs. Bugsnip parses tokens and runs HMAC signature calculations strictly in your local browser memory via Web Crypto, eliminating credential exposure risks.
             </p>
           </div>
         </div>
 
         <!-- Contextual Internal Linking: Related Tools -->
-        <div class="space-y-6 border-t border-slate-800/80 pt-12">
+        <div class="space-y-6 border-t border-[var(--color-border)] pt-12">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 class="text-xl font-bold text-white tracking-tight">
+              <h2 class="text-xl font-semibold text-[var(--color-text)] tracking-tight">
                 Related Developer &amp; Security Utilities
               </h2>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                Explore complementary security tools like our <a href="/dev/base64-encoder-decoder" class="text-[#FF5722] hover:underline">Base64 Encoder &amp; Decoder</a> and <a href="/dev/hash-generator" class="text-[#FF5722] hover:underline">Hash Generator</a> in the Developer Suite.
+              <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
+                Explore complementary security tools like our <a href="/dev/base64-encoder-decoder" class="text-[var(--color-accent)] hover:underline">Base64 Encoder &amp; Decoder</a> and <a href="/dev/hash-generator" class="text-[var(--color-accent)] hover:underline">Hash Generator</a> in the Developer Suite.
               </p>
             </div>
             <a
               href="/dev"
-              class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] hover:text-[#ff6c3b] transition-colors shrink-0"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors shrink-0"
             >
               <span>View all developer tools</span>
               <ChevronRight size={14} />
@@ -412,28 +412,28 @@ const relatedTools = [
               return (
                 <a
                   href={relTool.href}
-                  class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FF5722]/50 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                  class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] transition-all group flex flex-col justify-between space-y-4"
                 >
                   <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                      <div class="w-9 h-9 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 flex items-center justify-center text-[#FF5722] group-hover:scale-105 transition-transform">
+                      <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-colors">
                         <IconComponent size={18} />
                       </div>
-                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--color-surface-raised)] text-[var(--color-text-muted)]">
                         {relTool.badge}
                       </span>
                     </div>
                     <div>
-                      <h3 class="text-sm font-bold text-white group-hover:text-[#FF5722] transition-colors">
+                      <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
                         {relTool.title}
                       </h3>
-                      <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                      <p class="text-xs text-[var(--color-text-muted)] mt-1 line-clamp-2 leading-relaxed">
                         {relTool.description}
                       </p>
                     </div>
                   </div>
 
-                  <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FF5722] group-hover:translate-x-1 transition-transform">
+                  <div class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] transition-colors">
                     <span>Open tool</span>
                     <ArrowRight size={12} />
                   </div>
@@ -444,30 +444,30 @@ const relatedTools = [
         </div>
 
         <!-- FAQ Accordion Section -->
-        <div class="space-y-6 max-w-4xl mx-auto border-t border-slate-800/80 pt-12">
+        <div class="space-y-6 max-w-4xl mx-auto border-t border-[var(--color-border)] pt-12">
           <div class="space-y-2">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight flex items-center gap-3">
-              <HelpCircle size={28} className="text-[#FF5722]" />
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight flex items-center gap-3">
+              <HelpCircle size={28} className="text-[var(--color-text-muted)]" />
               <span>Frequently Asked Questions</span>
             </h2>
-            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
               Find answers to common questions about JSON Web Token decoding, expiration timestamps, claims verification, and client-side privacy.
             </p>
           </div>
 
           <div class="space-y-3">
             {tool.faqs?.map((faq, index) => (
-              <details class="group rounded-xl border border-slate-800 bg-slate-900/90 overflow-hidden transition-all duration-200 hover:border-slate-700">
-                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-slate-900 hover:bg-slate-800/80 transition-colors font-semibold text-slate-100 text-sm sm:text-base select-none list-none">
+              <details class="group rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden transition-all duration-200 hover:border-[var(--color-border-strong)]">
+                <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] transition-colors font-semibold text-[var(--color-text)] text-sm sm:text-base select-none list-none">
                   <span class="flex items-center gap-3 pr-4 text-left">
-                    <span class="text-xs font-mono text-[#FF5722] font-bold bg-[#FF5722]/10 px-2.5 py-1 rounded-md border border-[#FF5722]/20 shrink-0">
+                    <span class="text-xs font-mono text-[var(--color-text-muted)] font-semibold bg-[var(--color-surface-raised)] px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)] shrink-0">
                       Q{index + 1}
                     </span>
                     <span>{faq.question}</span>
                   </span>
-                  <ChevronDown size={18} className="text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" />
+                  <ChevronDown size={18} className="text-[var(--color-text-muted)] shrink-0 transition-colors duration-300 group-open:rotate-180 ml-2" />
                 </summary>
-                <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-slate-800/60 bg-slate-950/40">
+                <div class="text-[var(--color-text-muted)] font-normal leading-relaxed pt-2 px-5 pb-5 text-xs sm:text-sm border-t border-[var(--color-border)] bg-[var(--color-canvas)]">
                   {faq.answer}
                 </div>
               </details>

@@ -1,473 +1,1119 @@
 ---
 import Logo from './Logo.astro';
-import { 
-  ChevronDown, 
-  Code2, 
-  KeyRound, 
-  Type, 
-  Regex, 
-  Zap, 
-  FileType2, 
-  CaseSensitive, 
-  BookOpen, 
-  Image, 
-  Scissors, 
-  ArrowLeftRight,
-  Search, 
-  Command,
-  Mail,
-  Calculator,
+import {
+  ChevronDown,
+  Terminal,
+  GraduationCap,
+  Image,
   Sparkles,
-  FileSearch,
-  FlipHorizontal,
-  Moon,
-  Square,
+  Search,
+  Command,
   Menu,
   X,
   LogIn,
-  User
+  User as UserIcon,
+  LayoutDashboard,
+  Settings,
+  LogOut,
 } from 'lucide-react';
+
+interface Props {
+  currentPath?: string;
+}
+
+function getAvatarInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0].charAt(0)}${parts[parts.length - 1].charAt(0)}`.toUpperCase();
+  }
+  if (parts.length === 1) {
+    return parts[0].charAt(0).toUpperCase();
+  }
+  return 'U';
+}
+
+const { currentPath = Astro.url.pathname } = Astro.props;
+const normalizedPath = currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
+const ssrAuthUser = Astro.locals.authUser ?? null;
+const initialDisplayName = ssrAuthUser?.name || 'User';
+const initialInitials = getAvatarInitials(initialDisplayName);
+
+const accountMenuItems = [
+  { label: 'My Profile', href: '/profile', icon: UserIcon },
+  { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+  { label: 'Settings', href: '/settings', icon: Settings },
+];
+
+const navLinks = [
+  { label: 'Home', href: '/', widthClass: 'w-[70px]' },
+  { label: 'News', href: '/news', widthClass: 'w-[68px]' },
+  { label: 'Pricing', href: '/pricing', widthClass: 'w-[78px]' },
+];
+
+const toolCategories = [
+  {
+    id: 'dev',
+    name: 'Dev Suite',
+    href: '/dev',
+    description: 'JSON, JWT, Base64, regex & encoders',
+    icon: Terminal,
+  },
+  {
+    id: 'student',
+    name: 'Student Tools',
+    href: '/student',
+    description: 'PDF tools, word counter, citations & text',
+    icon: GraduationCap,
+  },
+  {
+    id: 'media',
+    name: 'Media Tools',
+    href: '/media',
+    description: 'Compress, convert, crop & edit media',
+    icon: Image,
+  },
+  {
+    id: 'ai',
+    name: 'AI Tools',
+    href: '/ai',
+    description: 'Email signatures, ROI & brand generators',
+    icon: Sparkles,
+  },
+];
+
+function isRouteActive(href: string): boolean {
+  if (href === '/') return normalizedPath === '/';
+  return normalizedPath === href || normalizedPath.startsWith(`${href}/`);
+}
+
+const isToolsActive = toolCategories.some((cat) => isRouteActive(cat.href));
 ---
 
-<header class="sticky top-0 z-40 w-full border-b border-white/10 bg-[#060b17]/80 backdrop-blur-md transition-all">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-    
-    <!-- Left: Logo Mark -->
-    <a href="/" class="flex items-center gap-2 focus:outline-none">
+<header
+  id="common-site-navbar"
+  class="sticky top-0 z-40 w-full border-b border-[var(--color-border)] bg-[var(--color-canvas)]/90 backdrop-blur-md transition-colors"
+>
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4">
+    <!-- Left: Logo Mark (unchanged) -->
+    <a
+      href="/"
+      id="nav-logo-link"
+      data-nav-close
+      class="flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-md shrink-0 lg:justify-self-start"
+    >
       <Logo size="md" />
     </a>
 
-    <!-- Center: Navigation Dropdowns -->
-    <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-      
-      <!-- Dev Suite Dropdown -->
-      <div class="relative group">
-        <a href="/dev" class="px-3 py-1.5 text-sm font-medium text-slate-200 hover:text-white rounded-md hover:bg-white/5 transition-colors flex items-center gap-1.5 focus:outline-none">
-          <span>Dev Suite</span>
-          <ChevronDown size={14} strokeWidth={2} className="text-slate-400 group-hover:text-white transition-transform group-hover:rotate-180" />
-        </a>
-        <!-- Dropdown Menu -->
-        <div class="absolute left-0 mt-1 w-64 rounded-xl bg-[#0b1329] border border-white/10 shadow-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform origin-top-left z-50">
-          <a href="/dev" class="block px-3 py-1.5 text-[11px] font-semibold text-[#FF5722] hover:underline uppercase tracking-wider">Free Developer Utilities</a>
-          
-          <a href="/dev/json-formatter" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="json-formatter">
-            <Code2 size={18} strokeWidth={1.75} className="text-[#FF5722] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#FF5722] transition-colors">JSON Formatter Online</div>
-              <div class="text-[11px] text-slate-400">Beautify, validate & format JSON client-side</div>
-            </div>
+    <!-- Center: Desktop Navigation -->
+    <nav class="hidden lg:flex items-center gap-1 lg:gap-2 lg:justify-self-center" aria-label="Main navigation">
+      {navLinks.map((link) => {
+        const active = isRouteActive(link.href);
+        return (
+          <a
+            href={link.href}
+            data-nav-close
+            aria-current={active ? 'page' : undefined}
+            data-active={active ? 'true' : undefined}
+            class={`inline-flex items-center justify-center whitespace-nowrap ${link.widthClass} h-9 px-3 text-sm font-medium rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+              active
+                ? 'text-[var(--color-accent)] bg-[var(--color-accent-subtle)] border-[var(--color-accent)]/25'
+                : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5 border-transparent'
+            }`}
+          >
+            {link.label}
           </a>
+        );
+      })}
 
-          <a href="/dev/jwt-decoder-encoder" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="jwt-decoder">
-            <KeyRound size={18} strokeWidth={1.75} className="text-[#FF5722] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#FF5722] transition-colors">JWT Decoder Online</div>
-              <div class="text-[11px] text-slate-400">Decode JWT header, payload & check token expiry</div>
-            </div>
-          </a>
+      <!-- Tools Click Dropdown -->
+      <div id="tools-dropdown" class="relative">
+        <button
+          type="button"
+          id="tools-dropdown-trigger"
+          aria-expanded="false"
+          aria-controls="tools-dropdown-panel"
+          data-active={isToolsActive ? 'true' : undefined}
+          class={`w-[88px] h-9 px-3 text-sm font-medium rounded-md border transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+            isToolsActive
+              ? 'text-[var(--color-accent)] bg-[var(--color-accent-subtle)] border-[var(--color-accent)]/25'
+              : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5 border-transparent'
+          }`}
+        >
+          <span>Tools</span>
+          <ChevronDown
+            id="tools-chevron"
+            size={14}
+            strokeWidth={1.5}
+            aria-hidden="true"
+            className="transition-transform duration-150"
+          />
+        </button>
 
-          <a href="/dev/base64-encoder-decoder" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="base64">
-            <Type size={18} strokeWidth={1.75} className="text-[#FF5722] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#FF5722] transition-colors">Base64 Encoder & Decoder</div>
-              <div class="text-[11px] text-slate-400">Convert strings & binary files offline</div>
-            </div>
-          </a>
-
-          <a href="/dev/regex-tester" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item">
-            <Regex size={18} strokeWidth={1.75} className="text-[#FF5722] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#FF5722] transition-colors">Regex Tester Online</div>
-              <div class="text-[11px] text-slate-400">Live match highlighter & pattern debugger</div>
-            </div>
-          </a>
-
-          <a href="/dev/color-converter" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item">
-            <Zap size={18} strokeWidth={1.75} className="text-[#FF5722] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#FF5722] transition-colors">Color Converter</div>
-              <div class="text-[11px] text-slate-400">HEX, RGB, HSL & OKLCH contrast checks</div>
-            </div>
-          </a>
+        <div
+          id="tools-dropdown-panel"
+          aria-label="Tool categories"
+          inert
+          class="absolute left-0 top-full mt-2 w-80 rounded-xl bg-[var(--color-surface-raised)] border border-[var(--color-border)] shadow-[var(--shadow-overlay)] p-2 opacity-0 -translate-y-1 invisible pointer-events-none transition-all duration-150 ease-out origin-top z-50"
+        >
+          <div class="space-y-1">
+            {toolCategories.map((cat) => {
+              const Icon = cat.icon;
+              const catActive = isRouteActive(cat.href);
+              const catExact = normalizedPath === cat.href;
+              return (
+                <a
+                  href={cat.href}
+                  data-dropdown-item
+                  data-category={cat.id}
+                  data-active={catActive ? 'true' : undefined}
+                  aria-current={catExact ? 'page' : undefined}
+                  class={`group/item flex items-center gap-3 px-3 py-2.5 rounded-lg border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                    catActive
+                      ? 'bg-[var(--color-accent-subtle)] border-[var(--color-accent)]/25 text-[var(--color-text)]'
+                      : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5'
+                  }`}
+                >
+                  <Icon
+                    size={20}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                    className={`shrink-0 transition-colors ${
+                      catActive
+                        ? 'text-[var(--color-accent)]'
+                        : 'text-[var(--color-text-muted)] group-hover/item:text-[var(--color-text)]'
+                    }`}
+                  />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span
+                        class={`text-sm font-medium transition-colors ${
+                          catActive
+                            ? 'text-[var(--color-accent)]'
+                            : 'text-[var(--color-text)]'
+                        }`}
+                      >
+                        {cat.name}
+                      </span>
+                      {catActive && (
+                        <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] shrink-0" aria-hidden="true"></span>
+                      )}
+                    </div>
+                    <p class="text-xs text-[var(--color-text-muted)] truncate">
+                      {cat.description}
+                    </p>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
         </div>
       </div>
-
-      <!-- Student Tools Dropdown -->
-      <div class="relative group">
-        <a href="/student" class="px-3 py-1.5 text-sm font-medium text-slate-200 hover:text-white rounded-md hover:bg-white/5 transition-colors flex items-center gap-1.5 focus:outline-none">
-          <span>Student Tools</span>
-          <ChevronDown size={14} strokeWidth={2} className="text-slate-400 group-hover:text-white transition-transform group-hover:rotate-180" />
-        </a>
-        <div class="absolute left-0 mt-1 w-64 rounded-xl bg-[#0b1329] border border-white/10 shadow-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform origin-top-left z-50">
-          <a href="/student" class="block px-3 py-1.5 text-[11px] font-semibold text-[#22C55E] hover:underline uppercase tracking-wider">Student & Academic Utilities</a>
-
-          <a href="/student/merge-split-pdf" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="pdf-merger">
-            <FileType2 size={18} strokeWidth={1.75} className="text-[#22C55E] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#22C55E] transition-colors">Merge & Split PDF</div>
-              <div class="text-[11px] text-slate-400">Combine PDF assignments offline</div>
-            </div>
-          </a>
-
-          <a href="/student/compress-pdf" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="pdf-compressor">
-            <FileType2 size={18} strokeWidth={1.75} className="text-[#22C55E] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#22C55E] transition-colors">Compress PDF Size</div>
-              <div class="text-[11px] text-slate-400">Fit LMS portal upload limits</div>
-            </div>
-          </a>
-
-          <a href="/student/word-counter" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="word-counter">
-            <CaseSensitive size={18} strokeWidth={1.75} className="text-[#22C55E] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#22C55E] transition-colors">Word & Character Counter</div>
-              <div class="text-[11px] text-slate-400">Live line, word & reading time stats</div>
-            </div>
-          </a>
-
-          <a href="/student/text-case-converter" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="text-case-converter">
-            <Type size={18} strokeWidth={1.75} className="text-[#22C55E] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#22C55E] transition-colors">Text Case Converter</div>
-              <div class="text-[11px] text-slate-400">UPPERCASE, camelCase, snake_case</div>
-            </div>
-          </a>
-
-          <a href="/student/clean-text" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="clean-text">
-            <Code2 size={18} strokeWidth={1.75} className="text-[#22C55E] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#22C55E] transition-colors">Clean Text & Extra Spaces</div>
-              <div class="text-[11px] text-slate-400">Strip blank lines & broken text</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Media Tools Dropdown -->
-      <div class="relative group">
-        <a href="/media" class="px-3 py-1.5 text-sm font-medium text-slate-200 hover:text-white rounded-md hover:bg-white/5 transition-colors flex items-center gap-1.5 focus:outline-none">
-          <span>Media Tools</span>
-          <ChevronDown size={14} strokeWidth={2} className="text-slate-400 group-hover:text-white transition-transform group-hover:rotate-180" />
-        </a>
-        <div class="absolute left-0 mt-1 w-64 rounded-xl bg-[#0b1329] border border-white/10 shadow-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform origin-top-left z-50">
-          <a href="/media" class="block px-3 py-1.5 text-[11px] font-semibold text-[#EAB308] hover:underline uppercase tracking-wider">Media & Web Utilities</a>
-
-          <a href="/media/image-compressor" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item">
-            <Image size={18} strokeWidth={1.75} className="text-[#EAB308] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#EAB308] transition-colors">Image Compressor</div>
-              <div class="text-[11px] text-slate-400">Shrink PNG / JPG up to 80%</div>
-            </div>
-          </a>
-
-          <a href="/media/image-format-converter" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="image-format-converter">
-            <ArrowLeftRight size={18} strokeWidth={1.75} className="text-[#EAB308] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#EAB308] transition-colors">Image Format Converter</div>
-              <div class="text-[11px] text-slate-400">PNG to WebP & JPG to PNG</div>
-            </div>
-          </a>
-
-          <a href="/media/audio-trimmer" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="audio-trimmer">
-            <Scissors size={18} strokeWidth={1.75} className="text-[#EAB308] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#EAB308] transition-colors">Audio Trimmer & Cutter</div>
-              <div class="text-[11px] text-slate-400">Cut & trim MP3 audio clips</div>
-            </div>
-          </a>
-
-          <a href="/media/color-picker-gradient-generator" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="color-picker-gradient">
-            <Zap size={18} strokeWidth={1.75} className="text-[#EAB308] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#EAB308] transition-colors">Color Picker & Gradients</div>
-              <div class="text-[11px] text-slate-400">HEX/RGB & CSS linear/radial gradient</div>
-            </div>
-          </a>
-
-          <a href="/media/svg-png-converter" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="svg-png-converter">
-            <FileType2 size={18} strokeWidth={1.75} className="text-[#EAB308] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#EAB308] transition-colors">SVG to PNG Converter</div>
-              <div class="text-[11px] text-slate-400">Vector SVG to PNG & bitmap tracing</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- AI Tools Dropdown -->
-      <div class="relative group">
-        <a href="/ai" class="px-3 py-1.5 text-sm font-medium text-slate-200 hover:text-white rounded-md hover:bg-white/5 transition-colors flex items-center gap-1.5 focus:outline-none">
-          <span>AI Tools</span>
-          <ChevronDown size={14} strokeWidth={2} className="text-slate-400 group-hover:text-white transition-transform group-hover:rotate-180" />
-        </a>
-        <div class="absolute left-0 mt-1 w-72 rounded-xl bg-[#0b1329] border border-white/10 shadow-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform origin-top-left z-50">
-          <a href="/ai" class="block px-3 py-1.5 text-[11px] font-semibold text-[#A855F7] hover:underline uppercase tracking-wider">AI & Smart Utilities</a>
-
-          <a href="/ai/email-signature-generator" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="email-signature-generator">
-            <Mail size={18} strokeWidth={1.75} className="text-[#A855F7] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#A855F7] transition-colors">Email Signature Generator</div>
-              <div class="text-[11px] text-slate-400">Professional HTML signatures</div>
-            </div>
-          </a>
-
-          <a href="/ai/chatbot-roi-calculator" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="chatbot-roi-calculator">
-            <Calculator size={18} strokeWidth={1.75} className="text-[#A855F7] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#A855F7] transition-colors">Chatbot ROI Calculator</div>
-              <div class="text-[11px] text-slate-400">Estimate support cost savings & ROI</div>
-            </div>
-          </a>
-
-          <a href="/ai/ai-chatbot-name-generator" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="ai-chatbot-name-generator">
-            <Sparkles size={18} strokeWidth={1.75} className="text-[#A855F7] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#A855F7] transition-colors">AI & SaaS Brand Name Generator</div>
-              <div class="text-[11px] text-slate-400">Creative bot & brand name ideas</div>
-            </div>
-          </a>
-
-          <a href="/media/exif-viewer" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="exif-viewer">
-            <FileSearch size={18} strokeWidth={1.75} className="text-[#A855F7] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#A855F7] transition-colors">View Metadata (EXIF Viewer)</div>
-              <div class="text-[11px] text-slate-400">Extract photo specs & camera EXIF</div>
-            </div>
-          </a>
-
-          <a href="/media/flip-image" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="flip-image">
-            <FlipHorizontal size={18} strokeWidth={1.75} className="text-[#A855F7] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#A855F7] transition-colors">Flip Image</div>
-              <div class="text-[11px] text-slate-400">Mirror images horizontally & vertically</div>
-            </div>
-          </a>
-
-          <a href="/media/black-white-filter" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="black-white-filter">
-            <Moon size={18} strokeWidth={1.75} className="text-[#A855F7] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#A855F7] transition-colors">Black & White Filter</div>
-              <div class="text-[11px] text-slate-400">Monochrome & grayscale image filter</div>
-            </div>
-          </a>
-
-          <a href="/media/add-border-to-image" class="flex items-start gap-2.5 px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors group/item" data-open-tool="add-border-to-image">
-            <Square size={18} strokeWidth={1.75} className="text-[#A855F7] shrink-0 mt-0.5" />
-            <div>
-              <div class="text-xs font-bold text-white group-hover/item:text-[#A855F7] transition-colors">Add Border to Image</div>
-              <div class="text-[11px] text-slate-400">Custom frames, margins & colors</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
     </nav>
 
-    <!-- Right: Command Search Trigger & Mobile Menu Toggle -->
-    <div class="flex items-center gap-3">
-      <!-- Ctrl+K Search Trigger Input Box -->
-      <button 
-        id="nav-search-btn"
-        class="flex items-center gap-3 px-3 py-1.5 rounded-lg bg-[#0e172a]/90 hover:bg-[#14203a] border border-white/10 text-slate-400 hover:text-slate-200 text-xs transition-all cursor-pointer group shadow-inner"
-        aria-label="Search utilities"
+    <!-- Right: Grouped Search + Auth Actions and Mobile Menu Toggle -->
+    <div class="flex items-center gap-3 shrink-0 lg:justify-self-end">
+      <div
+        id="common-nav-right-group"
+        class="flex items-center justify-end gap-3 shrink-0"
       >
-        <div class="flex items-center gap-2">
-          <Search size={18} strokeWidth={1.75} className="text-slate-400 group-hover:text-[#FF5722] transition-colors" />
-          <span class="hidden sm:inline">Search utilities...</span>
-          <span class="sm:hidden">Search...</span>
+        <!-- Ctrl/Cmd+K Search Trigger (full bar on lg+, collapses to icon button on smaller screens) -->
+        <button
+          type="button"
+          id="nav-search-btn"
+          data-nav-close
+          class="inline-flex items-center justify-center lg:justify-between gap-2 w-9 lg:w-[196px] xl:w-[204px] h-9 shrink-0 px-0 lg:px-3 rounded-md bg-[var(--color-surface)] hover:bg-[var(--color-surface-raised)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] text-xs whitespace-nowrap transition-colors cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+          aria-label="Search utilities"
+        >
+          <span class="flex items-center gap-2">
+            <Search size={16} strokeWidth={1.5} className="text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] transition-colors shrink-0" aria-hidden="true" />
+            <span class="hidden lg:inline">Search utilities...</span>
+          </span>
+          <kbd class="hidden lg:inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-mono font-medium text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] rounded">
+            <Command size={10} strokeWidth={1.5} aria-hidden="true" /> K
+          </kbd>
+        </button>
+
+        <!-- 3-State Auth Slot (auto width keeps 12px gap beside search cleanly) -->
+        <div
+          id="common-nav-auth-slot"
+          class="flex items-center justify-end h-9 shrink-0"
+        >
+          <!-- Loading Skeleton State (desktop only when unknown; avoids mobile hamburger shift) -->
+          <div
+            id="common-nav-auth-skeleton"
+            aria-hidden="true"
+            class="bugsnip-auth-loading items-center justify-end h-9"
+          >
+            <span class="block w-9 h-9 rounded-full bg-[var(--color-surface-raised)] border border-[var(--color-border)] animate-pulse"></span>
+          </div>
+
+          <!-- Anonymous (Logged Out) State (desktop bar only; mobile uses drawer Log in) -->
+          <a
+            href="/login"
+            id="common-nav-login-btn"
+            data-nav-close
+            class="bugsnip-auth-out items-center justify-center gap-1.5 h-9 px-3.5 text-xs font-medium text-[var(--color-on-accent)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-md transition-colors select-none whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-canvas)]"
+          >
+            <LogIn size={16} strokeWidth={1.5} aria-hidden="true" />
+            <span>Log in</span>
+          </a>
+
+        <!-- Authenticated State: Circular Avatar Button + Account Dropdown -->
+        <div id="user-menu-wrap" class="relative bugsnip-auth-in items-center justify-end">
+          <button
+            type="button"
+            id="common-nav-user-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="user-menu-dropdown"
+            aria-label={`${initialDisplayName} account menu`}
+            class="relative inline-flex items-center justify-center w-9 h-9 rounded-full overflow-hidden bg-[#FF5722] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] text-xs font-semibold tracking-wide select-none cursor-pointer hover:ring-2 hover:ring-[#FF5722]/75 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-canvas)] transition-colors duration-150 shrink-0"
+          >
+            <img
+              id="common-nav-user-avatar-img"
+              alt=""
+              referrerpolicy="no-referrer"
+              class="hidden w-full h-full object-cover"
+            />
+            <span id="common-nav-user-initials">{initialInitials}</span>
+          </button>
+
+          <div
+            id="user-menu-dropdown"
+            role="menu"
+            aria-labelledby="common-nav-user-btn"
+            inert
+            class="absolute right-0 top-full mt-2 w-60 max-w-[calc(100vw-2rem)] rounded-xl bg-[var(--color-surface-raised)] border border-[var(--color-border)] shadow-[var(--shadow-overlay)] py-1.5 opacity-0 scale-95 invisible pointer-events-none origin-top-right z-50"
+          >
+            <!-- Top non-clickable user summary -->
+            <div class="px-3.5 py-2.5 border-b border-[var(--color-border)] select-none">
+              <p
+                id="common-nav-user-name"
+                class="text-sm font-medium text-[var(--color-text)] truncate"
+              >
+                {initialDisplayName}
+              </p>
+              <p
+                id="common-nav-user-email"
+                class="text-xs text-[var(--color-text-muted)] truncate mt-0.5 hidden"
+              ></p>
+            </div>
+
+            <!-- Navigation & Logout -->
+            <div class="p-1.5 space-y-0.5">
+              {accountMenuItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    href={item.href}
+                    role="menuitem"
+                    data-user-menu-item
+                    class="flex items-center gap-2.5 w-full px-2.5 py-2 text-sm text-[var(--color-text)] hover:bg-white/5 focus:bg-white/5 rounded-lg transition-colors focus:outline-none"
+                  >
+                    <Icon size={16} strokeWidth={1.5} className="text-[var(--color-text-muted)] shrink-0" aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </a>
+                );
+              })}
+
+              <div
+                role="separator"
+                class="my-1 border-t border-[var(--color-border)]"
+              ></div>
+
+              <button
+                type="button"
+                id="common-nav-logout-btn"
+                role="menuitem"
+                data-user-menu-item
+                class="flex items-center gap-2.5 w-full px-2.5 py-2 text-sm text-[var(--color-error)] hover:bg-[var(--color-error-bg)] focus:bg-[var(--color-error-bg)] rounded-lg transition-colors cursor-pointer text-left focus:outline-none"
+              >
+                <LogOut size={16} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>
         </div>
-        <kbd class="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-400 bg-white/5 border border-white/10 rounded">
-          <Command size={10} strokeWidth={1.75} /> K
-        </kbd>
-      </button>
+        </div>
+      </div>
 
-      <!-- Log in Button -->
-      <a 
-        href="/login" 
-        id="common-nav-login-btn"
-        class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#FF5722] hover:bg-[#ff7043] rounded-lg transition-all shadow-[0_2px_8px_rgba(255,87,34,0.25)] hover:shadow-[0_4px_16px_rgba(255,87,34,0.4)] hover:-translate-y-0.5 active:translate-y-0 select-none"
-      >
-        <LogIn size={14} strokeWidth={2.25} />
-        <span>Log in</span>
-      </a>
-
-      <!-- Mobile Nav Toggle Button -->
+      <!-- Mobile / Tablet Hamburger Button -->
       <button
+        type="button"
         id="mobile-menu-btn"
-        class="md:hidden p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer"
+        class="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-md bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
         aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
       >
-        <Menu id="menu-icon-open" size={20} />
-        <X id="menu-icon-close" size={20} className="hidden" />
+        <Menu id="menu-icon-open" size={20} strokeWidth={1.5} aria-hidden="true" />
+        <X id="menu-icon-close" size={20} strokeWidth={1.5} className="hidden" aria-hidden="true" />
       </button>
-    </div>
-
-  </div>
-
-  <!-- Mobile Collapsible Navigation Drawer -->
-  <div id="mobile-menu-drawer" class="hidden md:hidden border-t border-white/10 bg-[#060b17] px-4 py-4 space-y-4 max-h-[80vh] overflow-y-auto">
-    <!-- Mobile Auth Action -->
-    <div class="pt-1 pb-2 border-b border-white/10">
-      <a 
-        href="/login" 
-        id="mobile-nav-login-btn"
-        class="flex items-center justify-center gap-2 w-full py-2.5 px-3 text-xs font-semibold text-white bg-[#FF5722] hover:bg-[#ff7043] rounded-lg transition-colors shadow-sm"
-      >
-        <LogIn size={16} strokeWidth={2.25} />
-        <span>Log in / Sign up</span>
-      </a>
-    </div>
-
-    <!-- Dev Suite Mobile -->
-    <div class="space-y-2">
-      <div class="text-xs font-mono font-bold text-[#FF5722] uppercase tracking-wider flex items-center justify-between border-b border-white/10 pb-1">
-        <span>Dev Suite</span>
-        <a href="/dev" class="text-[10px] underline text-slate-400 hover:text-white">View All</a>
-      </div>
-      <div class="grid grid-cols-1 gap-1 text-xs">
-        <a href="/dev/json-formatter" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <Code2 size={14} className="text-[#FF5722]" /> JSON Formatter
-        </a>
-        <a href="/dev/jwt-decoder-encoder" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <KeyRound size={14} className="text-[#FF5722]" /> JWT Decoder
-        </a>
-        <a href="/dev/base64-encoder-decoder" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <Type size={14} className="text-[#FF5722]" /> Base64 Encoder
-        </a>
-        <a href="/dev/regex-tester" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <Regex size={14} className="text-[#FF5722]" /> Regex Tester
-        </a>
-        <a href="/dev/color-converter" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <Zap size={14} className="text-[#FF5722]" /> Color Converter
-        </a>
-      </div>
-    </div>
-
-    <!-- Student Tools Mobile -->
-    <div class="space-y-2 pt-2 border-t border-white/5">
-      <div class="text-xs font-mono font-bold text-[#22C55E] uppercase tracking-wider flex items-center justify-between border-b border-white/10 pb-1">
-        <span>Student Tools</span>
-        <a href="/student" class="text-[10px] underline text-slate-400 hover:text-white">View All</a>
-      </div>
-      <div class="grid grid-cols-1 gap-1 text-xs">
-        <a href="/student/merge-split-pdf" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <FileType2 size={14} className="text-[#22C55E]" /> Merge & Split PDF
-        </a>
-        <a href="/student/compress-pdf" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <FileType2 size={14} className="text-[#22C55E]" /> Compress PDF
-        </a>
-        <a href="/student/word-counter" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <CaseSensitive size={14} className="text-[#22C55E]" /> Word Counter
-        </a>
-        <a href="/student/text-case-converter" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <Type size={14} className="text-[#22C55E]" /> Text Case Converter
-        </a>
-      </div>
-    </div>
-
-    <!-- Media Tools Mobile -->
-    <div class="space-y-2 pt-2 border-t border-white/5">
-      <div class="text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider flex items-center justify-between border-b border-white/10 pb-1">
-        <span>Media Tools</span>
-        <a href="/media" class="text-[10px] underline text-slate-400 hover:text-white">View All</a>
-      </div>
-      <div class="grid grid-cols-1 gap-1 text-xs">
-        <a href="/media/image-compressor" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <Image size={14} className="text-[#EAB308]" /> Image Compressor
-        </a>
-        <a href="/media/image-format-converter" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <ArrowLeftRight size={14} className="text-[#EAB308]" /> Image Format Converter
-        </a>
-        <a href="/media/audio-trimmer" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <Scissors size={14} className="text-[#EAB308]" /> Audio Trimmer
-        </a>
-      </div>
-    </div>
-
-    <!-- AI Tools Mobile -->
-    <div class="space-y-2 pt-2 border-t border-white/5">
-      <div class="text-xs font-mono font-bold text-[#A855F7] uppercase tracking-wider flex items-center justify-between border-b border-white/10 pb-1">
-        <span>AI Tools</span>
-        <a href="/ai" class="text-[10px] underline text-slate-400 hover:text-white">View All</a>
-      </div>
-      <div class="grid grid-cols-1 gap-1 text-xs">
-        <a href="/ai/email-signature-generator" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <Mail size={14} className="text-[#A855F7]" /> Email Signature Generator
-        </a>
-        <a href="/ai/chatbot-roi-calculator" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <Calculator size={14} className="text-[#A855F7]" /> Chatbot ROI Calculator
-        </a>
-        <a href="/ai/ai-chatbot-name-generator" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <Sparkles size={14} className="text-[#A855F7]" /> AI & SaaS Name Generator
-        </a>
-        <a href="/media/exif-viewer" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <FileSearch size={14} className="text-[#A855F7]" /> View Metadata (EXIF Viewer)
-        </a>
-        <a href="/media/flip-image" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <FlipHorizontal size={14} className="text-[#A855F7]" /> Flip Image
-        </a>
-        <a href="/media/black-white-filter" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <Moon size={14} className="text-[#A855F7]" /> Black & White Filter
-        </a>
-        <a href="/media/add-border-to-image" class="py-1.5 text-slate-300 hover:text-white flex items-center gap-2">
-          <Square size={14} className="text-[#A855F7]" /> Add Border to Image
-        </a>
-      </div>
     </div>
   </div>
 </header>
 
-<script>
-  // Mobile Nav Drawer Toggle Logic
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
-  const openIcon = document.getElementById('menu-icon-open');
-  const closeIcon = document.getElementById('menu-icon-close');
+<!-- Mobile / Tablet Backdrop & Full-Width Menu Panel (placed outside header to avoid backdrop-filter fixed containing block) -->
+<div
+  id="mobile-menu-backdrop"
+  aria-hidden="true"
+  class="fixed inset-x-0 top-16 bottom-0 z-30 bg-black/80 opacity-0 invisible pointer-events-none transition-opacity duration-150 lg:hidden"
+></div>
 
-  mobileMenuBtn?.addEventListener('click', () => {
-    const isHidden = mobileMenuDrawer?.classList.contains('hidden');
-    if (isHidden) {
-      mobileMenuDrawer?.classList.remove('hidden');
-      openIcon?.classList.add('hidden');
-      closeIcon?.classList.remove('hidden');
-    } else {
-      mobileMenuDrawer?.classList.add('hidden');
-      openIcon?.classList.remove('hidden');
-      closeIcon?.classList.add('hidden');
+<div
+  id="mobile-menu-drawer"
+  role="navigation"
+  aria-label="Mobile navigation"
+  inert
+  class="fixed inset-x-0 top-16 z-40 lg:hidden w-full border-b border-[var(--color-border)] bg-[var(--color-canvas)] px-4 py-4 space-y-2 max-h-[calc(100dvh-4rem)] overflow-y-auto shadow-[var(--shadow-overlay)] opacity-0 -translate-y-1 invisible pointer-events-none transition-all duration-150 ease-out"
+>
+  <div class="space-y-1">
+    {navLinks.map((link) => {
+      const active = isRouteActive(link.href);
+      return (
+        <a
+          href={link.href}
+          data-mobile-nav-link
+          aria-current={active ? 'page' : undefined}
+          data-active={active ? 'true' : undefined}
+          class={`flex items-center justify-between w-full min-h-[46px] px-3 py-2.5 rounded-md text-sm font-medium border transition-colors ${
+            active
+              ? 'text-[var(--color-accent)] bg-[var(--color-accent-subtle)] border-[var(--color-accent)]/25'
+              : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5 border-transparent'
+          }`}
+        >
+          <span>{link.label}</span>
+        </a>
+      );
+    })}
+
+    <!-- Mobile Tools Accordion -->
+    <div>
+      <button
+        type="button"
+        id="mobile-tools-accordion-btn"
+        aria-expanded="false"
+        aria-controls="mobile-tools-accordion-panel"
+        data-active={isToolsActive ? 'true' : undefined}
+        class={`flex items-center justify-between w-full min-h-[46px] px-3 py-2.5 rounded-md text-sm font-medium border transition-colors cursor-pointer ${
+          isToolsActive
+            ? 'text-[var(--color-accent)] bg-[var(--color-accent-subtle)] border-[var(--color-accent)]/25'
+            : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5 border-transparent'
+        }`}
+      >
+        <span>Tools</span>
+        <ChevronDown
+          id="mobile-tools-chevron"
+          size={16}
+          strokeWidth={1.5}
+          aria-hidden="true"
+          className="transition-transform duration-150"
+        />
+      </button>
+
+      <div id="mobile-tools-accordion-panel" class="hidden pt-1 pl-2 space-y-1">
+        {toolCategories.map((cat) => {
+          const Icon = cat.icon;
+          const catActive = isRouteActive(cat.href);
+          const catExact = normalizedPath === cat.href;
+          return (
+            <a
+              href={cat.href}
+              data-mobile-nav-link
+              data-category={cat.id}
+              data-active={catActive ? 'true' : undefined}
+              aria-current={catExact ? 'page' : undefined}
+              class={`flex items-center gap-3 w-full min-h-[46px] px-3 py-2 rounded-lg border transition-colors ${
+                catActive
+                  ? 'bg-[var(--color-accent-subtle)] border-[var(--color-accent)]/25 text-[var(--color-text)]'
+                  : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5'
+              }`}
+            >
+              <Icon
+                size={20}
+                strokeWidth={1.5}
+                aria-hidden="true"
+                className={`shrink-0 ${catActive ? 'text-[var(--color-accent)]' : 'text-[var(--color-text-muted)]'}`}
+              />
+              <div class="min-w-0 flex-1">
+                <div class={`text-sm font-medium ${catActive ? 'text-[var(--color-accent)]' : 'text-[var(--color-text)]'}`}>
+                  {cat.name}
+                </div>
+                <div class="text-xs text-[var(--color-text-muted)] truncate">
+                  {cat.description}
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+
+  <!-- Search & Auth Actions -->
+  <div class="pt-3 border-t border-[var(--color-border)] space-y-2">
+    <button
+      type="button"
+      id="mobile-search-btn"
+      class="flex items-center justify-between w-full min-h-[46px] px-3 py-2.5 rounded-md bg-[var(--color-surface)] hover:bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] text-sm transition-colors cursor-pointer"
+      aria-label="Search utilities"
+    >
+      <span class="flex items-center gap-2.5">
+        <Search size={16} strokeWidth={1.5} className="text-[var(--color-text-muted)]" aria-hidden="true" />
+        <span>Search utilities...</span>
+      </span>
+      <kbd class="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-mono font-medium text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] rounded">
+        <Command size={10} strokeWidth={1.5} aria-hidden="true" /> K
+      </kbd>
+    </button>
+
+    <!-- Mobile 3-State Auth Slot -->
+    <div id="mobile-nav-auth-slot" class="w-full min-h-[46px]">
+      <div
+        id="mobile-nav-auth-skeleton"
+        aria-hidden="true"
+        class="bugsnip-auth-loading items-center w-full min-h-[46px] rounded-md bg-[var(--color-surface-raised)] border border-[var(--color-border)] animate-pulse"
+      ></div>
+
+      <a
+        href="/login"
+        id="mobile-nav-login-btn"
+        data-mobile-nav-link
+        class="bugsnip-auth-out items-center justify-center gap-2 w-full min-h-[46px] py-2.5 px-4 text-sm font-medium text-[var(--color-on-accent)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-md transition-colors"
+      >
+        <LogIn size={16} strokeWidth={1.5} aria-hidden="true" />
+        <span>Log in</span>
+      </a>
+
+      <div
+        id="mobile-nav-user-card"
+        class="bugsnip-auth-in flex-col gap-2 w-full rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] p-3"
+      >
+        <div class="flex items-center gap-3 px-1 pb-2 border-b border-[var(--color-border)]">
+          <div class="w-9 h-9 rounded-full overflow-hidden bg-[#FF5722] text-[var(--color-on-accent)] text-xs font-semibold flex items-center justify-center shrink-0">
+            <img
+              id="mobile-nav-user-avatar-img"
+              alt=""
+              referrerpolicy="no-referrer"
+              class="hidden w-full h-full object-cover"
+            />
+            <span id="mobile-nav-user-initials">{initialInitials}</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p id="mobile-nav-user-name" class="text-sm font-medium text-[var(--color-text)] truncate">
+              {initialDisplayName}
+            </p>
+            <p id="mobile-nav-user-email" class="text-xs text-[var(--color-text-muted)] truncate hidden"></p>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          {accountMenuItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <a
+                href={item.href}
+                data-mobile-nav-link
+                class="flex items-center gap-2.5 w-full min-h-[44px] px-3 py-2 rounded-lg text-sm text-[var(--color-text)] hover:bg-white/5 transition-colors"
+              >
+                <Icon size={16} strokeWidth={1.5} className="text-[var(--color-text-muted)] shrink-0" aria-hidden="true" />
+                <span>{item.label}</span>
+              </a>
+            );
+          })}
+
+          <div class="my-1 border-t border-[var(--color-border)]"></div>
+
+          <button
+            type="button"
+            id="mobile-nav-logout-btn"
+            class="flex items-center gap-2.5 w-full min-h-[44px] px-3 py-2 rounded-lg text-sm text-[var(--color-error)] hover:bg-[var(--color-error-bg)] transition-colors cursor-pointer text-left"
+          >
+            <LogOut size={16} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:inline>
+  #user-menu-dropdown {
+    transition: opacity 150ms ease-out, scale 150ms ease-out, transform 150ms ease-out, visibility 0s linear 150ms;
+  }
+  #user-menu-dropdown.visible {
+    transition: opacity 150ms ease-out, scale 150ms ease-out, transform 150ms ease-out, visibility 0s linear 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #user-menu-dropdown,
+    #user-menu-dropdown.visible {
+      transition: none;
     }
-  });
+  }
+  @media (max-width: 1023px) {
+    html[data-auth] #common-nav-auth-skeleton,
+    html[data-auth] #common-nav-login-btn,
+    html[data-auth='out'] #common-nav-auth-slot,
+    html[data-auth='loading'] #common-nav-auth-slot {
+      display: none;
+    }
+  }
+</style>
 
-  // Dynamic user auth state check
-  import { getCurrentUser } from '../../lib/auth';
-
-  async function updateCommonNavAuth() {
-    try {
-      const user = await getCurrentUser();
-      const loginBtn = document.getElementById('common-nav-login-btn');
-      const mobileLoginBtn = document.getElementById('mobile-nav-login-btn');
-
-      if (user) {
-        const displayName = user.name || user.email?.split('@')[0] || 'Dashboard';
-        if (loginBtn) {
-          loginBtn.setAttribute('href', '/problems');
-          loginBtn.innerHTML = `
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span>${displayName}</span>
-          `;
-        }
-        if (mobileLoginBtn) {
-          mobileLoginBtn.setAttribute('href', '/problems');
-          mobileLoginBtn.innerHTML = `
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span>${displayName} (Dashboard)</span>
-          `;
-        }
+<script is:inline>
+  (function () {
+    function computeInitials(name) {
+      var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) {
+        return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
       }
-    } catch {
-      // Keep default 'Log in' if unauthenticated
+      if (parts.length === 1) {
+        return parts[0].charAt(0).toUpperCase();
+      }
+      return 'U';
+    }
+
+    var h = window.__BUGSNIP_AUTH_HINT__;
+    if (h && typeof h.name === 'string') {
+      var initials = computeInitials(h.name);
+      var dName = document.getElementById('common-nav-user-name');
+      var dInitials = document.getElementById('common-nav-user-initials');
+      var dBtn = document.getElementById('common-nav-user-btn');
+      var mName = document.getElementById('mobile-nav-user-name');
+      var mInitials = document.getElementById('mobile-nav-user-initials');
+      if (dName) dName.textContent = h.name;
+      if (dInitials) dInitials.textContent = initials;
+      if (dBtn) dBtn.setAttribute('aria-label', h.name + ' account menu');
+      if (mName) mName.textContent = h.name;
+      if (mInitials) mInitials.textContent = initials;
+    }
+  })();
+</script>
+
+<script>
+  import { logout, resolveAuthState, subscribeAuthState, type User } from '../../lib/auth';
+  import type { AuthDisplayUser } from '../../lib/authHint';
+
+  function getAvatarInitials(name: string | null | undefined): string {
+    const parts = (name || '').trim().split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return `${parts[0].charAt(0)}${parts[parts.length - 1].charAt(0)}`.toUpperCase();
+    }
+    if (parts.length === 1) {
+      return parts[0].charAt(0).toUpperCase();
+    }
+    return 'U';
+  }
+
+  function getSafeAvatarUrl(verifiedUser: User | null | undefined): string | null {
+    if (!verifiedUser || typeof verifiedUser !== 'object') return null;
+    const raw = verifiedUser.avatarUrl ?? (verifiedUser as { picture?: unknown }).picture ?? (verifiedUser as { avatar?: unknown }).avatar;
+    if (typeof raw !== 'string') return null;
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+    if (/^(https?:\/\/|\/|data:image\/)/i.test(trimmed)) {
+      return trimmed;
+    }
+    return null;
+  }
+
+  function updateAvatarVisual(
+    imgEl: HTMLImageElement | null,
+    initialsEl: HTMLElement | null,
+    avatarUrl: string | null,
+    initials: string
+  ) {
+    if (initialsEl) initialsEl.textContent = initials;
+    if (!imgEl || !initialsEl) return;
+
+    if (avatarUrl) {
+      if (imgEl.getAttribute('src') !== avatarUrl) {
+        imgEl.setAttribute('src', avatarUrl);
+      }
+      imgEl.classList.remove('hidden');
+      initialsEl.classList.add('hidden');
+    } else {
+      imgEl.removeAttribute('src');
+      imgEl.classList.add('hidden');
+      initialsEl.classList.remove('hidden');
     }
   }
 
-  updateCommonNavAuth();
-  document.addEventListener('astro:page-load', updateCommonNavAuth);
+  function syncCommonNavbarUser(
+    displayUser: AuthDisplayUser | null,
+    verifiedUser: User | null
+  ) {
+    const label = displayUser?.name || 'User';
+    const initials = getAvatarInitials(label);
+    const avatarUrl = getSafeAvatarUrl(verifiedUser);
+    const email = typeof verifiedUser?.email === 'string' ? verifiedUser.email.trim() : '';
+
+    const desktopName = document.getElementById('common-nav-user-name');
+    const desktopEmail = document.getElementById('common-nav-user-email');
+    const desktopBtn = document.getElementById('common-nav-user-btn');
+    const desktopImg = document.getElementById('common-nav-user-avatar-img') as HTMLImageElement | null;
+    const desktopInitials = document.getElementById('common-nav-user-initials');
+
+    const mobileName = document.getElementById('mobile-nav-user-name');
+    const mobileEmail = document.getElementById('mobile-nav-user-email');
+    const mobileImg = document.getElementById('mobile-nav-user-avatar-img') as HTMLImageElement | null;
+    const mobileInitials = document.getElementById('mobile-nav-user-initials');
+
+    if (desktopName) desktopName.textContent = label;
+    if (desktopBtn) desktopBtn.setAttribute('aria-label', `${label} account menu`);
+    if (desktopEmail) {
+      desktopEmail.textContent = email;
+      desktopEmail.classList.toggle('hidden', !email);
+    }
+    updateAvatarVisual(desktopImg, desktopInitials, avatarUrl, initials);
+
+    if (mobileName) mobileName.textContent = label;
+    if (mobileEmail) {
+      mobileEmail.textContent = email;
+      mobileEmail.classList.toggle('hidden', !email);
+    }
+    updateAvatarVisual(mobileImg, mobileInitials, avatarUrl, initials);
+  }
+
+  function initCommonNavbar() {
+    const win = window as unknown as { __bugsnipNavbarAbort?: AbortController };
+    win.__bugsnipNavbarAbort?.abort();
+    const controller = new AbortController();
+    const { signal } = controller;
+    win.__bugsnipNavbarAbort = controller;
+
+    // Desktop Tools Dropdown
+    const header = document.getElementById('common-site-navbar');
+    const dropdownWrap = document.getElementById('tools-dropdown');
+    const dropdownTrigger = document.getElementById('tools-dropdown-trigger') as HTMLButtonElement | null;
+    const dropdownPanel = document.getElementById('tools-dropdown-panel') as (HTMLElement & { inert: boolean }) | null;
+    const toolsChevron = document.getElementById('tools-chevron');
+    const dropdownItems = Array.from(
+      dropdownPanel?.querySelectorAll<HTMLElement>('[data-dropdown-item]') || []
+    );
+
+    // User Avatar Dropdown
+    const userMenuWrap = document.getElementById('user-menu-wrap');
+    const userMenuTrigger = document.getElementById('common-nav-user-btn') as HTMLButtonElement | null;
+    const userMenuPanel = document.getElementById('user-menu-dropdown') as (HTMLElement & { inert: boolean }) | null;
+    const userMenuItems = Array.from(
+      userMenuPanel?.querySelectorAll<HTMLElement>('[data-user-menu-item]') || []
+    );
+    const desktopLogoutBtn = document.getElementById('common-nav-logout-btn') as HTMLButtonElement | null;
+    const mobileLogoutBtn = document.getElementById('mobile-nav-logout-btn') as HTMLButtonElement | null;
+
+    // Avatar image error fallbacks (gracefully fall back to initials)
+    const desktopImg = document.getElementById('common-nav-user-avatar-img') as HTMLImageElement | null;
+    const desktopInitials = document.getElementById('common-nav-user-initials');
+    const mobileImg = document.getElementById('mobile-nav-user-avatar-img') as HTMLImageElement | null;
+    const mobileInitials = document.getElementById('mobile-nav-user-initials');
+    [
+      [desktopImg, desktopInitials],
+      [mobileImg, mobileInitials],
+    ].forEach(([img, initials]) => {
+      img?.addEventListener(
+        'error',
+        () => {
+          (img as HTMLElement).classList.add('hidden');
+          (initials as HTMLElement | null)?.classList.remove('hidden');
+        },
+        { signal }
+      );
+    });
+
+    // Mobile Drawer & Accordion
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn') as HTMLButtonElement | null;
+    const mobileMenuDrawer = document.getElementById('mobile-menu-drawer') as (HTMLElement & { inert: boolean }) | null;
+    const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+    const openIcon = document.getElementById('menu-icon-open');
+    const closeIcon = document.getElementById('menu-icon-close');
+    const mobileToolsBtn = document.getElementById('mobile-tools-accordion-btn') as HTMLButtonElement | null;
+    const mobileToolsPanel = document.getElementById('mobile-tools-accordion-panel');
+    const mobileToolsChevron = document.getElementById('mobile-tools-chevron');
+    const mobileSearchBtn = document.getElementById('mobile-search-btn');
+
+    let isDropdownOpen = false;
+    let isUserMenuOpen = false;
+    let isMobileOpen = false;
+    let prevBodyOverflow: string | null = null;
+
+    function setToolsDropdown(open: boolean, returnFocus = false) {
+      if (!dropdownTrigger || !dropdownPanel) return;
+      if (isDropdownOpen === open) {
+        if (!open && returnFocus) dropdownTrigger.focus();
+        return;
+      }
+      isDropdownOpen = open;
+      dropdownTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        setUserMenu(false);
+        dropdownPanel.inert = false;
+        dropdownPanel.classList.remove('opacity-0', '-translate-y-1', 'invisible', 'pointer-events-none');
+        dropdownPanel.classList.add('opacity-100', 'translate-y-0', 'visible', 'pointer-events-auto');
+        toolsChevron?.classList.add('rotate-180');
+      } else {
+        if (returnFocus) dropdownTrigger.focus();
+        dropdownPanel.inert = true;
+        dropdownPanel.classList.remove('opacity-100', 'translate-y-0', 'visible', 'pointer-events-auto');
+        dropdownPanel.classList.add('opacity-0', '-translate-y-1', 'invisible', 'pointer-events-none');
+        toolsChevron?.classList.remove('rotate-180');
+      }
+    }
+
+    function setUserMenu(open: boolean, returnFocus = false) {
+      if (!userMenuTrigger || !userMenuPanel) return;
+      if (isUserMenuOpen === open) {
+        if (!open && returnFocus) userMenuTrigger.focus();
+        return;
+      }
+      isUserMenuOpen = open;
+      userMenuTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        setToolsDropdown(false);
+        setMobileMenu(false);
+        userMenuPanel.inert = false;
+        userMenuPanel.classList.remove('opacity-0', 'scale-95', 'invisible', 'pointer-events-none');
+        userMenuPanel.classList.add('opacity-100', 'scale-100', 'visible', 'pointer-events-auto');
+        userMenuTrigger.classList.add('ring-[#FF5722]/80', 'shadow-[0_0_16px_rgba(255,87,34,0.45)]');
+      } else {
+        if (returnFocus) userMenuTrigger.focus();
+        userMenuPanel.inert = true;
+        userMenuPanel.classList.remove('opacity-100', 'scale-100', 'visible', 'pointer-events-auto');
+        userMenuPanel.classList.add('opacity-0', 'scale-95', 'invisible', 'pointer-events-none');
+        userMenuTrigger.classList.remove('ring-[#FF5722]/80', 'shadow-[0_0_16px_rgba(255,87,34,0.45)]');
+      }
+    }
+
+    function setMobileAccordion(expanded: boolean) {
+      if (!mobileToolsBtn || !mobileToolsPanel) return;
+      mobileToolsBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      mobileToolsPanel.classList.toggle('hidden', !expanded);
+      mobileToolsChevron?.classList.toggle('rotate-180', expanded);
+    }
+
+    function restoreBodyScroll() {
+      if (prevBodyOverflow !== null) {
+        document.body.style.overflow = prevBodyOverflow;
+        prevBodyOverflow = null;
+      }
+    }
+
+    function setMobileMenu(open: boolean, returnFocus = false) {
+      if (!mobileMenuBtn || !mobileMenuDrawer) return;
+      if (isMobileOpen === open) {
+        if (!open && returnFocus) mobileMenuBtn.focus();
+        return;
+      }
+      isMobileOpen = open;
+      mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+      if (open) {
+        setToolsDropdown(false);
+        setUserMenu(false);
+        prevBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        mobileMenuDrawer.inert = false;
+        mobileMenuDrawer.classList.remove('opacity-0', '-translate-y-1', 'invisible', 'pointer-events-none');
+        mobileMenuDrawer.classList.add('opacity-100', 'translate-y-0', 'visible', 'pointer-events-auto');
+        mobileMenuBackdrop?.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
+        mobileMenuBackdrop?.classList.add('opacity-100', 'visible', 'pointer-events-auto');
+        openIcon?.classList.add('hidden');
+        closeIcon?.classList.remove('hidden');
+      } else {
+        if (returnFocus) mobileMenuBtn.focus();
+        setMobileAccordion(false);
+        mobileMenuDrawer.inert = true;
+        mobileMenuDrawer.classList.remove('opacity-100', 'translate-y-0', 'visible', 'pointer-events-auto');
+        mobileMenuDrawer.classList.add('opacity-0', '-translate-y-1', 'invisible', 'pointer-events-none');
+        mobileMenuBackdrop?.classList.remove('opacity-100', 'visible', 'pointer-events-auto');
+        mobileMenuBackdrop?.classList.add('opacity-0', 'invisible', 'pointer-events-none');
+        openIcon?.classList.remove('hidden');
+        closeIcon?.classList.add('hidden');
+        restoreBodyScroll();
+      }
+    }
+
+    function wireMenuInteractions(
+      wrap: HTMLElement | null,
+      trigger: HTMLButtonElement | null,
+      panel: (HTMLElement & { inert: boolean }) | null,
+      items: HTMLElement[],
+      isOpenFn: () => boolean,
+      setOpenFn: (open: boolean, returnFocus?: boolean) => void
+    ) {
+      trigger?.addEventListener(
+        'click',
+        (e) => {
+          e.stopPropagation();
+          setOpenFn(!isOpenFn());
+        },
+        { signal }
+      );
+
+      trigger?.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (!isOpenFn()) setOpenFn(true);
+            items[0]?.focus();
+          } else if (e.key === 'ArrowUp' && isOpenFn()) {
+            e.preventDefault();
+            items[items.length - 1]?.focus();
+          } else if (e.key === 'Escape' && isOpenFn()) {
+            e.preventDefault();
+            e.stopPropagation();
+            setOpenFn(false, true);
+          }
+        },
+        { signal }
+      );
+
+      panel?.addEventListener(
+        'keydown',
+        (e) => {
+          const activeEl = document.activeElement as HTMLElement | null;
+          const idx = activeEl ? items.indexOf(activeEl) : -1;
+
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            const next = idx >= 0 ? (idx + 1) % items.length : 0;
+            items[next]?.focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            const prev = idx >= 0 ? (idx - 1 + items.length) % items.length : items.length - 1;
+            items[prev]?.focus();
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            items[0]?.focus();
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            items[items.length - 1]?.focus();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            setOpenFn(false, true);
+          }
+        },
+        { signal }
+      );
+
+      items.forEach((item) => {
+        item.addEventListener(
+          'click',
+          () => {
+            setOpenFn(false);
+          },
+          { signal }
+        );
+      });
+
+      wrap?.addEventListener(
+        'focusout',
+        (e) => {
+          const related = (e as FocusEvent).relatedTarget as Node | null;
+          if (isOpenFn() && related && !wrap.contains(related)) {
+            setOpenFn(false);
+          }
+        },
+        { signal }
+      );
+    }
+
+    wireMenuInteractions(
+      dropdownWrap,
+      dropdownTrigger,
+      dropdownPanel,
+      dropdownItems,
+      () => isDropdownOpen,
+      setToolsDropdown
+    );
+
+    wireMenuInteractions(
+      userMenuWrap,
+      userMenuTrigger,
+      userMenuPanel,
+      userMenuItems,
+      () => isUserMenuOpen,
+      setUserMenu
+    );
+
+    // Shared logout handler calling existing auth.ts logout()
+    async function triggerLogout(btn: HTMLButtonElement) {
+      btn.disabled = true;
+      setUserMenu(false);
+      setMobileMenu(false);
+      await logout();
+      window.location.replace('/login');
+    }
+
+    [desktopLogoutBtn, mobileLogoutBtn].forEach((btn) => {
+      btn?.addEventListener(
+        'click',
+        () => {
+          void triggerLogout(btn);
+        },
+        { signal }
+      );
+    });
+
+    // Close dropdowns when other header controls are clicked
+    header?.querySelectorAll('[data-nav-close]').forEach((el) => {
+      el.addEventListener(
+        'click',
+        () => {
+          setToolsDropdown(false);
+          setUserMenu(false);
+        },
+        { signal }
+      );
+    });
+
+    // Mobile hamburger button toggle
+    mobileMenuBtn?.addEventListener(
+      'click',
+      (e) => {
+        e.stopPropagation();
+        setMobileMenu(!isMobileOpen);
+      },
+      { signal }
+    );
+
+    // Mobile Tools accordion
+    mobileToolsBtn?.addEventListener(
+      'click',
+      () => {
+        const isExpanded = mobileToolsBtn.getAttribute('aria-expanded') === 'true';
+        setMobileAccordion(!isExpanded);
+      },
+      { signal }
+    );
+
+    // Mobile Search entry closes menu then opens SearchModal
+    mobileSearchBtn?.addEventListener(
+      'click',
+      () => {
+        setMobileMenu(false);
+        window.dispatchEvent(new CustomEvent('open-search'));
+      },
+      { signal }
+    );
+
+    // Close mobile menu on navigation link click
+    mobileMenuDrawer?.querySelectorAll('[data-mobile-nav-link]').forEach((el) => {
+      el.addEventListener(
+        'click',
+        () => {
+          setMobileMenu(false);
+        },
+        { signal }
+      );
+    });
+
+    // Outside click / tap closes dropdowns and mobile menu
+    document.addEventListener(
+      'click',
+      (e) => {
+        const target = e.target as Node | null;
+        if (isDropdownOpen && target && dropdownWrap && !dropdownWrap.contains(target)) {
+          setToolsDropdown(false);
+        }
+        if (isUserMenuOpen && target && userMenuWrap && !userMenuWrap.contains(target)) {
+          setUserMenu(false);
+        }
+        if (
+          isMobileOpen &&
+          target &&
+          mobileMenuDrawer &&
+          !mobileMenuDrawer.contains(target) &&
+          mobileMenuBtn &&
+          !mobileMenuBtn.contains(target)
+        ) {
+          setMobileMenu(false);
+        }
+      },
+      { signal }
+    );
+
+    mobileMenuBackdrop?.addEventListener(
+      'click',
+      () => {
+        setMobileMenu(false);
+      },
+      { signal }
+    );
+
+    // Escape key closes open menus cleanly
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape') {
+          if (isDropdownOpen) setToolsDropdown(false, true);
+          if (isUserMenuOpen) setUserMenu(false, true);
+          if (isMobileOpen) setMobileMenu(false, true);
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          if (isDropdownOpen) setToolsDropdown(false);
+          if (isUserMenuOpen) setUserMenu(false);
+          if (isMobileOpen) setMobileMenu(false);
+        }
+      },
+      { signal }
+    );
+
+    // Close menus when search opens or viewport crosses desktop breakpoint (1024px)
+    window.addEventListener(
+      'open-search',
+      () => {
+        setToolsDropdown(false);
+        setUserMenu(false);
+        setMobileMenu(false);
+      },
+      { signal }
+    );
+
+    const desktopMedia = window.matchMedia('(min-width: 1024px)');
+    desktopMedia.addEventListener(
+      'change',
+      (e) => {
+        if (e.matches && isMobileOpen) {
+          setMobileMenu(false);
+        } else if (!e.matches && isDropdownOpen) {
+          setToolsDropdown(false);
+        }
+      },
+      { signal }
+    );
+
+    // Route change & unload cleanup
+    const closeAll = () => {
+      setToolsDropdown(false);
+      setUserMenu(false);
+      setMobileMenu(false);
+      restoreBodyScroll();
+    };
+    window.addEventListener('popstate', closeAll, { signal });
+    window.addEventListener('pagehide', closeAll, { signal });
+    document.addEventListener('astro:before-preparation', closeAll, { signal });
+
+    controller.signal.addEventListener('abort', restoreBodyScroll);
+  }
+
+  function bootNavbar() {
+    initCommonNavbar();
+    const unsubscribe = subscribeAuthState((snapshot) => {
+      if (snapshot.status === 'authenticated' && snapshot.user) {
+        syncCommonNavbarUser(snapshot.user, snapshot.verifiedUser);
+      } else if (snapshot.status === 'anonymous') {
+        syncCommonNavbarUser(null, null);
+      }
+    });
+    const controller = (window as unknown as { __bugsnipNavbarAbort?: AbortController }).__bugsnipNavbarAbort;
+    controller?.signal.addEventListener('abort', unsubscribe);
+    void resolveAuthState();
+  }
+
+  bootNavbar();
+  document.addEventListener('astro:page-load', bootNavbar);
 </script>

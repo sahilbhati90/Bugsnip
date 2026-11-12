@@ -7,3 +7,10 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+declare namespace App {
+  interface Locals {
+    authStatus: import('./lib/authHint').AuthStatus;
+    authUser: import('./lib/authHint').AuthDisplayUser | null;
+  }
+}

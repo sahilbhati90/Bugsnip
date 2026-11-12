@@ -1,27 +1,20 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { toolsConfig, type Tool } from '../../config/tools';
-import ToolCard from '../../components/common/ToolCard.astro';
-import { 
-  FileType2, 
-  Minimize2, 
-  ArrowLeftRight, 
-  CaseSensitive, 
-  Type, 
-  Code2, 
-  BookOpen, 
-  Sparkles, 
-  ShieldCheck, 
-  GraduationCap, 
-  Cpu, 
-  Lock, 
-  ChevronRight, 
-  FileText
-} from 'lucide-react';
+import { toolsConfig } from '../../config/tools';
+import CategorySuitePage from '../../components/common/CategorySuitePage.astro';
+import {
+  FileType2,
+  Minimize2,
+  ArrowLeftRight,
+  CaseSensitive,
+  Type,
+  Code2,
+  BookOpen,
+  FileText,
+} from 'lucide-astro';
 
 const studentTools = toolsConfig.filter((t) => t.category === 'student');
 
-// Icon mapping dictionary
 const iconMap: Record<string, any> = {
   FileType2,
   Minimize2,
@@ -30,45 +23,38 @@ const iconMap: Record<string, any> = {
   Type,
   Code2,
   BookOpen,
-  FileText
+  FileText,
 };
 
-// Sub-category groupings for Category 2: Student & Academic Utilities
 const studentSubCategories = [
   {
     name: 'Document / PDF Tools',
-    badge: 'Client-Side PDF Suite',
-    description: 'Merge, split, compress, and convert PDF assignments and class notes without server uploads.',
-    badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-    accentColor: '#22C55E',
+    description: 'Merge, split, compress, and convert PDF assignments and course documents directly in the browser.',
     icon: FileType2,
-    tools: studentTools.filter((t) => t.subCategory === 'Document / PDF Tools')
+    tools: studentTools.filter((t) => t.subCategory === 'Document / PDF Tools'),
   },
   {
     name: 'Text & Content Utilities',
-    badge: 'Essay & Formatting Tools',
-    description: 'Count words, convert case casing, clean whitespace, and generate dummy mock data for projects.',
-    badgeColor: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-    accentColor: '#3B82F6',
+    description: 'Check word limits, change casing, strip formatting artifacts, generate placeholder text, and format citations.',
     icon: CaseSensitive,
-    tools: studentTools.filter((t) => t.subCategory === 'Text & Content Utilities')
-  }
+    tools: studentTools.filter((t) => t.subCategory === 'Text & Content Utilities'),
+  },
 ];
 
-// Specific Hindi / Purpose notes provided by the user for Category 2 tools
 const purposeNotes: Record<string, string> = {
-  'pdf-merger': 'Assignments combine karne ke liye',
-  'pdf-compressor': 'Upload limits me fit karne ke liye',
-  'pdf-word-converter': 'Editable notes & assignment conversion',
-  'word-counter': 'Essay & assignment limits check karne ke liye',
-  'text-case-converter': 'UPPERCASE, lowercase, camelCase, snake_case',
-  'clean-text': 'Clean extra spaces & broken formatting',
-  'lorem-ipsum-generator': 'Project design & presentation mockups',
-  'citation-builder': 'APA, MLA & Harvard bibliography reference'
+  'pdf-merger': 'Combine or split PDF pages into clean files',
+  'pdf-compressor': 'Reduce PDF file size to meet upload limits',
+  'pdf-word-converter': 'Extract editable text & document formatting from PDFs',
+  'word-counter': 'Track word, character, and essay length limits',
+  'text-case-converter': 'Convert UPPERCASE, lowercase, camelCase, snake_case',
+  'clean-text': 'Strip extra spaces and broken copy-paste line breaks',
+  'lorem-ipsum-generator': 'Generate placeholder text for mockups & templates',
+  'citation-builder': 'Format APA, MLA & Harvard bibliography citations',
 };
 
-const pageTitle = "Student & Academic Utilities — Bugsnip | Free Online Student Tools";
-const pageDescription = "Explore Bugsnip's Student & Academic Utilities: Merge & Split PDF, Compress PDF Size, PDF to Word, Word Line Counter, Text Case Converter, Clean Text, and Lorem Ipsum Generator. 100% private & client-side.";
+const pageTitle = 'Student & Academic Utilities — Bugsnip | Free Online Student Tools';
+const pageDescription =
+  "Explore Bugsnip's Student & Academic Utilities: Merge & Split PDF, Compress PDF Size, PDF to Word, Word Line Counter, Text Case Converter, Clean Text, and Lorem Ipsum Generator. 100% private & client-side.";
 ---
 
 <Layout
@@ -76,109 +62,13 @@ const pageDescription = "Explore Bugsnip's Student & Academic Utilities: Merge &
   description={pageDescription}
   canonicalUrl="https://bugsnip.com/student"
 >
-  <!-- Student Suite Hero Section -->
-  <section class="py-16 md:py-24 bg-[#060b17] border-b border-white/5 relative overflow-hidden">
-    <!-- Ambient Spotlight Glow -->
-    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[380px] bg-[#22C55E]/15 blur-[160px] rounded-full pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8 text-center">
-      
-      <!-- Top Badge -->
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/20 text-xs font-mono font-semibold text-[#22C55E] uppercase tracking-wider shadow-lg">
-        <GraduationCap size={16} strokeWidth={2} className="text-[#22C55E]" />
-        <span>STUDENT & ACADEMIC UTILITIES</span>
-      </div>
-
-      <!-- H1 Title -->
-      <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.1] max-w-4xl mx-auto">
-        Student & <span class="text-[#22C55E]">Academic Suite</span>
-      </h1>
-
-      <!-- Description -->
-      <p class="text-slate-300 text-base sm:text-xl max-w-3xl mx-auto font-normal leading-relaxed">
-        Quick assignment, document, and note utilities for school & college students. Combine PDF assignments, compress files for LMS portals, format text, and boost study productivity.
-      </p>
-
-      <!-- Trust Badges Bar -->
-      <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 font-mono pt-2">
-        <span class="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-          <ShieldCheck size={14} strokeWidth={2} className="text-[#22C55E]" />
-          <span>Zero Server Uploads</span>
-        </span>
-        <span class="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-          <Cpu size={14} strokeWidth={2} className="text-blue-400" />
-          <span>Instant WebAssembly Engine</span>
-        </span>
-        <span class="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-          <Lock size={14} strokeWidth={2} className="text-amber-400" />
-          <span>100% Data Privacy</span>
-        </span>
-      </div>
-
-      <!-- Quick Subcategory Jump Filter Bar -->
-      <div class="flex flex-wrap items-center justify-center gap-2 pt-4">
-        {studentSubCategories.map((cat) => (
-          <a 
-            href={`#${cat.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-            class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0d162a] border border-white/10 text-xs font-medium text-slate-300 hover:text-white hover:border-[#22C55E]/50 hover:bg-[#121f3d] transition-all shadow-sm"
-          >
-            <span>{cat.name}</span>
-            <span class="px-2 py-0.5 rounded-full bg-[#22C55E]/20 text-[10px] font-mono text-[#22C55E] font-bold">
-              {cat.tools.length}
-            </span>
-          </a>
-        ))}
-      </div>
-
-    </div>
-  </section>
-
-
-
-  <!-- Tools Subcategories List Section -->
-  <section class="py-16 sm:py-20 bg-[#060b17] min-h-screen">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-      
-      {studentSubCategories.map((subCat) => {
-        const SubCatIcon = subCat.icon;
-        return (
-          <div id={subCat.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')} class="space-y-6 scroll-mt-24">
-            
-            <!-- Category Header Row -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/10 pb-4 gap-2">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-[#22C55E]/15 border border-[#22C55E]/30 flex items-center justify-center text-[#22C55E] shrink-0">
-                  <SubCatIcon size={22} strokeWidth={1.75} />
-                </div>
-                <div>
-                  <h2 class="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-                    <span>{subCat.name}</span>
-                    <span class={`px-2.5 py-0.5 rounded-full text-xs font-mono border ${subCat.badgeColor}`}>
-                      {subCat.badge}
-                    </span>
-                  </h2>
-                  <p class="text-slate-400 text-xs sm:text-sm mt-0.5">
-                    {subCat.description}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Grid of Tool Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {subCat.tools.map((tool) => (
-                <ToolCard 
-                  tool={tool} 
-                  purposeNote={purposeNotes[tool.id]} 
-                  iconMap={iconMap} 
-                />
-              ))}
-            </div>
-
-          </div>
-        );
-      })}
-
-    </div>
-  </section>
+  <CategorySuitePage
+    eyebrow="Student Tools"
+    breadcrumbLabel="Student Tools"
+    heading="Student & Academic Suite"
+    description="Local document and writing utilities built for assignments, LMS uploads, formatting cleanups, and academic bibliography citations."
+    subCategories={studentSubCategories}
+    purposeNotes={purposeNotes}
+    iconMap={iconMap}
+  />
 </Layout>

@@ -20,6 +20,16 @@ import {
   ArrowRight,
   HelpCircle,
 } from "lucide-react";
+import {
+  Files,
+  Scissors as LucideScissors,
+  UploadCloud,
+  ClipboardList,
+  FileText as LucideFileText,
+  ChevronDown,
+  ChevronUp,
+  Trash2,
+} from "lucide-astro";
 
 const tool = toolsConfig.find((t) => t.slug === "merge-split-pdf" || t.id === "pdf-merger") || {
   id: "pdf-merger",
@@ -202,30 +212,30 @@ const relatedTools = [
     src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
   ></script>
 
-  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+  <section class="py-8 sm:py-10 bg-[var(--color-canvas)] min-h-[90vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-10">
       
       <!-- Semantic Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
-        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+        <ol class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)]">
           <li class="inline-flex items-center">
-            <a href="/" class="hover:text-emerald-400 transition-colors flex items-center gap-1">
+            <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
               <span>Home</span>
             </a>
           </li>
-          <li class="text-slate-600">/</li>
+          <li class="text-[var(--color-text-subtle-aa)]">/</li>
           <li class="inline-flex items-center">
-            <a href="/student" class="hover:text-emerald-400 transition-colors">
+            <a href="/student" class="hover:text-[var(--color-accent)] transition-colors">
               <span>Student & Academic Utilities</span>
             </a>
           </li>
-          <li class="text-slate-600">/</li>
+          <li class="text-[var(--color-text-subtle-aa)]">/</li>
           <li class="inline-flex items-center">
-            <span class="text-emerald-400 font-semibold" aria-current="page">Merge & Split PDF</span>
+            <span class="text-[var(--color-accent)] font-semibold" aria-current="page">Merge & Split PDF</span>
           </li>
         </ol>
 
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
           <FileType2 size={14} strokeWidth={2} />
           <span>Student Suite • 100% Client-Side PDF Tools</span>
         </div>
@@ -233,34 +243,34 @@ const relatedTools = [
 
       <!-- Hero Header Section with Single H1 -->
       <header class="space-y-4 max-w-4xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-emerald-500/20 text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
           <Sparkles size={14} strokeWidth={2} />
           <span>Free Browser-Based PDF Utility</span>
         </div>
 
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-semibold text-[var(--color-text)] tracking-tight">
           Merge & Split PDF Online
         </h1>
 
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+        <p class="text-sm sm:text-base text-[var(--color-text-muted)] leading-relaxed">
           Combine multiple PDF documents into a single organized file or extract individual pages and custom page ranges directly in your browser with 100% private, client-side processing and zero server uploads.
         </p>
 
         <!-- Feature Highlights Pills -->
         <div class="flex flex-wrap items-center gap-3 pt-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)]">
             <ShieldCheck size={14} className="text-emerald-400" />
             100% Client-Side
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)]">
             <Layers size={14} className="text-amber-400" />
             In-Memory PDF Merging
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
-            <Scissors size={14} className="text-purple-400" />
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)]">
+            <Scissors size={14} className="text-[var(--color-accent)]" />
             Custom Page Range ZIPs
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)]">
             <Zap size={14} className="text-emerald-400" />
             No Sign-Up Required
           </span>
@@ -269,51 +279,27 @@ const relatedTools = [
 
       <!-- Main Tool Workspace Container Card -->
       <div
-        class="bg-[#091124] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6"
+        class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-panel)] p-6 sm:p-8 space-y-6"
       >
         <!-- Main Utility Tab Switcher (Merge vs Split) -->
         <div
-          class="flex items-center gap-2 bg-[#060b17] p-1.5 rounded-2xl border border-white/10 max-w-md mx-auto"
+          class="flex items-center gap-2 bg-[var(--color-canvas)] p-1.5 rounded-[var(--radius-card)] border border-[var(--color-border)] max-w-md mx-auto"
         >
           <button
             id="tab-btn-merge"
             type="button"
-            class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-md"
+            class="flex-1 py-3 px-4 rounded-[var(--radius-card)] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]"
           >
-            <svg
-              class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-              ></path>
-            </svg>
+            <Files size={20} stroke-width={1.5} class="min-w-[20px] min-h-[20px] shrink-0" aria-hidden="true" />
             <span>Merge PDFs</span>
           </button>
 
           <button
             id="tab-btn-split"
             type="button"
-            class="flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[#091124] text-slate-400 border border-white/5 hover:text-slate-200"
+            class="flex-1 py-3 px-4 rounded-[var(--radius-card)] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[var(--color-surface)] text-[var(--color-text-muted)] border border-[var(--color-border)] hover:text-[var(--color-text)]"
           >
-            <svg
-              class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"
-              ></path>
-            </svg>
+            <LucideScissors size={20} stroke-width={1.5} class="min-w-[20px] min-h-[20px] shrink-0" aria-hidden="true" />
             <span>Split PDF</span>
           </button>
         </div>
@@ -323,7 +309,7 @@ const relatedTools = [
           <!-- Drag & Drop Dropzone -->
           <div
             id="merge-dropzone"
-            class="border-2 border-dashed border-slate-700 hover:border-emerald-500 bg-[#060b17] rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 relative group"
+            class="border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] bg-[var(--color-canvas)] rounded-[var(--radius-card)] p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 relative group"
           >
             <input
               type="file"
@@ -334,29 +320,17 @@ const relatedTools = [
             />
             <div class="space-y-4 pointer-events-none">
               <div
-                class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto group-hover:scale-110 transition-transform"
+                class="w-14 h-14 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] mx-auto transition-transform"
               >
-                <svg
-                  class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                  ></path>
-                </svg>
+                <UploadCloud size={20} stroke-width={1.5} class="min-w-[20px] min-h-[20px] shrink-0" aria-hidden="true" />
               </div>
               <div>
-                <p class="text-base sm:text-lg font-bold text-slate-100">
+                <p class="text-base sm:text-lg font-semibold text-[var(--color-text)]">
                   Drag & drop PDF files here, or <span
                     class="text-emerald-400 underline">browse</span
                   >
                 </p>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
                   Select 2 or more PDF assignments to combine into one file.
                 </p>
               </div>
@@ -367,27 +341,15 @@ const relatedTools = [
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <h3
-                class="text-sm font-bold text-slate-200 flex items-center gap-2"
+                class="text-sm font-semibold text-[var(--color-text)] flex items-center gap-2"
               >
-                <svg
-                  class="w-5 h-5 min-w-[20px] min-h-[20px] text-emerald-400 shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-                  ></path>
-                </svg>
+                <ClipboardList size={20} stroke-width={1.5} class="min-w-[20px] min-h-[20px] text-emerald-400 shrink-0" aria-hidden="true" />
                 <span>Files to Merge (Arranged in order)</span>
               </h3>
               <button
                 id="merge-clear-btn"
                 type="button"
-                class="text-xs font-mono text-slate-400 hover:text-rose-400 transition-colors hidden cursor-pointer"
+                class="text-xs font-mono text-[var(--color-text-muted)] hover:text-rose-400 transition-colors hidden cursor-pointer"
               >
                 Clear All Files
               </button>
@@ -395,15 +357,15 @@ const relatedTools = [
 
             <!-- Merge Queue Container -->
             <div id="merge-files-queue" class="space-y-2">
-              <div class="text-center py-8 text-xs text-slate-500 font-mono">
+              <div class="text-center py-8 text-xs text-[var(--color-text-subtle-aa)] font-mono">
                 No PDF files selected yet. Drag & drop files above to start.
               </div>
             </div>
           </div>
 
           <!-- Merge Status & Action Box -->
-          <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="text-xs font-mono text-slate-400 flex items-center gap-2">
+          <div class="pt-4 border-t border-[var(--color-border)] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-xs font-mono text-[var(--color-text-muted)] flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
               <span id="merge-status-text">Add at least 2 PDFs to merge.</span>
             </div>
@@ -412,21 +374,9 @@ const relatedTools = [
               id="merge-action-btn"
               type="button"
               disabled
-              class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+              class="w-full sm:w-auto px-8 py-3.5 rounded-[var(--radius-card)] bg-[var(--color-accent)] text-[var(--color-on-accent)] font-semibold text-sm hover:bg-[var(--color-accent-hover)] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
-              <svg
-                class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-                ></path>
-              </svg>
+              <Files size={20} stroke-width={1.5} class="min-w-[20px] min-h-[20px] shrink-0" aria-hidden="true" />
               <span>Merge & Download PDF</span>
             </button>
           </div>
@@ -437,7 +387,7 @@ const relatedTools = [
           <!-- Single PDF Upload Dropzone -->
           <div
             id="split-dropzone"
-            class="border-2 border-dashed border-slate-700 hover:border-emerald-500 bg-[#060b17] rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 relative group"
+            class="border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] bg-[var(--color-canvas)] rounded-[var(--radius-card)] p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 relative group"
           >
             <input
               type="file"
@@ -447,29 +397,17 @@ const relatedTools = [
             />
             <div class="space-y-4 pointer-events-none">
               <div
-                class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto group-hover:scale-110 transition-transform"
+                class="w-14 h-14 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] mx-auto transition-transform"
               >
-                <svg
-                  class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"
-                  ></path>
-                </svg>
+                <LucideScissors size={20} stroke-width={1.5} class="min-w-[20px] min-h-[20px] shrink-0" aria-hidden="true" />
               </div>
               <div>
-                <p class="text-base sm:text-lg font-bold text-slate-100">
+                <p class="text-base sm:text-lg font-semibold text-[var(--color-text)]">
                   Drag & drop a PDF to split, or <span
                     class="text-emerald-400 underline">browse</span
                   >
                 </p>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
                   Extract individual pages or specific ranges into a ZIP
                   archive.
                 </p>
@@ -481,36 +419,24 @@ const relatedTools = [
           <div id="split-controls" class="space-y-6 hidden">
             <!-- Loaded File Header -->
             <div
-              class="p-4 rounded-2xl bg-[#060b17] border border-white/10 flex items-center justify-between gap-4"
+              class="p-4 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] flex items-center justify-between gap-4"
             >
               <div class="flex items-center gap-3 min-w-0">
                 <div
-                  class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0"
+                  class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] shrink-0"
                 >
-                  <svg
-                    class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                    ></path>
-                  </svg>
+                  <LucideFileText size={20} stroke-width={1.5} class="min-w-[20px] min-h-[20px] shrink-0" aria-hidden="true" />
                 </div>
                 <div class="min-w-0">
                   <h4
                     id="split-filename"
-                    class="text-sm font-bold text-slate-100 truncate"
+                    class="text-sm font-semibold text-[var(--color-text)] truncate"
                   >
                     Document.pdf
                   </h4>
                   <p
                     id="split-filemeta"
-                    class="text-xs text-slate-400 font-mono"
+                    class="text-xs text-[var(--color-text-muted)] font-mono"
                   >
                     0 KB • 0 pages
                   </p>
@@ -520,7 +446,7 @@ const relatedTools = [
               <button
                 id="split-change-file"
                 type="button"
-                class="px-3 py-1.5 rounded-lg bg-[#091124] border border-white/10 text-xs font-mono text-slate-300 hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
+                class="px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] transition-colors shrink-0 cursor-pointer"
               >
                 Change PDF
               </button>
@@ -529,7 +455,7 @@ const relatedTools = [
             <!-- Extraction Mode Options -->
             <div class="space-y-3">
               <label
-                class="block text-xs font-mono font-bold text-slate-200 uppercase tracking-wider"
+                class="block text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider"
               >
                 Choose Extraction Mode:
               </label>
@@ -538,18 +464,18 @@ const relatedTools = [
                 <button
                   id="mode-btn-all"
                   type="button"
-                  class="p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-left transition-all cursor-pointer space-y-1"
+                  class="p-4 rounded-[var(--radius-card)] border border-[var(--color-accent)] bg-[var(--color-accent)]/15 text-left transition-all cursor-pointer space-y-1"
                 >
                   <div class="flex items-center justify-between">
-                    <span class="text-sm font-bold text-slate-100"
+                    <span class="text-sm font-semibold text-[var(--color-text)]"
                       >Extract All Pages</span
                     >
                     <span
-                      class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                      class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]"
                       >Mode A</span
                     >
                   </div>
-                  <p class="text-[11px] text-slate-400 leading-tight">
+                  <p class="text-[11px] text-[var(--color-text-muted)] leading-tight">
                     Saves every single page as a standalone PDF in a ZIP
                     archive.
                   </p>
@@ -559,18 +485,18 @@ const relatedTools = [
                 <button
                   id="mode-btn-custom"
                   type="button"
-                  class="p-4 rounded-xl border border-white/10 bg-[#060b17] text-left hover:border-slate-700 transition-all cursor-pointer space-y-1"
+                  class="p-4 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-canvas)] text-left hover:border-[var(--color-border-strong)] transition-all cursor-pointer space-y-1"
                 >
                   <div class="flex items-center justify-between">
-                    <span class="text-sm font-bold text-slate-100"
+                    <span class="text-sm font-semibold text-[var(--color-text)]"
                       >Select Custom Pages / Ranges</span
                     >
                     <span
-                      class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-400"
+                      class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-[var(--color-surface-raised)] text-[var(--color-text-muted)]"
                       >Mode B</span
                     >
                   </div>
-                  <p class="text-[11px] text-slate-400 leading-tight">
+                  <p class="text-[11px] text-[var(--color-text-muted)] leading-tight">
                     Extracts specified page ranges (e.g. 1, 5-8) into a ZIP archive.
                   </p>
                 </button>
@@ -581,7 +507,7 @@ const relatedTools = [
             <div id="custom-range-container" class="space-y-3 hidden">
               <label
                 for="page-range-input"
-                class="block text-xs font-mono font-bold text-slate-200 uppercase tracking-wider"
+                class="block text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider"
               >
                 Pages to extract:
               </label>
@@ -603,11 +529,11 @@ const relatedTools = [
                 type="text"
                 id="page-range-input"
                 placeholder="example: 1, 5-8"
-                class="w-full bg-[#060b17] text-slate-100 border border-white/10 rounded-xl px-4 py-3 font-mono text-sm focus:outline-none focus:border-emerald-500 transition-all"
+                class="w-full bg-[var(--color-canvas)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-card)] px-4 py-3 font-mono text-sm focus:outline-none focus:border-[var(--color-accent)] transition-all"
               />
-              <p class="text-xs text-slate-400">
+              <p class="text-xs text-[var(--color-text-muted)]">
                 Enter page numbers or ranges separated by commas (e.g. <code
-                  class="font-mono text-emerald-400 bg-[#060b17] px-1 py-0.5 rounded border border-white/10"
+                  class="font-mono text-emerald-400 bg-[var(--color-canvas)] px-1 py-0.5 rounded border border-[var(--color-border)]"
                   >1, 5-8</code
                 >).
               </p>
@@ -617,42 +543,42 @@ const relatedTools = [
                 <button
                   type="button"
                   data-preset="first3"
-                  class="preset-pill px-3 py-1 rounded-lg bg-[#060b17] border border-white/10 text-xs font-mono text-slate-300 hover:border-emerald-500 hover:text-emerald-400 transition-colors cursor-pointer"
+                  class="preset-pill px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors cursor-pointer"
                 >
                   Pages 1-3
                 </button>
                 <button
                   type="button"
                   data-preset="first5"
-                  class="preset-pill px-3 py-1 rounded-lg bg-[#060b17] border border-white/10 text-xs font-mono text-slate-300 hover:border-emerald-500 hover:text-emerald-400 transition-colors cursor-pointer"
+                  class="preset-pill px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors cursor-pointer"
                 >
                   Pages 1-5
                 </button>
                 <button
                   type="button"
                   data-preset="odd"
-                  class="preset-pill px-3 py-1 rounded-lg bg-[#060b17] border border-white/10 text-xs font-mono text-slate-300 hover:border-emerald-500 hover:text-emerald-400 transition-colors cursor-pointer"
+                  class="preset-pill px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors cursor-pointer"
                 >
                   Odd Pages
                 </button>
                 <button
                   type="button"
                   data-preset="even"
-                  class="preset-pill px-3 py-1 rounded-lg bg-[#060b17] border border-white/10 text-xs font-mono text-slate-300 hover:border-emerald-500 hover:text-emerald-400 transition-colors cursor-pointer"
+                  class="preset-pill px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors cursor-pointer"
                 >
                   Even Pages
                 </button>
                 <button
                   type="button"
                   data-preset="first"
-                  class="preset-pill px-3 py-1 rounded-lg bg-[#060b17] border border-white/10 text-xs font-mono text-slate-300 hover:border-emerald-500 hover:text-emerald-400 transition-colors cursor-pointer"
+                  class="preset-pill px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors cursor-pointer"
                 >
                   First Page
                 </button>
                 <button
                   type="button"
                   data-preset="last"
-                  class="preset-pill px-3 py-1 rounded-lg bg-[#060b17] border border-white/10 text-xs font-mono text-slate-300 hover:border-emerald-500 hover:text-emerald-400 transition-colors cursor-pointer"
+                  class="preset-pill px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors cursor-pointer"
                 >
                   Last Page
                 </button>
@@ -660,15 +586,15 @@ const relatedTools = [
 
               <!-- Selected Summary Box -->
               <div
-                class="p-4 rounded-2xl bg-[#060b17] border border-white/10 space-y-3 mt-2"
+                class="p-4 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-3 mt-2"
               >
                 <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-300 font-semibold"
+                  <span class="text-[var(--color-text-muted)] font-semibold"
                     >Selected Pages Summary:</span
                   >
                   <span
                     id="split-count-badge"
-                    class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-mono font-bold text-xs border border-emerald-500/30"
+                    class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/15 text-[var(--color-accent)] font-mono font-semibold text-xs border border-[var(--color-accent)]"
                   >
                     0 page(s) selected
                   </span>
@@ -677,7 +603,7 @@ const relatedTools = [
                   id="split-pages-preview"
                   class="flex flex-wrap gap-1.5 pt-1 max-h-32 overflow-y-auto"
                 >
-                  <span class="text-xs text-slate-500 font-mono"
+                  <span class="text-xs text-[var(--color-text-subtle-aa)] font-mono"
                     >No pages selected</span
                   >
                 </div>
@@ -687,7 +613,7 @@ const relatedTools = [
             <!-- Inline Status & Feedback Indicator Box -->
             <div
               id="split-status-box"
-              class="p-3.5 rounded-xl bg-[#060b17] border border-white/10 text-xs font-mono text-slate-400 flex items-center gap-2"
+              class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] flex items-center gap-2"
             >
               <span
                 id="split-status-dot"
@@ -696,25 +622,13 @@ const relatedTools = [
             </div>
 
             <!-- Split Action Button -->
-            <div class="pt-4 border-t border-white/10 flex justify-end">
+            <div class="pt-4 border-t border-[var(--color-border)] flex justify-end">
               <button
                 id="split-download-btn"
                 type="button"
-                class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500 transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+                class="w-full sm:w-auto px-8 py-3.5 rounded-[var(--radius-card)] bg-[var(--color-accent)] text-[var(--color-on-accent)] font-semibold text-sm hover:bg-[var(--color-accent-hover)] transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <svg
-                  class="w-5 h-5 min-w-[20px] min-h-[20px] shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"
-                  ></path>
-                </svg>
+                <LucideScissors size={20} stroke-width={1.5} class="min-w-[20px] min-h-[20px] shrink-0" aria-hidden="true" />
                 <span id="split-btn-text">Download ZIP</span>
               </button>
             </div>
@@ -723,54 +637,54 @@ const relatedTools = [
       </div>
 
       <!-- Section 1: Key Features & Benefits (h2) -->
-      <div class="pt-8 border-t border-white/10 space-y-6">
+      <div class="pt-8 border-t border-[var(--color-border)] space-y-6">
         <div class="text-center max-w-3xl mx-auto space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             Why Choose Bugsnip Merge & Split PDF?
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)]">
             A fast, private, and precise browser-based PDF utility for students, researchers, and professionals.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Lock size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">100% Client-Side Privacy</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               All PDF parsing, page copying, and ZIP archive generation run entirely inside your browser sandbox. Your confidential documents never leave your computer.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <ArrowDownUp size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Reorderable Merge Queue</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Reorderable Merge Queue</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Upload multiple PDF documents, adjust their sequence with intuitive move up and move down controls, and combine them into a single consolidated document.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Scissors size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Custom Range & Page Splitting</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Custom Range & Page Splitting</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Extract every page into individual PDFs or specify custom page sequences (such as 1, 5-8) with quick preset selectors for odd, even, and range filters.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <FolderArchive size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Instant ZIP Archive Download</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Instant ZIP Archive Download</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Extracted PDF pages are automatically packaged into a clean downloadable ZIP file generated in memory, making it easy to organize large document batches.
             </p>
           </div>
@@ -779,12 +693,12 @@ const relatedTools = [
       </div>
 
       <!-- Section 2: Step-by-Step How-To Guide (h2) -->
-      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+      <div class="p-6 sm:p-8 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
         <div class="space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             How to Merge and Split PDF Files Online
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
             Follow these simple steps to combine multi-part assignments or extract specific chapters from large PDF documents without software installations.
           </p>
         </div>
@@ -792,34 +706,34 @@ const relatedTools = [
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
           
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider">
               <span>Step 1</span>
-              <span class="w-8 h-px bg-emerald-500/40"></span>
+              <span class="w-8 h-px bg-[var(--color-accent)]/40"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">1. Upload or Select PDF Files</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">1. Upload or Select PDF Files</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Choose the Merge tab to add two or more PDF documents, or select the Split tab to upload a single PDF file you wish to unpack into separate pages.
             </p>
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider">
               <span>Step 2</span>
-              <span class="w-8 h-px bg-emerald-500/40"></span>
+              <span class="w-8 h-px bg-[var(--color-accent)]/40"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">2. Reorder Files or Choose Page Ranges</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">2. Reorder Files or Choose Page Ranges</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               In Merge mode, use the up and down arrow buttons to set the final document order. In Split mode, choose All Pages or type custom page ranges (e.g. 1, 3-5).
             </p>
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider">
               <span>Step 3</span>
-              <span class="w-8 h-px bg-emerald-500/40"></span>
+              <span class="w-8 h-px bg-[var(--color-accent)]/40"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">3. Merge or Extract Pages Instantly</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">3. Merge or Extract Pages Instantly</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Click "Merge & Download PDF" to save your single consolidated PDF, or click "Download ZIP" to export your extracted page files in an organized archive.
             </p>
           </div>
@@ -828,44 +742,44 @@ const relatedTools = [
       </div>
 
       <!-- Section 3: Technical Document & Privacy Guide (h2) -->
-      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+      <div class="p-6 sm:p-8 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
         <div class="space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             Client-Side PDF Processing & Document Privacy Guide
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
             Understanding browser-side PDF document manipulation and how client-side processing keeps your academic and sensitive work secure.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
           
-          <div class="space-y-3 p-5 rounded-2xl bg-[#060b17] border border-white/10">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">
-              <Layers size={16} className="text-emerald-400" />
+          <div class="space-y-3 p-5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)]">
+            <h3 class="text-sm font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Layers size={16} className="text-[var(--color-accent)]" />
               <span>In-Browser PDF Manipulation</span>
             </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Bugsnip uses client-side WebAssembly and modern PDF stream libraries to read, parse, copy, and rebuild PDF binary structures directly within your browser thread. This eliminates transmission latency and server queues.
             </p>
           </div>
 
-          <div class="space-y-3 p-5 rounded-2xl bg-[#060b17] border border-white/10">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">
-              <Scissors size={16} className="text-purple-400" />
+          <div class="space-y-3 p-5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)]">
+            <h3 class="text-sm font-semibold text-[var(--color-text)] flex items-center gap-2">
+              <Scissors size={16} className="text-[var(--color-accent)]" />
               <span>Precise Page Extraction & Presets</span>
             </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Whether you need to extract odd-numbered exam worksheets, the first chapter of a textbook, or a non-contiguous list of slides, our range parser reads 1-based page numbers and bundles individual PDF documents into a single compressed ZIP file.
             </p>
           </div>
 
-          <div class="space-y-3 p-5 rounded-2xl bg-[#060b17] border border-white/10">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <div class="space-y-3 p-5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)]">
+            <h3 class="text-sm font-semibold text-[var(--color-text)] flex items-center gap-2">
               <Lock size={16} className="text-amber-400" />
               <span>Zero-Upload Document Security</span>
             </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Traditional online PDF tools upload your assignments, research papers, and sensitive documents to third-party cloud servers. Bugsnip guarantees that all processing occurs locally on your machine, ensuring full privacy and GDPR compliance.
             </p>
           </div>
@@ -877,10 +791,10 @@ const relatedTools = [
       <div class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Related Free PDF & Student Tools
             </h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
               Explore more browser-based utilities with 100% private, client-side processing.
             </p>
           </div>
@@ -899,26 +813,26 @@ const relatedTools = [
             return (
               <a
                 href={toolItem.href}
-                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-emerald-500/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-hover)] transition-all group flex flex-col justify-between space-y-4"
               >
                 <div class="space-y-3">
                   <div class="flex items-center justify-between">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                    <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-accent)]/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 transition-transform">
                       <Icon size={18} />
                     </div>
-                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                    <span class="text-[10px] font-mono text-[var(--color-text-muted)] px-2 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
                       {toolItem.badge}
                     </span>
                   </div>
-                  <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
+                  <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
                     {toolItem.title}
                   </h3>
-                  <p class="text-xs text-slate-400 leading-relaxed">
+                  <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
                     {toolItem.description}
                   </p>
                 </div>
 
-                <div class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 group-hover:translate-x-1 transition-transform">
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 transition-transform">
                   <span>Open tool</span>
                   <ArrowRight size={12} />
                 </div>
@@ -931,40 +845,28 @@ const relatedTools = [
       <!-- Section 5: Semantic FAQ Accordion Section (h2) -->
       <div class="space-y-6 max-w-4xl mx-auto pt-4">
         <div class="space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight flex items-center gap-2">
             <HelpCircle className="w-6 h-6 text-emerald-400 shrink-0" />
             <span>Frequently Asked Questions About Merge & Split PDF</span>
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)]">
             Answers to common questions regarding combining PDF documents, page extraction ranges, file limitations, and client-side privacy.
           </p>
         </div>
 
         <div class="space-y-3">
           {tool.faqs.map((faq, index) => (
-            <details class="group rounded-2xl border border-white/10 bg-[#091124] overflow-hidden transition-all">
-              <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-[#091124] hover:bg-[#0c1630] transition-all font-semibold text-slate-100 text-sm sm:text-base select-none">
+            <details class="group rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden transition-all">
+              <summary class="flex items-center justify-between cursor-pointer py-4 px-5 bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] transition-all font-semibold text-[var(--color-text)] text-sm sm:text-base select-none">
                 <span class="flex items-center gap-3 pr-4 text-left">
-                  <span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20 shrink-0">
+                  <span class="text-xs font-mono text-[var(--color-accent)] font-semibold bg-[var(--color-accent)]/10 px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--color-accent)]/25 shrink-0">
                     Q{index + 1}
                   </span>
                   <span>{faq.question}</span>
                 </span>
-                <svg
-                  class="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
+                <ChevronDown size={20} stroke-width={1.5} class="min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" aria-hidden="true" />
               </summary>
-              <div class="text-slate-300 font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm border-t border-white/5">
+              <div class="text-[var(--color-text-muted)] font-normal leading-relaxed pt-2 px-5 pb-4 text-xs sm:text-sm border-t border-[var(--color-border)]">
                 {faq.answer}
               </div>
             </details>
@@ -974,6 +876,11 @@ const relatedTools = [
 
     </div>
   </section>
+
+  <template id="msp-tpl-up"><ChevronUp size={16} stroke-width={1.5} aria-hidden="true" /></template>
+  <template id="msp-tpl-down"><ChevronDown size={16} stroke-width={1.5} aria-hidden="true" /></template>
+  <template id="msp-tpl-trash"><Trash2 size={16} stroke-width={1.5} aria-hidden="true" /></template>
+  <template id="msp-tpl-merge"><Files size={20} stroke-width={1.5} class="shrink-0" aria-hidden="true" /></template>
 
   <!-- Main Client-Side Logic -->
   <script is:inline>
@@ -1018,13 +925,12 @@ const relatedTools = [
             // Check if Mode A is active (or if Extract All is selected)
             var modeACard = document.getElementById("mode-btn-all");
             var customRangeCtr = document.getElementById(
-              "custom-range-container",
-            );
+              "custom-range-container");
             var isModeA =
               (extractAllRadio && extractAllRadio.checked) ||
               (modeACard &&
                 (modeACard.classList.contains("active") ||
-                  modeACard.classList.contains("bg-emerald-500/15"))) ||
+                  modeACard.classList.contains("border-[var(--color-accent)]"))) ||
               (typeof currentExtractMode !== "undefined" &&
                 currentExtractMode === "all") ||
               (customRangeCtr && customRangeCtr.classList.contains("hidden"));
@@ -1035,8 +941,7 @@ const relatedTools = [
                 { length: totalPages },
                 function (_, i) {
                   return i;
-                },
-              );
+                });
             } else {
               // ONLY validate range if Mode B is explicitly selected
               var rangeVal = pageRangeInput ? pageRangeInput.value.trim() : "";
@@ -1076,8 +981,7 @@ const relatedTools = [
               pageIndicesToExtract = pageIndicesToExtract.filter(
                 function (v, i, a) {
                   return a.indexOf(v) === i;
-                },
-              );
+                });
             }
 
             if (pageIndicesToExtract.length === 0) {
@@ -1174,8 +1078,7 @@ const relatedTools = [
               "p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs font-mono text-rose-300 flex items-center gap-2";
         } else if (type === "working") {
           if (splitStatusDot)
-            splitStatusDot.className =
-              "w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0";
+            splitStatusDot.className="w-2 h-2 rounded-full bg-amber-400 shrink-0";
           if (splitStatusBox)
             splitStatusBox.className =
               "p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs font-mono text-amber-300 flex items-center gap-2";
@@ -1185,14 +1088,14 @@ const relatedTools = [
               "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
           if (splitStatusBox)
             splitStatusBox.className =
-              "p-3.5 rounded-xl bg-[#060b17] border border-white/10 text-xs font-mono text-emerald-400 flex items-center gap-2";
+              "p-3.5 rounded-xl bg-[var(--color-canvas)] border border-white/10 text-xs font-mono text-emerald-400 flex items-center gap-2";
         } else {
           if (splitStatusDot)
             splitStatusDot.className =
               "w-2 h-2 rounded-full bg-slate-400 shrink-0";
           if (splitStatusBox)
             splitStatusBox.className =
-              "p-3.5 rounded-xl bg-[#060b17] border border-white/10 text-xs font-mono text-slate-400 flex items-center gap-2";
+              "p-3.5 rounded-xl bg-[var(--color-canvas)] border border-white/10 text-xs font-mono text-[var(--color-text-muted)] flex items-center gap-2";
         }
       }
 
@@ -1243,8 +1146,7 @@ const relatedTools = [
               "Download ZIP (All " + splitTotalPages + " Pages)";
           setSplitStatus(
             "Mode A: Every page will be extracted into a separate PDF inside a .ZIP archive.",
-            "info",
-          );
+            "info");
         } else {
           var rangeVal = pageRangeInput ? pageRangeInput.value : "";
           var indices = parsePageIndices(rangeVal, splitTotalPages);
@@ -1273,8 +1175,7 @@ const relatedTools = [
                 })
                 .join(", ") +
               " will be zipped.",
-            "info",
-          );
+            "info");
           if (splitPagesPreview) {
             splitPagesPreview.innerHTML = indices
               .map(function (idx) {
@@ -1295,10 +1196,10 @@ const relatedTools = [
           if (extractAllRadio) extractAllRadio.checked = true;
           if (extractCustomRadio) extractCustomRadio.checked = false;
           modeBtnAll.className =
-            "p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-left transition-all cursor-pointer space-y-1";
+            "p-4 rounded-[var(--radius-card)] border border-[var(--color-accent)] bg-[var(--color-accent)]/15 text-left transition-all cursor-pointer space-y-1";
           if (modeBtnCustom)
             modeBtnCustom.className =
-              "p-4 rounded-xl border border-white/10 bg-[#060b17] text-left hover:border-slate-700 transition-all cursor-pointer space-y-1";
+              "p-4 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-canvas)] text-left hover:border-[var(--color-border-strong)] transition-all cursor-pointer space-y-1";
           if (customRangeCtr) customRangeCtr.classList.add("hidden");
           updateSplitUIState();
         });
@@ -1310,10 +1211,10 @@ const relatedTools = [
           if (extractCustomRadio) extractCustomRadio.checked = true;
           if (extractAllRadio) extractAllRadio.checked = false;
           modeBtnCustom.className =
-            "p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-left transition-all cursor-pointer space-y-1";
+            "p-4 rounded-[var(--radius-card)] border border-[var(--color-accent)] bg-[var(--color-accent)]/15 text-left transition-all cursor-pointer space-y-1";
           if (modeBtnAll)
             modeBtnAll.className =
-              "p-4 rounded-xl border border-white/10 bg-[#060b17] text-left hover:border-slate-700 transition-all cursor-pointer space-y-1";
+              "p-4 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-canvas)] text-left hover:border-[var(--color-border-strong)] transition-all cursor-pointer space-y-1";
           if (customRangeCtr) customRangeCtr.classList.remove("hidden");
           updateSplitUIState();
         });
@@ -1377,8 +1278,7 @@ const relatedTools = [
             "PDF loaded: " +
               splitTotalPages +
               " total pages. Click Download ZIP.",
-            "success",
-          );
+            "success");
         } catch (err) {
           setSplitStatus("Could not read PDF: " + err.message, "error");
           alert("Could not read PDF: " + err.message);
@@ -1427,9 +1327,9 @@ const relatedTools = [
       var mergeFiles = [];
 
       var TAB_ACTIVE =
-        "flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-md";
+        "flex-1 py-3 px-4 rounded-[var(--radius-card)] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]";
       var TAB_INACTIVE =
-        "flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[#091124] text-slate-400 border border-white/5 hover:text-slate-200";
+        "flex-1 py-3 px-4 rounded-[var(--radius-card)] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[var(--color-surface)] text-[var(--color-text-muted)] border border-[var(--color-border)] hover:text-[var(--color-text)]";
 
       if (btnMergeTab)
         btnMergeTab.addEventListener("click", function () {
@@ -1452,7 +1352,7 @@ const relatedTools = [
         mergeFilesQueue.innerHTML = "";
         if (mergeFiles.length === 0) {
           mergeFilesQueue.innerHTML =
-            '<div class="text-center py-8 text-xs text-slate-500 font-mono">No PDF files selected yet. Drag & drop files above to start.</div>';
+            '<div class="text-center py-8 text-xs text-[var(--color-text-subtle-aa)] font-mono">No PDF files selected yet. Drag & drop files above to start.</div>';
           if (mergeClearBtn) mergeClearBtn.classList.add("hidden");
           if (mergeActionBtn) mergeActionBtn.disabled = true;
           if (mergeStatusText)
@@ -1470,15 +1370,21 @@ const relatedTools = [
         mergeFiles.forEach(function (file, index) {
           var card = document.createElement("div");
           card.className =
-            "p-3 rounded-xl bg-[#060b17] border border-white/10 flex items-center justify-between gap-3 text-xs";
+            "p-3 rounded-xl bg-[var(--color-canvas)] border border-white/10 flex items-center justify-between gap-3 text-xs";
           card.innerHTML =
-            '<div class="flex items-center gap-3 min-w-0"><span class="w-6 h-6 rounded-lg bg-emerald-500/10 text-emerald-400 font-mono font-bold flex items-center justify-center shrink-0">' +
+            '<div class="flex items-center gap-3 min-w-0"><span class="w-6 h-6 rounded-[var(--radius-control)] bg-[var(--color-accent)]/15 text-[var(--color-accent)] font-mono font-semibold flex items-center justify-center shrink-0">' +
             (index + 1) +
-            '</span><div class="min-w-0"><p class="font-bold text-slate-100 truncate">' +
+            '</span><div class="min-w-0"><p class="font-semibold text-[var(--color-text)] truncate">' +
             file.name +
-            '</p><p class="text-[11px] font-mono text-slate-400">' +
+            '</p><p class="text-[11px] font-mono text-[var(--color-text-muted)]">' +
             formatBytes(file.size) +
-            '</p></div></div><div class="flex items-center gap-1 shrink-0"><button type="button" class="mu p-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="md p-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button><button type="button" class="mr p-1.5 rounded bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 ml-1 cursor-pointer"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></div>';
+            '</p></div></div><div class="flex items-center gap-1 shrink-0"><button type="button" class="mu p-1.5 rounded bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] cursor-pointer">' +
+            ((document.getElementById("msp-tpl-up") || {}).innerHTML || "") +
+            '</button><button type="button" class="md p-1.5 rounded bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] cursor-pointer">' +
+            ((document.getElementById("msp-tpl-down") || {}).innerHTML || "") +
+            '</button><button type="button" class="mr p-1.5 rounded bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 ml-1 cursor-pointer">' +
+            ((document.getElementById("msp-tpl-trash") || {}).innerHTML || "") +
+            '</button></div>';
           card.querySelector(".mu").addEventListener("click", function () {
             if (index > 0) {
               var t = mergeFiles[index];
@@ -1526,8 +1432,7 @@ const relatedTools = [
             addMergeFiles(
               Array.from(e.dataTransfer.files).filter(function (f) {
                 return f.name.endsWith(".pdf");
-              }),
-            );
+              }));
         });
       }
       if (mergeFileInput)
@@ -1583,7 +1488,8 @@ const relatedTools = [
           } finally {
             mergeActionBtn.disabled = false;
             mergeActionBtn.innerHTML =
-              '<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><span>Merge & Download PDF</span>';
+              ((document.getElementById("msp-tpl-merge") || {}).innerHTML || "") +
+              '<span>Merge & Download PDF</span>';
           }
         });
       }

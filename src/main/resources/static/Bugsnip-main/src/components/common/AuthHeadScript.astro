@@ -1,0 +1,106 @@
+---
+import type { AuthDisplayUser } from '../../lib/authHint';
+
+interface Props {
+  ssrUser?: AuthDisplayUser | null;
+}
+
+const { ssrUser = null } = Astro.props;
+---
+
+<style is:inline>
+  .bugsnip-auth-loading,
+  .bugsnip-auth-in,
+  .bugsnip-auth-out {
+    display: none;
+  }
+  html[data-auth='loading'] .bugsnip-auth-loading {
+    display: flex;
+  }
+  html[data-auth='in'] .bugsnip-auth-in {
+    display: flex;
+  }
+  html[data-auth='out'] .bugsnip-auth-out {
+    display: flex;
+  }
+</style>
+
+<script is:inline define:vars={{ ssrUser }}>
+  (function () {
+    var HINT_KEY = 'bugsnip_auth_hint';
+    var PENDING_KEY = 'bugsnip_oauth_pending';
+    var PENDING_TTL = 300000;
+    var root = document.documentElement;
+    var serverState = root.getAttribute('data-auth');
+
+    if (serverState === 'in' && ssrUser && typeof ssrUser.name === 'string') {
+      var ssrName = ssrUser.name.trim();
+      if (ssrName && ssrName.indexOf('@') === -1) {
+        var ssrInit = (ssrUser.initial || ssrName.charAt(0) || 'U').charAt(0).toUpperCase();
+        var cleanSsr = { name: ssrName, initial: ssrInit };
+        window.__BUGSNIP_AUTH_HINT__ = cleanSsr;
+        try {
+          window.localStorage.setItem(HINT_KEY, JSON.stringify(cleanSsr));
+        } catch (e) {}
+      }
+      try {
+        window.sessionStorage.removeItem(PENDING_KEY);
+      } catch (e) {}
+      return;
+    }
+
+    if (serverState === 'out') {
+      window.__BUGSNIP_AUTH_HINT__ = null;
+      try {
+        window.localStorage.removeItem(HINT_KEY);
+      } catch (e) {}
+      try {
+        window.sessionStorage.removeItem(PENDING_KEY);
+      } catch (e) {}
+      return;
+    }
+
+    var hint = null;
+    try {
+      var raw = window.localStorage.getItem(HINT_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.name === 'string') {
+          var cleanName = parsed.name.trim();
+          if (cleanName && cleanName.indexOf('@') === -1) {
+            var cleanInit =
+              typeof parsed.initial === 'string' && parsed.initial.trim()
+                ? parsed.initial.trim().charAt(0).toUpperCase()
+                : cleanName.charAt(0).toUpperCase();
+            hint = { name: cleanName, initial: cleanInit || 'U' };
+          }
+        }
+      }
+    } catch (e) {
+      hint = null;
+    }
+
+    if (hint) {
+      window.__BUGSNIP_AUTH_HINT__ = hint;
+      root.setAttribute('data-auth', 'in');
+      return;
+    }
+
+    var hasPending = false;
+    try {
+      var pendingRaw = window.sessionStorage.getItem(PENDING_KEY);
+      if (pendingRaw) {
+        var ts = Number(pendingRaw);
+        if (ts > 0 && Date.now() - ts <= PENDING_TTL) {
+          hasPending = true;
+        } else {
+          window.sessionStorage.removeItem(PENDING_KEY);
+        }
+      }
+    } catch (e) {}
+
+    window.__BUGSNIP_AUTH_HINT__ = null;
+    root.setAttribute('data-auth', hasPending ? 'loading' : 'out');
+  })();
+</script>
+

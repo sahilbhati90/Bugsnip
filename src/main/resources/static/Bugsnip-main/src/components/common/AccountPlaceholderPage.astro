@@ -1,0 +1,53 @@
+---
+import { User, LayoutDashboard, Settings, ArrowLeft, Terminal } from 'lucide-astro';
+
+interface Props {
+  heading: string;
+  description: string;
+  icon: 'profile' | 'dashboard' | 'settings';
+}
+
+const { heading, description, icon } = Astro.props;
+---
+
+<section class="w-full py-24 sm:py-32 bg-[var(--color-canvas)] border-b border-[var(--color-border)] min-h-[70vh] flex items-center">
+  <div class="max-w-[560px] w-full mx-auto px-4 sm:px-6">
+    <div class="rounded-[12px] bg-[var(--color-surface)] border border-[var(--color-border)] p-8 sm:p-10 text-center space-y-6">
+      <div class="flex items-center justify-center text-[var(--color-text-muted)]">
+        {icon === 'profile' && <User size={24} strokeWidth={1.5} />}
+        {icon === 'dashboard' && <LayoutDashboard size={24} strokeWidth={1.5} />}
+        {icon === 'settings' && <Settings size={24} strokeWidth={1.5} />}
+      </div>
+
+      <div class="space-y-2">
+        <p class="font-mono text-[12px] leading-4 uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+          Account · {heading}
+        </p>
+        <h1 class="text-[28px] sm:text-[32px] font-semibold tracking-[-0.02em] leading-[1.2] text-[var(--color-text)]">
+          {heading}
+        </h1>
+        <p class="text-[14px] sm:text-[15px] leading-[22px] text-[var(--color-text-muted)] max-w-[440px] mx-auto">
+          {description}
+        </p>
+      </div>
+
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/"
+          class="h-10 px-5 rounded-[6px] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] text-[14px] font-medium inline-flex items-center gap-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+        >
+          <ArrowLeft size={16} strokeWidth={1.75} />
+          <span>Back to Home</span>
+        </a>
+
+        <a
+          href="/problems"
+          class="h-10 px-5 rounded-[6px] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-[var(--color-text)] text-[14px] font-medium inline-flex items-center gap-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+        >
+          <Terminal size={15} strokeWidth={1.5} class="text-[var(--color-text-muted)]" />
+          <span>Coding Problems</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -27,24 +27,24 @@ import {
 <div id="crop-resize-app" class="space-y-8 select-none-children">
   
   <!-- Header Control Card -->
-  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+  <div class="p-5 sm:p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] transition-all">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       
       <!-- Title & Badges -->
       <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-[#FFB900]/15 border border-[#FFB900]/30 flex items-center justify-center text-[#FFB900] shrink-0 shadow-lg shadow-[#FFB900]/10">
+        <div class="w-12 h-12 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] shrink-0">
           <Scissors size={24} strokeWidth={1.75} />
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h1 class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Crop & Resize Image Online
             </h1>
-            <span class="px-2.5 py-0.5 rounded-full bg-[#FFB900]/10 border border-[#FFB900]/25 text-[10px] font-mono font-semibold text-[#FFB900] uppercase tracking-wider">
+            <span class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[10px] font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider">
               PNG • JPG • WEBP • SVG
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">
+          <p class="text-xs text-[var(--color-text-muted)] mt-1">
             Crop photo regions, adjust pixel width/height, lock aspect ratios & scale percentage offline.
           </p>
         </div>
@@ -52,16 +52,16 @@ import {
 
       <!-- Header Action / Info Badges -->
       <div class="flex items-center gap-2">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)] font-mono">
           <ShieldCheck size={14} className="text-emerald-400" />
           <span>100% Client-Side Engine</span>
         </div>
         <button
           id="new-upload-btn"
           type="button"
-          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer"
         >
-          <RotateCcw size={13} className="text-[#FFB900]" />
+          <RotateCcw size={13} className="text-[var(--color-accent)]" />
           <span>New Upload</span>
         </button>
       </div>
@@ -72,7 +72,7 @@ import {
   <!-- Inline Notification / Error Banner -->
   <div 
     id="error-banner" 
-    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center gap-3 animate-fadeIn"
+    class="hidden p-4 rounded-[var(--radius-card)] bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center gap-3 animate-fadeIn"
   >
     <AlertCircle size={18} className="shrink-0 text-red-400" />
     <span id="error-message">Invalid file type. Please upload a valid PNG, JPG, WEBP, or SVG image.</span>
@@ -81,10 +81,9 @@ import {
   <!-- Drag-and-Drop Upload Dropzone -->
   <div 
     id="dropzone" 
-    class="relative p-10 sm:p-14 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB900] transition-all cursor-pointer group text-center space-y-4 overflow-hidden"
+    class="relative p-10 sm:p-14 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all cursor-pointer group text-center space-y-4 overflow-hidden"
   >
     <!-- Background Ambient Glow -->
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#FFB900]/5 blur-[100px] rounded-full pointer-events-none group-hover:bg-[#FFB900]/10 transition-colors"></div>
 
     <input 
       type="file" 
@@ -93,33 +92,33 @@ import {
       class="hidden" 
     />
 
-    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFB900]/10 border border-[#FFB900]/30 flex items-center justify-center text-[#FFB900] group-hover:scale-110 transition-transform duration-300 shadow-xl shadow-[#FFB900]/10">
+    <div class="w-16 h-16 mx-auto rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-transform duration-300">
       <Upload size={30} strokeWidth={1.75} />
     </div>
 
     <div class="space-y-1 relative z-10">
-      <h3 class="text-lg font-bold text-white tracking-tight">
-        Drag & Drop Image Here, or <span class="text-[#FFB900] underline underline-offset-4 decoration-[#FFB900]/50 hover:decoration-[#FFB900]">Browse Files</span>
+      <h3 class="text-lg font-semibold text-[var(--color-text)] tracking-tight">
+        Drag & Drop Image Here, or <span class="text-[var(--color-accent)] underline underline-offset-4 decoration-[var(--color-accent)]/50 hover:decoration-[var(--color-accent)]">Browse Files</span>
       </h3>
-      <p class="text-xs text-slate-400 max-w-md mx-auto">
+      <p class="text-xs text-[var(--color-text-muted)] max-w-md mx-auto">
         Select any image to crop, resize pixel dimensions, or convert format. 100% private in browser memory.
       </p>
     </div>
 
     <div class="flex flex-wrap items-center justify-center gap-2 pt-2 relative z-10">
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .PNG
       </span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .JPG / .JPEG
       </span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .WEBP
       </span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .SVG
       </span>
-      <span class="px-2.5 py-1 rounded-md bg-[#FFB900]/10 border border-[#FFB900]/20 text-[11px] font-mono text-[#FFB900] font-semibold">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/20 text-[11px] font-mono text-[var(--color-accent)] font-semibold">
         Passport Photo Preset Included
       </span>
     </div>
@@ -132,38 +131,38 @@ import {
     <div class="lg:col-span-7 xl:col-span-8 space-y-6">
       
       <!-- Cropper Image Preview Box -->
-      <div class="p-4 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between px-2 py-1 border-b border-white/5">
+      <div class="p-4 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
+        <div class="flex items-center justify-between px-2 py-1 border-b border-[var(--color-border)]">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#FFB900] animate-pulse"></span>
-            <span class="text-xs font-mono text-slate-300 font-semibold">Live Interactive Crop Canvas</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-accent)]"></span>
+            <span class="text-xs font-mono text-[var(--color-text-muted)] font-semibold">Live Interactive Crop Canvas</span>
           </div>
-          <span id="file-info-badge" class="text-[11px] font-mono text-slate-400 truncate max-w-[200px]">
+          <span id="file-info-badge" class="text-[11px] font-mono text-[var(--color-text-muted)] truncate max-w-[200px]">
             filename.png
           </span>
         </div>
 
-        <div class="relative w-full min-h-[350px] max-h-[550px] bg-[#030712] rounded-2xl border border-white/5 overflow-hidden flex items-center justify-center p-2">
+        <div class="relative w-full min-h-[350px] max-h-[550px] bg-[var(--color-canvas)] rounded-[var(--radius-card)] border border-[var(--color-border)] overflow-hidden flex items-center justify-center p-2">
           <img id="cropper-target-img" src="" alt="Interactive image crop preview" class="max-w-full block" />
         </div>
 
         <!-- Dynamic Image Pixel Stats -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-          <div class="p-3 rounded-xl bg-white/5 border border-white/5 text-center">
-            <span class="block text-[10px] font-mono text-slate-400 uppercase">Original Dimensions</span>
-            <span id="stat-orig-dim" class="text-xs font-mono font-bold text-white mt-0.5 block">0 × 0 px</span>
+          <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-center">
+            <span class="block text-[10px] font-mono text-[var(--color-text-muted)] uppercase">Original Dimensions</span>
+            <span id="stat-orig-dim" class="text-xs font-mono font-semibold text-[var(--color-text)] mt-0.5 block">0 × 0 px</span>
           </div>
-          <div class="p-3 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 text-center">
-            <span class="block text-[10px] font-mono text-[#FFB900]/90 uppercase">Crop Selection</span>
-            <span id="stat-crop-dim" class="text-xs font-mono font-bold text-[#FFB900] mt-0.5 block">0 × 0 px</span>
+          <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-center">
+            <span class="block text-[10px] font-mono text-[var(--color-accent)] uppercase">Crop Selection</span>
+            <span id="stat-crop-dim" class="text-xs font-mono font-semibold text-[var(--color-accent)] mt-0.5 block">0 × 0 px</span>
           </div>
-          <div class="p-3 rounded-xl bg-white/5 border border-white/5 text-center">
-            <span class="block text-[10px] font-mono text-slate-400 uppercase">Target Export</span>
-            <span id="stat-export-dim" class="text-xs font-mono font-bold text-white mt-0.5 block">0 × 0 px</span>
+          <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-center">
+            <span class="block text-[10px] font-mono text-[var(--color-text-muted)] uppercase">Target Export</span>
+            <span id="stat-export-dim" class="text-xs font-mono font-semibold text-[var(--color-text)] mt-0.5 block">0 × 0 px</span>
           </div>
-          <div class="p-3 rounded-xl bg-white/5 border border-white/5 text-center">
-            <span class="block text-[10px] font-mono text-slate-400 uppercase">Aspect Ratio</span>
-            <span id="stat-aspect-ratio" class="text-xs font-mono font-bold text-white mt-0.5 block">Free</span>
+          <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-center">
+            <span class="block text-[10px] font-mono text-[var(--color-text-muted)] uppercase">Aspect Ratio</span>
+            <span id="stat-aspect-ratio" class="text-xs font-mono font-semibold text-[var(--color-text)] mt-0.5 block">Free</span>
           </div>
         </div>
 
@@ -174,60 +173,60 @@ import {
     <!-- Right Column: Settings & Controls Sidebar (4/5 Cols) -->
     <div class="lg:col-span-5 xl:col-span-4 space-y-6">
       
-      <div class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-6">
+      <div class="p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
         
         <!-- 1. Aspect Ratio Presets -->
         <div class="space-y-3">
-          <label class="text-xs font-mono font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-            <Ratio size={14} className="text-[#FFB900]" />
+          <label class="text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider flex items-center gap-1.5">
+            <Ratio size={14} className="text-[var(--color-accent)]" />
             <span>Aspect Ratio Presets</span>
           </label>
           <div class="grid grid-cols-3 gap-2" id="aspect-ratio-group">
             <button
               type="button"
               data-ratio="free"
-              class="ratio-btn active px-3 py-2 rounded-xl bg-[#FFB900]/20 border border-[#FFB900]/40 text-[#FFB900] font-mono text-xs font-bold transition-all hover:bg-[#FFB900]/30 flex items-center justify-center gap-1 cursor-pointer"
+              class="ratio-btn active px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-accent)]/20 border border-[var(--color-accent)] text-[var(--color-accent)] font-mono text-xs font-semibold transition-all hover:bg-[var(--color-accent)]/25 flex items-center justify-center gap-1 cursor-pointer"
             >
               <span>Free</span>
             </button>
             <button
               type="button"
               data-ratio="1:1"
-              class="ratio-btn px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white font-mono text-xs font-semibold transition-all hover:bg-white/10 flex items-center justify-center gap-1 cursor-pointer"
+              class="ratio-btn px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-mono text-xs font-semibold transition-all hover:bg-[var(--color-surface-hover)] flex items-center justify-center gap-1 cursor-pointer"
             >
               <span>1:1 Square</span>
             </button>
             <button
               type="button"
               data-ratio="16:9"
-              class="ratio-btn px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white font-mono text-xs font-semibold transition-all hover:bg-white/10 flex items-center justify-center gap-1 cursor-pointer"
+              class="ratio-btn px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-mono text-xs font-semibold transition-all hover:bg-[var(--color-surface-hover)] flex items-center justify-center gap-1 cursor-pointer"
             >
               <span>16:9</span>
             </button>
             <button
               type="button"
               data-ratio="4:3"
-              class="ratio-btn px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white font-mono text-xs font-semibold transition-all hover:bg-white/10 flex items-center justify-center gap-1 cursor-pointer"
+              class="ratio-btn px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-mono text-xs font-semibold transition-all hover:bg-[var(--color-surface-hover)] flex items-center justify-center gap-1 cursor-pointer"
             >
               <span>4:3</span>
             </button>
             <button
               type="button"
               data-ratio="3.5:4.5"
-              class="ratio-btn col-span-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white font-mono text-xs font-semibold transition-all hover:bg-white/10 flex items-center justify-center gap-1 cursor-pointer"
+              class="ratio-btn col-span-2 px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-mono text-xs font-semibold transition-all hover:bg-[var(--color-surface-hover)] flex items-center justify-center gap-1 cursor-pointer"
             >
               <span>Passport Photo (3.5x4.5)</span>
             </button>
           </div>
         </div>
 
-        <div class="h-px bg-white/10"></div>
+        <div class="h-px bg-[var(--color-surface-raised)]"></div>
 
         <!-- 2. Resize Controls (Width, Height, Lock, Slider) -->
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-mono font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-              <Sliders size={14} className="text-[#FFB900]" />
+            <label class="text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider flex items-center gap-1.5">
+              <Sliders size={14} className="text-[var(--color-accent)]" />
               <span>Target Resize (px)</span>
             </label>
             
@@ -235,7 +234,7 @@ import {
             <button
               id="aspect-lock-btn"
               type="button"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFB900]/10 border border-[#FFB900]/30 text-[#FFB900] text-xs font-mono font-medium transition-all hover:bg-[#FFB900]/20 cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)] text-[var(--color-accent)] text-xs font-mono font-medium transition-all hover:bg-[var(--color-accent)]/20 cursor-pointer"
               title="Toggle Maintain Aspect Ratio Lock"
             >
               <Lock id="lock-icon" size={13} className="shrink-0" />
@@ -246,24 +245,24 @@ import {
           <!-- Custom Width & Height Inputs -->
           <div class="grid grid-cols-2 gap-3">
             <div class="space-y-1">
-              <span class="text-[10px] font-mono text-slate-400 uppercase">Width (px)</span>
+              <span class="text-[10px] font-mono text-[var(--color-text-muted)] uppercase">Width (px)</span>
               <input 
                 type="number" 
                 id="input-width" 
                 min="1" 
                 max="10000" 
-                class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 focus:border-[#FFB900] text-white font-mono text-sm focus:outline-none transition-colors"
+                class="w-full px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] focus:border-[var(--color-accent)] text-[var(--color-text)] font-mono text-sm focus:outline-none transition-colors"
                 placeholder="Width"
               />
             </div>
             <div class="space-y-1">
-              <span class="text-[10px] font-mono text-slate-400 uppercase">Height (px)</span>
+              <span class="text-[10px] font-mono text-[var(--color-text-muted)] uppercase">Height (px)</span>
               <input 
                 type="number" 
                 id="input-height" 
                 min="1" 
                 max="10000" 
-                class="w-full px-3 py-2 rounded-xl bg-[#030712] border border-white/15 focus:border-[#FFB900] text-white font-mono text-sm focus:outline-none transition-colors"
+                class="w-full px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] focus:border-[var(--color-accent)] text-[var(--color-text)] font-mono text-sm focus:outline-none transition-colors"
                 placeholder="Height"
               />
             </div>
@@ -272,8 +271,8 @@ import {
           <!-- Scale Percentage Presets & Slider -->
           <div class="space-y-2 pt-1">
             <div class="flex items-center justify-between text-xs font-mono">
-              <span class="text-slate-400">Scale Percentage:</span>
-              <span id="scale-percent-val" class="font-bold text-[#FFB900]">100%</span>
+              <span class="text-[var(--color-text-muted)]">Scale Percentage:</span>
+              <span id="scale-percent-val" class="font-semibold text-[var(--color-accent)]">100%</span>
             </div>
             <input 
               type="range" 
@@ -282,75 +281,75 @@ import {
               max="200" 
               value="100" 
               step="5"
-              class="w-full accent-[#FFB900] bg-white/10 rounded-lg cursor-pointer h-1.5"
+              class="w-full accent-[var(--color-accent)] bg-[var(--color-surface-raised)] rounded-[var(--radius-control)] cursor-pointer h-1.5"
             />
             <div class="flex items-center justify-between gap-1 pt-1">
-              <button type="button" data-scale="25" class="preset-scale-btn text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white cursor-pointer">25%</button>
-              <button type="button" data-scale="50" class="preset-scale-btn text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white cursor-pointer">50%</button>
-              <button type="button" data-scale="75" class="preset-scale-btn text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white cursor-pointer">75%</button>
-              <button type="button" data-scale="100" class="preset-scale-btn text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white cursor-pointer">100%</button>
-              <button type="button" data-scale="150" class="preset-scale-btn text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 border border-white/5 text-slate-300 hover:text-white cursor-pointer">150%</button>
+              <button type="button" data-scale="25" class="preset-scale-btn text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] cursor-pointer">25%</button>
+              <button type="button" data-scale="50" class="preset-scale-btn text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] cursor-pointer">50%</button>
+              <button type="button" data-scale="75" class="preset-scale-btn text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] cursor-pointer">75%</button>
+              <button type="button" data-scale="100" class="preset-scale-btn text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] cursor-pointer">100%</button>
+              <button type="button" data-scale="150" class="preset-scale-btn text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] cursor-pointer">150%</button>
             </div>
           </div>
         </div>
 
-        <div class="h-px bg-white/10"></div>
+        <div class="h-px bg-[var(--color-surface-raised)]"></div>
 
         <!-- 3. Transform Controls (Rotate & Flip) -->
         <div class="space-y-3">
-          <label class="text-xs font-mono font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-            <RefreshCw size={14} className="text-[#FFB900]" />
+          <label class="text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider flex items-center gap-1.5">
+            <RefreshCw size={14} className="text-[var(--color-accent)]" />
             <span>Transform Controls</span>
           </label>
           <div class="grid grid-cols-4 gap-2">
             <button
               id="rotate-left-btn"
               type="button"
-              class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all flex flex-col items-center justify-center gap-1 cursor-pointer group"
+              class="p-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all flex flex-col items-center justify-center gap-1 cursor-pointer group"
               title="Rotate Left 90°"
             >
-              <RotateCcw size={16} className="group-hover:-rotate-45 transition-transform text-[#FFB900]" />
+              <RotateCcw size={16} className="group-hover:-rotate-45 transition-transform text-[var(--color-accent)]" />
               <span class="text-[9px] font-mono">-90°</span>
             </button>
 
             <button
               id="rotate-right-btn"
               type="button"
-              class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all flex flex-col items-center justify-center gap-1 cursor-pointer group"
+              class="p-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all flex flex-col items-center justify-center gap-1 cursor-pointer group"
               title="Rotate Right 90°"
             >
-              <RotateCw size={16} className="group-hover:rotate-45 transition-transform text-[#FFB900]" />
+              <RotateCw size={16} className="group-hover:rotate-45 transition-transform text-[var(--color-accent)]" />
               <span class="text-[9px] font-mono">+90°</span>
             </button>
 
             <button
               id="flip-h-btn"
               type="button"
-              class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all flex flex-col items-center justify-center gap-1 cursor-pointer"
+              class="p-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all flex flex-col items-center justify-center gap-1 cursor-pointer"
               title="Flip Horizontal"
             >
-              <FlipHorizontal size={16} className="text-[#FFB900]" />
+              <FlipHorizontal size={16} className="text-[var(--color-accent)]" />
               <span class="text-[9px] font-mono">Flip H</span>
             </button>
 
             <button
               id="flip-v-btn"
               type="button"
-              class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all flex flex-col items-center justify-center gap-1 cursor-pointer"
+              class="p-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all flex flex-col items-center justify-center gap-1 cursor-pointer"
               title="Flip Vertical"
             >
-              <FlipVertical size={16} className="text-[#FFB900]" />
+              <FlipVertical size={16} className="text-[var(--color-accent)]" />
               <span class="text-[9px] font-mono">Flip V</span>
             </button>
           </div>
         </div>
 
-        <div class="h-px bg-white/10"></div>
+        <div class="h-px bg-[var(--color-surface-raised)]"></div>
 
         <!-- 4. Export Format & Quality Controls -->
         <div class="space-y-4">
-          <label class="text-xs font-mono font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-            <FileImage size={14} className="text-[#FFB900]" />
+          <label class="text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider flex items-center gap-1.5">
+            <FileImage size={14} className="text-[var(--color-accent)]" />
             <span>Export Format & Quality</span>
           </label>
           
@@ -359,21 +358,21 @@ import {
             <button
               type="button"
               data-format="image/png"
-              class="format-btn active px-3 py-2 rounded-xl bg-[#FFB900]/20 border border-[#FFB900]/40 text-[#FFB900] font-mono text-xs font-bold transition-all flex items-center justify-center cursor-pointer"
+              class="format-btn active px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-accent)]/20 border border-[var(--color-accent)] text-[var(--color-accent)] font-mono text-xs font-semibold transition-all flex items-center justify-center cursor-pointer"
             >
               PNG
             </button>
             <button
               type="button"
               data-format="image/jpeg"
-              class="format-btn px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white font-mono text-xs font-semibold transition-all flex items-center justify-center cursor-pointer"
+              class="format-btn px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-mono text-xs font-semibold transition-all flex items-center justify-center cursor-pointer"
             >
               JPEG
             </button>
             <button
               type="button"
               data-format="image/webp"
-              class="format-btn px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white font-mono text-xs font-semibold transition-all flex items-center justify-center cursor-pointer"
+              class="format-btn px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-mono text-xs font-semibold transition-all flex items-center justify-center cursor-pointer"
             >
               WEBP
             </button>
@@ -382,8 +381,8 @@ import {
           <!-- Quality Slider -->
           <div id="quality-container" class="space-y-2">
             <div class="flex items-center justify-between text-xs font-mono">
-              <span class="text-slate-400">Image Quality:</span>
-              <span id="quality-val" class="font-bold text-[#FFB900]">90%</span>
+              <span class="text-[var(--color-text-muted)]">Image Quality:</span>
+              <span id="quality-val" class="font-semibold text-[var(--color-accent)]">90%</span>
             </div>
             <input 
               type="range" 
@@ -392,22 +391,22 @@ import {
               max="100" 
               value="90" 
               step="5"
-              class="w-full accent-[#FFB900] bg-white/10 rounded-lg cursor-pointer h-1.5"
+              class="w-full accent-[var(--color-accent)] bg-[var(--color-surface-raised)] rounded-[var(--radius-control)] cursor-pointer h-1.5"
             />
-            <p id="quality-note" class="text-[10px] text-slate-400 font-mono italic">
+            <p id="quality-note" class="text-[10px] text-[var(--color-text-muted)] font-mono italic">
               Note: Quality slider applies to JPEG and WEBP formats.
             </p>
           </div>
         </div>
 
-        <div class="h-px bg-white/10"></div>
+        <div class="h-px bg-[var(--color-surface-raised)]"></div>
 
         <!-- 5. Download Button CTA -->
         <div class="space-y-3 pt-1">
           <button
             id="download-btn"
             type="button"
-            class="w-full py-3.5 px-6 rounded-2xl bg-[#FFB900] hover:bg-[#ffa800] text-black font-bold text-sm tracking-wide shadow-xl shadow-[#FFB900]/20 hover:shadow-[#FFB900]/30 transition-all flex items-center justify-center gap-2 cursor-pointer group"
+            class="w-full py-3.5 px-6 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-semibold text-sm tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer group"
           >
             <Download size={18} strokeWidth={2.5} className="group-hover:translate-y-0.5 transition-transform" />
             <span>Download Cropped Image</span>
@@ -416,7 +415,7 @@ import {
           <button
             id="reset-all-btn"
             type="button"
-            class="w-full py-2 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-white font-mono text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+            class="w-full py-2 px-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-mono text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <RotateCcw size={13} />
             <span>Reset Transforms & Selection</span>
@@ -503,10 +502,10 @@ import {
     function updateLockUI() {
       if (!aspectLockBtn || !lockStatusText) return;
       if (isAspectLocked) {
-        aspectLockBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFB900]/10 border border-[#FFB900]/30 text-[#FFB900] text-xs font-mono font-medium transition-all hover:bg-[#FFB900]/20 cursor-pointer';
+        aspectLockBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/30 text-[var(--color-accent)] text-xs font-mono font-medium transition-all hover:bg-[var(--color-accent)]/20 cursor-pointer';
         lockStatusText.textContent = 'Ratio Locked';
       } else {
-        aspectLockBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-400 text-xs font-mono font-medium transition-all hover:bg-white/10 cursor-pointer';
+        aspectLockBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[var(--color-text-muted)] text-xs font-mono font-medium transition-all hover:bg-white/10 cursor-pointer';
         lockStatusText.textContent = 'Unlocked';
       }
     }
@@ -521,14 +520,14 @@ import {
     dropzone?.addEventListener('click', () => fileInput?.click());
     dropzone?.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropzone.classList.add('border-[#FFB900]', 'bg-[#FFB900]/5');
+      dropzone.classList.add('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
     });
     dropzone?.addEventListener('dragleave', () => {
-      dropzone.classList.remove('border-[#FFB900]', 'bg-[#FFB900]/5');
+      dropzone.classList.remove('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
     });
     dropzone?.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropzone.classList.remove('border-[#FFB900]', 'bg-[#FFB900]/5');
+      dropzone.classList.remove('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
       if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
         handleFileSelect(e.dataTransfer.files[0]);
       }
@@ -676,12 +675,12 @@ import {
     ratioBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         ratioBtns.forEach((b) => {
-          b.className = 'ratio-btn px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white font-mono text-xs font-semibold transition-all hover:bg-white/10 flex items-center justify-center gap-1 cursor-pointer';
+          b.className = 'ratio-btn px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-mono text-xs font-semibold transition-all hover:bg-white/10 flex items-center justify-center gap-1 cursor-pointer';
           if (b.getAttribute('data-ratio') === '3.5:4.5') {
             b.className += ' col-span-2';
           }
         });
-        btn.className = 'ratio-btn active px-3 py-2 rounded-xl bg-[#FFB900]/20 border border-[#FFB900]/40 text-[#FFB900] font-mono text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer';
+        btn.className = 'ratio-btn active px-3 py-2 rounded-xl bg-[var(--color-accent)]/20 border border-[var(--color-accent)]/40 text-[var(--color-accent)] font-mono text-xs font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer';
         if (btn.getAttribute('data-ratio') === '3.5:4.5') {
           btn.className += ' col-span-2';
         }
@@ -801,11 +800,11 @@ import {
         updateScale(100);
 
         ratioBtns.forEach((b) => {
-          b.className = 'ratio-btn px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white font-mono text-xs font-semibold transition-all hover:bg-white/10 flex items-center justify-center gap-1 cursor-pointer';
+          b.className = 'ratio-btn px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-mono text-xs font-semibold transition-all hover:bg-white/10 flex items-center justify-center gap-1 cursor-pointer';
           if (b.getAttribute('data-ratio') === '3.5:4.5') b.className += ' col-span-2';
         });
         const freeBtn = document.querySelector('.ratio-btn[data-ratio="free"]');
-        if (freeBtn) freeBtn.className = 'ratio-btn active px-3 py-2 rounded-xl bg-[#FFB900]/20 border border-[#FFB900]/40 text-[#FFB900] font-mono text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer';
+        if (freeBtn) freeBtn.className = 'ratio-btn active px-3 py-2 rounded-xl bg-[var(--color-accent)]/20 border border-[var(--color-accent)]/40 text-[var(--color-accent)] font-mono text-xs font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer';
         statAspectRatio.textContent = 'Free';
       }
     });
@@ -814,9 +813,9 @@ import {
     formatBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         formatBtns.forEach((b) => {
-          b.className = 'format-btn px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white font-mono text-xs font-semibold transition-all flex items-center justify-center cursor-pointer';
+          b.className = 'format-btn px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-mono text-xs font-semibold transition-all flex items-center justify-center cursor-pointer';
         });
-        btn.className = 'format-btn active px-3 py-2 rounded-xl bg-[#FFB900]/20 border border-[#FFB900]/40 text-[#FFB900] font-mono text-xs font-bold transition-all flex items-center justify-center cursor-pointer';
+        btn.className = 'format-btn active px-3 py-2 rounded-xl bg-[var(--color-accent)]/20 border border-[var(--color-accent)]/40 text-[var(--color-accent)] font-mono text-xs font-semibold transition-all flex items-center justify-center cursor-pointer';
 
         selectedFormat = btn.getAttribute('data-format');
       });

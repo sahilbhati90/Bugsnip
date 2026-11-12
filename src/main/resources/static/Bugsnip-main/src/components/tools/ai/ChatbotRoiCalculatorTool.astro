@@ -27,24 +27,24 @@ import {
 <div id="chatbot-roi-app" class="space-y-8 select-none-children">
   
   <!-- Header Control Card -->
-  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+  <div class="p-5 sm:p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] transition-all">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       
       <!-- Title & Badges -->
       <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-[#A855F7]/15 border border-[#A855F7]/30 flex items-center justify-center text-[#A855F7] shrink-0 shadow-lg shadow-[#A855F7]/10">
+        <div class="w-12 h-12 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] shrink-0">
           <Calculator size={24} strokeWidth={1.75} />
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h1 class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Chatbot ROI Calculator
             </h1>
-            <span class="px-2.5 py-0.5 rounded-full bg-[#A855F7]/10 border border-[#A855F7]/25 text-[10px] font-mono font-semibold text-[#A855F7] uppercase tracking-wider flex items-center gap-1">
+            <span class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[10px] font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider flex items-center gap-1">
               <Sparkles size={10} /> AI SUITE
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">
+          <p class="text-xs text-[var(--color-text-muted)] mt-1">
             Calculate cost savings, efficiency gains, payback timeline, and financial ROI from implementing AI chatbots.
           </p>
         </div>
@@ -53,19 +53,19 @@ import {
       <!-- Header Controls & Badges -->
       <div class="flex flex-wrap items-center gap-2">
         <!-- Preset Controls -->
-        <button id="roi-btn-preset-smb" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 transition-all cursor-pointer">
-          <Users size={13} className="text-[#A855F7]" />
+        <button id="roi-btn-preset-smb" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] transition-all cursor-pointer">
+          <Users size={13} className="text-[var(--color-accent)]" />
           <span>SMB Presets</span>
         </button>
-        <button id="roi-btn-preset-ent" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 transition-all cursor-pointer">
+        <button id="roi-btn-preset-ent" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] transition-all cursor-pointer">
           <Layers size={13} className="text-blue-400" />
           <span>Enterprise Presets</span>
         </button>
-        <button id="roi-btn-reset" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#A855F7]/15 hover:bg-[#A855F7]/25 border border-[#A855F7]/30 text-xs font-mono font-semibold text-[#A855F7] transition-all cursor-pointer">
+        <button id="roi-btn-reset" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-accent)]/15 hover:bg-[var(--color-accent)]/25 border border-[var(--color-accent)] text-xs font-mono font-semibold text-[var(--color-accent)] transition-all cursor-pointer">
           <RefreshCw size={13} />
           <span>Reset Defaults</span>
         </button>
-        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-emerald-400 font-mono">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-emerald-400 font-mono">
           <ShieldCheck size={14} />
           <span>100% Client-Side Engine</span>
         </div>
@@ -81,18 +81,18 @@ import {
     <div class="lg:col-span-5 space-y-6">
       
       <!-- Currency & Operational Parameters Card -->
-      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-5">
+      <div class="p-5 sm:p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-5">
         
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
-          <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
-            <Users size={15} className="text-[#A855F7]" />
+        <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
+          <h2 class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center gap-2">
+            <Users size={15} className="text-[var(--color-accent)]" />
             <span>Support Operations Input</span>
           </h2>
 
           <!-- Currency Selector Dropdown -->
           <div class="flex items-center gap-1.5">
-            <label for="roi-select-currency" class="text-[11px] font-mono text-slate-400">Currency:</label>
-            <select id="roi-select-currency" class="px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-[#A855F7] transition-all cursor-pointer">
+            <label for="roi-select-currency" class="text-[11px] font-mono text-[var(--color-text-muted)]">Currency:</label>
+            <select id="roi-select-currency" class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs focus:outline-none focus:border-[var(--color-accent)] transition-all cursor-pointer">
               <option value="$" selected>$ (USD)</option>
               <option value="€">€ (EUR)</option>
               <option value="£">£ (GBP)</option>
@@ -106,57 +106,57 @@ import {
           <!-- Input 1: Monthly Tickets -->
           <div class="space-y-1.5">
             <div class="flex justify-between items-center text-xs">
-              <label for="roi-num-tickets" class="font-mono text-slate-300 flex items-center gap-1.5">
+              <label for="roi-num-tickets" class="font-mono text-[var(--color-text-muted)] flex items-center gap-1.5">
                 <span>Monthly Support Conversations</span>
               </label>
               <div class="flex items-center gap-1">
-                <input id="roi-num-tickets" type="number" min="0" max="100000" step="100" value="5000" class="w-24 px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs text-right focus:outline-none focus:border-[#A855F7] transition-all" />
-                <span class="text-[11px] font-mono text-slate-500">/mo</span>
+                <input id="roi-num-tickets" type="number" min="0" max="100000" step="100" value="5000" class="w-24 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs text-right focus:outline-none focus:border-[var(--color-accent)] transition-all" />
+                <span class="text-[11px] font-mono text-[var(--color-text-subtle-aa)]">/mo</span>
               </div>
             </div>
-            <input id="roi-range-tickets" type="range" min="0" max="50000" step="100" value="5000" class="w-full accent-[#A855F7] bg-slate-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
-            <p class="text-[10px] text-slate-400 font-sans">Total monthly customer inquiries across email, chat, and tickets.</p>
+            <input id="roi-range-tickets" type="range" min="0" max="50000" step="100" value="5000" class="w-full accent-[var(--color-accent)] bg-[var(--color-surface-raised)] h-1.5 rounded-[var(--radius-control)] appearance-none cursor-pointer" />
+            <p class="text-[10px] text-[var(--color-text-muted)] font-sans">Total monthly customer inquiries across email, chat, and tickets.</p>
           </div>
 
           <!-- Input 2: Avg Handling Time -->
           <div class="space-y-1.5">
             <div class="flex justify-between items-center text-xs">
-              <label for="roi-num-time" class="font-mono text-slate-300 flex items-center gap-1.5">
+              <label for="roi-num-time" class="font-mono text-[var(--color-text-muted)] flex items-center gap-1.5">
                 <span>Avg Time per Conversation</span>
               </label>
               <div class="flex items-center gap-1">
-                <input id="roi-num-time" type="number" min="0.5" max="120" step="0.5" value="12" class="w-24 px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs text-right focus:outline-none focus:border-[#A855F7] transition-all" />
-                <span class="text-[11px] font-mono text-slate-500">mins</span>
+                <input id="roi-num-time" type="number" min="0.5" max="120" step="0.5" value="12" class="w-24 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs text-right focus:outline-none focus:border-[var(--color-accent)] transition-all" />
+                <span class="text-[11px] font-mono text-[var(--color-text-subtle-aa)]">mins</span>
               </div>
             </div>
-            <input id="roi-range-time" type="range" min="1" max="60" step="0.5" value="12" class="w-full accent-[#A855F7] bg-slate-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
-            <p class="text-[10px] text-slate-400 font-sans">Average time a human support agent spends resolving one conversation.</p>
+            <input id="roi-range-time" type="range" min="1" max="60" step="0.5" value="12" class="w-full accent-[var(--color-accent)] bg-[var(--color-surface-raised)] h-1.5 rounded-[var(--radius-control)] appearance-none cursor-pointer" />
+            <p class="text-[10px] text-[var(--color-text-muted)] font-sans">Average time a human support agent spends resolving one conversation.</p>
           </div>
 
           <!-- Input 3: Hourly Agent Cost -->
           <div class="space-y-1.5">
             <div class="flex justify-between items-center text-xs">
-              <label for="roi-num-hourly" class="font-mono text-slate-300 flex items-center gap-1.5">
+              <label for="roi-num-hourly" class="font-mono text-[var(--color-text-muted)] flex items-center gap-1.5">
                 <span>Agent Hourly Labor Cost</span>
               </label>
               <div class="flex items-center gap-1">
-                <span class="roi-curr-sym text-xs font-mono text-[#A855F7] font-bold">$</span>
-                <input id="roi-num-hourly" type="number" min="0" max="300" step="1" value="25" class="w-24 px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs text-right focus:outline-none focus:border-[#A855F7] transition-all" />
-                <span class="text-[11px] font-mono text-slate-500">/hr</span>
+                <span class="roi-curr-sym text-xs font-mono text-[var(--color-accent)] font-semibold">$</span>
+                <input id="roi-num-hourly" type="number" min="0" max="300" step="1" value="25" class="w-24 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs text-right focus:outline-none focus:border-[var(--color-accent)] transition-all" />
+                <span class="text-[11px] font-mono text-[var(--color-text-subtle-aa)]">/hr</span>
               </div>
             </div>
-            <input id="roi-range-hourly" type="range" min="5" max="150" step="1" value="25" class="w-full accent-[#A855F7] bg-slate-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
-            <p class="text-[10px] text-slate-400 font-sans">Fully loaded agent wage (salary + overhead, benefits, tooling).</p>
+            <input id="roi-range-hourly" type="range" min="5" max="150" step="1" value="25" class="w-full accent-[var(--color-accent)] bg-[var(--color-surface-raised)] h-1.5 rounded-[var(--radius-control)] appearance-none cursor-pointer" />
+            <p class="text-[10px] text-[var(--color-text-muted)] font-sans">Fully loaded agent wage (salary + overhead, benefits, tooling).</p>
           </div>
 
         </div>
       </div>
 
       <!-- Chatbot Investment & Deflection Card -->
-      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-5">
+      <div class="p-5 sm:p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-5">
         
-        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2 border-b border-white/10 pb-3">
-          <Sparkles size={15} className="text-[#A855F7]" />
+        <h2 class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center gap-2 border-b border-[var(--color-border)] pb-3">
+          <Sparkles size={15} className="text-[var(--color-accent)]" />
           <span>AI Chatbot Tool Cost & Efficiency</span>
         </h2>
 
@@ -165,48 +165,48 @@ import {
           <!-- Input 4: Deflection Rate -->
           <div class="space-y-1.5">
             <div class="flex justify-between items-center text-xs">
-              <label for="roi-num-deflection" class="font-mono text-slate-300 flex items-center gap-1.5">
+              <label for="roi-num-deflection" class="font-mono text-[var(--color-text-muted)] flex items-center gap-1.5">
                 <span>Expected AI Deflection Rate</span>
               </label>
               <div class="flex items-center gap-1">
-                <input id="roi-num-deflection" type="number" min="0" max="100" step="1" value="60" class="w-20 px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs text-right focus:outline-none focus:border-[#A855F7] transition-all" />
-                <span class="text-[11px] font-mono text-slate-500">%</span>
+                <input id="roi-num-deflection" type="number" min="0" max="100" step="1" value="60" class="w-20 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs text-right focus:outline-none focus:border-[var(--color-accent)] transition-all" />
+                <span class="text-[11px] font-mono text-[var(--color-text-subtle-aa)]">%</span>
               </div>
             </div>
-            <input id="roi-range-deflection" type="range" min="0" max="100" step="1" value="60" class="w-full accent-[#A855F7] bg-slate-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
-            <p class="text-[10px] text-slate-400 font-sans">% of routine conversations handled completely by chatbot without human agent.</p>
+            <input id="roi-range-deflection" type="range" min="0" max="100" step="1" value="60" class="w-full accent-[var(--color-accent)] bg-[var(--color-surface-raised)] h-1.5 rounded-[var(--radius-control)] appearance-none cursor-pointer" />
+            <p class="text-[10px] text-[var(--color-text-muted)] font-sans">% of routine conversations handled completely by chatbot without human agent.</p>
           </div>
 
           <!-- Input 5: Monthly Chatbot Cost -->
           <div class="space-y-1.5">
             <div class="flex justify-between items-center text-xs">
-              <label for="roi-num-botcost" class="font-mono text-slate-300 flex items-center gap-1.5">
+              <label for="roi-num-botcost" class="font-mono text-[var(--color-text-muted)] flex items-center gap-1.5">
                 <span>Chatbot Monthly Subscription</span>
               </label>
               <div class="flex items-center gap-1">
-                <span class="roi-curr-sym text-xs font-mono text-[#A855F7] font-bold">$</span>
-                <input id="roi-num-botcost" type="number" min="0" max="20000" step="25" value="500" class="w-24 px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs text-right focus:outline-none focus:border-[#A855F7] transition-all" />
-                <span class="text-[11px] font-mono text-slate-500">/mo</span>
+                <span class="roi-curr-sym text-xs font-mono text-[var(--color-accent)] font-semibold">$</span>
+                <input id="roi-num-botcost" type="number" min="0" max="20000" step="25" value="500" class="w-24 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs text-right focus:outline-none focus:border-[var(--color-accent)] transition-all" />
+                <span class="text-[11px] font-mono text-[var(--color-text-subtle-aa)]">/mo</span>
               </div>
             </div>
-            <input id="roi-range-botcost" type="range" min="0" max="5000" step="25" value="500" class="w-full accent-[#A855F7] bg-slate-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
-            <p class="text-[10px] text-slate-400 font-sans">SaaS plan fee, AI token usage fee, or platform license cost.</p>
+            <input id="roi-range-botcost" type="range" min="0" max="5000" step="25" value="500" class="w-full accent-[var(--color-accent)] bg-[var(--color-surface-raised)] h-1.5 rounded-[var(--radius-control)] appearance-none cursor-pointer" />
+            <p class="text-[10px] text-[var(--color-text-muted)] font-sans">SaaS plan fee, AI token usage fee, or platform license cost.</p>
           </div>
 
           <!-- Input 6: One-Time Setup Cost -->
           <div class="space-y-1.5">
             <div class="flex justify-between items-center text-xs">
-              <label for="roi-num-setupcost" class="font-mono text-slate-300 flex items-center gap-1.5">
+              <label for="roi-num-setupcost" class="font-mono text-[var(--color-text-muted)] flex items-center gap-1.5">
                 <span>One-Time Implementation Cost</span>
-                <span class="text-[10px] text-slate-500 font-normal">(Optional)</span>
+                <span class="text-[10px] text-[var(--color-text-subtle-aa)] font-normal">(Optional)</span>
               </label>
               <div class="flex items-center gap-1">
-                <span class="roi-curr-sym text-xs font-mono text-[#A855F7] font-bold">$</span>
-                <input id="roi-num-setupcost" type="number" min="0" max="50000" step="100" value="0" class="w-24 px-2.5 py-1 rounded-lg bg-[#030712] border border-white/15 text-white font-mono text-xs text-right focus:outline-none focus:border-[#A855F7] transition-all" />
+                <span class="roi-curr-sym text-xs font-mono text-[var(--color-accent)] font-semibold">$</span>
+                <input id="roi-num-setupcost" type="number" min="0" max="50000" step="100" value="0" class="w-24 px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs text-right focus:outline-none focus:border-[var(--color-accent)] transition-all" />
               </div>
             </div>
-            <input id="roi-range-setupcost" type="range" min="0" max="10000" step="100" value="0" class="w-full accent-[#A855F7] bg-slate-800 h-1.5 rounded-lg appearance-none cursor-pointer" />
-            <p class="text-[10px] text-slate-400 font-sans">Initial training, custom integration, or workflow design cost.</p>
+            <input id="roi-range-setupcost" type="range" min="0" max="10000" step="100" value="0" class="w-full accent-[var(--color-accent)] bg-[var(--color-surface-raised)] h-1.5 rounded-[var(--radius-control)] appearance-none cursor-pointer" />
+            <p class="text-[10px] text-[var(--color-text-muted)] font-sans">Initial training, custom integration, or workflow design cost.</p>
           </div>
 
         </div>
@@ -218,16 +218,16 @@ import {
     <div class="lg:col-span-7 space-y-6 lg:sticky lg:top-6">
       
       <!-- Primary ROI Metric Cards Grid -->
-      <div class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-6">
+      <div class="p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
         
-        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
           <div class="flex items-center gap-2">
-            <TrendingUp size={18} className="text-[#A855F7]" />
-            <h2 class="text-sm font-mono font-bold text-white uppercase tracking-wider">
+            <TrendingUp size={18} className="text-[var(--color-accent)]" />
+            <h2 class="text-sm font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider">
               Projected ROI & Savings Summary
             </h2>
           </div>
-          <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] flex items-center gap-1 font-semibold">
+          <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)] text-[var(--color-accent)] font-mono text-[10px] flex items-center gap-1 font-semibold">
             <CheckCircle2 size={12} /> Live Engine
           </span>
         </div>
@@ -236,56 +236,56 @@ import {
         <div class="grid grid-cols-2 sm:grid-cols-2 gap-3 sm:gap-4">
           
           <!-- Net Monthly Savings Card -->
-          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5 relative overflow-hidden">
-            <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Net Monthly Savings</span>
-            <div id="roi-card-netmonthly" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono tracking-tight">$14,500</div>
-            <span class="text-[10px] text-slate-400 font-sans block">Labor savings minus AI cost</span>
+          <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-1.5 relative overflow-hidden">
+            <span class="text-[10px] font-mono text-[var(--color-text-muted)] uppercase tracking-wider block">Net Monthly Savings</span>
+            <div id="roi-card-netmonthly" class="text-2xl sm:text-3xl font-semibold text-emerald-400 font-mono tracking-tight">$14,500</div>
+            <span class="text-[10px] text-[var(--color-text-muted)] font-sans block">Labor savings minus AI cost</span>
           </div>
 
           <!-- Annual Projected Savings Card -->
-          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5 relative overflow-hidden">
-            <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Annual Net Savings</span>
-            <div id="roi-card-annual" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono tracking-tight">$174,000</div>
-            <span class="text-[10px] text-slate-400 font-sans block">Net savings over 12 months</span>
+          <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-1.5 relative overflow-hidden">
+            <span class="text-[10px] font-mono text-[var(--color-text-muted)] uppercase tracking-wider block">Annual Net Savings</span>
+            <div id="roi-card-annual" class="text-2xl sm:text-3xl font-semibold text-emerald-400 font-mono tracking-tight">$174,000</div>
+            <span class="text-[10px] text-[var(--color-text-muted)] font-sans block">Net savings over 12 months</span>
           </div>
 
           <!-- ROI % Card -->
-          <div class="p-4 rounded-2xl bg-[#A855F7]/10 border border-[#A855F7]/30 space-y-1.5 relative overflow-hidden">
-            <span class="text-[10px] font-mono text-[#A855F7] uppercase tracking-wider block">Estimated ROI %</span>
-            <div id="roi-card-roi" class="text-2xl sm:text-3xl font-extrabold text-[#A855F7] font-mono tracking-tight">2,900%</div>
-            <span class="text-[10px] text-slate-400 font-sans block">Return on AI subscription</span>
+          <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)] space-y-1.5 relative overflow-hidden">
+            <span class="text-[10px] font-mono text-[var(--color-accent)] uppercase tracking-wider block">Estimated ROI %</span>
+            <div id="roi-card-roi" class="text-2xl sm:text-3xl font-semibold text-[var(--color-accent)] font-mono tracking-tight">2,900%</div>
+            <span class="text-[10px] text-[var(--color-text-muted)] font-sans block">Return on AI subscription</span>
           </div>
 
           <!-- Payback Period Card -->
-          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5 relative overflow-hidden">
-            <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Payback Period</span>
-            <div id="roi-card-payback" class="text-xl sm:text-2xl font-extrabold text-white font-mono tracking-tight">Immediate</div>
-            <span class="text-[10px] text-slate-400 font-sans block">Time to recover setup cost</span>
+          <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-1.5 relative overflow-hidden">
+            <span class="text-[10px] font-mono text-[var(--color-text-muted)] uppercase tracking-wider block">Payback Period</span>
+            <div id="roi-card-payback" class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] font-mono tracking-tight">Immediate</div>
+            <span class="text-[10px] text-[var(--color-text-muted)] font-sans block">Time to recover setup cost</span>
           </div>
 
         </div>
 
         <!-- Secondary Efficiency Metrics Bar -->
-        <div class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[#030712] border border-white/10 text-center font-mono">
+        <div class="grid grid-cols-3 gap-2 p-3 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-center font-mono">
           <div>
-            <span class="text-[9px] text-slate-400 uppercase block">Deflected Tickets</span>
-            <span id="roi-sub-deflected" class="text-xs sm:text-sm font-bold text-white">3,000 / mo</span>
+            <span class="text-[9px] text-[var(--color-text-muted)] uppercase block">Deflected Tickets</span>
+            <span id="roi-sub-deflected" class="text-xs sm:text-sm font-semibold text-[var(--color-text)]">3,000 / mo</span>
           </div>
-          <div class="border-x border-white/10">
-            <span class="text-[9px] text-slate-400 uppercase block">Hours Saved</span>
-            <span id="roi-sub-hours" class="text-xs sm:text-sm font-bold text-emerald-400">600 hrs / mo</span>
+          <div class="border-x border-[var(--color-border)]">
+            <span class="text-[9px] text-[var(--color-text-muted)] uppercase block">Hours Saved</span>
+            <span id="roi-sub-hours" class="text-xs sm:text-sm font-semibold text-emerald-400">600 hrs / mo</span>
           </div>
           <div>
-            <span class="text-[9px] text-slate-400 uppercase block">Gross Labor Savings</span>
-            <span id="roi-sub-gross" class="text-xs sm:text-sm font-bold text-white">$15,000 / mo</span>
+            <span class="text-[9px] text-[var(--color-text-muted)] uppercase block">Gross Labor Savings</span>
+            <span id="roi-sub-gross" class="text-xs sm:text-sm font-semibold text-[var(--color-text)]">$15,000 / mo</span>
           </div>
         </div>
 
         <!-- Honest Tonal Feedback Banner -->
-        <div id="roi-feedback-banner" class="p-4 rounded-2xl transition-all duration-300 font-mono text-xs flex items-start gap-3 border">
+        <div id="roi-feedback-banner" class="p-4 rounded-[var(--radius-card)] transition-all duration-300 font-mono text-xs flex items-start gap-3 border">
           <div id="roi-feedback-icon" class="shrink-0 mt-0.5"></div>
           <div class="space-y-1 font-sans">
-            <div id="roi-feedback-title" class="font-bold font-mono text-xs"></div>
+            <div id="roi-feedback-title" class="font-semibold font-mono text-xs"></div>
             <div id="roi-feedback-desc" class="text-xs leading-relaxed opacity-90"></div>
           </div>
         </div>
@@ -293,34 +293,34 @@ import {
         <!-- Visual Cost Comparison Bar -->
         <div class="space-y-3 pt-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-              <BarChart3 size={15} className="text-[#A855F7]" />
+            <span class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center gap-1.5">
+              <BarChart3 size={15} className="text-[var(--color-accent)]" />
               <span>Monthly Support Cost Comparison</span>
             </span>
-            <span id="roi-bar-diff-tag" class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold">
+            <span id="roi-bar-diff-tag" class="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--color-accent)]/10 text-[var(--color-accent)] border border-emerald-500/20 font-semibold">
               90.6% Cost Reduction
             </span>
           </div>
 
           <!-- Bar 1: Current Cost (100% Human) -->
           <div class="space-y-1">
-            <div class="flex justify-between text-[11px] font-mono text-slate-300">
+            <div class="flex justify-between text-[11px] font-mono text-[var(--color-text-muted)]">
               <span>Current Cost (100% Human Agents)</span>
-              <span id="roi-bar-val-human" class="font-bold text-slate-200">$15,000 / mo</span>
+              <span id="roi-bar-val-human" class="font-semibold text-[var(--color-text)]">$15,000 / mo</span>
             </div>
-            <div class="w-full h-4 rounded-lg bg-slate-800 overflow-hidden relative">
-              <div id="roi-bar-fill-human" class="h-full bg-slate-600 rounded-lg transition-all duration-300" style="width: 100%;"></div>
+            <div class="w-full h-4 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] overflow-hidden relative">
+              <div id="roi-bar-fill-human" class="h-full bg-slate-600 rounded-[var(--radius-control)] transition-all duration-300" style="width: 100%;"></div>
             </div>
           </div>
 
           <!-- Bar 2: New Cost (Chatbot + Remaining Human) -->
           <div class="space-y-1">
-            <div class="flex justify-between text-[11px] font-mono text-slate-300">
+            <div class="flex justify-between text-[11px] font-mono text-[var(--color-text-muted)]">
               <span>New Cost (Chatbot + Residual Human)</span>
-              <span id="roi-bar-val-new" class="font-bold text-emerald-400">$1,400 / mo</span>
+              <span id="roi-bar-val-new" class="font-semibold text-emerald-400">$1,400 / mo</span>
             </div>
-            <div class="w-full h-4 rounded-lg bg-slate-800 overflow-hidden relative">
-              <div id="roi-bar-fill-new" class="h-full bg-[#A855F7] rounded-lg transition-all duration-300" style="width: 9.3%;"></div>
+            <div class="w-full h-4 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] overflow-hidden relative">
+              <div id="roi-bar-fill-new" class="h-full bg-[var(--color-accent)] rounded-[var(--radius-control)] transition-all duration-300" style="width: 9.3%;"></div>
             </div>
           </div>
 
@@ -329,56 +329,56 @@ import {
       </div>
 
       <!-- Collapsible Accordion: How this is calculated -->
-      <div class="rounded-2xl bg-[#091124] border border-white/10 overflow-hidden">
-        <button id="roi-toggle-formulas" type="button" class="w-full p-4 flex items-center justify-between text-left text-xs font-mono font-bold text-white hover:bg-white/5 transition-colors cursor-pointer">
+      <div class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] overflow-hidden">
+        <button id="roi-toggle-formulas" type="button" class="w-full p-4 flex items-center justify-between text-left text-xs font-mono font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer">
           <span class="flex items-center gap-2">
-            <HelpCircle size={15} className="text-[#A855F7]" />
+            <HelpCircle size={15} className="text-[var(--color-accent)]" />
             <span>How This is Calculated (Formulas & Logic)</span>
           </span>
-          <ChevronDown id="roi-formula-chevron" size={16} className="text-slate-400 transition-transform duration-200" />
+          <ChevronDown id="roi-formula-chevron" size={16} className="text-[var(--color-text-muted)] transition-transform duration-200" />
         </button>
 
-        <div id="roi-formulas-container" class="hidden p-5 bg-[#030712] border-t border-white/10 text-xs font-mono text-slate-300 space-y-4">
+        <div id="roi-formulas-container" class="hidden p-5 bg-[var(--color-canvas)] border-t border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] space-y-4">
           
           <div class="space-y-1">
-            <span class="text-[#A855F7] font-bold block">1. Deflected Conversations / Month</span>
-            <p class="text-slate-400 text-[11px] font-sans">
-              <code class="text-white bg-white/5 px-1.5 py-0.5 rounded">Total Monthly Tickets × (Deflection Rate % ÷ 100)</code>
+            <span class="text-[var(--color-accent)] font-semibold block">1. Deflected Conversations / Month</span>
+            <p class="text-[var(--color-text-muted)] text-[11px] font-sans">
+              <code class="text-[var(--color-text)] bg-[var(--color-surface-raised)] px-1.5 py-0.5 rounded">Total Monthly Tickets × (Deflection Rate % ÷ 100)</code>
             </p>
           </div>
 
           <div class="space-y-1">
-            <span class="text-[#A855F7] font-bold block">2. Human Agent Hours Saved / Month</span>
-            <p class="text-slate-400 text-[11px] font-sans">
-              <code class="text-white bg-white/5 px-1.5 py-0.5 rounded">(Deflected Conversations × Avg Handling Time in Mins) ÷ 60</code>
+            <span class="text-[var(--color-accent)] font-semibold block">2. Human Agent Hours Saved / Month</span>
+            <p class="text-[var(--color-text-muted)] text-[11px] font-sans">
+              <code class="text-[var(--color-text)] bg-[var(--color-surface-raised)] px-1.5 py-0.5 rounded">(Deflected Conversations × Avg Handling Time in Mins) ÷ 60</code>
             </p>
           </div>
 
           <div class="space-y-1">
-            <span class="text-[#A855F7] font-bold block">3. Gross Monthly Labor Savings</span>
-            <p class="text-slate-400 text-[11px] font-sans">
-              <code class="text-white bg-white/5 px-1.5 py-0.5 rounded">Human Hours Saved × Hourly Agent Labor Cost</code>
+            <span class="text-[var(--color-accent)] font-semibold block">3. Gross Monthly Labor Savings</span>
+            <p class="text-[var(--color-text-muted)] text-[11px] font-sans">
+              <code class="text-[var(--color-text)] bg-[var(--color-surface-raised)] px-1.5 py-0.5 rounded">Human Hours Saved × Hourly Agent Labor Cost</code>
             </p>
           </div>
 
           <div class="space-y-1">
-            <span class="text-[#A855F7] font-bold block">4. Net Monthly Savings</span>
-            <p class="text-slate-400 text-[11px] font-sans">
-              <code class="text-white bg-white/5 px-1.5 py-0.5 rounded">Gross Monthly Labor Savings − Chatbot Monthly Subscription Cost</code>
+            <span class="text-[var(--color-accent)] font-semibold block">4. Net Monthly Savings</span>
+            <p class="text-[var(--color-text-muted)] text-[11px] font-sans">
+              <code class="text-[var(--color-text)] bg-[var(--color-surface-raised)] px-1.5 py-0.5 rounded">Gross Monthly Labor Savings − Chatbot Monthly Subscription Cost</code>
             </p>
           </div>
 
           <div class="space-y-1">
-            <span class="text-[#A855F7] font-bold block">5. Financial Return on Investment (ROI %)</span>
-            <p class="text-slate-400 text-[11px] font-sans">
-              <code class="text-white bg-white/5 px-1.5 py-0.5 rounded">(Net Monthly Savings ÷ Chatbot Monthly Subscription Cost) × 100</code>
+            <span class="text-[var(--color-accent)] font-semibold block">5. Financial Return on Investment (ROI %)</span>
+            <p class="text-[var(--color-text-muted)] text-[11px] font-sans">
+              <code class="text-[var(--color-text)] bg-[var(--color-surface-raised)] px-1.5 py-0.5 rounded">(Net Monthly Savings ÷ Chatbot Monthly Subscription Cost) × 100</code>
             </p>
           </div>
 
           <div class="space-y-1">
-            <span class="text-[#A855F7] font-bold block">6. Payback Period (Months)</span>
-            <p class="text-slate-400 text-[11px] font-sans">
-              <code class="text-white bg-white/5 px-1.5 py-0.5 rounded">One-Time Implementation Cost ÷ Net Monthly Savings</code>
+            <span class="text-[var(--color-accent)] font-semibold block">6. Payback Period (Months)</span>
+            <p class="text-[var(--color-text-muted)] text-[11px] font-sans">
+              <code class="text-[var(--color-text)] bg-[var(--color-surface-raised)] px-1.5 py-0.5 rounded">One-Time Implementation Cost ÷ Net Monthly Savings</code>
             </p>
           </div>
 
@@ -577,22 +577,22 @@ import {
     // Net Monthly Card
     if (cardNetMonthly) {
       cardNetMonthly.textContent = formatCurrency(netMonthlySavings, currency);
-      cardNetMonthly.className = 'text-2xl sm:text-3xl font-extrabold font-mono tracking-tight ' + 
-        (netMonthlySavings > 0 ? 'text-emerald-400' : netMonthlySavings < 0 ? 'text-rose-400' : 'text-slate-300');
+      cardNetMonthly.className = 'text-2xl sm:text-3xl font-semibold font-mono tracking-tight ' + 
+        (netMonthlySavings > 0 ? 'text-[var(--color-success)]' : netMonthlySavings < 0 ? 'text-[var(--color-error)]' : 'text-[var(--color-text-muted)]');
     }
 
     // Annual Card
     if (cardAnnual) {
       cardAnnual.textContent = formatCurrency(annualSavings, currency);
-      cardAnnual.className = 'text-2xl sm:text-3xl font-extrabold font-mono tracking-tight ' + 
-        (annualSavings > 0 ? 'text-emerald-400' : annualSavings < 0 ? 'text-rose-400' : 'text-slate-300');
+      cardAnnual.className = 'text-2xl sm:text-3xl font-semibold font-mono tracking-tight ' + 
+        (annualSavings > 0 ? 'text-[var(--color-success)]' : annualSavings < 0 ? 'text-[var(--color-error)]' : 'text-[var(--color-text-muted)]');
     }
 
     // ROI Card
     if (cardRoi) {
       cardRoi.textContent = roiString;
-      cardRoi.className = 'text-2xl sm:text-3xl font-extrabold font-mono tracking-tight ' + 
-        (netMonthlySavings > 0 ? 'text-[#A855F7]' : netMonthlySavings < 0 ? 'text-rose-400' : 'text-slate-300');
+      cardRoi.className = 'text-2xl sm:text-3xl font-semibold font-mono tracking-tight ' + 
+        (netMonthlySavings > 0 ? 'text-[var(--color-accent)]' : netMonthlySavings < 0 ? 'text-[var(--color-error)]' : 'text-[var(--color-text-muted)]');
     }
 
     // Payback Card
@@ -617,7 +617,7 @@ import {
     if (barFillNew) {
       barFillNew.style.width = `${newPct}%`;
       barFillNew.className = 'h-full rounded-lg transition-all duration-300 ' + 
-        (newTotalCost < currentHumanCost ? 'bg-[#A855F7]' : newTotalCost > currentHumanCost ? 'bg-rose-500' : 'bg-slate-500');
+        (newTotalCost < currentHumanCost ? 'bg-[var(--color-accent)]' : newTotalCost > currentHumanCost ? 'bg-rose-500' : 'bg-slate-500');
     }
 
     if (barDiffTag) {
@@ -631,11 +631,11 @@ import {
           barDiffTag.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20 font-semibold';
         } else {
           barDiffTag.textContent = 'Break-even';
-          barDiffTag.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-slate-500/10 text-slate-300 border border-slate-500/20 font-semibold';
+          barDiffTag.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-slate-500/10 text-[var(--color-text-muted)] border border-slate-500/20 font-semibold';
         }
       } else {
         barDiffTag.textContent = '0 Support Volume';
-        barDiffTag.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-slate-500/10 text-slate-300 border border-slate-500/20 font-semibold';
+        barDiffTag.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-slate-500/10 text-[var(--color-text-muted)] border border-slate-500/20 font-semibold';
       }
     }
 
@@ -659,7 +659,7 @@ import {
         
         feedbackDesc.textContent = `At your current inputs, total monthly support costs will increase by ${formatCurrency(Math.abs(netMonthlySavings), currency)}/month. To make this chatbot cost-effective, consider negotiating subscription costs or increasing deflection rate to at least ${reqDeflection}%.`;
       } else {
-        feedbackBanner.className = 'p-4 rounded-2xl transition-all duration-300 font-mono text-xs flex items-start gap-3 border bg-slate-900 border-slate-700 text-slate-300';
+        feedbackBanner.className = 'p-4 rounded-2xl transition-all duration-300 font-mono text-xs flex items-start gap-3 border bg-[var(--color-surface)] border-[var(--color-border)] text-[var(--color-text-muted)]';
         feedbackIcon.innerHTML = '⚖️';
         feedbackTitle.textContent = 'Break-even Financial Return';
         feedbackDesc.textContent = 'Chatbot subscription costs exactly equal the labor savings generated by automated ticket deflection.';

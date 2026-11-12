@@ -2,27 +2,24 @@
 import Layout from '../../layouts/Layout.astro';
 import { toolsConfig } from '../../config/tools';
 import ToolCard from '../../components/common/ToolCard.astro';
-import { 
-  Code2, 
-  Minimize2, 
-  ArrowLeftRight, 
-  GitCompare, 
-  Type, 
-  KeyRound, 
-  Hash, 
-  FileType2, 
-  Code, 
-  BookOpen, 
-  Regex, 
-  Key, 
-  Zap, 
-  ChevronRight, 
-  ShieldCheck, 
-  Terminal, 
+import {
+  Code2,
+  Minimize2,
+  ArrowLeftRight,
+  GitCompare,
+  Type,
+  KeyRound,
+  Hash,
+  FileType2,
+  Code,
+  BookOpen,
+  Regex,
+  Key,
+  Zap,
   CaseSensitive,
   Image,
-  Scissors
-} from 'lucide-react';
+  Scissors,
+} from 'lucide-astro';
 
 export const prerender = true;
 
@@ -35,13 +32,13 @@ const { category } = Astro.params;
 const categoryNames: Record<string, string> = {
   dev: 'Developer Core Utilities',
   student: 'Student Utilities',
-  media: 'Media & WebAssembly Tools'
+  media: 'Media & WebAssembly Tools',
 };
 
 const categoryDescriptions: Record<string, string> = {
   dev: 'Developer Utilities: JSON tools, diff checkers, base64, JWT token decoders, hash generators, Markdown converters, regex & UUID generators.',
   student: 'Student & academic workflow tools: PDF merger, citation builder, word counter, and document text formatting apps.',
-  media: 'Browser-based media processing: image compression, format converters, and WASM-powered video trimming.'
+  media: 'Browser-based media processing: image compression, format converters, and WASM-powered audio trimming.',
 };
 
 const iconMap: Record<string, any> = {
@@ -60,37 +57,37 @@ const iconMap: Record<string, any> = {
   Zap,
   CaseSensitive,
   Image,
-  Scissors
+  Scissors,
 };
 
 const catTools = toolsConfig.filter((t) => t.category === category);
-const title = `${categoryNames[category] || 'Suite'} — Bugsnip | Free Online Developer Tools`;
-const description = categoryDescriptions[category] || '100% private, browser-based client-side web utilities.';
+const displayName = categoryNames[category || ''] || 'Utility Suite';
+const title = `${categoryNames[category || ''] || 'Suite'} — Bugsnip | Free Online Developer Tools`;
+const description = categoryDescriptions[category || ''] || 'Client-side browser web utilities.';
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalUrl={`https://bugsnip.com/${category}`}
->
-  <section class="py-16 md:py-24 bg-[#060b17] border-b border-white/5 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6 text-center">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
-        <Terminal size={16} strokeWidth={2} />
-        <span>BUGSNIP {category?.toUpperCase()} SUITE</span>
-      </div>
-      <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight">
-        {categoryNames[category] || category}
+<Layout title={title} description={description}>
+  <section class="w-full py-14 sm:py-20 bg-[var(--color-canvas)] border-b border-[var(--color-border)]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-4">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-[12px] text-[var(--color-text-subtle-aa)]">
+        <a href="/" class="hover:text-[var(--color-text)] transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-[var(--color-text-muted)]">{displayName}</span>
+      </nav>
+
+      <h1 class="text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.15] text-[var(--color-text)]">
+        {displayName}
       </h1>
-      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+
+      <p class="text-[16px] leading-[26px] text-[var(--color-text-muted)] max-w-[680px]">
         {description}
       </p>
     </div>
   </section>
 
-  <section class="py-16 bg-[#060b17] min-h-[60vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <section class="w-full py-12 sm:py-16 bg-[var(--color-canvas)] min-h-[60vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {catTools.map((tool) => (
           <ToolCard tool={tool} iconMap={iconMap} />
         ))}

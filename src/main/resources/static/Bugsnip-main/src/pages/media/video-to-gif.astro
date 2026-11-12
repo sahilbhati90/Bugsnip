@@ -191,30 +191,30 @@ const relatedTools = [
   type="website"
   jsonLd={jsonLdSchema}
 >
-  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+  <section class="py-8 sm:py-10 bg-[var(--color-canvas)] min-h-[90vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-10">
       
       <!-- Semantic Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
-        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+        <ol class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)]">
           <li class="inline-flex items-center">
-            <a href="/" class="hover:text-[#EAB308] transition-colors flex items-center gap-1">
+            <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
               <span>Home</span>
             </a>
           </li>
-          <li class="text-slate-600">/</li>
+          <li class="text-[var(--color-text-subtle-aa)]">/</li>
           <li class="inline-flex items-center">
-            <a href="/media" class="hover:text-[#EAB308] transition-colors">
+            <a href="/media" class="hover:text-[var(--color-accent)] transition-colors">
               <span>Media Utilities</span>
             </a>
           </li>
-          <li class="text-slate-600">/</li>
+          <li class="text-[var(--color-text-subtle-aa)]">/</li>
           <li class="inline-flex items-center">
-            <span class="text-[#EAB308] font-semibold" aria-current="page">Video to GIF Converter</span>
+            <span class="text-[var(--color-text-muted)] font-semibold" aria-current="page">Video to GIF Converter</span>
           </li>
         </ol>
 
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAB308]/10 border border-[#EAB308]/20 text-xs font-mono font-semibold text-[#EAB308] uppercase tracking-wider">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
           <Film size={14} strokeWidth={2} aria-hidden="true" />
           <span>Media Utilities • High-Fidelity GIF Engine</span>
         </div>
@@ -224,54 +224,54 @@ const relatedTools = [
       <VideoToGifComponent />
 
       <!-- Section 1: Key Features & Benefits (h2) -->
-      <div class="pt-8 border-t border-white/10 space-y-6">
+      <div class="pt-8 border-t border-[var(--color-border)] space-y-6">
         <div class="text-center max-w-3xl mx-auto space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             Why Choose Bugsnip Video to GIF Converter?
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
             A fast, high-quality, and free browser-based video converter designed to create animated GIFs from MP4, WebM, and MOV clips without watermarks or software installation.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-[#EAB308]/10 border border-[#EAB308]/20 flex items-center justify-center text-[#EAB308]">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Sparkles size={20} aria-hidden="true" />
             </div>
-            <h3 class="text-base font-bold text-white">2-Pass Palette Optimization</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">2-Pass Palette Optimization</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Generates custom color palettes per video clip using advanced quantization to ensure vibrant colors, smooth gradients, and minimal banding.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Sliders size={20} aria-hidden="true" />
             </div>
-            <h3 class="text-base font-bold text-white">Custom FPS & Dimensions</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Custom FPS & Dimensions</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Tailor frame rates (10, 12, 15, or 20 FPS) and scale dimensions (320px, 480px, or 720px) to balance animated smoothness and compact file size.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Play size={20} aria-hidden="true" />
             </div>
-            <h3 class="text-base font-bold text-white">Interactive Clip Preview</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Interactive Clip Preview</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Audition your selected video clip in real time using dual-handle timeline sliders or timestamp controls before converting to animated GIF.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <ShieldCheck size={20} aria-hidden="true" />
             </div>
-            <h3 class="text-base font-bold text-white">100% Free & No Watermarks</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">100% Free & No Watermarks</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Export unlimited clean GIF animations without registration, subscriptions, or intrusive brand watermarks stamped onto your content.
             </p>
           </div>
@@ -280,12 +280,12 @@ const relatedTools = [
       </div>
 
       <!-- Section 2: Informative Guide / How It Works (h2) -->
-      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+      <div class="p-6 sm:p-8 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
         <div class="space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             How to Convert Video to Animated GIF Online
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
             Follow this simple three-step process to transform video clips into lightweight, animated GIFs ready for messaging, social media, and documentation.
           </p>
         </div>
@@ -293,34 +293,34 @@ const relatedTools = [
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
           
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Step 1</span>
-              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">1. Upload Your Video File</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">1. Upload Your Video File</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Drag and drop any MP4, WebM, MOV, or MKV file into the dropzone or click to browse. We support video uploads up to 100MB.
             </p>
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Step 2</span>
-              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">2. Select Clip Range & Quality</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">2. Select Clip Range & Quality</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Drag the timeline handles to choose a clip up to 20 seconds, and select your preferred output resolution (320px, 480px, or 720px) and frame rate.
             </p>
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#EAB308] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Step 3</span>
-              <span class="w-8 h-px bg-[#EAB308]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">3. Convert & Download GIF</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">3. Convert & Download GIF</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Click &quot;Convert to GIF&quot; to run our 2-step palette quantization engine, view your finished animation, and download your GIF file instantly.
             </p>
           </div>
@@ -332,16 +332,16 @@ const relatedTools = [
       <div class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Related Free Media & Developer Tools
             </h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-3xl leading-relaxed">
-              Explore more media utilities on Bugsnip. If you need to extract audio or trim clips, use our <a href="/media/audio-trimmer" class="text-[#EAB308] hover:underline font-medium">Audio Trimmer &amp; Cutter</a>. To optimize visual assets, try Bugsnip&apos;s <a href="/media/image-compressor" class="text-[#EAB308] hover:underline font-medium">Image Compressor</a> or <a href="/media/image-format-converter" class="text-[#EAB308] hover:underline font-medium">Image Format Converter</a>, and customize photo dimensions with <a href="/media/crop-resize-image" class="text-[#EAB308] hover:underline font-medium">Crop &amp; Resize Image</a>.
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1 max-w-3xl leading-relaxed">
+              Explore more media utilities on Bugsnip. If you need to extract audio or trim clips, use our <a href="/media/audio-trimmer" class="text-[var(--color-accent)] hover:underline font-medium">Audio Trimmer &amp; Cutter</a>. To optimize visual assets, try Bugsnip&apos;s <a href="/media/image-compressor" class="text-[var(--color-accent)] hover:underline font-medium">Image Compressor</a> or <a href="/media/image-format-converter" class="text-[var(--color-accent)] hover:underline font-medium">Image Format Converter</a>, and customize photo dimensions with <a href="/media/crop-resize-image" class="text-[var(--color-accent)] hover:underline font-medium">Crop &amp; Resize Image</a>.
             </p>
           </div>
           <a
             href="/media"
-            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#EAB308] hover:underline shrink-0"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:underline shrink-0"
           >
             <span>View all media tools</span>
             <ChevronRight size={14} aria-hidden="true" />
@@ -354,26 +354,26 @@ const relatedTools = [
             return (
               <a
                 href={toolItem.href}
-                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#EAB308]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4 shadow-lg"
+                class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] transition-all group flex flex-col justify-between space-y-4"
               >
                 <div class="space-y-3">
                   <div class="flex items-center justify-between">
-                    <div class="w-9 h-9 rounded-xl bg-[#EAB308]/10 border border-[#EAB308]/20 flex items-center justify-center text-[#EAB308] group-hover:scale-105 transition-transform">
+                    <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-colors">
                       <Icon size={18} aria-hidden="true" />
                     </div>
-                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                    <span class="text-[10px] font-mono text-[var(--color-text-muted)] px-2 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
                       {toolItem.badge}
                     </span>
                   </div>
-                  <h3 class="text-sm font-bold text-white group-hover:text-[#EAB308] transition-colors">
+                  <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
                     {toolItem.title}
                   </h3>
-                  <p class="text-xs text-slate-400 leading-relaxed">
+                  <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
                     {toolItem.description}
                   </p>
                 </div>
 
-                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#EAB308] group-hover:translate-x-1 transition-transform">
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] transition-colors">
                   <span>Open tool</span>
                   <ArrowRight size={12} aria-hidden="true" />
                 </div>
@@ -384,30 +384,30 @@ const relatedTools = [
       </div>
 
       <!-- Section 4: Frequently Asked Questions (h2) -->
-      <div class="pt-8 border-t border-white/10 space-y-6">
+      <div class="pt-8 border-t border-[var(--color-border)] space-y-6">
         <div class="space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
-            <HelpCircle class="w-6 h-6 text-[#EAB308] shrink-0" aria-hidden="true" />
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight flex items-center gap-2.5">
+            <HelpCircle class="w-6 h-6 text-[var(--color-text-muted)] shrink-0" aria-hidden="true" />
             <span>Frequently Asked Questions about Video to GIF Converter</span>
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
             Find answers to common questions about converting video clips into animated GIFs, frame rates, color quality, and file limitations.
           </p>
         </div>
 
         <div class="space-y-3 max-w-4xl pt-2">
           {faqs.map((faq, index) => (
-            <details class="group rounded-2xl border border-white/10 bg-[#091124] overflow-hidden transition-all">
-              <summary class="flex items-center justify-between cursor-pointer p-5 bg-[#091124] hover:bg-[#0c1630] transition-colors font-semibold text-white text-sm select-none">
+            <details class="group rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden transition-all">
+              <summary class="flex items-center justify-between cursor-pointer p-5 bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] transition-colors font-semibold text-[var(--color-text)] text-sm select-none">
                 <span class="flex items-center gap-3 pr-4 text-left">
-                  <span class="text-xs font-mono text-[#EAB308] font-bold bg-[#EAB308]/10 px-2.5 py-1 rounded-md border border-[#EAB308]/20 shrink-0">
+                  <span class="text-xs font-mono text-[var(--color-text-muted)] font-semibold bg-[var(--color-surface-raised)] px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)] shrink-0">
                     Q{index + 1}
                   </span>
                   <span>{faq.question}</span>
                 </span>
-                <ChevronDown class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" aria-hidden="true" />
+                <ChevronDown class="w-5 h-5 text-[var(--color-text-muted)] shrink-0 transition-colors duration-300 group-open:rotate-180 ml-2" aria-hidden="true" />
               </summary>
-              <div class="text-slate-300 font-normal leading-relaxed px-5 pb-5 pt-1 text-xs sm:text-sm border-t border-white/5">
+              <div class="text-[var(--color-text-muted)] font-normal leading-relaxed px-5 pb-5 pt-1 text-xs sm:text-sm border-t border-[var(--color-border)]">
                 {faq.answer}
               </div>
             </details>

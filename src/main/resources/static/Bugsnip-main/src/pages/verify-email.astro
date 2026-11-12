@@ -1,4 +1,5 @@
 ---
+import { Mail, CheckCircle2, AlertCircle, X } from 'lucide-astro';
 import AuthLayout from '../layouts/AuthLayout.astro';
 ---
 
@@ -9,10 +10,7 @@ import AuthLayout from '../layouts/AuthLayout.astro';
   <div class="auth-page-container">
     <div class="auth-title-section">
       <div class="verify-icon-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#ff5722" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="4" width="20" height="16" rx="2" />
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-        </svg>
+        <Mail size={24} stroke-width={1.5} color="var(--color-accent, #ff5722)" aria-hidden="true" />
       </div>
       <h1 class="auth-title">Verify your email</h1>
       <p class="auth-subtitle">
@@ -23,35 +21,22 @@ import AuthLayout from '../layouts/AuthLayout.astro';
     <!-- Success Alert Banner -->
     <div id="verify-success-banner" class="alert-banner alert-success" style="display: none;" role="status">
       <div class="alert-banner-content">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-          <polyline points="22 4 12 14.01 9 11.01" />
-        </svg>
+        <CheckCircle2 size={18} stroke-width={1.5} aria-hidden="true" />
         <span id="verify-success-message">A fresh verification code has been dispatched to your inbox.</span>
       </div>
       <button type="button" class="alert-dismiss-btn" id="dismiss-success-banner" aria-label="Dismiss message">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
+        <X size={16} stroke-width={1.5} aria-hidden="true" />
       </button>
     </div>
 
     <!-- Error Alert Banner -->
     <div id="verify-error-banner" class="alert-banner alert-error" style="display: none;" role="alert" aria-live="assertive">
       <div class="alert-banner-content">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" />
-          <line x1="12" y1="8" x2="12" y2="12" />
-          <line x1="12" y1="16" x2="12.01" y2="16" />
-        </svg>
+        <AlertCircle size={18} stroke-width={1.5} aria-hidden="true" />
         <span id="verify-error-message">Invalid verification code. Please check and try again.</span>
       </div>
       <button type="button" class="alert-dismiss-btn" id="dismiss-error-banner" aria-label="Dismiss error">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
+        <X size={16} stroke-width={1.5} aria-hidden="true" />
       </button>
     </div>
 
@@ -130,30 +115,29 @@ import AuthLayout from '../layouts/AuthLayout.astro';
     justify-content: center;
     width: 56px;
     height: 56px;
-    background: rgba(255, 87, 34, 0.1);
+    background: var(--color-accent-subtle, rgba(255, 87, 34, 0.1));
     border: 1px solid rgba(255, 87, 34, 0.25);
-    border-radius: 16px;
+    border-radius: 14px;
     margin-bottom: 1rem;
-    box-shadow: 0 4px 12px rgba(255, 87, 34, 0.15);
   }
 
   .auth-title {
     font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-text-primary, #f8fafc);
+    font-weight: 600;
+    color: var(--color-text, #ededed);
     letter-spacing: -0.025em;
     margin: 0 0 0.375rem 0;
   }
 
   .auth-subtitle {
     font-size: 0.875rem;
-    color: var(--color-text-secondary, #94a3b8);
+    color: var(--color-text-muted, #a1a1a1);
     margin: 0;
     line-height: 1.5;
   }
 
   .email-highlight {
-    color: #f8fafc;
+    color: var(--color-text, #ededed);
     word-break: break-all;
   }
 

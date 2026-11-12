@@ -7,18 +7,19 @@ import {
   ShieldCheck,
   Layers,
 } from "lucide-react";
+import { Copy, Check } from "lucide-astro";
 ---
 
 <div class="space-y-6 min-h-[500px]">
 
   <!-- Top Mode Selection Bar -->
-  <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
+  <div class="p-5 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-4">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <label class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
-        <Key class="w-4 h-4 min-w-[16px] min-h-[16px] text-[#FF5722] shrink-0" width="16" height="16" />
+      <label class="text-xs font-mono text-[var(--color-text-muted)] font-semibold uppercase tracking-wider flex items-center gap-2">
+        <Key class="w-4 h-4 min-w-[16px] min-h-[16px] text-[var(--color-accent)] shrink-0" width="16" height="16" />
         <span>Select Generation Mode</span>
       </label>
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-emerald-500/20 text-xs font-mono text-emerald-400">
         <ShieldCheck class="w-4 h-4 min-w-[16px] min-h-[16px] text-emerald-400 shrink-0" width="16" height="16" />
         <span>crypto.getRandomValues Hardware CSPRNG</span>
       </span>
@@ -29,69 +30,69 @@ import {
   </div>
 
   <!-- Configuration Controls Bar -->
-  <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
-    <div class="flex items-center gap-2 text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider">
-      <Sliders class="w-4 h-4 min-w-[16px] min-h-[16px] text-[#FF5722] shrink-0" width="16" height="16" />
+  <div class="p-5 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-4">
+    <div class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)] font-semibold uppercase tracking-wider">
+      <Sliders class="w-4 h-4 min-w-[16px] min-h-[16px] text-[var(--color-accent)] shrink-0" width="16" height="16" />
       <span>Customization Options</span>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
 
       <!-- Batch Count Slider -->
-      <div class="space-y-1.5 bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+      <div class="space-y-1.5 bg-[var(--color-canvas)] p-3.5 rounded-[var(--radius-card)] border border-[var(--color-border)]">
         <div class="flex justify-between items-center text-xs font-mono">
-          <span class="text-slate-400">Batch Quantity:</span>
-          <span id="uuid-count-display" class="text-[#FF5722] font-bold">10 items</span>
+          <span class="text-[var(--color-text-muted)]">Batch Quantity:</span>
+          <span id="uuid-count-display" class="text-[var(--color-accent)] font-semibold">10 items</span>
         </div>
         <input id="uuid-count-slider" type="range" min="1" max="100" value="10"
           aria-label="Batch Quantity Slider"
-          class="w-full accent-[#FF5722] cursor-pointer" />
+          class="w-full accent-[var(--color-accent)] cursor-pointer" />
       </div>
 
       <!-- Key Length Panel (hidden for uuid_v4) -->
-      <div id="uuid-key-length-panel" class="hidden space-y-1.5 bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+      <div id="uuid-key-length-panel" class="hidden space-y-1.5 bg-[var(--color-canvas)] p-3.5 rounded-[var(--radius-card)] border border-[var(--color-border)]">
         <div class="flex justify-between items-center text-xs font-mono">
-          <span class="text-slate-400">Key Length:</span>
-          <span id="uuid-key-length-display" class="text-[#FF5722] font-bold">32 chars</span>
+          <span class="text-[var(--color-text-muted)]">Key Length:</span>
+          <span id="uuid-key-length-display" class="text-[var(--color-accent)] font-semibold">32 chars</span>
         </div>
         <input id="uuid-key-length-slider" type="range" min="8" max="128" step="4" value="32"
           aria-label="Key Length Slider"
-          class="w-full accent-[#FF5722] cursor-pointer" />
+          class="w-full accent-[var(--color-accent)] cursor-pointer" />
       </div>
 
       <!-- Remove Hyphens Panel (visible for uuid_v4) -->
-      <div id="uuid-no-hyphens-panel" class="space-y-1.5 bg-slate-950 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between">
-        <span class="text-xs font-mono text-slate-400">Remove Hyphens:</span>
+      <div id="uuid-no-hyphens-panel" class="space-y-1.5 bg-[var(--color-canvas)] p-3.5 rounded-[var(--radius-card)] border border-[var(--color-border)] flex items-center justify-between">
+        <span class="text-xs font-mono text-[var(--color-text-muted)]">Remove Hyphens:</span>
         <input id="uuid-remove-hyphens-cb" type="checkbox"
           aria-label="Remove Hyphens Toggle"
-          class="rounded border-slate-800 bg-slate-900 text-[#FF5722] focus:ring-0 w-4 h-4 cursor-pointer" />
+          class="rounded border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-accent)] focus:ring-0 w-4 h-4 cursor-pointer" />
       </div>
 
       <!-- Uppercase Toggle -->
-      <div class="space-y-1.5 bg-slate-950 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between">
-        <span class="text-xs font-mono text-slate-400">Uppercase Format:</span>
+      <div class="space-y-1.5 bg-[var(--color-canvas)] p-3.5 rounded-[var(--radius-card)] border border-[var(--color-border)] flex items-center justify-between">
+        <span class="text-xs font-mono text-[var(--color-text-muted)]">Uppercase Format:</span>
         <input id="uuid-uppercase-cb" type="checkbox"
           aria-label="Uppercase Format Toggle"
-          class="rounded border-slate-800 bg-slate-900 text-[#FF5722] focus:ring-0 w-4 h-4 cursor-pointer" />
+          class="rounded border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-accent)] focus:ring-0 w-4 h-4 cursor-pointer" />
       </div>
 
       <!-- Prefix Input -->
-      <div class="space-y-1.5 bg-slate-950 p-3.5 rounded-xl border border-slate-800">
-        <label for="uuid-prefix-input" class="block text-[11px] font-mono text-slate-400">Custom Prefix:</label>
+      <div class="space-y-1.5 bg-[var(--color-canvas)] p-3.5 rounded-[var(--radius-card)] border border-[var(--color-border)]">
+        <label for="uuid-prefix-input" class="block text-[11px] font-mono text-[var(--color-text-muted)]">Custom Prefix:</label>
         <input id="uuid-prefix-input" type="text" placeholder="e.g. sk_live_"
           aria-label="Custom Prefix Input"
-          class="w-full bg-slate-900 border border-slate-800 text-slate-100 font-mono text-xs px-2.5 py-1 rounded focus:outline-none focus:border-[#FF5722]" />
+          class="w-full bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs px-2.5 py-1 rounded focus:outline-none focus:border-[var(--color-accent)]" />
       </div>
 
     </div>
   </div>
 
   <!-- Output Actions Bar + Generated List -->
-  <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
+  <div class="p-5 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-4">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex items-center gap-2">
-        <h3 class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
-          <Layers class="w-4 h-4 min-w-[16px] min-h-[16px] text-[#FF5722] shrink-0" width="16" height="16" />
+        <h3 class="text-xs font-mono text-[var(--color-text-muted)] font-semibold uppercase tracking-wider flex items-center gap-2">
+          <Layers class="w-4 h-4 min-w-[16px] min-h-[16px] text-[var(--color-accent)] shrink-0" width="16" height="16" />
           <span id="uuid-results-label">Generated Results (0)</span>
         </h3>
       </div>
@@ -99,25 +100,25 @@ import {
       <div class="flex flex-wrap items-center gap-2">
         <button id="uuid-regenerate-btn"
           aria-label="Regenerate random UUIDs and keys"
-          class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-xs font-medium hover:text-white hover:bg-slate-800 transition-all flex items-center gap-1.5 cursor-pointer">
+          class="px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-medium hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-all flex items-center gap-1.5 cursor-pointer">
           <RefreshCw class="w-3.5 h-3.5 shrink-0" width="14" height="14" />
           <span>Regenerate</span>
         </button>
         <button id="uuid-copy-all-btn"
           aria-label="Copy all generated UUIDs and keys to clipboard"
-          class="px-3 py-1.5 rounded-xl bg-[#FF5722]/20 border border-[#FF5722]/30 text-[#FF5722] text-xs font-semibold hover:bg-[#FF5722]/30 transition-all flex items-center gap-1.5 cursor-pointer">
-          <svg xmlns="http://www.w3.org/2000/svg" id="uuid-copy-all-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          class="px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-accent)]/20 border border-[var(--color-accent)] text-[var(--color-accent)] text-xs font-semibold hover:bg-[#FF5722]/30 transition-all flex items-center gap-1.5 cursor-pointer">
+          <Copy id="uuid-copy-all-icon" size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" />
           <span id="uuid-copy-all-label">Copy All</span>
         </button>
         <button id="uuid-download-txt-btn"
           aria-label="Download generated keys as text file"
-          class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-xs font-medium hover:text-white hover:bg-slate-800 transition-all flex items-center gap-1.5 cursor-pointer">
+          class="px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-medium hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-all flex items-center gap-1.5 cursor-pointer">
           <Download class="w-3.5 h-3.5 shrink-0" width="14" height="14" />
           <span>.TXT</span>
         </button>
         <button id="uuid-download-json-btn"
           aria-label="Download generated keys as JSON file"
-          class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-xs font-medium hover:text-white hover:bg-slate-800 transition-all flex items-center gap-1.5 cursor-pointer">
+          class="px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-medium hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-all flex items-center gap-1.5 cursor-pointer">
           <Download class="w-3.5 h-3.5 shrink-0" width="14" height="14" />
           <span>.JSON</span>
         </button>
@@ -126,11 +127,11 @@ import {
 
     <!-- Scrollable Items Container -->
     <div id="uuid-items-container"
-      class="max-h-[360px] overflow-y-auto space-y-2 p-3 bg-slate-950 border border-slate-800 rounded-xl font-mono text-xs">
+      class="max-h-[360px] overflow-y-auto space-y-2 p-3 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] font-mono text-xs">
       <!-- Items rendered by JS -->
     </div>
 
-    <div id="uuid-footer-stats" class="text-xs text-slate-500 font-mono text-right">
+    <div id="uuid-footer-stats" class="text-xs text-[var(--color-text-subtle-aa)] font-mono text-right">
       Total items generated: 0 • Hardware RNG Enabled
     </div>
   </div>
@@ -139,15 +140,18 @@ import {
 
 <style>
   select, input, textarea {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-    border-color: #1e293b !important;
+    background-color: var(--color-surface) !important;
+    color: var(--color-text) !important;
+    border-color: var(--color-border) !important;
   }
   option {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
+    background-color: var(--color-surface) !important;
+    color: var(--color-text) !important;
   }
 </style>
+
+<template id="uuid-tpl-copy"><Copy size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" /></template>
+<template id="uuid-tpl-check"><Check size={14} stroke-width={1.5} color="var(--color-success)" class="shrink-0" aria-hidden="true" /></template>
 
 <script>
   function initUuidGeneratorTool() {
@@ -168,8 +172,8 @@ import {
       { id: 'high_entropy_token', label: 'High Entropy' }
     ];
 
-    const ICON_COPY = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
-    const ICON_CHECK = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="m5 12 5 5L20 7"/></svg>`;
+    const ICON_COPY = document.getElementById('uuid-tpl-copy')?.innerHTML || '';
+    const ICON_CHECK = document.getElementById('uuid-tpl-check')?.innerHTML || '';
 
     function generateCryptoRandomBytes(n: number): Uint8Array {
       const bytes = new Uint8Array(n);
@@ -242,13 +246,13 @@ import {
       if (footer) footer.textContent = `Total items generated: ${items.length} • Hardware RNG Enabled`;
 
       container.innerHTML = items.map((item, idx) => `
-        <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/70 border border-slate-800/80 hover:border-slate-700 transition-colors group">
+        <div class="flex items-center justify-between p-2.5 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border)] transition-colors group">
           <div class="flex items-center gap-3 overflow-hidden">
-            <span class="text-slate-500 text-[11px] w-6 shrink-0 text-right font-bold">#${idx + 1}</span>
-            <span class="text-[#FF5722] font-semibold truncate select-all">${item}</span>
+            <span class="text-[var(--color-text-subtle-aa)] text-[11px] w-6 shrink-0 text-right font-semibold">#${idx + 1}</span>
+            <span class="text-[var(--color-accent)] font-semibold truncate select-all">${item}</span>
           </div>
           <button data-copy-idx="${idx}"
-            class="p-1.5 rounded-md bg-slate-950 text-slate-400 hover:text-[#FF5722] hover:bg-slate-800 transition-all shrink-0 cursor-pointer"
+            class="p-1.5 rounded-md bg-[var(--color-canvas)] text-[var(--color-text-muted)] hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-raised)] transition-all shrink-0 cursor-pointer"
             title="Copy string">
             ${ICON_COPY}
           </button>
@@ -272,8 +276,8 @@ import {
         <button data-mode="${m.id}"
           class="p-3 rounded-xl border text-xs font-mono font-semibold text-center transition-all cursor-pointer ${
             mode === m.id
-              ? 'bg-[#FF5722]/20 border-[#FF5722]/50 text-[#FF5722] shadow-md'
-              : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+              ? 'bg-[var(--color-accent)]/20 border-[var(--color-accent)]/50 text-[var(--color-accent)] shadow-md'
+              : 'bg-[var(--color-canvas)] border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:border-[var(--color-border)]'
           }">${m.label}</button>
       `).join('');
 

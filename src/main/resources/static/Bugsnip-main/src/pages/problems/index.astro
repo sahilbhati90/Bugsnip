@@ -1,4 +1,5 @@
 ---
+import { Search, ChevronRight } from 'lucide-astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 interface ProblemSummary {
@@ -45,30 +46,35 @@ const hardCount = initialProblems.filter((p) => p.difficulty?.toUpperCase() === 
   <div class="problems-page">
     <!-- Header banner -->
     <div class="problems-header">
-      <div>
+      <div class="header-copy">
         <div class="user-greeting" id="user-greeting-banner" style="display: none;">
-          Welcome, <span id="user-welcome-name" class="highlight-name">Developer</span>! 👋
+          Signed in as <span id="user-welcome-name" class="highlight-name">Developer</span>
         </div>
         <h1 class="page-title">Coding Problems</h1>
-        <p class="page-description">Practice algorithm problems, hone data structures, and execute your code securely with Judge0.</p>
+        <p class="page-description">
+          Practice data structures and algorithmic problem solving with multi-language test execution.
+        </p>
       </div>
 
-      <div class="header-stats">
-        <div class="stat-card">
-          <span class="stat-value" id="stat-total">{totalCount}</span>
+      <div class="header-stats" aria-label="Problem counts by difficulty">
+        <div class="stat-item">
           <span class="stat-label">Total</span>
+          <span class="stat-value" id="stat-total">{totalCount}</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value text-emerald-400" id="stat-easy">{easyCount}</span>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
           <span class="stat-label">Easy</span>
+          <span class="stat-value diff-easy" id="stat-easy">{easyCount}</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value text-amber-400" id="stat-medium">{mediumCount}</span>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
           <span class="stat-label">Medium</span>
+          <span class="stat-value diff-medium" id="stat-medium">{mediumCount}</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-value text-rose-400" id="stat-hard">{hardCount}</span>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
           <span class="stat-label">Hard</span>
+          <span class="stat-value diff-hard" id="stat-hard">{hardCount}</span>
         </div>
       </div>
     </div>
@@ -77,19 +83,17 @@ const hardCount = initialProblems.filter((p) => p.difficulty?.toUpperCase() === 
     <div class="table-container">
       <div class="table-toolbar">
         <div class="search-box">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
+          <Search size={15} stroke-width={1.5} class="search-icon" aria-hidden="true" />
           <input
             type="text"
             id="problem-search-input"
-            placeholder="Search problems by name or tag..."
+            placeholder="Search by title or tag..."
             class="search-input"
+            aria-label="Search coding problems"
           />
         </div>
 
-        <div class="filter-pills" id="difficulty-filters">
+        <div class="filter-pills" id="difficulty-filters" role="group" aria-label="Filter by difficulty">
           <button type="button" class="filter-pill active" data-difficulty="ALL">All</button>
           <button type="button" class="filter-pill" data-difficulty="EASY">Easy</button>
           <button type="button" class="filter-pill" data-difficulty="MEDIUM">Medium</button>
@@ -98,70 +102,71 @@ const hardCount = initialProblems.filter((p) => p.difficulty?.toUpperCase() === 
       </div>
 
       {fetchError && (
-        <div class="error-banner">
-          <p>Failed to connect to backend server. Please make sure the Spring Boot service is running.</p>
+        <div class="error-banner" role="alert">
+          <p>Failed to connect to backend server. Verify the Spring Boot API is running.</p>
           <button type="button" onclick="window.location.reload()" class="retry-btn">Retry</button>
         </div>
       )}
 
-      <table class="problems-table" id="problems-table">
-        <thead>
-          <tr>
-            <th class="col-id">#</th>
-            <th class="col-title">Title</th>
-            <th class="col-tags">Tags</th>
-            <th class="col-difficulty">Difficulty</th>
-            <th class="col-action">Action</th>
-          </tr>
-        </thead>
-        <tbody id="problems-tbody">
-          {initialProblems.map((prob) => (
-            <tr
-              class="problem-row"
-              data-id={prob.id}
-              data-title={prob.title.toLowerCase()}
-              data-difficulty={prob.difficulty.toUpperCase()}
-              data-tags={(prob.tags || []).join(',').toLowerCase()}
-            >
-              <td class="col-id">{prob.id}</td>
-              <td class="col-title">
-                <a href={`/problems/${prob.slug}`} class="problem-title-link">
-                  {prob.title}
-                </a>
-              </td>
-              <td class="col-tags">
-                <div class="tags-container">
-                  {prob.tags && prob.tags.map((tag) => (
-                    <span class="category-tag">{tag}</span>
-                  ))}
-                </div>
-              </td>
-              <td class="col-difficulty">
-                <span class={`difficulty-badge difficulty-${prob.difficulty.toLowerCase()}`}>
-                  {prob.difficulty}
-                </span>
-              </td>
-              <td class="col-action">
-                <a href={`/problems/${prob.slug}`} class="solve-btn">
-                  Solve
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </a>
-              </td>
+      <div class="table-scroll">
+        <table class="problems-table" id="problems-table">
+          <thead>
+            <tr>
+              <th class="col-id">#</th>
+              <th class="col-title">Title</th>
+              <th class="col-tags">Tags</th>
+              <th class="col-difficulty">Difficulty</th>
+              <th class="col-status">Status</th>
+              <th class="col-action">Action</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody id="problems-tbody">
+            {initialProblems.map((prob) => (
+              <tr
+                class="problem-row"
+                data-id={prob.id}
+                data-title={prob.title.toLowerCase()}
+                data-difficulty={prob.difficulty.toUpperCase()}
+                data-tags={(prob.tags || []).join(',').toLowerCase()}
+              >
+                <td class="col-id">{prob.id}</td>
+                <td class="col-title">
+                  <a href={`/problems/${prob.slug}`} class="problem-title-link">
+                    {prob.title}
+                  </a>
+                </td>
+                <td class="col-tags">
+                  <div class="tags-container">
+                    {prob.tags && prob.tags.map((tag) => (
+                      <span class="category-tag">{tag}</span>
+                    ))}
+                  </div>
+                </td>
+                <td class="col-difficulty">
+                  <span class={`difficulty-badge difficulty-${prob.difficulty.toLowerCase()}`}>
+                    {prob.difficulty}
+                  </span>
+                </td>
+                <td class="col-status">
+                  <span class="status-dash" title="Attempt status">—</span>
+                </td>
+                <td class="col-action">
+                  <a href={`/problems/${prob.slug}`} class="solve-btn">
+                    <span>Solve</span>
+                    <ChevronRight size={14} stroke-width={1.5} aria-hidden="true" />
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <!-- Empty Filter State -->
       <div id="no-problems-state" class="empty-state" style="display: none;">
-        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon">
-          <circle cx="11" cy="11" r="8" />
-          <line x1="21" y1="21" x2="16.65" y2="16.65" />
-        </svg>
-        <p class="empty-title">No problems found</p>
-        <p class="empty-desc">No problems matched your search criteria or difficulty filter.</p>
+        <Search size={28} stroke-width={1.5} class="empty-icon" aria-hidden="true" />
+        <p class="empty-title">No matching problems</p>
+        <p class="empty-desc">No challenges matched your search query or difficulty filter.</p>
         <button type="button" id="clear-filters-btn" class="clear-filters-btn">Clear Filters</button>
       </div>
     </div>
@@ -170,356 +175,477 @@ const hardCount = initialProblems.filter((p) => p.difficulty?.toUpperCase() === 
 
 <style>
   .problems-page {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 72px;
+    color: var(--color-text);
   }
 
   .problems-header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    gap: 24px;
     flex-wrap: wrap;
-    gap: 1.5rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .header-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .user-greeting {
-    font-size: 0.875rem;
-    color: var(--color-text-secondary, #94a3b8);
-    margin-bottom: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--color-text-muted);
+    letter-spacing: 0.02em;
   }
 
   .highlight-name {
-    color: var(--color-brand-primary, #ff5722);
-    font-weight: 600;
+    color: var(--color-text);
+    font-weight: 500;
   }
 
   .page-title {
-    font-size: 1.875rem;
-    font-weight: 700;
-    color: var(--color-text-primary, #f8fafc);
-    letter-spacing: -0.025em;
-    margin: 0 0 0.5rem 0;
+    margin: 0;
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
   }
 
   .page-description {
-    font-size: 0.9375rem;
-    color: var(--color-text-secondary, #94a3b8);
     margin: 0;
-    max-width: 580px;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--color-text-muted);
+    max-width: 560px;
   }
 
   .header-stats {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    height: 48px;
+    padding: 0 8px;
   }
 
-  .stat-card {
-    background-color: rgba(15, 23, 42, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius-md, 10px);
-    padding: 0.65rem 1.1rem;
+  .stat-item {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 65px;
+    align-items: baseline;
+    gap: 8px;
+    padding: 0 12px;
   }
 
-  .stat-value {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-text-primary, #f8fafc);
+  .stat-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--color-border);
   }
 
   .stat-label {
-    font-size: 0.75rem;
-    color: var(--color-text-muted, #64748b);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-subtle-aa);
   }
 
+  .stat-value {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+  }
+
+  .stat-value.diff-easy {
+    color: var(--color-diff-easy);
+  }
+
+  .stat-value.diff-medium {
+    color: var(--color-diff-medium);
+  }
+
+  .stat-value.diff-hard {
+    color: var(--color-diff-hard);
+  }
+
+  /* Table Container */
   .table-container {
-    background: rgba(15, 23, 42, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius-lg, 16px);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-panel);
     overflow: hidden;
   }
 
   .table-toolbar {
-    padding: 1rem 1.25rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border);
+    gap: 12px;
     flex-wrap: wrap;
-    gap: 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--color-surface);
   }
 
   .search-box {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    background: rgba(10, 16, 30, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--radius-md, 10px);
-    padding: 0 0.75rem;
-    height: 2.25rem;
-    color: var(--color-text-muted, #64748b);
-    width: 290px;
+    gap: 8px;
+    height: 36px;
+    background: var(--color-canvas);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    padding: 0 12px;
+    flex: 1;
+    max-width: 340px;
+    min-width: 220px;
+    transition: border-color 150ms ease;
+  }
+
+  .search-box:focus-within {
+    border-color: var(--color-accent);
+  }
+
+  .search-icon {
+    color: var(--color-text-subtle-aa);
+    flex-shrink: 0;
   }
 
   .search-input {
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--color-text-primary, #f8fafc);
-    font-size: 0.8125rem;
     width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 13px;
+    outline: none;
   }
 
   .search-input::placeholder {
-    color: var(--color-text-muted, #64748b);
+    color: var(--color-text-subtle-aa);
   }
 
   .filter-pills {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 6px;
+    flex-wrap: wrap;
   }
 
   .filter-pill {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--color-text-secondary, #94a3b8);
-    padding: 0.3125rem 0.85rem;
-    border-radius: var(--radius-sm, 6px);
-    font-size: 0.75rem;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-border);
+    background: var(--color-canvas);
+    color: var(--color-text-muted);
+    font-size: 13px;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
   }
 
-  .filter-pill:hover,
-  .filter-pill.active {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--color-text-primary, #f8fafc);
-    border-color: rgba(255, 255, 255, 0.2);
+  .filter-pill:hover {
+    color: var(--color-text);
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-raised);
   }
 
   .filter-pill.active {
-    background: rgba(255, 87, 34, 0.15);
-    color: #ff5722;
-    border-color: rgba(255, 87, 34, 0.4);
+    background: var(--color-surface-raised);
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+  }
+
+  .error-banner {
+    margin: 16px;
+    padding: 12px 16px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-border);
+    background: var(--color-diff-hard-bg);
+    color: var(--color-diff-hard);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .error-banner p {
+    margin: 0;
+  }
+
+  .retry-btn {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
   }
 
   .problems-table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
-    font-size: 0.875rem;
   }
 
-  .problems-table th {
-    padding: 0.875rem 1.25rem;
-    font-weight: 600;
-    color: var(--color-text-muted, #64748b);
-    font-size: 0.75rem;
+  .problems-table thead th {
+    padding: 10px 16px;
+    background: var(--color-surface-raised);
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    background: rgba(8, 12, 20, 0.4);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    white-space: nowrap;
   }
 
-  .problems-table td {
-    padding: 1.1rem 1.25rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-    color: var(--color-text-secondary, #94a3b8);
+  .problem-row {
+    height: 44px;
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color 150ms ease;
+  }
+
+  .problem-row:last-child {
+    border-bottom: none;
   }
 
   .problem-row:hover {
-    background: rgba(255, 255, 255, 0.025);
+    background: var(--color-surface-raised);
+  }
+
+  .problems-table tbody td {
+    padding: 10px 16px;
+    vertical-align: middle;
+    font-size: 14px;
   }
 
   .col-id {
-    width: 50px;
-    color: var(--color-text-muted, #64748b);
-    font-size: 0.8125rem;
-  }
-
-  .col-title {
-    font-weight: 500;
+    width: 56px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-subtle-aa);
   }
 
   .problem-title-link {
-    color: var(--color-text-primary, #f8fafc);
-    text-decoration: none;
+    color: var(--color-text);
     font-weight: 500;
-    transition: color 0.15s ease;
+    text-decoration: none;
+    transition: color 150ms ease;
   }
 
   .problem-title-link:hover {
-    color: var(--color-brand-primary, #ff5722);
+    color: var(--color-accent);
   }
 
   .tags-container {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 6px;
   }
 
   .category-tag {
-    font-size: 0.7rem;
-    color: var(--color-text-secondary, #94a3b8);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 0.125rem 0.5rem;
-    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--color-text-muted);
+    white-space: nowrap;
   }
 
   .difficulty-badge {
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.2rem 0.55rem;
-    border-radius: var(--radius-xs, 4px);
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 500;
+    text-transform: capitalize;
   }
 
   .difficulty-easy {
-    background: rgba(16, 185, 129, 0.12);
-    color: #10b981;
-    border: 1px solid rgba(16, 185, 129, 0.25);
+    color: var(--color-diff-easy);
+    background: var(--color-diff-easy-bg);
   }
 
   .difficulty-medium {
-    background: rgba(245, 158, 11, 0.12);
-    color: #f59e0b;
-    border: 1px solid rgba(245, 158, 11, 0.25);
+    color: var(--color-diff-medium);
+    background: var(--color-diff-medium-bg);
   }
 
   .difficulty-hard {
-    background: rgba(239, 68, 68, 0.12);
-    color: #ef4444;
-    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: var(--color-diff-hard);
+    background: var(--color-diff-hard-bg);
+  }
+
+  .col-status {
+    width: 84px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--color-text-subtle-aa);
   }
 
   .col-action {
-    width: 90px;
+    width: 112px;
     text-align: right;
   }
 
   .solve-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: #f8fafc;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 0.35rem 0.75rem;
-    border-radius: var(--radius-sm, 6px);
+    justify-content: center;
+    gap: 4px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 500;
     text-decoration: none;
-    transition: all 0.15s ease;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
   }
 
   .solve-btn:hover {
-    background: var(--color-brand-primary, #ff5722);
-    border-color: var(--color-brand-primary, #ff5722);
-    color: #ffffff;
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   .empty-state {
-    padding: 3.5rem 1rem;
-    text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    text-align: center;
+    padding: 56px 24px;
+    gap: 10px;
   }
 
   .empty-icon {
-    color: var(--color-text-muted, #64748b);
-    margin-bottom: 0.5rem;
-    opacity: 0.5;
+    color: var(--color-text-subtle-aa);
   }
 
   .empty-title {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--color-text-primary, #f8fafc);
     margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text);
   }
 
   .empty-desc {
-    font-size: 0.8125rem;
-    color: var(--color-text-muted, #64748b);
-    margin: 0 0 1rem 0;
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-text-muted);
+    max-width: 360px;
   }
 
   .clear-filters-btn {
-    font-size: 0.75rem;
+    margin-top: 8px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 13px;
     font-weight: 500;
-    color: var(--color-brand-primary, #ff5722);
-    background: rgba(255, 87, 34, 0.1);
-    border: 1px solid rgba(255, 87, 34, 0.25);
-    padding: 0.375rem 0.875rem;
-    border-radius: var(--radius-sm, 6px);
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background-color 150ms ease, border-color 150ms ease;
   }
 
   .clear-filters-btn:hover {
-    background: rgba(255, 87, 34, 0.2);
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-strong);
   }
 
-  .error-banner {
-    padding: 1rem 1.25rem;
-    background: rgba(239, 68, 68, 0.12);
-    border-bottom: 1px solid rgba(239, 68, 68, 0.25);
-    color: #fca5a5;
-    font-size: 0.8125rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+  @media (max-width: 640px) {
+    .problems-page {
+      padding: 28px 16px 56px;
+    }
 
-  .retry-btn {
-    background: rgba(239, 68, 68, 0.2);
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    color: #fca5a5;
-    padding: 0.25rem 0.65rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    cursor: pointer;
-  }
+    .header-stats {
+      width: 100%;
+      height: auto;
+      padding: 8px 4px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 0;
+    }
 
-  @media (max-width: 768px) {
-    .col-tags {
+    .stat-item {
+      padding: 4px 10px;
+    }
+
+    .problems-table thead th,
+    .problems-table tbody td {
+      padding: 8px 8px;
+    }
+
+    .col-id {
+      width: 36px;
+    }
+
+    .col-action {
+      width: 84px;
+    }
+
+    .col-tags,
+    .col-status {
       display: none;
     }
   }
 </style>
 
 <script>
-  import { getCurrentUser } from '../../lib/auth';
+  import { resolveAuthState, subscribeAuthState } from '../../lib/auth';
 
-  async function checkUserSession() {
-    try {
-      const user = await getCurrentUser();
-      if (user) {
-        const banner = document.getElementById('user-greeting-banner');
-        const nameEl = document.getElementById('user-welcome-name');
-        if (banner && nameEl) {
-          nameEl.textContent = user.name || user.email?.split('@')[0] || 'Developer';
-          banner.style.display = 'block';
-        }
+  let unsubscribeGreeting: (() => void) | null = null;
+
+  function checkUserSession() {
+    unsubscribeGreeting?.();
+    const banner = document.getElementById('user-greeting-banner');
+    const nameEl = document.getElementById('user-welcome-name');
+
+    unsubscribeGreeting = subscribeAuthState((snapshot) => {
+      if (!banner || !nameEl) return;
+      if (snapshot.status === 'authenticated' && snapshot.user) {
+        nameEl.textContent = snapshot.user.name || 'Developer';
+        banner.style.display = 'block';
+      } else {
+        banner.style.display = 'none';
       }
-    } catch {
-      // Ignore
-    }
+    });
+
+    void resolveAuthState();
   }
 
   function setupFilters() {

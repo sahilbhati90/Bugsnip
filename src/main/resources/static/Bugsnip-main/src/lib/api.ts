@@ -1,3 +1,5 @@
+import { clearAuthHint } from './authHint';
+
 export class ApiError extends Error {
   status: number;
   data?: any;
@@ -73,6 +75,7 @@ export async function apiFetch<T = any>(
     }
 
     if (response.status === 401 && typeof window !== 'undefined') {
+      clearAuthHint(true, true);
       const cleanPath = path.startsWith('/') ? path : `/${path}`;
       // Ignore /api/me and /api/auth/login to allow normal login flow and check routines
       if (!cleanPath.startsWith('/api/me') && !cleanPath.startsWith('/api/auth/login')) {

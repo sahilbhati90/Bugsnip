@@ -53,7 +53,7 @@ const tool = toolsConfig.find((t) => t.slug === 'black-white-filter' || t.id ===
     },
     {
       question: 'Can I adjust the filter strength and intensity?',
-      answer: 'Yes! You can use the Filter Intensity slider (0% to 100%) to seamlessly blend the black and white effect with your original photo for subtle monochrome desaturation.'
+      answer: 'Yes. You can use the Filter Intensity slider (0% to 100%) to blend the black and white effect evenly with your original photo for subtle monochrome desaturation.'
     },
     {
       question: 'Which image formats are supported for input and export?',
@@ -181,30 +181,30 @@ const relatedTools = [
   type="website"
   jsonLd={jsonLdSchema}
 >
-  <section class="py-8 sm:py-10 bg-[#060b17] min-h-[90vh]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+  <section class="py-8 sm:py-10 bg-[var(--color-canvas)] min-h-[90vh]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-10">
       
       <!-- Semantic Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
-        <ol class="flex items-center gap-2 text-xs font-mono text-slate-400">
+        <ol class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)]">
           <li class="inline-flex items-center">
-            <a href="/" class="hover:text-[#FFB900] transition-colors flex items-center gap-1">
+            <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
               <span>Home</span>
             </a>
           </li>
-          <li class="text-slate-600">/</li>
+          <li class="text-[var(--color-text-subtle-aa)]">/</li>
           <li class="inline-flex items-center">
-            <a href="/media" class="hover:text-[#FFB900] transition-colors">
+            <a href="/media" class="hover:text-[var(--color-accent)] transition-colors">
               <span>Media Utilities</span>
             </a>
           </li>
-          <li class="text-slate-600">/</li>
+          <li class="text-[var(--color-text-subtle-aa)]">/</li>
           <li class="inline-flex items-center">
-            <span class="text-[#FFB900] font-semibold" aria-current="page">Black &amp; White Filter</span>
+            <span class="text-[var(--color-text-muted)] font-semibold" aria-current="page">Black &amp; White Filter</span>
           </li>
         </ol>
 
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFB900]/10 border border-[#FFB900]/20 text-xs font-mono font-semibold text-[#FFB900] uppercase tracking-wider">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
           <ShieldCheck size={14} strokeWidth={2} />
           <span>Media Utilities • HTML5 Canvas Engine</span>
         </div>
@@ -214,54 +214,54 @@ const relatedTools = [
       <BlackWhiteFilterTool hideSeoSection={true} />
 
       <!-- Section 1: Key Features & Benefits (h2) -->
-      <div class="pt-8 border-t border-white/10 space-y-6">
+      <div class="pt-8 border-t border-[var(--color-border)] space-y-6">
         <div class="text-center max-w-3xl mx-auto space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             Why Choose Bugsnip Black & White Filter?
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)]">
             A fast, private, and versatile browser-based photo editor for converting color photos into monochrome and grayscale styles.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Lock size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">100% Client-Side Privacy</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">100% Client-Side Privacy</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               All luminance calculations and canvas pixel processing happen directly in your browser. Your images are never uploaded to remote servers.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900]">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Moon size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Multiple Grayscale Modes</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Multiple Grayscale Modes</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Choose from preset filter algorithms including Classic Grayscale, High Contrast Monochrome, Warm Vintage Sepia, and Threshold B&W.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Sliders size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Intensity & Tone Control</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Fine-tune the Filter Intensity slider (0% to 100%) to blend monochrome desaturation seamlessly with your original image colors.
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Intensity & Tone Control</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
+              Fine-tune the Filter Intensity slider (0% to 100%) to blend monochrome desaturation directly with your original image colors.
             </p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-[#091124] border border-white/10 space-y-3 shadow-lg hover:border-white/20 transition-all">
-            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+          <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 hover:border-[var(--color-border-strong)] transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
               <Sun size={20} />
             </div>
-            <h3 class="text-base font-bold text-white">Live Side-by-Side Preview</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-base font-semibold text-[var(--color-text)]">Live Side-by-Side Preview</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Compare original color graphics and filtered monochrome renders side by side in real-time before exporting your file.
             </p>
           </div>
@@ -270,12 +270,12 @@ const relatedTools = [
       </div>
 
       <!-- Section 2: Informative Guide / How It Works (h2) -->
-      <div class="p-6 sm:p-8 rounded-3xl bg-[#091124] border border-white/10 space-y-6 shadow-xl">
+      <div class="p-6 sm:p-8 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
         <div class="space-y-2">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+          <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
             How to Make an Image Black and White
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
             Easily convert color photographs into high-contrast monochrome or grayscale in three simple steps.
           </p>
         </div>
@@ -283,34 +283,34 @@ const relatedTools = [
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
           
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Step 1</span>
-              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">1. Upload Photo</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">1. Upload Photo</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Drag and drop any PNG, JPG, JPEG, or WebP photo into the upload dropzone or click "Try sample photo".
             </p>
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Step 2</span>
-              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">2. Select Filter Mode & Intensity</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">2. Select Filter Mode & Intensity</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Select a filter style (Grayscale, High Contrast, Sepia, or Threshold) and adjust the intensity slider to control desaturation.
             </p>
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#FFB900] uppercase tracking-wider">
+            <div class="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               <span>Step 3</span>
-              <span class="w-8 h-px bg-[#FFB900]/40"></span>
+              <span class="w-8 h-px bg-[var(--color-border-strong)]"></span>
             </div>
-            <h3 class="text-sm font-bold text-white">3. Preview & Download</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">3. Preview & Download</h3>
+            <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
               Inspect the live side-by-side preview and click "Download Filtered Image" to save your high-resolution monochrome photo instantly.
             </p>
           </div>
@@ -322,16 +322,16 @@ const relatedTools = [
       <div class="space-y-6">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+            <h2 class="text-xl md:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Related Free Media & Developer Tools
             </h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
               Explore more browser-based utilities with 100% private, client-side processing. If you need to mirror your photo, try Bugsnip's Flip Image tool.
             </p>
           </div>
           <a
             href="/media"
-            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] hover:underline"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:underline"
           >
             <span>View all media tools</span>
             <ChevronRight size={14} />
@@ -344,26 +344,26 @@ const relatedTools = [
             return (
               <a
                 href={toolItem.href}
-                class="p-5 rounded-2xl bg-[#091124] border border-white/10 hover:border-[#FFB900]/40 hover:bg-[#0c1630] transition-all group flex flex-col justify-between space-y-4"
+                class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] transition-all group flex flex-col justify-between space-y-4"
               >
                 <div class="space-y-3">
                   <div class="flex items-center justify-between">
-                    <div class="w-9 h-9 rounded-xl bg-[#FFB900]/10 border border-[#FFB900]/20 flex items-center justify-center text-[#FFB900] group-hover:scale-105 transition-transform">
+                    <div class="w-9 h-9 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-colors">
                       <Icon size={18} />
                     </div>
-                    <span class="text-[10px] font-mono text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5">
+                    <span class="text-[10px] font-mono text-[var(--color-text-muted)] px-2 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]">
                       {toolItem.badge}
                     </span>
                   </div>
-                  <h3 class="text-sm font-bold text-white group-hover:text-[#FFB900] transition-colors">
+                  <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
                     {toolItem.title}
                   </h3>
-                  <p class="text-xs text-slate-400 leading-relaxed">
+                  <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
                     {toolItem.description}
                   </p>
                 </div>
 
-                <div class="inline-flex items-center gap-1 text-xs font-mono text-[#FFB900] group-hover:translate-x-1 transition-transform">
+                <div class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] transition-colors">
                   <span>Open tool</span>
                   <ArrowRight size={12} />
                 </div>

@@ -1,94 +1,81 @@
 ---
-import { ChevronDown, BookOpen } from 'lucide-react';
+import { toolsConfig } from '../../config/tools';
 
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
+const totalTools = toolsConfig.length;
 
-const homeFaqs: FaqItem[] = [
+const homeFaqs = [
   {
-    question: "Are my files or code snippets uploaded to any server?",
-    answer: "Absolutely not. Bugsnip operates on a 100% Client-Side Architecture. Whether you are formatting JSON, compressing an image, or merging PDFs, all processing happens locally inside your browser using Web APIs and WebAssembly (Wasm). Your data never leaves your device."
+    q: 'Are files uploaded to Bugsnip servers when using the utilities?',
+    a: 'No. Client-side utilities parse JSON, inspect JWT tokens, merge PDFs, compress images, and hash strings directly in browser memory using JavaScript, Canvas, Web Crypto, and WebAssembly.',
   },
   {
-    question: "Is Bugsnip completely free to use?",
-    answer: "Yes, Bugsnip is 100% free with no hidden paywalls, no usage limits, and no credit card required."
+    q: 'Do utilities require signing in or hitting usage quotas?',
+    a: `All ${totalTools} utilities work without creating an account and have no daily rate limits or output watermarks. Sign-in is only used for tracking problem submissions.`,
   },
   {
-    question: "Do I need to create an account or sign up?",
-    answer: "No sign-ups or logins required. You can access and use every single tool instantly without giving away your email or personal information."
+    q: 'How does Bugsnip support confidential tokens or internal API payloads?',
+    a: 'Because decoding JWT claims, comparing diffs, and computing SHA hashes never trigger background API calls, payloads never leave your browser session.',
   },
   {
-    question: "Can I use Bugsnip tools offline?",
-    answer: "Yes! Once you load the webpage, the tools are cached and run entirely inside your browser's runtime. You can continue using them even if you lose your internet connection."
+    q: 'Which document and image formats are supported locally?',
+    a: 'You can process JSON, XML, CSV, Excel spreadsheets, Markdown, HTML, PDF files, SVG, PNG, JPEG, WebP, HEIC images, and common audio/video clips.',
   },
   {
-    question: "How is Bugsnip so fast compared to other online tool sites?",
-    answer: "Traditional utility websites send your files to a remote server, process them, and send them back—causing latency and network bottlenecks. Bugsnip executes code directly on your computer’s CPU using optimized browser APIs, delivering instant, zero-latency results."
+    q: 'How can I open a specific tool quickly?',
+    a: 'Press Ctrl+K (or Cmd+K on macOS) from anywhere on the site to open quick search, jump by keyword, or navigate directly via /dev, /student, /media, and /ai.',
   },
   {
-    question: "Are there any file size restrictions?",
-    answer: "Since processing relies on your own device's system memory (RAM) rather than our server limits, you can process significantly larger files without server timeout errors."
-  }
+    q: 'Does Bugsnip include programming practice problems?',
+    a: 'Yes. The Problems workspace includes algorithm challenges with a code editor, test case runner, resizable split panes, and multi-language execution.',
+  },
 ];
 
 const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": homeFaqs.map((faq) => ({
-    "@type": "Question",
-    "name": faq.question,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": faq.answer
-    }
-  }))
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a,
+    },
+  })),
 };
 ---
 
-<section id="faq-section" class="py-24 bg-[#060b17] relative overflow-hidden border-b border-white/5">
-  <!-- Glow Accent Background -->
-  <div class="absolute top-1/2 right-0 w-96 h-96 bg-[#FF5722]/10 rounded-full blur-[140px] pointer-events-none"></div>
-
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
-    
-    <!-- Section Header -->
-    <div class="text-center space-y-4">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF5722]/10 border border-[#FF5722]/20 text-xs font-mono font-semibold text-[#FF5722] uppercase tracking-wider">
-        <BookOpen size={14} strokeWidth={2} className="text-[#FF5722]" />
-        <span>GENERAL & ARCHITECTURE FAQS</span>
-      </div>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-        Frequently Asked Questions
+<section id="faq-section" class="w-full bg-[var(--color-canvas)] border-b border-[var(--color-border)] py-16 lg:py-24">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-10">
+    <div class="space-y-2 max-w-[640px]">
+      <p class="font-mono text-[12px] leading-4 uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+        Frequently asked questions
+      </p>
+      <h2 class="text-[28px] sm:text-[32px] font-semibold tracking-[-0.02em] leading-[1.2] text-[var(--color-text)]">
+        Common technical questions
       </h2>
-      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        Everything you need to know about Bugsnip’s 100% client-side architecture, zero server uploads, and browser performance.
+      <p class="text-[14px] leading-[22px] text-[var(--color-text-muted)]">
+        How client-side execution, file handling, and the coding workspace operate.
       </p>
     </div>
 
-    <!-- Accordion List -->
-    <div class="space-y-4">
-      {homeFaqs.map((faq, index) => (
-        <details class="group rounded-2xl bg-[#091124] border border-white/10 p-6 transition-all duration-200 hover:border-white/20 [&[open]]:bg-[#0b142b] [&[open]]:border-[#FF5722]/40 shadow-xl">
-          <summary class="flex items-center justify-between font-bold text-white cursor-pointer list-none select-none text-base sm:text-lg">
-            <span class="flex items-center gap-3.5 pr-4 text-left">
-              <span class="text-xs font-mono text-[#FF5722] font-bold bg-[#FF5722]/10 px-2.5 py-1 rounded-md border border-[#FF5722]/20 shrink-0">
-                0{index + 1}
-              </span>
-              <span>{faq.question}</span>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {homeFaqs.map((faq, idx) => (
+        <div class="rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 space-y-2.5">
+          <div class="flex items-start gap-3">
+            <span class="font-mono text-[12px] leading-5 text-[var(--color-text-subtle-aa)] shrink-0 mt-0.5">
+              {String(idx + 1).padStart(2, '0')}
             </span>
-            <ChevronDown size={18} strokeWidth={2} className="text-[#FF5722] transition-transform duration-300 group-open:rotate-180 shrink-0 ml-2" />
-          </summary>
-          <div class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-white/5 pt-4 font-normal">
-            {faq.answer}
+            <h3 class="text-[16px] font-semibold leading-[1.4] text-[var(--color-text)]">
+              {faq.q}
+            </h3>
           </div>
-        </details>
+          <p class="text-[14px] leading-[22px] text-[var(--color-text-muted)] pl-7">
+            {faq.a}
+          </p>
+        </div>
       ))}
     </div>
 
+    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
   </div>
-
-  <!-- JSON-LD FAQPage Schema for Search Engines -->
-  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
 </section>

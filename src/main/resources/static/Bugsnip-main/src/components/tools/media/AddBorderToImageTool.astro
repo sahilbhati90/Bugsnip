@@ -25,24 +25,24 @@ import {
 <div id="add-border-app" class="space-y-8 select-none-children">
   
   <!-- Header Control Card -->
-  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+  <div class="p-5 sm:p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] transition-all">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       
       <!-- Title & Badges -->
       <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-[#FFB800]/15 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0 shadow-lg shadow-[#FFB800]/10">
+        <div class="w-12 h-12 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] shrink-0">
           <Square size={24} strokeWidth={1.75} />
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h2 class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Add Border to Image
             </h2>
-            <span class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/25 text-[10px] font-mono font-semibold text-[#FFB800] uppercase tracking-wider">
+            <span class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[10px] font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider">
               Frames • Polaroid • Padding • Color
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">
+          <p class="text-xs text-[var(--color-text-muted)] mt-1">
             Add custom frames, margins, padding, & colors around photos offline. 100% private in browser.
           </p>
         </div>
@@ -50,7 +50,7 @@ import {
 
       <!-- Header Action / Info Badges -->
       <div class="flex items-center gap-2">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)] font-mono">
           <ShieldCheck size={14} className="text-emerald-400" />
           <span>100% Client-Side Engine</span>
         </div>
@@ -58,9 +58,9 @@ import {
         <button
           id="new-upload-btn"
           type="button"
-          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer"
         >
-          <RotateCcw size={13} className="text-[#FFB800]" />
+          <RotateCcw size={13} className="text-[var(--color-accent)]" />
           <span>Upload Another Image</span>
         </button>
       </div>
@@ -71,13 +71,13 @@ import {
   <!-- Inline Error / Alert Banner -->
   <div 
     id="error-banner" 
-    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+    class="hidden p-4 rounded-[var(--radius-card)] bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
   >
     <div class="flex items-center gap-3">
       <AlertCircle size={18} className="shrink-0 text-red-400" />
       <span id="error-message">Invalid file type. Please upload a valid PNG, JPG, JPEG, or WebP image.</span>
     </div>
-    <button id="dismiss-error-btn" type="button" class="text-red-400 hover:text-white p-1 cursor-pointer">
+    <button id="dismiss-error-btn" type="button" class="text-red-400 hover:text-[var(--color-text)] p-1 cursor-pointer">
       ✕
     </button>
   </div>
@@ -85,7 +85,7 @@ import {
   <!-- Drag-and-Drop Upload Dropzone -->
   <div 
     id="dropzone" 
-    class="relative p-10 sm:p-14 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB800] transition-all cursor-pointer group text-center space-y-4 overflow-hidden shadow-2xl"
+    class="relative p-10 sm:p-14 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all cursor-pointer group text-center space-y-4 overflow-hidden"
   >
     <input 
       type="file" 
@@ -94,27 +94,27 @@ import {
       class="hidden" 
     />
 
-    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] group-hover:scale-110 transition-transform duration-300 shadow-xl shadow-[#FFB800]/10">
+    <div class="w-16 h-16 mx-auto rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-transform duration-300">
       <Upload size={30} strokeWidth={1.75} />
     </div>
 
     <div class="space-y-1 relative z-10">
-      <h3 class="text-lg font-bold text-white tracking-tight">
+      <h3 class="text-lg font-semibold text-[var(--color-text)] tracking-tight">
         Drag & Drop Photo Here to Add Border & Frame
       </h3>
-      <p class="text-xs text-slate-400 max-w-md mx-auto">
+      <p class="text-xs text-[var(--color-text-muted)] max-w-md mx-auto">
         Customize border width, frame colors, padding, & rounded corners with instant live preview.
       </p>
     </div>
 
     <div class="flex flex-wrap items-center justify-center gap-2 pt-2 relative z-10">
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .PNG
       </span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .JPG / .JPEG
       </span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .WEBP
       </span>
     </div>
@@ -124,7 +124,7 @@ import {
       <button 
         id="demo-photo-btn"
         type="button" 
-        class="inline-flex items-center gap-1.5 text-xs text-[#FFB800] hover:text-amber-300 hover:underline font-mono cursor-pointer"
+        class="inline-flex items-center gap-1.5 text-xs text-[var(--color-accent)] hover:text-[var(--color-accent)] hover:underline font-mono cursor-pointer"
       >
         <Sparkles size={12} />
         <span>Try with sample graphic</span>
@@ -134,8 +134,8 @@ import {
 
   <!-- Loading Spinner -->
   <div id="loading-indicator" class="hidden py-12 text-center space-y-3">
-    <div class="w-10 h-10 border-3 border-[#FFB800] border-t-transparent rounded-full animate-spin mx-auto"></div>
-    <p id="loading-text" class="text-xs font-mono text-slate-400">Validating image data & initializing canvas...</p>
+    <div class="w-10 h-10 border-3 border-[var(--color-accent)] border-t-transparent rounded-full animate-spin mx-auto"></div>
+    <p id="loading-text" class="text-xs font-mono text-[var(--color-text-muted)]">Validating image data & initializing canvas...</p>
   </div>
 
   <!-- Main Border Workspace (Hidden until image loaded) -->
@@ -144,30 +144,30 @@ import {
     <!-- LEFT COLUMN: Live Preview Canvas Container (7/8 Cols) -->
     <div class="lg:col-span-7 xl:col-span-8 space-y-6">
       
-      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
+      <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
         
-        <div class="flex items-center justify-between border-b border-white/5 pb-4">
+        <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
           <div class="flex items-center gap-2.5">
-            <Eye size={18} className="text-[#FFB800]" />
-            <h2 class="text-base font-bold text-white tracking-tight">Live Bordered Preview</h2>
+            <Eye size={18} className="text-[var(--color-accent)]" />
+            <h2 class="text-base font-semibold text-[var(--color-text)] tracking-tight">Live Bordered Preview</h2>
           </div>
           
-          <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
-            <span id="preview-resolution-badge" class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[#FFB800]">
+          <div class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)]">
+            <span id="preview-resolution-badge" class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-accent)]">
               0 × 0 px
             </span>
           </div>
         </div>
 
         <!-- Rendered Image Container with Checkerboard Background -->
-        <div class="relative p-4 rounded-2xl bg-[#060b17] border border-white/10 min-h-[380px] sm:min-h-[440px] flex items-center justify-center overflow-hidden shadow-2xl group">
+        <div class="relative p-4 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] min-h-[380px] sm:min-h-[440px] flex items-center justify-center overflow-hidden group">
           <!-- Checkerboard Pattern for Transparency -->
           <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
           
           <img 
             id="preview-bordered-img" 
             alt="Bordered Image Preview"
-            class="max-h-[500px] w-auto h-auto object-contain rounded-lg relative z-10 shadow-2xl transition-all duration-150"
+            class="max-h-[500px] w-auto h-auto object-contain rounded-[var(--radius-control)] relative z-10 transition-all duration-150"
           />
         </div>
 
@@ -179,11 +179,11 @@ import {
     <div class="lg:col-span-5 xl:col-span-4 space-y-6">
       
       <!-- Card 1: Style Presets -->
-      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
-        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+      <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
+        <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
           <div class="flex items-center gap-2">
-            <Square size={16} className="text-[#FFB800]" />
-            <h2 class="text-sm font-bold text-white tracking-tight">Frame Style Presets</h2>
+            <Square size={16} className="text-[var(--color-accent)]" />
+            <h2 class="text-sm font-semibold text-[var(--color-text)] tracking-tight">Frame Style Presets</h2>
           </div>
         </div>
 
@@ -194,70 +194,70 @@ import {
           <button
             type="button"
             data-preset="simple"
-            class="preset-card active p-3 rounded-xl bg-[#060b17] border-2 border-[#FFB800] hover:border-[#FFB800] transition-all text-left space-y-1 cursor-pointer shadow-md shadow-[#FFB800]/5"
+            class="preset-card active p-3 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border-2 border-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all text-left space-y-1 cursor-pointer"
           >
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">Simple Solid</span>
-              <span class="preset-badge px-1.5 py-0.5 rounded bg-[#FFB800]/20 text-[9px] font-mono text-[#FFB800] font-bold">ACTIVE</span>
+              <span class="text-xs font-semibold text-[var(--color-text)]">Simple Solid</span>
+              <span class="preset-badge px-1.5 py-0.5 rounded bg-[var(--color-accent)]/20 text-[9px] font-mono text-[var(--color-accent)] font-semibold">ACTIVE</span>
             </div>
-            <p class="text-[10px] text-slate-400 leading-tight">Uniform solid border around all sides.</p>
+            <p class="text-[10px] text-[var(--color-text-muted)] leading-tight">Uniform solid border around all sides.</p>
           </button>
 
           <!-- Preset 2: Polaroid -->
           <button
             type="button"
             data-preset="polaroid"
-            class="preset-card p-3 rounded-xl bg-[#060b17] border border-white/10 hover:border-white/30 transition-all text-left space-y-1 cursor-pointer"
+            class="preset-card p-3 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] transition-all text-left space-y-1 cursor-pointer"
           >
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">Polaroid</span>
-              <span class="preset-badge hidden px-1.5 py-0.5 rounded bg-[#FFB800]/20 text-[9px] font-mono text-[#FFB800] font-bold">ACTIVE</span>
+              <span class="text-xs font-semibold text-[var(--color-text)]">Polaroid</span>
+              <span class="preset-badge hidden px-1.5 py-0.5 rounded bg-[var(--color-accent)]/20 text-[9px] font-mono text-[var(--color-accent)] font-semibold">ACTIVE</span>
             </div>
-            <p class="text-[10px] text-slate-400 leading-tight">Instant photo frame with extra bottom margin.</p>
+            <p class="text-[10px] text-[var(--color-text-muted)] leading-tight">Instant photo frame with extra bottom margin.</p>
           </button>
 
           <!-- Preset 3: Rounded -->
           <button
             type="button"
             data-preset="rounded"
-            class="preset-card p-3 rounded-xl bg-[#060b17] border border-white/10 hover:border-white/30 transition-all text-left space-y-1 cursor-pointer"
+            class="preset-card p-3 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] transition-all text-left space-y-1 cursor-pointer"
           >
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">Rounded</span>
-              <span class="preset-badge hidden px-1.5 py-0.5 rounded bg-[#FFB800]/20 text-[9px] font-mono text-[#FFB800] font-bold">ACTIVE</span>
+              <span class="text-xs font-semibold text-[var(--color-text)]">Rounded</span>
+              <span class="preset-badge hidden px-1.5 py-0.5 rounded bg-[var(--color-accent)]/20 text-[9px] font-mono text-[var(--color-accent)] font-semibold">ACTIVE</span>
             </div>
-            <p class="text-[10px] text-slate-400 leading-tight">Border with smooth rounded image corners.</p>
+            <p class="text-[10px] text-[var(--color-text-muted)] leading-tight">Border with smooth rounded image corners.</p>
           </button>
 
           <!-- Preset 4: Double Line -->
           <button
             type="button"
             data-preset="double"
-            class="preset-card p-3 rounded-xl bg-[#060b17] border border-white/10 hover:border-white/30 transition-all text-left space-y-1 cursor-pointer"
+            class="preset-card p-3 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] transition-all text-left space-y-1 cursor-pointer"
           >
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">Double Line</span>
-              <span class="preset-badge hidden px-1.5 py-0.5 rounded bg-[#FFB800]/20 text-[9px] font-mono text-[#FFB800] font-bold">ACTIVE</span>
+              <span class="text-xs font-semibold text-[var(--color-text)]">Double Line</span>
+              <span class="preset-badge hidden px-1.5 py-0.5 rounded bg-[var(--color-accent)]/20 text-[9px] font-mono text-[var(--color-accent)] font-semibold">ACTIVE</span>
             </div>
-            <p class="text-[10px] text-slate-400 leading-tight">Picture frame matting with inner gap line.</p>
+            <p class="text-[10px] text-[var(--color-text-muted)] leading-tight">Picture frame matting with inner gap line.</p>
           </button>
 
         </div>
       </div>
 
       <!-- Card 2: Manual Controls -->
-      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4">
-        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+      <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
+        <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
           <div class="flex items-center gap-2">
-            <Sliders size={16} className="text-[#FFB800]" />
-            <h2 class="text-sm font-bold text-white tracking-tight">Border & Frame Settings</h2>
+            <Sliders size={16} className="text-[var(--color-accent)]" />
+            <h2 class="text-sm font-semibold text-[var(--color-text)] tracking-tight">Border & Frame Settings</h2>
           </div>
         </div>
 
         <!-- 1. Border Width / Thickness -->
         <div class="space-y-2">
           <div class="flex items-center justify-between text-xs">
-            <label for="width-range" class="font-medium text-slate-300">Border Thickness</label>
+            <label for="width-range" class="font-medium text-[var(--color-text-muted)]">Border Thickness</label>
             <div class="flex items-center gap-1">
               <input 
                 type="number" 
@@ -265,9 +265,9 @@ import {
                 min="0" 
                 max="200" 
                 value="20" 
-                class="w-14 px-2 py-0.5 rounded bg-[#060b17] border border-white/10 text-[#FFB800] font-mono font-bold text-xs text-right focus:outline-none focus:border-[#FFB800]"
+                class="w-14 px-2 py-0.5 rounded bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-accent)] font-mono font-semibold text-xs text-right focus:outline-none focus:border-[var(--color-accent)]"
               />
-              <span class="font-mono text-xs text-slate-400">px</span>
+              <span class="font-mono text-xs text-[var(--color-text-muted)]">px</span>
             </div>
           </div>
           <input 
@@ -276,23 +276,23 @@ import {
             min="0" 
             max="200" 
             value="20" 
-            class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#FFB800]"
+            class="w-full h-2 bg-[var(--color-surface-raised)] rounded-[var(--radius-control)] appearance-none cursor-pointer accent-[var(--color-accent)]"
           />
         </div>
 
         <!-- 2. Border Color Selection -->
         <div class="space-y-2 pt-1">
           <div class="flex items-center justify-between text-xs">
-            <label class="font-medium text-slate-300 flex items-center gap-1.5">
-              <Palette size={14} className="text-[#FFB800]" />
+            <label class="font-medium text-[var(--color-text-muted)] flex items-center gap-1.5">
+              <Palette size={14} className="text-[var(--color-accent)]" />
               <span>Border Color</span>
             </label>
-            <span id="color-hex-val" class="font-mono text-white font-bold">#FFFFFF</span>
+            <span id="color-hex-val" class="font-mono text-[var(--color-text)] font-semibold">#FFFFFF</span>
           </div>
 
           <!-- Color Picker Input & HEX Entry -->
           <div class="flex items-center gap-3">
-            <label class="relative w-10 h-10 rounded-xl border border-white/20 cursor-pointer overflow-hidden shadow-inner shrink-0 group">
+            <label class="relative w-10 h-10 rounded-[var(--radius-card)] border border-[var(--color-border-strong)] cursor-pointer overflow-hidden shrink-0 group">
               <span id="color-swatch-bg" class="absolute inset-0 bg-white"></span>
               <input 
                 type="color" 
@@ -303,34 +303,34 @@ import {
             </label>
 
             <div class="relative flex-1">
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-mono text-xs">#</span>
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-subtle-aa)] font-mono text-xs">#</span>
               <input 
                 type="text" 
                 id="color-hex-input" 
                 value="FFFFFF" 
                 maxlength="6"
-                class="w-full pl-7 pr-3 py-2 rounded-xl bg-[#060b17] border border-white/10 text-white font-mono text-xs uppercase focus:outline-none focus:border-[#FFB800]"
+                class="w-full pl-7 pr-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs uppercase focus:outline-none focus:border-[var(--color-accent)]"
               />
             </div>
           </div>
 
           <!-- Quick Swatch Palette Buttons -->
           <div class="flex flex-wrap items-center gap-1.5 pt-1" id="swatches-bar">
-            <button type="button" data-color="#FFFFFF" class="swatch-btn w-6 h-6 rounded-md bg-white border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="White"></button>
-            <button type="button" data-color="#000000" class="swatch-btn w-6 h-6 rounded-md bg-black border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Black"></button>
-            <button type="button" data-color="#FFB800" class="swatch-btn w-6 h-6 rounded-md bg-[#FFB800] border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Amber"></button>
-            <button type="button" data-color="#3B82F6" class="swatch-btn w-6 h-6 rounded-md bg-[#3B82F6] border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Blue"></button>
-            <button type="button" data-color="#EF4444" class="swatch-btn w-6 h-6 rounded-md bg-[#EF4444] border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Red"></button>
-            <button type="button" data-color="#22C55E" class="swatch-btn w-6 h-6 rounded-md bg-[#22C55E] border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Green"></button>
-            <button type="button" data-color="#A855F7" class="swatch-btn w-6 h-6 rounded-md bg-[#A855F7] border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Purple"></button>
-            <button type="button" data-color="#0F172A" class="swatch-btn w-6 h-6 rounded-md bg-[#0F172A] border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Navy"></button>
+            <button type="button" data-color="#FFFFFF" class="swatch-btn w-6 h-6 rounded-[var(--radius-control)] bg-white border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="White"></button>
+            <button type="button" data-color="#000000" class="swatch-btn w-6 h-6 rounded-[var(--radius-control)] bg-black border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Black"></button>
+            <button type="button" data-color="#FFB800" class="swatch-btn w-6 h-6 rounded-[var(--radius-control)] bg-[#FFB800] border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Amber"></button>
+            <button type="button" data-color="#3B82F6" class="swatch-btn w-6 h-6 rounded-[var(--radius-control)] bg-[#3B82F6] border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Blue"></button>
+            <button type="button" data-color="#EF4444" class="swatch-btn w-6 h-6 rounded-[var(--radius-control)] bg-[#EF4444] border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Red"></button>
+            <button type="button" data-color="#22C55E" class="swatch-btn w-6 h-6 rounded-[var(--radius-control)] bg-[#22C55E] border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Green"></button>
+            <button type="button" data-color="#A855F7" class="swatch-btn w-6 h-6 rounded-[var(--radius-control)] bg-[#A855F7] border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Purple"></button>
+            <button type="button" data-color="#0F172A" class="swatch-btn w-6 h-6 rounded-[var(--radius-control)] bg-[#0F172A] border border-white/30 hover:scale-110 transition-transform cursor-pointer" title="Navy"></button>
           </div>
         </div>
 
         <!-- 3. Corner Radius Slider -->
         <div class="space-y-2 pt-1">
           <div class="flex items-center justify-between text-xs">
-            <label for="radius-range" class="font-medium text-slate-300">Corner Radius</label>
+            <label for="radius-range" class="font-medium text-[var(--color-text-muted)]">Corner Radius</label>
             <div class="flex items-center gap-1">
               <input 
                 type="number" 
@@ -338,9 +338,9 @@ import {
                 min="0" 
                 max="100" 
                 value="0" 
-                class="w-14 px-2 py-0.5 rounded bg-[#060b17] border border-white/10 text-[#FFB800] font-mono font-bold text-xs text-right focus:outline-none focus:border-[#FFB800]"
+                class="w-14 px-2 py-0.5 rounded bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-accent)] font-mono font-semibold text-xs text-right focus:outline-none focus:border-[var(--color-accent)]"
               />
-              <span class="font-mono text-xs text-slate-400">px</span>
+              <span class="font-mono text-xs text-[var(--color-text-muted)]">px</span>
             </div>
           </div>
           <input 
@@ -349,14 +349,14 @@ import {
             min="0" 
             max="100" 
             value="0" 
-            class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#FFB800]"
+            class="w-full h-2 bg-[var(--color-surface-raised)] rounded-[var(--radius-control)] appearance-none cursor-pointer accent-[var(--color-accent)]"
           />
         </div>
 
         <!-- 4. Padding / Inner Gap Option -->
         <div class="space-y-2 pt-1">
           <div class="flex items-center justify-between text-xs">
-            <label for="padding-range" class="font-medium text-slate-300">Inner Padding / Gap</label>
+            <label for="padding-range" class="font-medium text-[var(--color-text-muted)]">Inner Padding / Gap</label>
             <div class="flex items-center gap-1">
               <input 
                 type="number" 
@@ -364,9 +364,9 @@ import {
                 min="0" 
                 max="50" 
                 value="0" 
-                class="w-14 px-2 py-0.5 rounded bg-[#060b17] border border-white/10 text-[#FFB800] font-mono font-bold text-xs text-right focus:outline-none focus:border-[#FFB800]"
+                class="w-14 px-2 py-0.5 rounded bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-accent)] font-mono font-semibold text-xs text-right focus:outline-none focus:border-[var(--color-accent)]"
               />
-              <span class="font-mono text-xs text-slate-400">px</span>
+              <span class="font-mono text-xs text-[var(--color-text-muted)]">px</span>
             </div>
           </div>
           <input 
@@ -375,37 +375,37 @@ import {
             min="0" 
             max="50" 
             value="0" 
-            class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#FFB800]"
+            class="w-full h-2 bg-[var(--color-surface-raised)] rounded-[var(--radius-control)] appearance-none cursor-pointer accent-[var(--color-accent)]"
           />
         </div>
 
       </div>
 
       <!-- Card 3: Output Specifications -->
-      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-3">
-        <div class="flex items-center justify-between border-b border-white/5 pb-3">
+      <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
           <div class="flex items-center gap-2">
-            <FileImage size={16} className="text-[#FFB800]" />
-            <h2 class="text-sm font-bold text-white tracking-tight">Output Dimensions & Format</h2>
+            <FileImage size={16} className="text-[var(--color-accent)]" />
+            <h2 class="text-sm font-semibold text-[var(--color-text)] tracking-tight">Output Dimensions & Format</h2>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2 text-xs font-mono">
-          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
-            <span class="text-[10px] text-slate-400 uppercase block">Original Dimensions</span>
-            <span id="info-orig-dim" class="text-slate-300 font-bold truncate block">0 × 0 px</span>
+          <div class="p-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-0.5">
+            <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Original Dimensions</span>
+            <span id="info-orig-dim" class="text-[var(--color-text-muted)] font-semibold truncate block">0 × 0 px</span>
           </div>
-          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
-            <span class="text-[10px] text-slate-400 uppercase block">Final Dimensions</span>
-            <span id="info-final-dim" class="text-white font-bold truncate block">0 × 0 px</span>
+          <div class="p-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-0.5">
+            <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Final Dimensions</span>
+            <span id="info-final-dim" class="text-[var(--color-text)] font-semibold truncate block">0 × 0 px</span>
           </div>
-          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
-            <span class="text-[10px] text-slate-400 uppercase block">Format Preserved</span>
-            <span id="info-format" class="text-white font-bold truncate block">JPG</span>
+          <div class="p-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-0.5">
+            <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Format Preserved</span>
+            <span id="info-format" class="text-[var(--color-text)] font-semibold truncate block">JPG</span>
           </div>
-          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5 space-y-0.5">
-            <span class="text-[10px] text-slate-400 uppercase block">Export Size</span>
-            <span id="info-size" class="text-emerald-400 font-bold truncate block">0 KB</span>
+          <div class="p-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] space-y-0.5">
+            <span class="text-[10px] text-[var(--color-text-muted)] uppercase block">Export Size</span>
+            <span id="info-size" class="text-emerald-400 font-semibold truncate block">0 KB</span>
           </div>
         </div>
       </div>
@@ -415,7 +415,7 @@ import {
         <button
           type="button"
           id="download-btn"
-          class="w-full py-3.5 px-4 rounded-xl bg-[#FFB800] hover:bg-amber-400 text-black text-sm font-bold font-mono transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#FFB800]/20 cursor-pointer active:scale-[0.98]"
+          class="w-full py-3.5 px-4 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] text-sm font-semibold font-mono transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
         >
           <Download size={18} strokeWidth={2.2} />
           <span>Download Bordered Image</span>
@@ -424,7 +424,7 @@ import {
         <button
           type="button"
           id="reset-btn"
-          class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white text-xs font-mono font-medium transition-all flex items-center justify-center gap-2 cursor-pointer"
+          class="w-full py-2.5 px-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] text-xs font-mono font-medium transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <RefreshCw size={14} />
           <span>Reset Border Settings</span>
@@ -539,17 +539,17 @@ import {
 
     dropzone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropzone.classList.add('border-[#FFB800]', 'bg-[#FFB800]/5');
+      dropzone.classList.add('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
     });
 
     dropzone.addEventListener('dragleave', (e) => {
       e.preventDefault();
-      dropzone.classList.remove('border-[#FFB800]', 'bg-[#FFB800]/5');
+      dropzone.classList.remove('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
     });
 
     dropzone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropzone.classList.remove('border-[#FFB800]', 'bg-[#FFB800]/5');
+      dropzone.classList.remove('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
       if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
         handleFileSelect(e.dataTransfer.files[0]);
       }
@@ -725,7 +725,7 @@ import {
           ctx.fillRect(0, 0, canvasW, canvasH);
 
           // 2. Draw Inner Matting Gap
-          ctx.fillStyle = mimeType === 'image/jpeg' ? '#FFFFFF' : '#060B17';
+          ctx.fillStyle = mimeType === 'image/jpeg' ? '#FFFFFF' : '#0a0a0a';
           ctx.fillRect(bWidth, bWidth, canvasW - 2 * bWidth, canvasH - 2 * bWidth);
 
           // 3. Draw Inner Line Frame
@@ -890,11 +890,11 @@ import {
         presetCardsGroup.querySelectorAll('.preset-card').forEach((c) => {
           const isMe = c === card;
           if (isMe) {
-            c.classList.add('active', 'border-[#FFB800]', 'shadow-md', 'shadow-[#FFB800]/5');
+            c.classList.add('active', 'border-[var(--color-accent)]');
             c.classList.remove('border-white/10');
             c.querySelector('.preset-badge')?.classList.remove('hidden');
           } else {
-            c.classList.remove('active', 'border-[#FFB800]', 'shadow-md', 'shadow-[#FFB800]/5');
+            c.classList.remove('active', 'border-[var(--color-accent)]');
             c.classList.add('border-white/10');
             c.querySelector('.preset-badge')?.classList.add('hidden');
           }

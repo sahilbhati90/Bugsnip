@@ -59,28 +59,28 @@ const {
 } = Astro.props;
 ---
 
-<div id="clean-text-tool-container" class="space-y-8 text-slate-100 transition-colors duration-200">
+<div id="clean-text-tool-container" class="space-y-8 text-[var(--color-text)] transition-colors duration-200">
   
   <!-- Floating Toast Notification -->
   <div 
     id="toast-notification" 
-    class="fixed bottom-6 right-6 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 px-4 py-3 rounded-xl bg-emerald-500 text-slate-950 font-mono text-xs font-bold shadow-2xl"
+    class="fixed bottom-6 right-6 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 px-4 py-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border-strong)] text-[var(--color-text)] font-mono text-xs font-semibold"
   >
     <Check size={16} />
     <span id="toast-message">Copied to clipboard!</span>
   </div>
 
   <!-- Main Container Card -->
-  <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-6 shadow-2xl space-y-6">
+  <div class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-4 sm:p-6 space-y-6">
     
     <!-- Top Header Control Bar -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--color-border)] pb-5">
       <div>
         <div class="flex items-center gap-2">
           <Code2 class="text-emerald-400 w-5 h-5" />
-          <h2 class="text-xl font-bold font-sans text-white tracking-tight" id="tool-title">{headingTitle}</h2>
+          <h2 class="text-xl font-semibold font-sans text-[var(--color-text)] tracking-tight" id="tool-title">{headingTitle}</h2>
         </div>
-        <p class="text-xs text-slate-400 font-mono mt-1">Live client-side text sanitization • 11 combinable cleaning rules</p>
+        <p class="text-xs text-[var(--color-text-muted)] font-mono mt-1">Live client-side text sanitization • 11 combinable cleaning rules</p>
       </div>
 
       <!-- Action Buttons (Top Right) -->
@@ -88,7 +88,7 @@ const {
         <button
           type="button"
           id="btn-select-all-rules"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] bg-[var(--color-canvas)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)] transition-colors cursor-pointer"
           title="Enable all cleaning rules"
         >
           <CheckSquare size={13} class="text-emerald-400" />
@@ -98,17 +98,17 @@ const {
         <button
           type="button"
           id="btn-deselect-all-rules"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] bg-[var(--color-canvas)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)] transition-colors cursor-pointer"
           title="Reset to minimal rules"
         >
-          <Square size={13} class="text-slate-400" />
+          <Square size={13} class="text-[var(--color-text-muted)]" />
           <span>Deselect All</span>
         </button>
 
         <button
           type="button"
           id="btn-load-sample"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] bg-[var(--color-canvas)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)] transition-colors cursor-pointer"
           title="Load sample text with messy formatting"
         >
           <Sparkles size={13} class="text-amber-400" />
@@ -118,7 +118,7 @@ const {
         <button
           type="button"
           id="btn-clear-all"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-950 hover:bg-red-500/10 text-slate-300 hover:text-red-400 border border-slate-800 hover:border-red-500/30 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] bg-[var(--color-canvas)] hover:bg-red-500/10 text-[var(--color-text-muted)] hover:text-red-400 border border-[var(--color-border)] hover:border-red-500/30 transition-colors cursor-pointer"
           title="Clear input and output text"
         >
           <Trash2 size={13} />
@@ -132,9 +132,9 @@ const {
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <Sliders size={14} class="text-emerald-400" />
-          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-300">Cleaning Rules & Operations</span>
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Cleaning Rules & Operations</span>
         </div>
-        <span id="active-rules-badge" class="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-0.5 rounded-full font-medium">
+        <span id="active-rules-badge" class="text-xs font-mono text-[var(--color-accent)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 px-3 py-0.5 rounded-[var(--radius-control)] font-medium">
           5 Rules Active
         </span>
       </div>
@@ -143,34 +143,34 @@ const {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         
         <!-- Group 1: Whitespace & Spaces -->
-        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-3">
-          <div class="flex items-center gap-2 border-b border-slate-800/80 pb-2">
+        <div class="rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] p-4 space-y-3">
+          <div class="flex items-center gap-2 border-b border-[var(--color-border)] pb-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <h3 class="text-xs font-bold font-mono text-slate-200 uppercase tracking-wide">Whitespace & Spaces</h3>
+            <h3 class="text-xs font-semibold font-mono text-[var(--color-text)] uppercase tracking-wide">Whitespace & Spaces</h3>
           </div>
 
           <div class="space-y-3 text-xs font-mono">
             <!-- 1. Remove extra spaces -->
-            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] transition-all cursor-pointer">
               <input type="checkbox" id="opt-extra-spaces" class="rule-checkbox mt-0.5 rounded accent-emerald-500" checked />
               <div>
-                <div class="font-semibold text-slate-200">Remove extra spaces</div>
-                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Collapse multiple consecutive spaces into one</div>
+                <div class="font-semibold text-[var(--color-text)]">Remove extra spaces</div>
+                <div class="text-[10px] text-[var(--color-text-muted)] font-sans mt-0.5">Collapse multiple consecutive spaces into one</div>
               </div>
             </label>
 
             <!-- 2. Remove tabs -->
-            <div class="rule-card p-2 rounded-lg bg-slate-900/60 border border-slate-800 space-y-2">
+            <div class="rule-card p-2 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-2">
               <label class="flex items-start gap-2.5 cursor-pointer">
                 <input type="checkbox" id="opt-tabs" class="rule-checkbox mt-0.5 rounded accent-emerald-500" checked />
                 <div>
-                  <div class="font-semibold text-slate-200">Remove or convert tabs</div>
-                  <div class="text-[10px] text-slate-400 font-sans mt-0.5">Handle tab characters (\t)</div>
+                  <div class="font-semibold text-[var(--color-text)]">Remove or convert tabs</div>
+                  <div class="text-[10px] text-[var(--color-text-muted)] font-sans mt-0.5">Handle tab characters (\t)</div>
                 </div>
               </label>
               <div class="pl-6 pt-1 flex items-center gap-2 text-[11px]">
-                <span class="text-slate-400">Action:</span>
-                <select id="opt-tab-mode" class="bg-slate-950 border border-slate-800 rounded px-2 py-0.5 text-emerald-400 focus:outline-none focus:border-emerald-500">
+                <span class="text-[var(--color-text-muted)]">Action:</span>
+                <select id="opt-tab-mode" class="bg-[var(--color-canvas)] border border-[var(--color-border)] rounded px-2 py-0.5 text-emerald-400 focus:outline-none focus:border-[var(--color-accent)]">
                   <option value="space">Convert to single space</option>
                   <option value="remove">Remove completely</option>
                 </select>
@@ -178,45 +178,45 @@ const {
             </div>
 
             <!-- 3. Trim per-line spaces -->
-            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] transition-all cursor-pointer">
               <input type="checkbox" id="opt-line-padding" class="rule-checkbox mt-0.5 rounded accent-emerald-500" checked />
               <div>
-                <div class="font-semibold text-slate-200">Trim spaces on every line</div>
-                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Remove leading and trailing spaces per line</div>
+                <div class="font-semibold text-[var(--color-text)]">Trim spaces on every line</div>
+                <div class="text-[10px] text-[var(--color-text-muted)] font-sans mt-0.5">Remove leading and trailing spaces per line</div>
               </div>
             </label>
 
             <!-- 4. Trim overall text -->
-            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] transition-all cursor-pointer">
               <input type="checkbox" id="opt-trim-overall" class="rule-checkbox mt-0.5 rounded accent-emerald-500" checked />
               <div>
-                <div class="font-semibold text-slate-200">Trim start/end of text</div>
-                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Strip leading and trailing whitespace from overall text</div>
+                <div class="font-semibold text-[var(--color-text)]">Trim start/end of text</div>
+                <div class="text-[10px] text-[var(--color-text-muted)] font-sans mt-0.5">Strip leading and trailing whitespace from overall text</div>
               </div>
             </label>
           </div>
         </div>
 
         <!-- Group 2: Lines & Paragraphs -->
-        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-3">
-          <div class="flex items-center gap-2 border-b border-slate-800/80 pb-2">
+        <div class="rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] p-4 space-y-3">
+          <div class="flex items-center gap-2 border-b border-[var(--color-border)] pb-2">
             <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-            <h3 class="text-xs font-bold font-mono text-slate-200 uppercase tracking-wide">Lines & Breaks</h3>
+            <h3 class="text-xs font-semibold font-mono text-[var(--color-text)] uppercase tracking-wide">Lines & Breaks</h3>
           </div>
 
           <div class="space-y-3 text-xs font-mono">
             <!-- 5. Collapse blank lines -->
-            <div class="rule-card p-2 rounded-lg bg-slate-900/60 border border-slate-800 space-y-2">
+            <div class="rule-card p-2 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-2">
               <label class="flex items-start gap-2.5 cursor-pointer">
                 <input type="checkbox" id="opt-collapse-blank" class="rule-checkbox mt-0.5 rounded accent-emerald-500" checked />
                 <div>
-                  <div class="font-semibold text-slate-200">Collapse extra blank lines</div>
-                  <div class="text-[10px] text-slate-400 font-sans mt-0.5">Limit consecutive line breaks</div>
+                  <div class="font-semibold text-[var(--color-text)]">Collapse extra blank lines</div>
+                  <div class="text-[10px] text-[var(--color-text-muted)] font-sans mt-0.5">Limit consecutive line breaks</div>
                 </div>
               </label>
               <div class="pl-6 pt-1 flex items-center gap-2 text-[11px]">
-                <span class="text-slate-400">Max lines:</span>
-                <select id="opt-blank-mode" class="bg-slate-950 border border-slate-800 rounded px-2 py-0.5 text-cyan-400 focus:outline-none focus:border-cyan-500">
+                <span class="text-[var(--color-text-muted)]">Max lines:</span>
+                <select id="opt-blank-mode" class="bg-[var(--color-canvas)] border border-[var(--color-border)] rounded px-2 py-0.5 text-cyan-400 focus:outline-none focus:border-cyan-500">
                   <option value="max_1_blank">Max 1 blank line (\n\n)</option>
                   <option value="single_line">Single line break (\n)</option>
                   <option value="max_2_blank">Max 2 blank lines (\n\n\n)</option>
@@ -225,25 +225,25 @@ const {
             </div>
 
             <!-- 6. Remove empty lines completely -->
-            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] transition-all cursor-pointer">
               <input type="checkbox" id="opt-empty-lines" class="rule-checkbox mt-0.5 rounded accent-emerald-500" />
               <div>
-                <div class="font-semibold text-slate-200">Remove all empty lines</div>
-                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Delete empty lines completely</div>
+                <div class="font-semibold text-[var(--color-text)]">Remove all empty lines</div>
+                <div class="text-[10px] text-[var(--color-text-muted)] font-sans mt-0.5">Delete empty lines completely</div>
               </div>
             </label>
 
             <!-- 7. Remove duplicate lines -->
-            <div class="rule-card p-2 rounded-lg bg-slate-900/60 border border-slate-800 space-y-2">
+            <div class="rule-card p-2 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-2">
               <label class="flex items-start gap-2.5 cursor-pointer">
                 <input type="checkbox" id="opt-duplicate-lines" class="rule-checkbox mt-0.5 rounded accent-emerald-500" />
                 <div>
-                  <div class="font-semibold text-slate-200">Remove duplicate lines</div>
-                  <div class="text-[10px] text-slate-400 font-sans mt-0.5">Filter out identical lines</div>
+                  <div class="font-semibold text-[var(--color-text)]">Remove duplicate lines</div>
+                  <div class="text-[10px] text-[var(--color-text-muted)] font-sans mt-0.5">Filter out identical lines</div>
                 </div>
               </label>
               <div class="pl-6 pt-0.5 flex items-center gap-2 text-[11px]">
-                <label class="flex items-center gap-1.5 text-slate-400 cursor-pointer">
+                <label class="flex items-center gap-1.5 text-[var(--color-text-muted)] cursor-pointer">
                   <input type="checkbox" id="opt-dup-case" class="rounded accent-emerald-500 text-[10px]" checked />
                   <span>Case-sensitive check</span>
                 </label>
@@ -251,53 +251,53 @@ const {
             </div>
 
             <!-- 8. Remove all line breaks -->
-            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] transition-all cursor-pointer">
               <input type="checkbox" id="opt-remove-all-breaks" class="rule-checkbox mt-0.5 rounded accent-emerald-500" />
               <div>
-                <div class="font-semibold text-slate-200">Remove all line breaks</div>
-                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Turn multi-line text into a single line</div>
+                <div class="font-semibold text-[var(--color-text)]">Remove all line breaks</div>
+                <div class="text-[10px] text-[var(--color-text-muted)] font-sans mt-0.5">Turn multi-line text into a single line</div>
               </div>
             </label>
           </div>
         </div>
 
         <!-- Group 3: Formatting & Symbols -->
-        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-3">
-          <div class="flex items-center gap-2 border-b border-slate-800/80 pb-2">
-            <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-            <h3 class="text-xs font-bold font-mono text-slate-200 uppercase tracking-wide">Formatting & HTML</h3>
+        <div class="rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] p-4 space-y-3">
+          <div class="flex items-center gap-2 border-b border-[var(--color-border)] pb-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--color-accent)]"></span>
+            <h3 class="text-xs font-semibold font-mono text-[var(--color-text)] uppercase tracking-wide">Formatting & HTML</h3>
           </div>
 
           <div class="space-y-3 text-xs font-mono">
             <!-- 9. Strip HTML tags -->
-            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] transition-all cursor-pointer">
               <input type="checkbox" id="opt-strip-html" class="rule-checkbox mt-0.5 rounded accent-emerald-500" />
               <div>
-                <div class="font-semibold text-slate-200">Strip HTML tags</div>
-                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Remove &lt;p&gt;, &lt;br&gt;, &lt;div&gt; & decode entities</div>
+                <div class="font-semibold text-[var(--color-text)]">Strip HTML tags</div>
+                <div class="text-[10px] text-[var(--color-text-muted)] font-sans mt-0.5">Remove &lt;p&gt;, &lt;br&gt;, &lt;div&gt; & decode entities</div>
               </div>
             </label>
 
             <!-- 10. Normalize smart quotes -->
-            <label class="rule-card flex items-start gap-2.5 p-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+            <label class="rule-card flex items-start gap-2.5 p-2 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] transition-all cursor-pointer">
               <input type="checkbox" id="opt-normalize-quotes" class="rule-checkbox mt-0.5 rounded accent-emerald-500" checked />
               <div>
-                <div class="font-semibold text-slate-200">Normalize smart quotes/dashes</div>
-                <div class="text-[10px] text-slate-400 font-sans mt-0.5">Convert “ ” — … to plain ASCII (" ' - ...)</div>
+                <div class="font-semibold text-[var(--color-text)]">Normalize smart quotes/dashes</div>
+                <div class="text-[10px] text-[var(--color-text-muted)] font-sans mt-0.5">Convert “ ” — … to plain ASCII (" ' - ...)</div>
               </div>
             </label>
 
             <!-- 11. Remove special characters -->
-            <div class="rule-card p-2 rounded-lg bg-slate-900/60 border border-slate-800 space-y-2">
+            <div class="rule-card p-2 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-2">
               <label class="flex items-start gap-2.5 cursor-pointer">
                 <input type="checkbox" id="opt-special-chars" class="rule-checkbox mt-0.5 rounded accent-emerald-500" />
                 <div>
-                  <div class="font-semibold text-slate-200">Remove special characters</div>
-                  <div class="text-[10px] text-slate-400 font-sans mt-0.5">Strip non-alphanumeric symbols</div>
+                  <div class="font-semibold text-[var(--color-text)]">Remove special characters</div>
+                  <div class="text-[10px] text-[var(--color-text-muted)] font-sans mt-0.5">Strip non-alphanumeric symbols</div>
                 </div>
               </label>
               <div class="pl-6 pt-0.5 flex items-center gap-2 text-[11px]">
-                <label class="flex items-center gap-1.5 text-slate-400 cursor-pointer">
+                <label class="flex items-center gap-1.5 text-[var(--color-text-muted)] cursor-pointer">
                   <input type="checkbox" id="opt-keep-punctuation" class="rounded accent-emerald-500 text-[10px]" checked />
                   <span>Keep basic punctuation (. , ! ? -)</span>
                 </label>
@@ -310,15 +310,15 @@ const {
     </div>
 
     <!-- Savings & Character Impact Live Summary Banner -->
-    <div id="savings-banner" class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
+    <div id="savings-banner" class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
       <div class="flex items-center gap-2">
         <Zap size={14} class="text-amber-400 shrink-0" />
-        <span class="text-slate-400">Cleanup Comparison:</span>
+        <span class="text-[var(--color-text-muted)]">Cleanup Comparison:</span>
         <strong id="savings-summary" class="text-emerald-400 font-semibold">0 characters</strong>
       </div>
-      <div class="flex items-center gap-4 text-slate-400 text-[11px]">
-        <span>Lines: <strong id="stat-lines-before" class="text-slate-200">0</strong> → <strong id="stat-lines-after" class="text-emerald-400">0</strong></span>
-        <span>Words: <strong id="stat-words-before" class="text-slate-200">0</strong> → <strong id="stat-words-after" class="text-emerald-400">0</strong></span>
+      <div class="flex items-center gap-4 text-[var(--color-text-muted)] text-[11px]">
+        <span>Lines: <strong id="stat-lines-before" class="text-[var(--color-text)]">0</strong> → <strong id="stat-lines-after" class="text-emerald-400">0</strong></span>
+        <span>Words: <strong id="stat-words-before" class="text-[var(--color-text)]">0</strong> → <strong id="stat-words-after" class="text-emerald-400">0</strong></span>
       </div>
     </div>
 
@@ -328,12 +328,12 @@ const {
       <!-- Left Panel: Raw Input -->
       <div class="space-y-2">
         <div class="flex items-center justify-between px-1">
-          <label for="input-text" class="text-xs font-mono font-semibold text-slate-300 flex items-center gap-1.5">
-            <AlignLeft size={14} class="text-slate-400" />
+          <label for="input-text" class="text-xs font-mono font-semibold text-[var(--color-text-muted)] flex items-center gap-1.5">
+            <AlignLeft size={14} class="text-[var(--color-text-muted)]" />
             <span>Raw Input Text</span>
           </label>
-          <div class="flex items-center gap-3 text-xs font-mono text-slate-400">
-            <span>Chars: <strong id="stat-input-chars" class="text-slate-200">0</strong></span>
+          <div class="flex items-center gap-3 text-xs font-mono text-[var(--color-text-muted)]">
+            <span>Chars: <strong id="stat-input-chars" class="text-[var(--color-text)]">0</strong></span>
           </div>
         </div>
 
@@ -341,23 +341,23 @@ const {
           <textarea
             id="input-text"
             rows="12"
-            class="w-full rounded-xl bg-slate-950 border border-slate-800 p-4 text-sm font-mono text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all resize-y min-h-[300px] leading-relaxed"
+            class="w-full rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] p-4 text-sm font-mono text-[var(--color-text)] placeholder-slate-600 focus:outline-none focus:border-[var(--color-accent)] focus:ring-1 focus:ring-emerald-500/50 transition-all resize-y min-h-[300px] leading-relaxed"
             placeholder="Paste raw text, HTML snippets, or messy copied notes here..."
           ></textarea>
         </div>
 
-        <div class="flex items-center justify-between text-xs font-mono text-slate-500 px-1 pt-1">
+        <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-subtle-aa)] px-1 pt-1">
           <span class="flex items-center gap-1">
-            <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] text-slate-300">Ctrl</kbd>
+            <kbd class="px-1.5 py-0.5 rounded bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[10px] text-[var(--color-text-muted)]">Ctrl</kbd>
             <span>+</span>
-            <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] text-slate-300">A</kbd>
-            <span class="ml-1 text-slate-400">Select All</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[10px] text-[var(--color-text-muted)]">A</kbd>
+            <span class="ml-1 text-[var(--color-text-muted)]">Select All</span>
           </span>
 
           <button
             type="button"
             id="btn-copy-input"
-            class="flex items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+            class="flex items-center gap-1 text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
           >
             <Copy size={12} />
             <span>Copy Input</span>
@@ -370,11 +370,11 @@ const {
         <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2">
             <!-- View Mode Tabs -->
-            <div class="flex items-center rounded-lg bg-slate-950 p-1 border border-slate-800 text-[11px] font-mono">
+            <div class="flex items-center rounded-[var(--radius-control)] bg-[var(--color-canvas)] p-1 border border-[var(--color-border)] text-[11px] font-mono">
               <button
                 type="button"
                 id="tab-view-cleaned"
-                class="px-2.5 py-1 rounded-md font-semibold text-emerald-400 bg-slate-900 border border-slate-800 transition-all cursor-pointer flex items-center gap-1"
+                class="px-2.5 py-1 rounded-[var(--radius-control)] font-semibold text-emerald-400 bg-[var(--color-surface)] border border-[var(--color-border)] transition-all cursor-pointer flex items-center gap-1"
               >
                 <Zap size={12} />
                 <span>Cleaned Result</span>
@@ -382,7 +382,7 @@ const {
               <button
                 type="button"
                 id="tab-view-diff"
-                class="px-2.5 py-1 rounded-md font-semibold text-slate-400 hover:text-white transition-all cursor-pointer flex items-center gap-1"
+                class="px-2.5 py-1 rounded-[var(--radius-control)] font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer flex items-center gap-1"
               >
                 <Eye size={12} />
                 <span>Visual Diff</span>
@@ -390,7 +390,7 @@ const {
             </div>
           </div>
 
-          <span id="output-char-count" class="text-xs font-mono text-slate-400">
+          <span id="output-char-count" class="text-xs font-mono text-[var(--color-text-muted)]">
             0 chars
           </span>
         </div>
@@ -402,7 +402,7 @@ const {
               id="output-text"
               readonly
               rows="12"
-              class="w-full rounded-xl bg-slate-950/90 border border-slate-800 p-4 text-sm font-mono text-emerald-300 placeholder-slate-700 focus:outline-none transition-all resize-y min-h-[300px] leading-relaxed select-all"
+              class="w-full rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] p-4 text-sm font-mono text-emerald-300 placeholder-slate-700 focus:outline-none transition-all resize-y min-h-[300px] leading-relaxed select-all"
               placeholder="Cleaned text will appear here live as you type or toggle rules..."
             ></textarea>
           </div>
@@ -410,10 +410,10 @@ const {
           <!-- HTML Container for Visual Line Diff -->
           <div 
             id="diff-wrapper" 
-            class="hidden w-full rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs font-mono min-h-[300px] max-h-[420px] overflow-y-auto space-y-1"
+            class="hidden w-full rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] p-4 text-xs font-mono min-h-[300px] max-h-[420px] overflow-y-auto space-y-1"
           >
             <div id="diff-content-container" class="space-y-1">
-              <div class="text-slate-500 italic">No text to diff yet...</div>
+              <div class="text-[var(--color-text-subtle-aa)] italic">No text to diff yet...</div>
             </div>
           </div>
 
@@ -421,7 +421,7 @@ const {
           <button
             type="button"
             id="btn-swap-text"
-            class="absolute top-3 right-3 p-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white transition-all cursor-pointer shadow-lg flex items-center gap-1.5 text-xs font-mono z-10"
+            class="absolute top-3 right-3 p-2 rounded-[var(--radius-control)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-mono z-10"
             title="Swap cleaned result back into raw input for chained cleaning"
           >
             <ArrowLeftRight size={13} class="text-emerald-400" />
@@ -435,7 +435,7 @@ const {
             <button
               type="button"
               id="btn-copy-result"
-              class="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-bold transition-all shadow-lg hover:shadow-emerald-500/20 cursor-pointer"
+              class="flex items-center gap-2 px-4 py-2 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-mono text-xs font-semibold transition-all cursor-pointer"
             >
               <Copy size={14} />
               <span>Copy Cleaned Text</span>
@@ -444,14 +444,14 @@ const {
             <button
               type="button"
               id="btn-export-txt"
-              class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-mono transition-colors cursor-pointer"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-canvas)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)] text-xs font-mono transition-colors cursor-pointer"
             >
               <Download size={13} />
               <span>Export .txt</span>
             </button>
           </div>
 
-          <span class="text-[11px] font-mono text-slate-500 hidden sm:inline">
+          <span class="text-[11px] font-mono text-[var(--color-text-subtle-aa)] hidden sm:inline">
             100% Client-Side Engine
           </span>
         </div>
@@ -463,40 +463,40 @@ const {
 
   <!-- Privacy Security & Engine Feature Cards -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-    <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-4 flex items-start gap-3">
-      <div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
+    <div class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-4 flex items-start gap-3">
+      <div class="p-2 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[var(--color-accent)] shrink-0">
         <ShieldCheck size={18} />
       </div>
       <div>
-        <h3 class="text-xs font-bold font-mono text-slate-200">100% Local & Private</h3>
-        <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">No data is sent to external servers. Your text remains isolated inside your browser thread.</p>
+        <h3 class="text-xs font-semibold font-mono text-[var(--color-text)]">100% Local & Private</h3>
+        <p class="text-[11px] text-[var(--color-text-muted)] mt-0.5 leading-relaxed">No data is sent to external servers. Your text remains isolated inside your browser thread.</p>
       </div>
     </div>
 
-    <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-4 flex items-start gap-3">
-      <div class="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 shrink-0">
+    <div class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-4 flex items-start gap-3">
+      <div class="p-2 rounded-[var(--radius-control)] bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 shrink-0">
         <Zap size={18} />
       </div>
       <div>
-        <h3 class="text-xs font-bold font-mono text-slate-200">Debounced & High Speed</h3>
-        <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">Handles 10,000+ words smoothly with 150ms debounced live updates without input lag.</p>
+        <h3 class="text-xs font-semibold font-mono text-[var(--color-text)]">Debounced & High Speed</h3>
+        <p class="text-[11px] text-[var(--color-text-muted)] mt-0.5 leading-relaxed">Handles 10,000+ words smoothly with 150ms debounced live updates without input lag.</p>
       </div>
     </div>
 
-    <div class="rounded-xl bg-slate-900/60 border border-slate-800/80 p-4 flex items-start gap-3">
-      <div class="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 shrink-0">
+    <div class="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-4 flex items-start gap-3">
+      <div class="p-2 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] shrink-0">
         <FileText size={18} />
       </div>
       <div>
-        <h3 class="text-xs font-bold font-mono text-slate-200">Unicode & Emoji Safe</h3>
-        <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">Fully compatible with international scripts, math symbols, and multi-byte emojis.</p>
+        <h3 class="text-xs font-semibold font-mono text-[var(--color-text)]">Unicode & Emoji Safe</h3>
+        <p class="text-[11px] text-[var(--color-text-muted)] mt-0.5 leading-relaxed">Fully compatible with international scripts, math symbols, and multi-byte emojis.</p>
       </div>
     </div>
   </div>
 
   <!-- Footer Branding -->
   <div class="text-center pt-2 pb-4">
-    <p class="text-xs font-mono text-slate-500">
+    <p class="text-xs font-mono text-[var(--color-text-subtle-aa)]">
       Bugsnip Clean Text Utility • Built for Writers, Developers, Editors & Students
     </p>
   </div>
@@ -673,9 +673,9 @@ const {
     document.querySelectorAll('.rule-card').forEach((card) => {
       const checkbox = card.querySelector('input[type="checkbox"]') as HTMLInputElement | null;
       if (checkbox && checkbox.checked) {
-        card.classList.add('border-emerald-500/40', 'bg-emerald-500/5');
+        card.classList.add('border-[var(--color-accent)]/50', 'bg-[var(--color-accent)]/10');
       } else {
-        card.classList.remove('border-emerald-500/40', 'bg-emerald-500/5');
+        card.classList.remove('border-[var(--color-accent)]/50', 'bg-[var(--color-accent)]/10');
       }
     });
   }
@@ -686,13 +686,13 @@ const {
     diffContentContainer.innerHTML = '';
 
     if (!rawText && !cleanedText) {
-      diffContentContainer.innerHTML = `<div class="text-slate-500 italic p-2">No text to compare...</div>`;
+      diffContentContainer.innerHTML = `<div class="text-[var(--color-text-subtle-aa)] italic p-2">No text to compare...</div>`;
       return;
     }
 
     const diffs = generateSimpleLineDiff(rawText, cleanedText);
     if (diffs.length === 0) {
-      diffContentContainer.innerHTML = `<div class="text-slate-400 p-2 font-mono">Original and cleaned text are identical.</div>`;
+      diffContentContainer.innerHTML = `<div class="text-[var(--color-text-muted)] p-2 font-mono">Original and cleaned text are identical.</div>`;
       return;
     }
 
@@ -709,8 +709,8 @@ const {
         div.classList.add('bg-red-500/10', 'text-red-300', 'line-through', 'opacity-70', 'border-l-2', 'border-red-500');
         div.innerHTML = `<span class="text-red-400 select-none shrink-0">-</span><span>${escapeHtml(item.value || '(empty line)')}</span>`;
       } else {
-        div.classList.add('text-slate-400');
-        div.innerHTML = `<span class="text-slate-600 select-none shrink-0">&nbsp;</span><span>${escapeHtml(item.value)}</span>`;
+        div.classList.add('text-[var(--color-text-muted)]');
+        div.innerHTML = `<span class="text-[var(--color-text-subtle-aa)] select-none shrink-0">&nbsp;</span><span>${escapeHtml(item.value)}</span>`;
       }
 
       fragment.appendChild(div);
@@ -783,11 +783,11 @@ const {
     currentViewMode = mode;
 
     if (mode === 'cleaned') {
-      tabViewCleaned?.classList.add('text-emerald-400', 'bg-slate-900', 'border-slate-800');
-      tabViewCleaned?.classList.remove('text-slate-400');
+      tabViewCleaned?.classList.add('text-emerald-400', 'bg-[var(--color-surface)]', 'border-[var(--color-border)]');
+      tabViewCleaned?.classList.remove('text-[var(--color-text-muted)]');
 
-      tabViewDiff?.classList.remove('text-emerald-400', 'bg-slate-900', 'border-slate-800');
-      tabViewDiff?.classList.add('text-slate-400');
+      tabViewDiff?.classList.remove('text-emerald-400', 'bg-[var(--color-surface)]', 'border-[var(--color-border)]');
+      tabViewDiff?.classList.add('text-[var(--color-text-muted)]');
 
       cleanedTextWrapper?.classList.remove('hidden');
       cleanedTextWrapper?.classList.add('block');
@@ -795,11 +795,11 @@ const {
       diffWrapper?.classList.remove('block');
       diffWrapper?.classList.add('hidden');
     } else {
-      tabViewDiff?.classList.add('text-emerald-400', 'bg-slate-900', 'border-slate-800');
-      tabViewDiff?.classList.remove('text-slate-400');
+      tabViewDiff?.classList.add('text-emerald-400', 'bg-[var(--color-surface)]', 'border-[var(--color-border)]');
+      tabViewDiff?.classList.remove('text-[var(--color-text-muted)]');
 
-      tabViewCleaned?.classList.remove('text-emerald-400', 'bg-slate-900', 'border-slate-800');
-      tabViewCleaned?.classList.add('text-slate-400');
+      tabViewCleaned?.classList.remove('text-emerald-400', 'bg-[var(--color-surface)]', 'border-[var(--color-border)]');
+      tabViewCleaned?.classList.add('text-[var(--color-text-muted)]');
 
       diffWrapper?.classList.remove('hidden');
       diffWrapper?.classList.add('block');

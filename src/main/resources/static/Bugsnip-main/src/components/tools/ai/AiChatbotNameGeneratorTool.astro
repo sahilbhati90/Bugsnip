@@ -28,24 +28,24 @@ import {
 <div id="ai-name-generator-app" class="space-y-8 select-none-children">
   
   <!-- Header Control Card -->
-  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+  <div class="p-5 sm:p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] transition-all">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       
       <!-- Title & Badges -->
       <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-[#A855F7]/15 border border-[#A855F7]/30 flex items-center justify-center text-[#A855F7] shrink-0 shadow-lg shadow-[#A855F7]/10">
+        <div class="w-12 h-12 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] shrink-0">
           <Sparkles size={24} strokeWidth={1.75} />
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h1 class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               AI Chatbot & SaaS Brand Name Generator
             </h1>
-            <span class="px-2.5 py-0.5 rounded-full bg-[#A855F7]/10 border border-[#A855F7]/25 text-[10px] font-mono font-semibold text-[#A855F7] uppercase tracking-wider flex items-center gap-1">
+            <span class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[10px] font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider flex items-center gap-1">
               <Bot size={10} /> Brand Engine
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">
+          <p class="text-xs text-[var(--color-text-muted)] mt-1">
             Brainstorm creative, brandable names for AI chatbots, virtual assistants, SaaS products, & tech startups.
           </p>
         </div>
@@ -53,7 +53,7 @@ import {
 
       <!-- Header Badges -->
       <div class="flex items-center gap-2">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-emerald-400 font-mono">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-emerald-400 font-mono">
           <ShieldCheck size={14} />
           <span>100% Client-Side Engine</span>
         </div>
@@ -63,12 +63,12 @@ import {
   </div>
 
   <!-- Toast Notification Banner -->
-  <div id="ang-toast-banner" class="hidden p-4 rounded-2xl transition-all duration-300 flex items-center justify-between gap-4 font-mono text-xs shadow-lg bg-emerald-950/80 border border-emerald-500/40 text-emerald-300">
+  <div id="ang-toast-banner" class="hidden p-4 rounded-[var(--radius-card)] transition-all duration-300 flex items-center justify-between gap-4 font-mono text-xs bg-emerald-950/80 border border-[var(--color-accent)] text-emerald-300">
     <div class="flex items-center gap-3">
       <span>✅</span>
       <span id="ang-toast-msg" class="font-medium">Name copied to clipboard!</span>
     </div>
-    <button id="ang-toast-close" type="button" class="text-current opacity-70 hover:opacity-100 text-sm font-bold cursor-pointer">&times;</button>
+    <button id="ang-toast-close" type="button" class="text-current opacity-70 hover:opacity-100 text-sm font-semibold cursor-pointer">&times;</button>
   </div>
 
   <!-- Workspace Grid: 2 Columns -->
@@ -78,10 +78,10 @@ import {
     <div class="lg:col-span-5 space-y-6">
       
       <!-- Input Controls Panel -->
-      <div class="p-5 sm:p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-5">
+      <div class="p-5 sm:p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-5">
         
-        <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2 border-b border-white/10 pb-3">
-          <Sliders size={15} className="text-[#A855F7]" />
+        <h2 class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center gap-2 border-b border-[var(--color-border)] pb-3">
+          <Sliders size={15} className="text-[var(--color-accent)]" />
           <span>Brand Preferences & Criteria</span>
         </h2>
 
@@ -90,77 +90,77 @@ import {
           <!-- Control 1: Seed Keyword (Optional) -->
           <div class="space-y-2">
             <div class="flex justify-between items-center text-xs font-mono">
-              <label for="ang-input-keyword" class="text-slate-300">
-                Seed Keyword / Topic <span class="text-slate-500 font-normal">(Optional)</span>
+              <label for="ang-input-keyword" class="text-[var(--color-text-muted)]">
+                Seed Keyword / Topic <span class="text-[var(--color-text-subtle-aa)] font-normal">(Optional)</span>
               </label>
-              <span class="text-[10px] text-slate-500">e.g. support, sales, dev</span>
+              <span class="text-[10px] text-[var(--color-text-subtle-aa)]">e.g. support, sales, dev</span>
             </div>
             <div class="relative">
-              <input id="ang-input-keyword" type="text" maxlength="30" placeholder="e.g. support, finance, health..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#030712] border border-white/15 text-white font-mono text-xs focus:outline-none focus:border-[#A855F7] transition-all" />
+              <input id="ang-input-keyword" type="text" maxlength="30" placeholder="e.g. support, finance, health..." class="w-full px-3.5 py-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs focus:outline-none focus:border-[var(--color-accent)] transition-all" />
             </div>
 
             <!-- Quick Keyword Preset Chips -->
             <div class="flex flex-wrap gap-1.5 pt-1">
-              <button type="button" data-chip="support" class="ang-chip px-2 py-1 rounded-lg bg-white/5 hover:bg-[#A855F7]/20 border border-white/10 text-[10px] font-mono text-slate-300 hover:text-[#A855F7] transition-colors cursor-pointer">+ support</button>
-              <button type="button" data-chip="sales" class="ang-chip px-2 py-1 rounded-lg bg-white/5 hover:bg-[#A855F7]/20 border border-white/10 text-[10px] font-mono text-slate-300 hover:text-[#A855F7] transition-colors cursor-pointer">+ sales</button>
-              <button type="button" data-chip="finance" class="ang-chip px-2 py-1 rounded-lg bg-white/5 hover:bg-[#A855F7]/20 border border-white/10 text-[10px] font-mono text-slate-300 hover:text-[#A855F7] transition-colors cursor-pointer">+ finance</button>
-              <button type="button" data-chip="code" class="ang-chip px-2 py-1 rounded-lg bg-white/5 hover:bg-[#A855F7]/20 border border-white/10 text-[10px] font-mono text-slate-300 hover:text-[#A855F7] transition-colors cursor-pointer">+ code</button>
-              <button type="button" data-chip="health" class="ang-chip px-2 py-1 rounded-lg bg-white/5 hover:bg-[#A855F7]/20 border border-white/10 text-[10px] font-mono text-slate-300 hover:text-[#A855F7] transition-colors cursor-pointer">+ health</button>
+              <button type="button" data-chip="support" class="ang-chip px-2 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-accent)]/20 border border-[var(--color-border)] text-[10px] font-mono text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer">+ support</button>
+              <button type="button" data-chip="sales" class="ang-chip px-2 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-accent)]/20 border border-[var(--color-border)] text-[10px] font-mono text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer">+ sales</button>
+              <button type="button" data-chip="finance" class="ang-chip px-2 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-accent)]/20 border border-[var(--color-border)] text-[10px] font-mono text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer">+ finance</button>
+              <button type="button" data-chip="code" class="ang-chip px-2 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-accent)]/20 border border-[var(--color-border)] text-[10px] font-mono text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer">+ code</button>
+              <button type="button" data-chip="health" class="ang-chip px-2 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-accent)]/20 border border-[var(--color-border)] text-[10px] font-mono text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer">+ health</button>
             </div>
           </div>
 
           <!-- Control 2: Target Product Type -->
           <div class="space-y-2">
-            <label class="block text-xs font-mono text-slate-300">Target Product Type</label>
+            <label class="block text-xs font-mono text-[var(--color-text-muted)]">Target Product Type</label>
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-target="chatbot" class="ang-target-btn active p-3 rounded-xl border bg-white/5 text-left transition-all cursor-pointer">
+              <button type="button" data-target="chatbot" class="ang-target-btn active p-3 rounded-[var(--radius-card)] border bg-[var(--color-surface-raised)] text-left transition-all cursor-pointer">
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-xs font-mono font-bold text-white flex items-center gap-1.5"><Bot size={13} className="text-[#A855F7]" /> AI Chatbot</span>
-                  <span class="ang-target-check w-3.5 h-3.5 rounded-full bg-[#A855F7] text-white flex items-center justify-center text-[9px]"><Check size={9} /></span>
+                  <span class="text-xs font-mono font-semibold text-[var(--color-text)] flex items-center gap-1.5"><Bot size={13} className="text-[var(--color-accent)]" /> AI Chatbot</span>
+                  <span class="ang-target-check w-3.5 h-3.5 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-on-accent)] flex items-center justify-center text-[9px]"><Check size={9} /></span>
                 </div>
-                <p class="text-[10px] text-slate-400 font-sans">Assistant, Voice, Bot, Agent</p>
+                <p class="text-[10px] text-[var(--color-text-muted)] font-sans">Assistant, Voice, Bot, Agent</p>
               </button>
 
-              <button type="button" data-target="saas" class="ang-target-btn p-3 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer">
+              <button type="button" data-target="saas" class="ang-target-btn p-3 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] text-left transition-all cursor-pointer">
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-xs font-mono font-bold text-white flex items-center gap-1.5"><Globe size={13} className="text-blue-400" /> SaaS Startup</span>
-                  <span class="ang-target-check hidden w-3.5 h-3.5 rounded-full bg-[#A855F7] text-white flex items-center justify-center text-[9px]"><Check size={9} /></span>
+                  <span class="text-xs font-mono font-semibold text-[var(--color-text)] flex items-center gap-1.5"><Globe size={13} className="text-blue-400" /> SaaS Startup</span>
+                  <span class="ang-target-check hidden w-3.5 h-3.5 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-on-accent)] flex items-center justify-center text-[9px]"><Check size={9} /></span>
                 </div>
-                <p class="text-[10px] text-slate-400 font-sans">Platform, Engine, App, HQ</p>
+                <p class="text-[10px] text-[var(--color-text-muted)] font-sans">Platform, Engine, App, HQ</p>
               </button>
             </div>
           </div>
 
           <!-- Control 3: Brand Style / Vibe -->
           <div class="space-y-2">
-            <label class="block text-xs font-mono text-slate-300">Style & Brand Vibe</label>
+            <label class="block text-xs font-mono text-[var(--color-text-muted)]">Style & Brand Vibe</label>
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-style="modern" class="ang-style-btn active p-2.5 rounded-xl border bg-white/5 text-left transition-all cursor-pointer">
-                <div class="text-xs font-mono font-bold text-white">Modern & Minimal</div>
-                <div class="text-[10px] text-slate-400 font-sans">Sleek, short, clean</div>
+              <button type="button" data-style="modern" class="ang-style-btn active p-2.5 rounded-[var(--radius-card)] border bg-[var(--color-surface-raised)] text-left transition-all cursor-pointer">
+                <div class="text-xs font-mono font-semibold text-[var(--color-text)]">Modern & Minimal</div>
+                <div class="text-[10px] text-[var(--color-text-muted)] font-sans">Sleek, short, clean</div>
               </button>
-              <button type="button" data-style="playful" class="ang-style-btn p-2.5 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer">
-                <div class="text-xs font-mono font-bold text-white">Playful & Fun</div>
-                <div class="text-[10px] text-slate-400 font-sans">Catchy, friendly, pop</div>
+              <button type="button" data-style="playful" class="ang-style-btn p-2.5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] text-left transition-all cursor-pointer">
+                <div class="text-xs font-mono font-semibold text-[var(--color-text)]">Playful & Fun</div>
+                <div class="text-[10px] text-[var(--color-text-muted)] font-sans">Catchy, friendly, pop</div>
               </button>
-              <button type="button" data-style="corporate" class="ang-style-btn p-2.5 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer">
-                <div class="text-xs font-mono font-bold text-white">Corporate</div>
-                <div class="text-[10px] text-slate-400 font-sans">Trustworthy, enterprise</div>
+              <button type="button" data-style="corporate" class="ang-style-btn p-2.5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] text-left transition-all cursor-pointer">
+                <div class="text-xs font-mono font-semibold text-[var(--color-text)]">Corporate</div>
+                <div class="text-[10px] text-[var(--color-text-muted)] font-sans">Trustworthy, enterprise</div>
               </button>
-              <button type="button" data-style="techy" class="ang-style-btn p-2.5 rounded-xl border border-white/10 bg-slate-900/50 hover:bg-white/5 text-left transition-all cursor-pointer">
-                <div class="text-xs font-mono font-bold text-white">Techy & Cyber</div>
-                <div class="text-[10px] text-slate-400 font-sans">Futuristic, AI-focused</div>
+              <button type="button" data-style="techy" class="ang-style-btn p-2.5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] text-left transition-all cursor-pointer">
+                <div class="text-xs font-mono font-semibold text-[var(--color-text)]">Techy & Cyber</div>
+                <div class="text-[10px] text-[var(--color-text-muted)] font-sans">Futuristic, AI-focused</div>
               </button>
             </div>
           </div>
 
           <!-- Control 4: Name Length Preference -->
           <div class="space-y-2">
-            <label class="block text-xs font-mono text-slate-300">Name Length Preference</label>
+            <label class="block text-xs font-mono text-[var(--color-text-muted)]">Name Length Preference</label>
             <div class="grid grid-cols-3 gap-2 text-center">
-              <button type="button" data-length="any" class="ang-length-btn active py-1.5 rounded-xl border bg-white/5 text-xs font-mono text-white transition-all cursor-pointer">Any</button>
-              <button type="button" data-length="short" class="ang-length-btn py-1.5 rounded-xl border border-white/10 bg-slate-900/50 text-xs font-mono text-slate-300 hover:text-white transition-all cursor-pointer">Short (4-8)</button>
-              <button type="button" data-length="medium" class="ang-length-btn py-1.5 rounded-xl border border-white/10 bg-slate-900/50 text-xs font-mono text-slate-300 hover:text-white transition-all cursor-pointer">Medium (8-14)</button>
+              <button type="button" data-length="any" class="ang-length-btn active py-1.5 rounded-[var(--radius-card)] border bg-[var(--color-surface-raised)] text-xs font-mono text-[var(--color-text)] transition-all cursor-pointer">Any</button>
+              <button type="button" data-length="short" class="ang-length-btn py-1.5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer">Short (4-8)</button>
+              <button type="button" data-length="medium" class="ang-length-btn py-1.5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer">Medium (8-14)</button>
             </div>
           </div>
 
@@ -168,13 +168,13 @@ import {
 
         <!-- Generation Trigger Buttons -->
         <div class="space-y-2 pt-2">
-          <button id="ang-btn-generate" type="button" class="w-full py-3.5 rounded-2xl bg-[#A855F7] hover:bg-[#9333ea] text-white font-bold text-xs font-mono uppercase tracking-wider transition-all shadow-lg shadow-[#A855F7]/25 cursor-pointer flex items-center justify-center gap-2">
+          <button id="ang-btn-generate" type="button" class="w-full py-3.5 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-semibold text-xs font-mono uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2">
             <Sparkles size={16} />
             <span>Generate Brand Names</span>
           </button>
 
-          <button id="ang-btn-shuffle" type="button" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors">
-            <RefreshCw size={14} className="text-[#A855F7]" />
+          <button id="ang-btn-shuffle" type="button" class="w-full py-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors">
+            <RefreshCw size={14} className="text-[var(--color-accent)]" />
             <span>Shuffle / Generate Fresh Batch</span>
           </button>
         </div>
@@ -187,25 +187,25 @@ import {
     <div class="lg:col-span-7 space-y-6 lg:sticky lg:top-6">
       
       <!-- Primary Generated Names Card -->
-      <div class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-5">
+      <div class="p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-5">
         
-        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
           <div class="flex items-center gap-2">
-            <Sparkles size={18} className="text-[#A855F7]" />
-            <h2 class="text-sm font-mono font-bold text-white uppercase tracking-wider">
+            <Sparkles size={18} className="text-[var(--color-accent)]" />
+            <h2 class="text-sm font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider">
               Name Ideas Batch
             </h2>
           </div>
 
           <div class="flex items-center gap-2">
-            <span id="ang-batch-tag" class="px-2.5 py-1 rounded-full bg-[#A855F7]/10 border border-[#A855F7]/30 text-[#A855F7] font-mono text-[10px] font-semibold">
+            <span id="ang-batch-tag" class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)] text-[var(--color-accent)] font-mono text-[10px] font-semibold">
               14 Results
             </span>
           </div>
         </div>
 
         <!-- Disclaimer Banner -->
-        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-slate-400 font-mono flex items-center gap-2">
+        <div class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] text-[11px] text-[var(--color-text-muted)] font-mono flex items-center gap-2">
           <AlertCircle size={14} className="shrink-0 text-amber-400" />
           <span>Domain & trademark availability not checked — verify independently before official use.</span>
         </div>
@@ -218,28 +218,28 @@ import {
       </div>
 
       <!-- Favorites / Starred Names Drawer Card -->
-      <div id="ang-favorites-card" class="p-6 rounded-3xl bg-[#091124] border border-white/10 shadow-2xl space-y-4">
+      <div id="ang-favorites-card" class="p-6 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
         
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
           <div class="flex items-center gap-2">
             <Star size={17} className="text-amber-400 fill-amber-400" />
-            <h2 class="text-xs font-mono font-bold text-white uppercase tracking-wider">
+            <h2 class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider">
               Saved Favorites <span id="ang-fav-count" class="text-amber-400">(0)</span>
             </h2>
           </div>
 
           <div class="flex items-center gap-2">
-            <button id="ang-btn-copy-favs" type="button" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-white transition-colors cursor-pointer flex items-center gap-1">
+            <button id="ang-btn-copy-favs" type="button" class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors cursor-pointer flex items-center gap-1">
               <Copy size={12} />
               <span>Copy All</span>
             </button>
-            <button id="ang-btn-clear-favs" type="button" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-500/20 border border-white/10 text-xs font-mono text-slate-400 hover:text-rose-400 transition-colors cursor-pointer">
+            <button id="ang-btn-clear-favs" type="button" class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-rose-500/20 border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)] hover:text-rose-400 transition-colors cursor-pointer">
               <Trash2 size={12} />
             </button>
           </div>
         </div>
 
-        <div id="ang-favs-empty" class="p-6 text-center text-slate-500 font-mono text-xs rounded-2xl bg-[#030712] border border-white/5">
+        <div id="ang-favs-empty" class="p-6 text-center text-[var(--color-text-subtle-aa)] font-mono text-xs rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)]">
           ⭐ Star your favorite name ideas above to save them here for comparison.
         </div>
 
@@ -483,12 +483,12 @@ import {
         const item = document.createElement('div');
         item.className = 'p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between group';
         item.innerHTML = `
-          <span class="font-bold text-white font-mono text-xs">${name}</span>
+          <span class="font-semibold text-white font-mono text-xs">${name}</span>
           <div class="flex items-center gap-1">
-            <button type="button" class="ang-fav-copy-btn p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer" title="Copy">
+            <button type="button" class="ang-fav-copy-btn p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors cursor-pointer" title="Copy">
               📋
             </button>
-            <button type="button" class="ang-fav-del-btn p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-colors cursor-pointer" title="Remove">
+            <button type="button" class="ang-fav-del-btn p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-[var(--color-text-muted)] hover:text-rose-400 transition-colors cursor-pointer" title="Remove">
               ✕
             </button>
           </div>
@@ -524,23 +524,23 @@ import {
     batch.forEach(item => {
       const card = document.createElement('div');
       const isFav = favorites.has(item.name);
-      card.className = `p-4 rounded-2xl bg-white/5 border transition-all duration-200 flex flex-col justify-between space-y-3 group hover:border-[#A855F7]/50 ${isFav ? 'border-[#A855F7]/40 bg-[#A855F7]/5' : 'border-white/10'}`;
+      card.className = `p-4 rounded-2xl bg-white/5 border transition-all duration-200 flex flex-col justify-between space-y-3 group hover:border-[var(--color-accent)]/50 ${isFav ? 'border-[var(--color-accent)]/40 bg-[var(--color-accent)]/5' : 'border-white/10'}`;
 
       card.innerHTML = `
         <div class="flex items-start justify-between gap-2">
           <div>
-            <div class="text-base font-bold text-white font-mono tracking-tight group-hover:text-[#A855F7] transition-colors">${item.name}</div>
-            <span class="inline-block text-[9px] font-mono text-slate-400 bg-white/5 px-2 py-0.5 rounded border border-white/5 mt-1">${item.pattern}</span>
+            <div class="text-base font-semibold text-white font-mono tracking-tight group-hover:text-[var(--color-accent)] transition-colors">${item.name}</div>
+            <span class="inline-block text-[9px] font-mono text-[var(--color-text-muted)] bg-white/5 px-2 py-0.5 rounded border border-white/5 mt-1">${item.pattern}</span>
           </div>
 
           <button type="button" class="ang-card-star-btn p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer" title="${isFav ? 'Remove Favorite' : 'Save Favorite'}">
-            <span class="${isFav ? 'text-amber-400' : 'text-slate-500'}">★</span>
+            <span class="${isFav ? 'text-amber-400' : 'text-[var(--color-text-subtle-aa)]'}">★</span>
           </button>
         </div>
 
         <div class="flex items-center justify-between border-t border-white/5 pt-2 text-xs font-mono">
-          <span class="text-[10px] text-slate-500">Instant Brand Idea</span>
-          <button type="button" class="ang-card-copy-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-[#A855F7]/20 border border-white/10 hover:border-[#A855F7]/40 text-slate-300 hover:text-white transition-all cursor-pointer flex items-center gap-1 text-[11px]">
+          <span class="text-[10px] text-[var(--color-text-subtle-aa)]">Instant Brand Idea</span>
+          <button type="button" class="ang-card-copy-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-[var(--color-accent)]/20 border border-white/10 hover:border-[var(--color-accent)]/40 text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer flex items-center gap-1 text-[11px]">
             <span>Copy</span>
           </button>
         </div>
@@ -596,11 +596,11 @@ import {
         const check = b.querySelector('.ang-target-check');
         if (b === btn) {
           b.classList.add('active', 'bg-white/5');
-          b.classList.remove('bg-slate-900/50');
+          b.classList.remove('bg-[var(--color-surface)]');
           if (check) check.classList.remove('hidden');
         } else {
           b.classList.remove('active', 'bg-white/5');
-          b.classList.add('bg-slate-900/50');
+          b.classList.add('bg-[var(--color-surface)]');
           if (check) check.classList.add('hidden');
         }
       });
@@ -617,10 +617,10 @@ import {
       styleBtns.forEach(b => {
         if (b === btn) {
           b.classList.add('active', 'bg-white/5');
-          b.classList.remove('bg-slate-900/50');
+          b.classList.remove('bg-[var(--color-surface)]');
         } else {
           b.classList.remove('active', 'bg-white/5');
-          b.classList.add('bg-slate-900/50');
+          b.classList.add('bg-[var(--color-surface)]');
         }
       });
 
@@ -636,10 +636,10 @@ import {
       lengthBtns.forEach(b => {
         if (b === btn) {
           b.classList.add('active', 'bg-white/5', 'text-white');
-          b.classList.remove('bg-slate-900/50', 'text-slate-300');
+          b.classList.remove('bg-[var(--color-surface)]', 'text-[var(--color-text-muted)]');
         } else {
           b.classList.remove('active', 'bg-white/5', 'text-white');
-          b.classList.add('bg-slate-900/50', 'text-slate-300');
+          b.classList.add('bg-[var(--color-surface)]', 'text-[var(--color-text-muted)]');
         }
       });
 

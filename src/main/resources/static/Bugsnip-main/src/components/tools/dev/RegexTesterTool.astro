@@ -11,6 +11,7 @@ import {
   HelpCircle,
   ChevronDown,
 } from "lucide-react";
+import { Copy as LucideCopy, SearchX } from "lucide-astro";
 
 const PRESETS = [
   { name: 'Email Address', pattern: '([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})', flags: { g: true, i: true, m: false, s: false, u: false }, sample: 'Contact support@bugsnip.com or sales.dept@example.co.uk for inquiries. Invalid: john@com.', description: 'Matches standard email addresses and captures username & domain.' },
@@ -42,9 +43,9 @@ const CHEAT_SHEET = [
 <div class="space-y-6 min-h-[500px]">
 
   <!-- Top Presets Quick Bar -->
-  <div class="p-4 bg-slate-900 border border-slate-800 rounded-2xl space-y-3">
+  <div class="p-4 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3">
     <div class="flex items-center justify-between">
-      <label class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
+      <label class="text-xs font-mono text-[var(--color-text-muted)] font-semibold uppercase tracking-wider flex items-center gap-2">
         <Sparkles class="w-4 h-4 min-w-[16px] min-h-[16px] text-orange-400 shrink-0" width="16" height="16" />
         <span>Preset Quick Loaders</span>
       </label>
@@ -53,7 +54,7 @@ const CHEAT_SHEET = [
       {PRESETS.map((preset) => (
         <button
           data-preset-name={preset.name}
-          class="regex-preset-btn px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-xs font-medium hover:border-orange-500/50 hover:text-orange-300 hover:bg-slate-900 transition-all cursor-pointer">
+          class="regex-preset-btn px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-medium hover:border-orange-500/50 hover:text-orange-300 hover:bg-[var(--color-surface-hover)] transition-all cursor-pointer">
           {preset.name}
         </button>
       ))}
@@ -61,47 +62,47 @@ const CHEAT_SHEET = [
   </div>
 
   <!-- Regex Pattern & Flags Input Bar -->
-  <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
+  <div class="p-5 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-4">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <label class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
+      <label class="text-xs font-mono text-[var(--color-text-muted)] font-semibold uppercase tracking-wider flex items-center gap-2">
         <Regex class="w-4 h-4 min-w-[16px] min-h-[16px] text-orange-400 shrink-0" width="16" height="16" />
         <span>Regular Expression Pattern</span>
       </label>
       <!-- Status Badge -->
-      <span id="regex-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400">
+      <span id="regex-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-emerald-500/20 text-xs font-mono text-emerald-400">
         <Check class="w-4 h-4 min-w-[16px] min-h-[16px] text-emerald-400 shrink-0" width="16" height="16" />
         <span id="regex-status-text">0 Matches Found</span>
       </span>
     </div>
 
     <!-- Pattern Input Row -->
-    <div class="flex items-center bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 focus-within:border-orange-500 transition-colors">
-      <span class="text-slate-500 font-mono text-lg font-bold select-none px-1">/</span>
+    <div class="flex items-center bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] px-3 py-1.5 focus-within:border-orange-500 transition-colors">
+      <span class="text-[var(--color-text-subtle-aa)] font-mono text-lg font-semibold select-none px-1">/</span>
       <input
         id="regex-pattern-input"
         type="text"
         placeholder="Enter regex pattern e.g. ([a-z]+)@([a-z]+)"
-        class="w-full bg-transparent text-slate-100 font-mono text-sm sm:text-base focus:outline-none px-2 py-1 placeholder-slate-600"
+        class="w-full bg-transparent text-[var(--color-text)] font-mono text-sm sm:text-base focus:outline-none px-2 py-1 placeholder-slate-600"
       />
-      <span class="text-slate-500 font-mono text-lg font-bold select-none px-1">/</span>
-      <span id="regex-flag-display" class="text-orange-400 font-mono text-sm font-bold select-none px-1">gi</span>
+      <span class="text-[var(--color-text-subtle-aa)] font-mono text-lg font-semibold select-none px-1">/</span>
+      <span id="regex-flag-display" class="text-orange-400 font-mono text-sm font-semibold select-none px-1">gi</span>
     </div>
 
     <!-- Error Message -->
-    <div id="regex-error-box" class="hidden p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-300 font-mono text-xs leading-relaxed"></div>
+    <div id="regex-error-box" class="hidden p-3 bg-red-500/10 border border-red-500/20 rounded-[var(--radius-card)] text-red-300 font-mono text-xs leading-relaxed"></div>
 
     <!-- Flags Checkboxes -->
-    <div class="flex flex-wrap items-center gap-4 pt-1 border-t border-slate-800/80">
-      <span class="text-xs text-slate-400 font-medium">Flags:</span>
+    <div class="flex flex-wrap items-center gap-4 pt-1 border-t border-[var(--color-border)]">
+      <span class="text-xs text-[var(--color-text-muted)] font-medium">Flags:</span>
       {(['g', 'i', 'm', 's', 'u', 'y'] as const).map((flag) => {
         const labels: Record<string, string> = { g: 'g (Global)', i: 'i (Case-insensitive)', m: 'm (Multiline)', s: 's (Single-line)', u: 'u (Unicode)', y: 'y (Sticky)' };
         return (
-          <label class="flex items-center gap-2 text-xs font-mono text-slate-300 cursor-pointer select-none">
+          <label class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)] cursor-pointer select-none">
             <input
               type="checkbox"
               data-flag={flag}
               checked={flag === 'g' || flag === 'i'}
-              class="regex-flag-cb rounded border-slate-800 bg-slate-900 text-orange-500 focus:ring-0 focus:ring-offset-0 w-4 h-4"
+              class="regex-flag-cb rounded border-[var(--color-border)] bg-[var(--color-surface)] text-orange-500 focus:ring-0 focus:ring-offset-0 w-4 h-4"
             />
             <span>{labels[flag]}</span>
           </label>
@@ -114,15 +115,15 @@ const CHEAT_SHEET = [
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
     <!-- Left: Input Textarea -->
-    <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3 flex flex-col justify-between">
+    <div class="p-5 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 flex flex-col justify-between">
       <div class="space-y-3">
         <div class="flex items-center justify-between">
-          <label class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
-            <FileText class="w-4 h-4 min-w-[16px] min-h-[16px] text-slate-400 shrink-0" width="16" height="16" />
+          <label class="text-xs font-mono text-[var(--color-text-muted)] font-semibold uppercase tracking-wider flex items-center gap-2">
+            <FileText class="w-4 h-4 min-w-[16px] min-h-[16px] text-[var(--color-text-muted)] shrink-0" width="16" height="16" />
             <span>Test String Input</span>
           </label>
           <button id="regex-clear-text-btn"
-            class="text-xs font-mono text-slate-400 hover:text-red-400 transition-colors flex items-center gap-1 cursor-pointer">
+            class="text-xs font-mono text-[var(--color-text-muted)] hover:text-red-400 transition-colors flex items-center gap-1 cursor-pointer">
             <Trash2 class="w-3.5 h-3.5 min-w-[14px] min-h-[14px] shrink-0" width="14" height="14" />
             <span>Clear Text</span>
           </button>
@@ -131,41 +132,41 @@ const CHEAT_SHEET = [
           id="regex-test-input"
           rows={10}
           placeholder="Paste or type test text string here..."
-          class="w-full p-4 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 font-mono text-xs focus:outline-none focus:border-orange-500 resize-none leading-relaxed"
+          class="w-full p-4 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs focus:outline-none focus:border-orange-500 resize-none leading-relaxed"
         ></textarea>
       </div>
-      <div class="pt-2 flex items-center justify-between text-xs text-slate-500 font-mono">
+      <div class="pt-2 flex items-center justify-between text-xs text-[var(--color-text-subtle-aa)] font-mono">
         <span id="regex-length-info">Length: 0 characters</span>
         <span id="regex-lines-info">Lines: 1</span>
       </div>
     </div>
 
     <!-- Right: Live Highlighted Preview -->
-    <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3 flex flex-col justify-between">
+    <div class="p-5 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-3 flex flex-col justify-between">
       <div class="space-y-3">
         <div class="flex items-center justify-between">
-          <label class="text-xs font-mono text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-2">
+          <label class="text-xs font-mono text-[var(--color-text-muted)] font-semibold uppercase tracking-wider flex items-center gap-2">
             <Layers class="w-4 h-4 min-w-[16px] min-h-[16px] text-orange-400 shrink-0" width="16" height="16" />
             <span>Live Highlighted Output</span>
           </label>
           <div class="flex items-center gap-2">
             <button id="regex-copy-pattern-btn"
-              class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 text-xs font-medium hover:text-white hover:bg-slate-800 transition-all flex items-center gap-1.5 cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-xs font-medium hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-all flex items-center gap-1.5 cursor-pointer">
+              <LucideCopy size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" />
               <span id="regex-copy-pattern-label">Copy Regex</span>
             </button>
             <button id="regex-copy-matches-btn"
-              class="px-2.5 py-1 rounded-lg bg-orange-500/20 border border-orange-500/30 text-orange-300 text-xs font-semibold hover:bg-orange-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              class="px-2.5 py-1 rounded-[var(--radius-control)] bg-orange-500/20 border border-orange-500/30 text-orange-300 text-xs font-semibold hover:bg-orange-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
+              <LucideCopy size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" />
               <span id="regex-copy-matches-label">Copy Matches</span>
             </button>
           </div>
         </div>
         <div id="regex-highlight-preview"
-          class="w-full h-[220px] p-4 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 font-mono text-xs overflow-y-auto leading-relaxed whitespace-pre-wrap break-all">
+          class="w-full h-[220px] p-4 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs overflow-y-auto leading-relaxed whitespace-pre-wrap break-all">
         </div>
       </div>
-      <div class="pt-2 flex items-center justify-between text-xs text-slate-400 font-mono">
+      <div class="pt-2 flex items-center justify-between text-xs text-[var(--color-text-muted)] font-mono">
         <span id="regex-match-count-info">Matches Highlighted: 0</span>
         <span class="text-orange-400">Orange Badges = Matches</span>
       </div>
@@ -174,13 +175,13 @@ const CHEAT_SHEET = [
   </div>
 
   <!-- Match Breakdown & Capture Groups Table -->
-  <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-4">
+  <div class="p-5 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-4">
     <div class="flex items-center justify-between">
-      <h3 class="text-sm font-mono font-bold text-slate-100 flex items-center gap-2">
+      <h3 class="text-sm font-mono font-semibold text-[var(--color-text)] flex items-center gap-2">
         <Layers class="w-4 h-4 min-w-[16px] min-h-[16px] text-orange-400 shrink-0" width="16" height="16" />
         <span>Match Breakdown & Capture Groups</span>
       </h3>
-      <span id="regex-total-matches" class="text-xs font-mono text-slate-400">Total Matches: 0</span>
+      <span id="regex-total-matches" class="text-xs font-mono text-[var(--color-text-muted)]">Total Matches: 0</span>
     </div>
     <div id="regex-match-table-wrapper">
       <!-- Rendered by JS -->
@@ -188,20 +189,20 @@ const CHEAT_SHEET = [
   </div>
 
   <!-- Regex Quick Cheat Sheet Accordion -->
-  <details class="group rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden transition-all">
-    <summary class="flex items-center justify-between cursor-pointer p-5 bg-slate-900 hover:bg-slate-800/60 transition-all font-mono font-bold text-slate-100 text-xs select-none">
+  <details class="group rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden transition-all">
+    <summary class="flex items-center justify-between cursor-pointer p-5 bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] transition-all font-mono font-semibold text-[var(--color-text)] text-xs select-none">
       <div class="flex items-center gap-2">
         <HelpCircle class="w-5 h-5 min-w-[20px] min-h-[20px] text-orange-400 shrink-0" width="20" height="20" />
         <span>Common Regex Tokens Quick Reference</span>
       </div>
-      <ChevronDown class="w-5 h-5 min-w-[20px] min-h-[20px] text-slate-400 shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" width="20" height="20" />
+      <ChevronDown class="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0 transition-transform duration-300 group-open:rotate-180 ml-2" width="20" height="20" />
     </summary>
-    <div class="p-5 pt-0 border-t border-slate-800/80">
+    <div class="p-5 pt-0 border-t border-[var(--color-border)]">
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-4 font-mono text-xs">
         {CHEAT_SHEET.map((item) => (
-          <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800/80 flex items-center justify-between">
-            <code class="px-2 py-0.5 rounded bg-slate-900 text-orange-400 border border-slate-800 font-bold">{item.token}</code>
-            <span class="text-slate-400 text-right">{item.desc}</span>
+          <div class="p-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] flex items-center justify-between">
+            <code class="px-2 py-0.5 rounded bg-[var(--color-surface)] text-orange-400 border border-[var(--color-border)] font-semibold">{item.token}</code>
+            <span class="text-[var(--color-text-muted)] text-right">{item.desc}</span>
           </div>
         ))}
       </div>
@@ -220,6 +221,8 @@ const CHEAT_SHEET = [
     background: transparent;
   }
 </style>
+
+<template id="regex-tpl-empty"><SearchX size={32} stroke-width={1.5} class="text-[var(--color-text-subtle-aa)] mx-auto" aria-hidden="true" /></template>
 
 <script>
   // Presets data embedded for client-side use
@@ -319,17 +322,17 @@ const CHEAT_SHEET = [
 
       if (matches.length === 0) {
         matchTableWrapper.innerHTML = `
-          <div class="p-8 text-center bg-slate-950 border border-slate-800 rounded-xl space-y-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-600 mx-auto"><path d="M3 3l18 18"/><path d="M10.29 10.29A3 3 0 0 0 13 13"/><path d="M7.11 7.11A7 7 0 0 0 19.07 8M6 6A7 7 0 0 0 5 12a7 7 0 0 0 14 0"/></svg>
-            <p class="text-xs text-slate-400 font-mono">No pattern matches found in test string.</p>
+          <div class="p-8 text-center bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-xl space-y-2">
+            ${document.getElementById('regex-tpl-empty')?.innerHTML || ''}
+            <p class="text-xs text-[var(--color-text-muted)] font-mono">No pattern matches found in test string.</p>
           </div>`;
         return;
       }
 
       matchTableWrapper.innerHTML = `
-        <div class="overflow-x-auto border border-slate-800 rounded-xl">
+        <div class="overflow-x-auto border border-[var(--color-border)] rounded-xl">
           <table class="w-full text-left font-mono text-xs">
-            <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+            <thead class="bg-[var(--color-canvas)] text-[var(--color-text-muted)] border-b border-[var(--color-border)]">
               <tr>
                 <th class="py-3 px-4 w-16">#</th>
                 <th class="py-3 px-4">Full Match</th>
@@ -337,18 +340,18 @@ const CHEAT_SHEET = [
                 <th class="py-3 px-4">Extracted Groups</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-800/80 bg-slate-900/60">
+            <tbody class="divide-y divide-slate-800/80 bg-[var(--color-surface)]">
               ${matches.map(m => `
-                <tr class="hover:bg-slate-800/40 transition-colors">
-                  <td class="py-3 px-4 font-bold text-orange-400">#${m.index}</td>
-                  <td class="py-3 px-4 text-slate-100 font-medium break-all">
-                    <code class="bg-slate-950 px-2 py-1 rounded border border-slate-800 text-orange-300">${escapeHtml(m.match)}</code>
+                <tr class="hover:bg-[var(--color-surface-raised)] transition-colors">
+                  <td class="py-3 px-4 font-semibold text-orange-400">#${m.index}</td>
+                  <td class="py-3 px-4 text-[var(--color-text)] font-medium break-all">
+                    <code class="bg-[var(--color-canvas)] px-2 py-1 rounded border border-[var(--color-border)] text-orange-300">${escapeHtml(m.match)}</code>
                   </td>
-                  <td class="py-3 px-4 text-slate-400">[${m.start}, ${m.end}]</td>
+                  <td class="py-3 px-4 text-[var(--color-text-muted)]">[${m.start}, ${m.end}]</td>
                   <td class="py-3 px-4">
                     ${m.groups.length === 0
-                      ? '<span class="text-slate-500 italic">None</span>'
-                      : `<div class="flex flex-wrap gap-1.5">${m.groups.map((g, i) => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300 text-[11px]"><span class="text-slate-500">Group ${i + 1}:</span><span class="text-emerald-400 font-semibold">${escapeHtml(g || '""')}</span></span>`).join('')}</div>`
+                      ? '<span class="text-[var(--color-text-subtle-aa)] italic">None</span>'
+                      : `<div class="flex flex-wrap gap-1.5">${m.groups.map((g, i) => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-[11px]"><span class="text-[var(--color-text-subtle-aa)]">Group ${i + 1}:</span><span class="text-emerald-400 font-semibold">${escapeHtml(g || '""')}</span></span>`).join('')}</div>`
                     }
                   </td>
                 </tr>

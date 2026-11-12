@@ -31,24 +31,24 @@ const { hideSeoSection = false } = Astro.props;
 <div id="heic-converter-app" class="space-y-8 select-none-children">
   
   <!-- Header Control Card -->
-  <div class="p-5 sm:p-6 rounded-2xl bg-[#091124] border border-white/10 shadow-xl transition-all">
+  <div class="p-5 sm:p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] transition-all">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       
       <!-- Title & Badges -->
       <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-[#FFB800]/15 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] shrink-0 shadow-lg shadow-[#FFB800]/10">
+        <div class="w-12 h-12 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] shrink-0">
           <FileType2 size={24} strokeWidth={1.75} />
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h2 class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               HEIC to JPG / PNG Converter
             </h2>
-            <span class="px-2.5 py-0.5 rounded-full bg-[#FFB800]/10 border border-[#FFB800]/25 text-[10px] font-mono font-semibold text-[#FFB800] uppercase tracking-wider">
+            <span class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[10px] font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider">
               Apple HEIC Decoder • WebAssembly
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-1">
+          <p class="text-xs text-[var(--color-text-muted)] mt-1">
             Convert Apple iPhone HEIC & HEIF photos to JPG or PNG offline. 100% private in browser with zero server uploads.
           </p>
         </div>
@@ -56,7 +56,7 @@ const { hideSeoSection = false } = Astro.props;
 
       <!-- Header Action Badges -->
       <div class="flex items-center gap-2">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)] font-mono">
           <ShieldCheck size={14} className="text-emerald-400" />
           <span>100% Client-Side Engine</span>
         </div>
@@ -64,9 +64,9 @@ const { hideSeoSection = false } = Astro.props;
         <button
           id="btn-reset-heic"
           type="button"
-          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer"
         >
-          <RotateCcw size={13} className="text-[#FFB800]" />
+          <RotateCcw size={13} className="text-[var(--color-accent)]" />
           <span>Convert Another File</span>
         </button>
       </div>
@@ -75,10 +75,10 @@ const { hideSeoSection = false } = Astro.props;
   </div>
 
   <!-- Compatibility & Expectations Banner (Task 3) -->
-  <div class="p-4.5 rounded-2xl bg-blue-500/10 border border-blue-500/25 text-blue-300 text-xs font-mono flex items-start gap-3 shadow-lg">
+  <div class="p-4.5 rounded-[var(--radius-card)] bg-blue-500/10 border border-blue-500/25 text-blue-300 text-xs font-mono flex items-start gap-3">
     <Info size={18} className="shrink-0 mt-0.5 text-blue-400" />
     <div class="space-y-1 leading-relaxed">
-      <strong class="text-blue-200 font-bold block">HEIC Compatibility Note:</strong>
+      <strong class="text-blue-200 font-semibold block">HEIC Compatibility Note:</strong>
       <p>
         Some HEIC files (e.g. Live Photos, burst shots, or HDR depth-map photos) may not convert correctly in the browser. If conversion fails, try exporting as JPEG directly from your Apple device first.
       </p>
@@ -88,13 +88,13 @@ const { hideSeoSection = false } = Astro.props;
   <!-- Inline Error / Alert Banner -->
   <div 
     id="error-banner-heic" 
-    class="hidden p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+    class="hidden p-4 rounded-[var(--radius-card)] bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
   >
     <div class="flex items-center gap-3">
       <AlertCircle size={18} className="shrink-0 text-red-400" />
       <span id="error-msg-heic">Invalid file signature. Please upload a genuine HEIC or HEIF image.</span>
     </div>
-    <button id="dismiss-error-heic" type="button" class="text-red-400 hover:text-white p-1 cursor-pointer">
+    <button id="dismiss-error-heic" type="button" class="text-red-400 hover:text-[var(--color-text)] p-1 cursor-pointer">
       ✕
     </button>
   </div>
@@ -102,13 +102,13 @@ const { hideSeoSection = false } = Astro.props;
   <!-- Large File Warning Banner -->
   <div 
     id="warn-banner-heic" 
-    class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+    class="hidden p-4 rounded-[var(--radius-card)] bg-amber-500/10 border border-amber-500/30 text-[var(--color-accent)] text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
   >
     <div class="flex items-center gap-3">
       <Info size={18} className="shrink-0 text-amber-400" />
       <span id="warn-msg-heic">Large HEIC file detected (> 30 MB). Decoding may take extra browser memory.</span>
     </div>
-    <button id="dismiss-warn-heic" type="button" class="text-amber-400 hover:text-white p-1 cursor-pointer">
+    <button id="dismiss-warn-heic" type="button" class="text-amber-400 hover:text-[var(--color-text)] p-1 cursor-pointer">
       ✕
     </button>
   </div>
@@ -116,7 +116,7 @@ const { hideSeoSection = false } = Astro.props;
   <!-- Drag-and-Drop Upload Dropzone (Task 1) -->
   <div 
     id="dropzone-heic" 
-    class="relative p-10 sm:p-14 rounded-3xl bg-[#091124] border-2 border-dashed border-white/15 hover:border-[#FFB800] transition-all cursor-pointer group text-center space-y-4 overflow-hidden shadow-2xl"
+    class="relative p-10 sm:p-14 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all cursor-pointer group text-center space-y-4 overflow-hidden"
   >
     <input 
       type="file" 
@@ -125,24 +125,24 @@ const { hideSeoSection = false } = Astro.props;
       class="hidden" 
     />
 
-    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800] group-hover:scale-110 transition-transform duration-300 shadow-xl shadow-[#FFB800]/10">
+    <div class="w-16 h-16 mx-auto rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] transition-transform duration-300">
       <Upload size={30} strokeWidth={1.75} />
     </div>
 
     <div class="space-y-1 relative z-10">
-      <h3 class="text-lg font-bold text-white tracking-tight">
+      <h3 class="text-lg font-semibold text-[var(--color-text)] tracking-tight">
         Click or Drag & Drop an Apple HEIC / HEIF Photo Here
       </h3>
-      <p class="text-xs text-slate-400 max-w-md mx-auto">
+      <p class="text-xs text-[var(--color-text-muted)] max-w-md mx-auto">
         Convert iPhone HEIC photos to JPG or PNG with quality controls and live preview.
       </p>
     </div>
 
     <div class="flex flex-wrap items-center justify-center gap-2 pt-2 relative z-10">
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .HEIC
       </span>
-      <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-400">
+      <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
         .HEIF
       </span>
     </div>
@@ -152,7 +152,7 @@ const { hideSeoSection = false } = Astro.props;
       <button 
         id="demo-heic-btn"
         type="button" 
-        class="inline-flex items-center gap-1.5 text-xs text-[#FFB800] hover:text-amber-300 hover:underline font-mono cursor-pointer"
+        class="inline-flex items-center gap-1.5 text-xs text-[var(--color-accent)] hover:text-[var(--color-accent)] hover:underline font-mono cursor-pointer"
       >
         <Sparkles size={12} />
         <span>Try with sample HEIC photo</span>
@@ -163,12 +163,12 @@ const { hideSeoSection = false } = Astro.props;
   <!-- Loading State Progress Container (Task 2 & 3) -->
   <div 
     id="loading-container-heic" 
-    class="hidden p-12 sm:p-16 rounded-3xl bg-[#091124] border border-white/10 flex flex-col items-center justify-center text-center space-y-4 shadow-2xl animate-fadeIn"
+    class="hidden p-12 sm:p-16 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] flex flex-col items-center justify-center text-center space-y-4 animate-fadeIn"
   >
-    <div class="w-12 h-12 border-3 border-[#FFB800] border-t-transparent rounded-full animate-spin"></div>
+    <div class="w-12 h-12 border-3 border-[var(--color-accent)] border-t-transparent rounded-full animate-spin"></div>
     <div class="space-y-1 font-mono">
-      <h3 class="text-base font-bold text-white">Converting HEIC Image Client-Side...</h3>
-      <p class="text-xs text-slate-400 max-w-md">
+      <h3 class="text-base font-semibold text-[var(--color-text)]">Converting HEIC Image Client-Side...</h3>
+      <p class="text-xs text-[var(--color-text-muted)] max-w-md">
         Decoding WebAssembly binary & encoding target format. This may take a few seconds.
       </p>
     </div>
@@ -181,15 +181,15 @@ const { hideSeoSection = false } = Astro.props;
     <div class="lg:col-span-5 space-y-6">
       
       <!-- Target Format Selector Card -->
-      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-4 font-mono text-xs">
-        <label class="text-white font-bold uppercase tracking-wider block">
+      <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4 font-mono text-xs">
+        <label class="text-[var(--color-text)] font-semibold uppercase tracking-wider block">
           Output Target Format:
         </label>
-        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-950/80 rounded-xl border border-white/5">
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-[var(--color-canvas)] rounded-[var(--radius-card)] border border-[var(--color-border)]">
           <button
             type="button"
             id="btn-fmt-jpg"
-            class="fmt-btn py-2.5 rounded-lg font-bold text-center transition-all bg-[#FFB800] text-slate-950 shadow-md shadow-[#FFB800]/20 cursor-pointer"
+            class="fmt-btn py-2.5 rounded-[var(--radius-control)] font-semibold text-center transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] cursor-pointer"
             data-format="image/jpeg"
           >
             JPG / JPEG
@@ -197,7 +197,7 @@ const { hideSeoSection = false } = Astro.props;
           <button
             type="button"
             id="btn-fmt-png"
-            class="fmt-btn py-2.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all cursor-pointer"
+            class="fmt-btn py-2.5 rounded-[var(--radius-control)] font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer"
             data-format="image/png"
           >
             PNG
@@ -206,10 +206,10 @@ const { hideSeoSection = false } = Astro.props;
       </div>
 
       <!-- JPEG Quality Slider (Shown only if JPG selected) -->
-      <div id="quality-container-heic" class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-3 font-mono text-xs">
+      <div id="quality-container-heic" class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 font-mono text-xs">
         <div class="flex justify-between items-center">
-          <span class="text-slate-300 font-medium">JPEG Quality:</span>
-          <span id="lbl-quality-heic" class="text-[#FFB800] font-bold">90%</span>
+          <span class="text-[var(--color-text-muted)] font-medium">JPEG Quality:</span>
+          <span id="lbl-quality-heic" class="text-[var(--color-accent)] font-semibold">90%</span>
         </div>
         <input 
           type="range" 
@@ -217,30 +217,30 @@ const { hideSeoSection = false } = Astro.props;
           min="10" 
           max="100" 
           value="90" 
-          class="w-full accent-[#FFB800] bg-slate-900 rounded-lg cursor-pointer h-2" 
+          class="w-full accent-[var(--color-accent)] bg-[var(--color-surface)] rounded-[var(--radius-control)] cursor-pointer h-2" 
         />
       </div>
 
       <!-- File Metadata Info Card -->
-      <div class="p-5 rounded-2xl bg-[#091124] border border-white/10 shadow-xl space-y-3 font-mono text-xs text-slate-400">
-        <h3 class="text-white font-bold uppercase tracking-wider pb-1 border-b border-white/5">
+      <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3 font-mono text-xs text-[var(--color-text-muted)]">
+        <h3 class="text-[var(--color-text)] font-semibold uppercase tracking-wider pb-1 border-b border-[var(--color-border)]">
           File Details:
         </h3>
-        <div class="flex justify-between border-b border-white/5 pb-2">
+        <div class="flex justify-between border-b border-[var(--color-border)] pb-2">
           <span>Original File:</span>
-          <span id="info-name-heic" class="text-slate-200 font-bold truncate max-w-[170px]">-</span>
+          <span id="info-name-heic" class="text-[var(--color-text)] font-semibold truncate max-w-[170px]">-</span>
         </div>
-        <div class="flex justify-between border-b border-white/5 pb-2">
+        <div class="flex justify-between border-b border-[var(--color-border)] pb-2">
           <span>Original Size:</span>
-          <span id="info-orig-size-heic" class="text-slate-200 font-bold">-</span>
+          <span id="info-orig-size-heic" class="text-[var(--color-text)] font-semibold">-</span>
         </div>
-        <div class="flex justify-between border-b border-white/5 pb-2">
+        <div class="flex justify-between border-b border-[var(--color-border)] pb-2">
           <span>Converted Size:</span>
-          <span id="info-conv-size-heic" class="text-emerald-400 font-bold">-</span>
+          <span id="info-conv-size-heic" class="text-emerald-400 font-semibold">-</span>
         </div>
         <div class="flex justify-between">
           <span>Dimensions:</span>
-          <span id="info-dims-heic" class="text-[#FFB800] font-bold">-</span>
+          <span id="info-dims-heic" class="text-[var(--color-accent)] font-semibold">-</span>
         </div>
       </div>
 
@@ -249,7 +249,7 @@ const { hideSeoSection = false } = Astro.props;
         <button
           type="button"
           id="btn-download-heic"
-          class="w-full py-3.5 rounded-xl bg-[#FFB800] hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#FFB800]/20 transition-all cursor-pointer"
+          class="w-full py-3.5 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-mono font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
         >
           <Download size={16} />
           <span>Download Converted Image</span>
@@ -258,7 +258,7 @@ const { hideSeoSection = false } = Astro.props;
         <button
           type="button"
           id="btn-new-heic-action"
-          class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+          class="w-full py-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-mono font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
         >
           <Trash2 size={14} />
           <span>Convert Another File</span>
@@ -269,20 +269,20 @@ const { hideSeoSection = false } = Astro.props;
 
     <!-- RIGHT COLUMN: Image Preview (7 Cols) -->
     <div class="lg:col-span-7 space-y-4">
-      <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
-        <span class="flex items-center gap-2 font-bold text-white uppercase tracking-wider">
-          <FileImage size={15} className="text-[#FFB800]" />
+      <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)] px-1">
+        <span class="flex items-center gap-2 font-semibold text-[var(--color-text)] uppercase tracking-wider">
+          <FileImage size={15} className="text-[var(--color-accent)]" />
           Converted Image Preview
         </span>
-        <span id="status-tag-heic" class="text-emerald-400 font-bold flex items-center gap-1">
+        <span id="status-tag-heic" class="text-emerald-400 font-semibold flex items-center gap-1">
           <Check size={14} /> Converted
         </span>
       </div>
 
-      <div class="p-6 rounded-2xl bg-[#060b17] border border-white/10 shadow-2xl flex items-center justify-center min-h-[480px] overflow-auto relative group">
+      <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] flex items-center justify-center min-h-[480px] overflow-auto relative group">
         <img 
           id="preview-img-heic" 
-          class="max-w-full max-h-[580px] object-contain rounded-xl shadow-2xl border border-white/10 transition-all" 
+          class="max-w-full max-h-[580px] object-contain rounded-[var(--radius-card)] border border-[var(--color-border)] transition-all" 
         />
       </div>
     </div>
@@ -440,16 +440,16 @@ const { hideSeoSection = false } = Astro.props;
     // Format & Quality Controls
     btnFmtJpg?.addEventListener('click', () => {
       currentFormat = 'image/jpeg';
-      btnFmtJpg.className = 'fmt-btn py-2.5 rounded-lg font-bold text-center transition-all bg-[#FFB800] text-slate-950 shadow-md shadow-[#FFB800]/20 cursor-pointer';
-      btnFmtPng!.className = 'fmt-btn py-2.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all cursor-pointer';
+      btnFmtJpg.className = 'fmt-btn py-2.5 rounded-lg font-semibold text-center transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] cursor-pointer';
+      btnFmtPng!.className = 'fmt-btn py-2.5 rounded-lg font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer';
       qualityContainer?.classList.remove('hidden');
       if (currentFile) convertHEIC();
     });
 
     btnFmtPng?.addEventListener('click', () => {
       currentFormat = 'image/png';
-      btnFmtPng.className = 'fmt-btn py-2.5 rounded-lg font-bold text-center transition-all bg-[#FFB800] text-slate-950 shadow-md shadow-[#FFB800]/20 cursor-pointer';
-      btnFmtJpg!.className = 'fmt-btn py-2.5 rounded-lg font-medium text-slate-400 hover:text-white transition-all cursor-pointer';
+      btnFmtPng.className = 'fmt-btn py-2.5 rounded-lg font-semibold text-center transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] cursor-pointer';
+      btnFmtJpg!.className = 'fmt-btn py-2.5 rounded-lg font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer';
       qualityContainer?.classList.add('hidden');
       if (currentFile) convertHEIC();
     });
@@ -492,9 +492,9 @@ const { hideSeoSection = false } = Astro.props;
       sampleCanvas.width = 1200;
       sampleCanvas.height = 800;
       const sCtx = sampleCanvas.getContext('2d')!;
-      sCtx.fillStyle = '#0F172A';
+      sCtx.fillStyle = '#0a0a0a';
       sCtx.fillRect(0, 0, 1200, 800);
-      sCtx.fillStyle = '#FFB800';
+      sCtx.fillStyle = '#ff5722';
       sCtx.font = 'bold 42px monospace';
       sCtx.textAlign = 'center';
       sCtx.textBaseline = 'middle';
@@ -526,12 +526,12 @@ const { hideSeoSection = false } = Astro.props;
       dropzone.addEventListener('click', () => fileInput?.click());
       dropzone.addEventListener('dragover', (e) => {
         e.preventDefault();
-        dropzone.classList.add('border-[#FFB800]');
+        dropzone.classList.add('border-[var(--color-accent)]');
       });
-      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-[#FFB800]'));
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-[var(--color-accent)]'));
       dropzone.addEventListener('drop', (e) => {
         e.preventDefault();
-        dropzone.classList.remove('border-[#FFB800]');
+        dropzone.classList.remove('border-[var(--color-accent)]');
         const file = e.dataTransfer?.files?.[0];
         if (file) handleFile(file);
       });

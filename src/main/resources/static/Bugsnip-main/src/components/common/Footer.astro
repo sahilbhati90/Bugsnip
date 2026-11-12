@@ -1,10 +1,10 @@
 ---
 import Logo from "./Logo.astro";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-astro";
 ---
 
-<footer class="w-full bg-[#040812] border-t border-white/10 pt-12 pb-8">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+<footer class="w-full bg-[var(--color-canvas)] border-t border-[var(--color-border)] pt-16 pb-8">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-8">
     <!-- Top Footer Multi-Column Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
       <!-- Brand & Mission -->
@@ -12,124 +12,105 @@ import { ShieldCheck } from "lucide-react";
         <a href="/" class="inline-flex items-center gap-2 focus:outline-none">
           <Logo size="sm" />
         </a>
-        <p class="text-xs text-slate-400 leading-relaxed">
-          Free online developer tools & client-side web utilities. 100% private
-          WebAssembly processing with zero server uploads.
+        <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
+          Developer tools, algorithmic problems, and client-side utilities powered by local WebAssembly execution.
         </p>
-        <div
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-mono font-semibold text-emerald-400"
-        >
-          <ShieldCheck size={14} strokeWidth={2} />
-          <span>100% Client-Side</span>
+        <div class="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted)]">
+          <ShieldCheck size={16} stroke-width={1.5} class="text-[var(--color-text-muted)] shrink-0" aria-hidden="true" />
+          <span>Local browser execution</span>
         </div>
       </div>
 
       <!-- Navigation Column 1: Company & Info -->
       <div class="space-y-3">
-        <h3
-          class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider"
-        >
+        <h3 class="mono-label text-[var(--color-text)]">
           Company & Info
         </h3>
-        <ul class="space-y-2 text-xs text-slate-400 font-medium">
+        <ul class="space-y-2 text-xs text-[var(--color-text-muted)] font-medium">
           <li>
-            <a href="/about" class="hover:text-[#FF5722] transition-colors"
-              >About Us</a
-            >
+            <a href="/about" class="hover:text-[var(--color-text)] transition-colors">
+              About Us
+            </a>
           </li>
           <li>
-            <a href="/docs" class="hover:text-[#FF5722] transition-colors"
-              >Documentation</a
-            >
+            <a href="/docs" class="hover:text-[var(--color-text)] transition-colors">
+              Documentation
+            </a>
           </li>
           <li>
-            <a href="/contact" class="hover:text-[#FF5722] transition-colors"
-              >Contact Support</a
-            >
+            <a href="/contact" class="hover:text-[var(--color-text)] transition-colors">
+              Contact Support
+            </a>
           </li>
         </ul>
       </div>
 
       <!-- Navigation Column 2: Legal & Safety -->
       <div class="space-y-3">
-        <h3
-          class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider"
-        >
+        <h3 class="mono-label text-[var(--color-text)]">
           Legal & Safety
         </h3>
-        <ul class="space-y-2 text-xs text-slate-400 font-medium">
+        <ul class="space-y-2 text-xs text-[var(--color-text-muted)] font-medium">
           <li>
-            <a href="/privacy" class="hover:text-[#FF5722] transition-colors"
-              >Privacy Policy</a
-            >
+            <a href="/privacy" class="hover:text-[var(--color-text)] transition-colors">
+              Privacy Policy
+            </a>
           </li>
           <li>
-            <a href="/terms" class="hover:text-[#FF5722] transition-colors"
-              >Terms & Conditions</a
-            >
+            <a href="/terms" class="hover:text-[var(--color-text)] transition-colors">
+              Terms & Conditions
+            </a>
           </li>
           <li>
-            <a
-              href="/#faq-section"
-              class="hover:text-[#FF5722] transition-colors"
-              >Architecture FAQs</a
-            >
+            <a href="/#faq-section" class="hover:text-[var(--color-text)] transition-colors">
+              Architecture FAQs
+            </a>
           </li>
         </ul>
       </div>
 
       <!-- Navigation Column 3: Tool Suites -->
       <div class="space-y-3">
-        <h3
-          class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider"
-        >
+        <h3 class="mono-label text-[var(--color-text)]">
           Tool Suites
         </h3>
-        <ul class="space-y-2 text-xs text-slate-400 font-medium">
+        <ul class="space-y-2 text-xs text-[var(--color-text-muted)] font-medium">
           <li>
-            <a
-              href="/dev/json-formatter"
-              class="hover:text-[#FF5722] transition-colors">JSON Formatter</a
-            >
+            <a href="/dev/json-formatter" class="hover:text-[var(--color-text)] transition-colors">
+              JSON Formatter
+            </a>
           </li>
           <li>
-            <a
-              href="/dev/jwt-decoder-encoder"
-              class="hover:text-[#FF5722] transition-colors">JWT Decoder</a
-            >
+            <a href="/dev/jwt-decoder-encoder" class="hover:text-[var(--color-text)] transition-colors">
+              JWT Decoder
+            </a>
           </li>
           <li>
-            <a
-              href="/student/merge-split-pdf"
-              class="hover:text-[#22C55E] transition-colors">PDF Merger</a
-            >
+            <a href="/student/merge-split-pdf" class="hover:text-[var(--color-text)] transition-colors">
+              PDF Merger
+            </a>
           </li>
           <li>
-            <a
-              href="/media/image-compressor"
-              class="hover:text-[#EAB308] transition-colors">Image Compressor</a
-            >
+            <a href="/media/image-compressor" class="hover:text-[var(--color-text)] transition-colors">
+              Image Compressor
+            </a>
           </li>
           <li>
-            <a
-              href="/ai"
-              class="hover:text-[#A855F7] transition-colors">AI & Smart Tools</a
-            >
+            <a href="/ai" class="hover:text-[var(--color-text)] transition-colors">
+              AI & Smart Tools
+            </a>
           </li>
         </ul>
       </div>
     </div>
 
     <!-- Bottom Copyright Divider -->
-    <div
-      class="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400"
-    >
+    <div class="pt-6 border-t border-[var(--color-border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--color-text-subtle-aa)]">
       <div>
-        &copy; {new Date().getFullYear()} Bugsnip. All rights reserved. Built for
-        developers & privacy advocates.
+        &copy; {new Date().getFullYear()} Bugsnip. All rights reserved. Built for developers.
       </div>
-      <div class="font-mono text-[11px] text-slate-400">
-        Multi-Page Application (MPA) Architecture
+      <div class="font-mono text-[11px] text-[var(--color-text-subtle-aa)]">
+        Client-side utilities · Zero data retention
       </div>
     </div>
   </div>

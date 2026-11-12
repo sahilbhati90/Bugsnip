@@ -1,7 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Editor from '@monaco-editor/react';
 import { apiFetch, ApiError } from '../../lib/api';
-import { getCurrentUser, type User } from '../../lib/auth';
+import {
+  getInitialAuthState,
+  resolveAuthState,
+  subscribeAuthState,
+  type AuthSnapshot,
+  type User,
+} from '../../lib/auth';
 import {
   Bug,
   Play,
@@ -32,6 +38,7 @@ import {
   ArrowLeft,
   Download,
   Calendar,
+  Shield,
 } from 'lucide-react';
 
 export interface SampleTestCase {
@@ -139,6 +146,159 @@ const LANGUAGES = [
   { key: 'javascript', label: 'JavaScript (Node.js)', monacoLang: 'javascript' },
 ];
 
+type SplitAxis = 'x' | 'y';
+
+const SPLIT_AXES: Record<
+  SplitAxis,
+  {
+    storageKey: string;
+    defaultPct: number;
+    minPct: number;
+    maxPct: number;
+    cursor: 'col-resize' | 'row-resize';
+    orientation: 'vertical' | 'horizontal';
+    ariaLabel: string;
+    decreaseKey: string;
+    increaseKey: string;
+  }
+> = {
+  x: {
+    storageKey: 'bugsnip_split_x',
+    defaultPct: 44,
+    minPct: 25,
+    maxPct: 75,
+    cursor: 'col-resize',
+    orientation: 'vertical',
+    ariaLabel: 'Resize problem and code panels',
+    decreaseKey: 'ArrowLeft',
+    increaseKey: 'ArrowRight',
+  },
+  y: {
+    storageKey: 'bugsnip_split_y',
+    defaultPct: 64,
+    minPct: 25,
+    maxPct: 85,
+    cursor: 'row-resize',
+    orientation: 'horizontal',
+    ariaLabel: 'Resize code and console panels',
+    decreaseKey: 'ArrowUp',
+    increaseKey: 'ArrowDown',
+  },
+};
+
+const RESIZE_STEP_NORMAL = 2;
+const RESIZE_STEP_LARGE = 10;
+const CONTEXT_MENU_SUPPRESS_MS = 200;
+const HANDLE_TOOLTIP_TEXT = 'Hold right-click and drag to resize (double-click to reset)';
+
+function clampSplit(axis: SplitAxis, value: number): number {
+  const { minPct, maxPct } = SPLIT_AXES[axis];
+  return Math.min(maxPct, Math.max(minPct, value));
+}
+
+function loadSavedSplit(axis: SplitAxis): number {
+  const { storageKey, defaultPct } = SPLIT_AXES[axis];
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved !== null) {
+      const parsed = parseFloat(saved);
+      if (Number.isFinite(parsed)) {
+        return clampSplit(axis, parsed);
+      }
+    }
+  } catch {
+    // ignore storage read errors
+  }
+  return defaultPct;
+}
+
+function saveSplit(axis: SplitAxis, value: number): void {
+  const { storageKey } = SPLIT_AXES[axis];
+  try {
+    localStorage.setItem(storageKey, clampSplit(axis, value).toFixed(2));
+  } catch {
+    // ignore storage write errors
+  }
+}
+
+interface SplitHandleProps {
+  axis: SplitAxis;
+  value: number;
+  isDraggingAxis: boolean;
+  isAnyDragging: boolean;
+  isHovered: boolean;
+  tooltipSideClass: string;
+  onPointerDown: (axis: SplitAxis, e: React.PointerEvent<HTMLDivElement>) => void;
+  onLostPointerCapture: (axis: SplitAxis, e: React.PointerEvent<HTMLDivElement>) => void;
+  onDoubleClick: (axis: SplitAxis) => void;
+  onKeyDown: (axis: SplitAxis, e: React.KeyboardEvent<HTMLDivElement>) => void;
+  onHoverChange: (axis: SplitAxis, hovered: boolean) => void;
+}
+
+/** Accessible, pointer-captured splitter handle shared across vertical and horizontal splits. */
+const SplitHandle: React.FC<SplitHandleProps> = ({
+  axis,
+  value,
+  isDraggingAxis,
+  isAnyDragging,
+  isHovered,
+  tooltipSideClass,
+  onPointerDown,
+  onLostPointerCapture,
+  onDoubleClick,
+  onKeyDown,
+  onHoverChange,
+}) => {
+  const cfg = SPLIT_AXES[axis];
+  const isVertical = axis === 'x';
+
+  return (
+    <div
+      id={isVertical ? 'vertical-split-handle' : 'horizontal-split-handle'}
+      tabIndex={0}
+      role="separator"
+      aria-orientation={cfg.orientation}
+      aria-label={cfg.ariaLabel}
+      aria-valuemin={cfg.minPct}
+      aria-valuemax={cfg.maxPct}
+      aria-valuenow={Math.round(value)}
+      data-dragging={isDraggingAxis ? 'true' : 'false'}
+      onPointerDown={(e) => onPointerDown(axis, e)}
+      onLostPointerCapture={(e) => onLostPointerCapture(axis, e)}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== 'touch' && !isAnyDragging) {
+          onHoverChange(axis, true);
+        }
+      }}
+      onPointerLeave={() => onHoverChange(axis, false)}
+      onContextMenu={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      }}
+      onDoubleClick={() => onDoubleClick(axis)}
+      onKeyDown={(e) => onKeyDown(axis, e)}
+      className={`relative hidden lg:flex shrink-0 z-20 items-center justify-center transition-colors group focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-accent)] ${
+        isVertical ? 'w-2 -mx-1 cursor-col-resize' : 'h-2 -my-1 cursor-row-resize'
+      } ${isDraggingAxis ? 'bg-[#ff5722]' : 'hover:bg-[#ff5722]/50'}`}
+    >
+      <div
+        className={`rounded-full transition-colors ${
+          isVertical ? 'w-[2px] h-6' : 'h-[2px] w-8'
+        } ${isDraggingAxis ? 'bg-[var(--color-on-accent)]' : 'bg-[var(--color-border-strong)] group-hover:bg-[var(--color-text)]'}`}
+      />
+      {isHovered && !isAnyDragging && (
+        <div
+          role="tooltip"
+          data-testid={isVertical ? 'vertical-split-tooltip' : 'horizontal-split-tooltip'}
+          className={`pointer-events-none select-none absolute ${tooltipSideClass} w-max max-w-[220px] px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border-strong)] text-[11px] leading-snug text-center text-[var(--color-text)] z-30`}
+        >
+          {HANDLE_TOOLTIP_TEXT}
+        </div>
+      )}
+    </div>
+  );
+};
+
 export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, allProblems = [] }) => {
   // Left pane active tab
   const [activeLeftTab, setActiveLeftTab] = useState<'description' | 'submissions'>('description');
@@ -160,32 +320,18 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
   const [showResetConfirm, setShowResetConfirm] = useState<boolean>(false);
 
   // Layout splits
-  const [splitX, setSplitX] = useState<number>(() => {
-    try {
-      const saved = localStorage.getItem('bugsnip_split_x');
-      if (saved) return Math.min(75, Math.max(25, parseFloat(saved)));
-    } catch {
-      // ignore
-    }
-    return 44;
-  });
-
-  const [splitY, setSplitY] = useState<number>(() => {
-    try {
-      const saved = localStorage.getItem('bugsnip_split_y');
-      if (saved) return Math.min(85, Math.max(25, parseFloat(saved)));
-    } catch {
-      // ignore
-    }
-    return 64;
-  });
+  const [splitX, setSplitX] = useState<number>(() => loadSavedSplit('x'));
+  const [splitY, setSplitY] = useState<number>(() => loadSavedSplit('y'));
 
   const [isConsoleCollapsed, setIsConsoleCollapsed] = useState<boolean>(false);
   const [activeMobileTab, setActiveMobileTab] = useState<'description' | 'code' | 'console'>('code');
 
-  // Dragging states
-  const [isDraggingX, setIsDraggingX] = useState<boolean>(false);
-  const [isDraggingY, setIsDraggingY] = useState<boolean>(false);
+  // Dragging & hover states (shared between vertical X and horizontal Y handles)
+  const [activeDragAxis, setActiveDragAxis] = useState<SplitAxis | null>(null);
+  const [hoveredHandle, setHoveredHandle] = useState<SplitAxis | null>(null);
+  const isDraggingX = activeDragAxis === 'x';
+  const isDraggingY = activeDragAxis === 'y';
+  const isDragging = activeDragAxis !== null;
 
   // Execution states (Run)
   const [isRunning, setIsRunning] = useState<boolean>(false);
@@ -210,8 +356,9 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
   const [loadingDetail, setLoadingDetail] = useState<boolean>(false);
   const [codeLoadedToast, setCodeLoadedToast] = useState<boolean>(false);
 
-  // User auth state
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  // User auth state (single source of truth: immediate non-sensitive hint + verified session)
+  const [authState, setAuthState] = useState<AuthSnapshot>(() => getInitialAuthState());
+  const currentUser: User | null = authState.verified ? authState.verifiedUser : null;
   const [linkCopied, setLinkCopied] = useState<boolean>(false);
   const [compileCopied, setCompileCopied] = useState<boolean>(false);
 
@@ -219,12 +366,38 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
   const workspaceRef = useRef<HTMLDivElement>(null);
   const rightPaneRef = useRef<HTMLDivElement>(null);
   const saveTimeoutRef = useRef<any>(null);
+  const splitXRef = useRef<number>(splitX);
+  const splitYRef = useRef<number>(splitY);
+  const dragSessionRef = useRef<{
+    axis: SplitAxis;
+    pointerId: number;
+    button: number;
+    handleEl: HTMLElement;
+    prevBodyUserSelect: string;
+    prevBodyWebkitUserSelect: string;
+    prevBodyCursor: string;
+  } | null>(null);
+  const rafIdRef = useRef<number | null>(null);
+  const pendingPointerPosRef = useRef<{ clientX: number; clientY: number } | null>(null);
+  const contextMenuTimerRef = useRef<number | null>(null);
+  const contextMenuListenerActiveRef = useRef<boolean>(false);
+  const dragListenersRef = useRef<{
+    onPointerMove: (e: PointerEvent) => void;
+    onPointerUp: (e: PointerEvent) => void;
+    onPointerCancel: (e: PointerEvent) => void;
+    onWindowBlur: () => void;
+    onVisibilityChange: () => void;
+    onPageHide: () => void;
+    onKeyDown: (e: KeyboardEvent) => void;
+  } | null>(null);
 
-  // Check user session
+  // Check & subscribe to shared user session
   useEffect(() => {
-    getCurrentUser().then((user) => {
-      setCurrentUser(user);
+    const unsubscribe = subscribeAuthState((snapshot) => {
+      setAuthState(snapshot);
     });
+    void resolveAuthState();
+    return unsubscribe;
   }, []);
 
   // Fetch submissions list when tab is selected or after submission
@@ -371,13 +544,27 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
     setSaveStatus('saved');
   };
 
+  const ensureVerifiedUser = async (): Promise<User | null> => {
+    if (currentUser) return currentUser;
+    if (authState.status === 'anonymous') {
+      const nextPath = encodeURIComponent(window.location.pathname);
+      window.location.href = `/login?next=${nextPath}`;
+      return null;
+    }
+    const resolved = await resolveAuthState();
+    if (!resolved) {
+      const nextPath = encodeURIComponent(window.location.pathname);
+      window.location.href = `/login?next=${nextPath}`;
+      return null;
+    }
+    return resolved;
+  };
+
   // Run Code execution against sample test cases
   const handleRunCode = async () => {
     if (isRunning || isSubmitting) return;
 
-    if (!currentUser) {
-      const nextPath = encodeURIComponent(window.location.pathname);
-      window.location.href = `/login?next=${nextPath}`;
+    if (!(await ensureVerifiedUser())) {
       return;
     }
 
@@ -424,9 +611,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
   const handleSubmitCode = async () => {
     if (isRunning || isSubmitting) return;
 
-    if (!currentUser) {
-      const nextPath = encodeURIComponent(window.location.pathname);
-      window.location.href = `/login?next=${nextPath}`;
+    if (!(await ensureVerifiedUser())) {
       return;
     }
 
@@ -489,80 +674,343 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [codes, selectedLanguage, currentUser, isFullscreen, isRunning, isSubmitting]);
 
-  // Dragging logic for Vertical Split (X)
-  const handlePointerDownX = (e: React.PointerEvent) => {
-    e.preventDefault();
-    setIsDraggingX(true);
-  };
-
-  useEffect(() => {
-    if (!isDraggingX) return;
-
-    const onPointerMove = (e: MouseEvent) => {
-      if (!workspaceRef.current) return;
-      const rect = workspaceRef.current.getBoundingClientRect();
-      const currentX = e.clientX - rect.left;
-      const percentage = (currentX / rect.width) * 100;
-      const clamped = Math.min(75, Math.max(25, percentage));
+  const setAxisSplit = useCallback((axis: SplitAxis, value: number) => {
+    const clamped = clampSplit(axis, value);
+    if (axis === 'x') {
+      splitXRef.current = clamped;
       setSplitX(clamped);
-      if (editorRef.current) editorRef.current.layout();
-    };
-
-    const onPointerUp = () => {
-      setIsDraggingX(false);
-      try {
-        localStorage.setItem('bugsnip_split_x', splitX.toFixed(2));
-      } catch {
-        // ignore
-      }
-      if (editorRef.current) editorRef.current.layout();
-    };
-
-    window.addEventListener('mousemove', onPointerMove);
-    window.addEventListener('mouseup', onPointerUp);
-    return () => {
-      window.removeEventListener('mousemove', onPointerMove);
-      window.removeEventListener('mouseup', onPointerUp);
-    };
-  }, [isDraggingX, splitX]);
-
-  // Dragging logic for Horizontal Split (Y)
-  const handlePointerDownY = (e: React.PointerEvent) => {
-    e.preventDefault();
-    setIsDraggingY(true);
-  };
-
-  useEffect(() => {
-    if (!isDraggingY) return;
-
-    const onPointerMove = (e: MouseEvent) => {
-      if (!rightPaneRef.current) return;
-      const rect = rightPaneRef.current.getBoundingClientRect();
-      const currentY = e.clientY - rect.top;
-      const percentage = (currentY / rect.height) * 100;
-      const clamped = Math.min(85, Math.max(25, percentage));
+    } else {
+      splitYRef.current = clamped;
       setSplitY(clamped);
-      if (isConsoleCollapsed) setIsConsoleCollapsed(false);
-      if (editorRef.current) editorRef.current.layout();
+      setIsConsoleCollapsed((prev) => (prev ? false : prev));
+    }
+    return clamped;
+  }, []);
+
+  const applySplitFromClientPos = useCallback(
+    (axis: SplitAxis, clientX: number, clientY: number) => {
+      const container = axis === 'x' ? workspaceRef.current : rightPaneRef.current;
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const total = axis === 'x' ? rect.width : rect.height;
+      if (total <= 0) return;
+      const offset = axis === 'x' ? clientX - rect.left : clientY - rect.top;
+      setAxisSplit(axis, (offset / total) * 100);
+    },
+    [setAxisSplit]
+  );
+
+  const handleWindowContextMenuCapture = useCallback((e: MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+  }, []);
+
+  const removeWindowContextMenuListener = useCallback(() => {
+    if (contextMenuListenerActiveRef.current) {
+      window.removeEventListener('contextmenu', handleWindowContextMenuCapture, { capture: true });
+      contextMenuListenerActiveRef.current = false;
+    }
+  }, [handleWindowContextMenuCapture]);
+
+  const detachDragListeners = useCallback(() => {
+    const listeners = dragListenersRef.current;
+    if (!listeners) return;
+    dragListenersRef.current = null;
+    window.removeEventListener('pointermove', listeners.onPointerMove);
+    window.removeEventListener('pointerup', listeners.onPointerUp);
+    window.removeEventListener('pointercancel', listeners.onPointerCancel);
+    window.removeEventListener('blur', listeners.onWindowBlur);
+    document.removeEventListener('visibilitychange', listeners.onVisibilityChange);
+    window.removeEventListener('pagehide', listeners.onPageHide);
+    window.removeEventListener('keydown', listeners.onKeyDown, true);
+  }, []);
+
+  const endDrag = useCallback(
+    (flushPending: boolean = true) => {
+      const session = dragSessionRef.current;
+      if (!session) return;
+
+      // Clear session upfront so concurrent end signals (pointerup + lostpointercapture) are idempotent
+      dragSessionRef.current = null;
+
+      try {
+        if (rafIdRef.current !== null) {
+          cancelAnimationFrame(rafIdRef.current);
+          rafIdRef.current = null;
+        }
+
+        if (flushPending && pendingPointerPosRef.current) {
+          applySplitFromClientPos(
+            session.axis,
+            pendingPointerPosRef.current.clientX,
+            pendingPointerPosRef.current.clientY
+          );
+        }
+        pendingPointerPosRef.current = null;
+
+        const finalValue = session.axis === 'x' ? splitXRef.current : splitYRef.current;
+        saveSplit(session.axis, finalValue);
+      } finally {
+        detachDragListeners();
+        setActiveDragAxis(null);
+
+        try {
+          if (session.handleEl.hasPointerCapture?.(session.pointerId)) {
+            session.handleEl.releasePointerCapture(session.pointerId);
+          }
+        } catch {
+          // ignore if capture was already released or handle detached
+        }
+
+        document.body.style.userSelect = session.prevBodyUserSelect;
+        (document.body.style as any).webkitUserSelect = session.prevBodyWebkitUserSelect;
+        document.body.style.cursor = session.prevBodyCursor;
+
+        if (contextMenuTimerRef.current !== null) {
+          window.clearTimeout(contextMenuTimerRef.current);
+          contextMenuTimerRef.current = null;
+        }
+
+        // On Windows, contextmenu fires on right-button mouseup after pointer may have left the handle
+        if (session.button === 2) {
+          contextMenuTimerRef.current = window.setTimeout(() => {
+            contextMenuTimerRef.current = null;
+            removeWindowContextMenuListener();
+          }, CONTEXT_MENU_SUPPRESS_MS);
+        } else {
+          removeWindowContextMenuListener();
+        }
+
+        requestAnimationFrame(() => {
+          try {
+            editorRef.current?.layout();
+          } catch {
+            // ignore layout errors
+          }
+        });
+      }
+    },
+    [applySplitFromClientPos, detachDragListeners, removeWindowContextMenuListener]
+  );
+
+  const attachDragListeners = useCallback(() => {
+    detachDragListeners();
+
+    const onPointerMove = (e: PointerEvent) => {
+      const session = dragSessionRef.current;
+      if (!session || e.pointerId !== session.pointerId) return;
+
+      if (e.isTrusted && e.pointerType === 'mouse' && e.buttons === 0) {
+        endDrag(false);
+        return;
+      }
+
+      pendingPointerPosRef.current = { clientX: e.clientX, clientY: e.clientY };
+
+      if (rafIdRef.current === null) {
+        rafIdRef.current = requestAnimationFrame(() => {
+          rafIdRef.current = null;
+          const currentSession = dragSessionRef.current;
+          const pos = pendingPointerPosRef.current;
+          if (!currentSession || !pos) return;
+          pendingPointerPosRef.current = null;
+          try {
+            applySplitFromClientPos(currentSession.axis, pos.clientX, pos.clientY);
+          } catch {
+            endDrag(false);
+          }
+        });
+      }
     };
 
-    const onPointerUp = () => {
-      setIsDraggingY(false);
+    const onPointerUp = (e: PointerEvent) => {
+      const session = dragSessionRef.current;
+      if (!session || e.pointerId !== session.pointerId) return;
+      endDrag(true);
+    };
+
+    const onPointerCancel = (e: PointerEvent) => {
+      const session = dragSessionRef.current;
+      if (!session || e.pointerId !== session.pointerId) return;
+      endDrag(false);
+    };
+
+    const onWindowBlur = () => {
+      endDrag(false);
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden || document.visibilityState === 'hidden') {
+        endDrag(false);
+      }
+    };
+
+    const onPageHide = () => {
+      endDrag(false);
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        endDrag(false);
+      }
+    };
+
+    dragListenersRef.current = {
+      onPointerMove,
+      onPointerUp,
+      onPointerCancel,
+      onWindowBlur,
+      onVisibilityChange,
+      onPageHide,
+      onKeyDown,
+    };
+
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerCancel);
+    window.addEventListener('blur', onWindowBlur);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('keydown', onKeyDown, true);
+  }, [applySplitFromClientPos, detachDragListeners, endDrag]);
+
+  const handleSplitPointerDown = useCallback(
+    (axis: SplitAxis, e: React.PointerEvent<HTMLDivElement>) => {
+      if (e.button !== 0 && e.button !== 2) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (dragSessionRef.current) {
+        endDrag(false);
+      }
+
+      setHoveredHandle(null);
+
+      const handleEl = e.currentTarget;
+      const pointerId = e.pointerId;
+      const button = e.button;
+
+      const prevBodyUserSelect = document.body.style.userSelect;
+      const prevBodyWebkitUserSelect = (document.body.style as any).webkitUserSelect || '';
+      const prevBodyCursor = document.body.style.cursor;
+
       try {
-        localStorage.setItem('bugsnip_split_y', splitY.toFixed(2));
+        window.getSelection()?.removeAllRanges();
       } catch {
         // ignore
       }
-      if (editorRef.current) editorRef.current.layout();
-    };
 
-    window.addEventListener('mousemove', onPointerMove);
-    window.addEventListener('mouseup', onPointerUp);
+      dragSessionRef.current = {
+        axis,
+        pointerId,
+        button,
+        handleEl,
+        prevBodyUserSelect,
+        prevBodyWebkitUserSelect,
+        prevBodyCursor,
+      };
+
+      try {
+        document.body.style.userSelect = 'none';
+        (document.body.style as any).webkitUserSelect = 'none';
+        document.body.style.cursor = SPLIT_AXES[axis].cursor;
+
+        if (contextMenuTimerRef.current !== null) {
+          window.clearTimeout(contextMenuTimerRef.current);
+          contextMenuTimerRef.current = null;
+        }
+        if (!contextMenuListenerActiveRef.current) {
+          window.addEventListener('contextmenu', handleWindowContextMenuCapture, { capture: true });
+          contextMenuListenerActiveRef.current = true;
+        }
+
+        setActiveDragAxis(axis);
+
+        try {
+          handleEl.setPointerCapture(pointerId);
+        } catch {
+          // ignore if pointer capture is unavailable (e.g. synthetic events)
+        }
+
+        // Attach listeners synchronously so rapid pointerdown -> pointerup never misses cleanup
+        attachDragListeners();
+      } catch {
+        endDrag(false);
+      }
+    },
+    [attachDragListeners, endDrag, handleWindowContextMenuCapture]
+  );
+
+  const handleSplitLostPointerCapture = useCallback(
+    (axis: SplitAxis, e: React.PointerEvent<HTMLDivElement>) => {
+      const session = dragSessionRef.current;
+      if (!session || session.axis !== axis || e.pointerId !== session.pointerId) return;
+      endDrag(false);
+    },
+    [endDrag]
+  );
+
+  const handleSplitReset = useCallback(
+    (axis: SplitAxis) => {
+      const defaultPct = setAxisSplit(axis, SPLIT_AXES[axis].defaultPct);
+      saveSplit(axis, defaultPct);
+    },
+    [setAxisSplit]
+  );
+
+  const handleSplitKeyDown = useCallback(
+    (axis: SplitAxis, e: React.KeyboardEvent<HTMLDivElement>) => {
+      const cfg = SPLIT_AXES[axis];
+      const current = axis === 'x' ? splitXRef.current : splitYRef.current;
+      const step = e.shiftKey ? RESIZE_STEP_LARGE : RESIZE_STEP_NORMAL;
+
+      let target: number | null = null;
+      if (e.key === cfg.decreaseKey) {
+        target = current - step;
+      } else if (e.key === cfg.increaseKey) {
+        target = current + step;
+      } else if (e.key === 'Home') {
+        target = cfg.minPct;
+      } else if (e.key === 'End') {
+        target = cfg.maxPct;
+      }
+
+      if (target !== null) {
+        e.preventDefault();
+        const clamped = setAxisSplit(axis, target);
+        saveSplit(axis, clamped);
+      }
+    },
+    [setAxisSplit]
+  );
+
+  const handleSplitHoverChange = useCallback((axis: SplitAxis, hovered: boolean) => {
+    setHoveredHandle((prev) => {
+      if (hovered) return axis;
+      return prev === axis ? null : prev;
+    });
+  }, []);
+
+  // End any active drag if fullscreen mode activates
+  useEffect(() => {
+    if (isFullscreen) {
+      endDrag(false);
+    }
+  }, [isFullscreen, endDrag]);
+
+  // Cleanup any active drag state, timers, and window listeners on unmount
+  useEffect(() => {
     return () => {
-      window.removeEventListener('mousemove', onPointerMove);
-      window.removeEventListener('mouseup', onPointerUp);
+      endDrag(false);
+      if (contextMenuTimerRef.current !== null) {
+        window.clearTimeout(contextMenuTimerRef.current);
+        contextMenuTimerRef.current = null;
+      }
+      removeWindowContextMenuListener();
     };
-  }, [isDraggingY, isConsoleCollapsed, splitY]);
+  }, [endDrag, removeWindowContextMenuListener]);
 
   // Navigation handlers
   const handlePreviousProblem = () => {
@@ -615,13 +1063,13 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
   const difficultyBadgeStyle = (diff: string) => {
     switch (diff?.toUpperCase()) {
       case 'EASY':
-        return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25';
+        return 'bg-[var(--color-diff-easy-bg)] text-[var(--color-diff-easy)] border-[var(--color-diff-easy)]/25';
       case 'MEDIUM':
-        return 'bg-amber-500/10 text-amber-400 border-amber-500/25';
+        return 'bg-[var(--color-diff-medium-bg)] text-[var(--color-diff-medium)] border-[var(--color-diff-medium)]/25';
       case 'HARD':
-        return 'bg-rose-500/10 text-rose-400 border-rose-500/25';
+        return 'bg-[var(--color-diff-hard-bg)] text-[var(--color-diff-hard)] border-[var(--color-diff-hard)]/25';
       default:
-        return 'bg-slate-500/10 text-slate-400 border-slate-500/25';
+        return 'bg-[var(--color-surface-raised)] text-[var(--color-text-muted)] border-[var(--color-border)]';
     }
   };
 
@@ -629,17 +1077,17 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
   const verdictBadgeStyle = (verdict: string) => {
     switch (verdict?.toUpperCase()) {
       case 'ACCEPTED':
-        return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30';
+        return 'bg-[var(--color-success-bg)] text-[var(--color-success)] border-[var(--color-success)]/30';
       case 'WRONG_ANSWER':
-        return 'bg-rose-500/10 text-rose-400 border-rose-500/30';
+        return 'bg-[var(--color-error-bg)] text-[var(--color-error)] border-[var(--color-error)]/30';
       case 'TIME_LIMIT_EXCEEDED':
-        return 'bg-amber-500/10 text-amber-400 border-amber-500/30';
+        return 'bg-[var(--color-warning-bg)] text-[var(--color-warning)] border-[var(--color-warning)]/30';
       case 'COMPILATION_ERROR':
       case 'RUNTIME_ERROR':
       case 'MEMORY_LIMIT_EXCEEDED':
       case 'INTERNAL_ERROR':
       default:
-        return 'bg-rose-500/10 text-rose-400 border-rose-500/30';
+        return 'bg-[var(--color-error-bg)] text-[var(--color-error)] border-[var(--color-error)]/30';
     }
   };
 
@@ -663,11 +1111,11 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
   };
 
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden select-none font-sans bg-[#080c14] text-slate-200">
+    <div className="h-screen w-screen flex flex-col overflow-hidden select-none font-sans bg-[var(--color-canvas)] text-[var(--color-text)]">
       {/* Toast notification when code is loaded into editor */}
       {codeLoadedToast && (
-        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shadow-2xl flex items-center gap-2 animate-bounce">
-          <Check size={14} />
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-[var(--radius-card)] bg-[var(--color-success)] text-[var(--color-on-accent)] font-medium text-xs flex items-center gap-2">
+          <Check size={14} strokeWidth={1.5} />
           <span>Code loaded into editor!</span>
         </div>
       )}
@@ -675,38 +1123,35 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
       {/* =================================================================== */}
       {/* 1. TOP BAR (Problem Toolbar)                                       */}
       {/* =================================================================== */}
-      <header className="h-12 shrink-0 px-3 sm:px-4 flex items-center justify-between border-b z-30 transition-colors bg-[#060b17]/90 border-white/10 backdrop-blur-md">
+      <header className="h-12 shrink-0 px-3 sm:px-4 flex items-center justify-between sm:grid sm:grid-cols-[1fr_auto_1fr] border-b z-30 transition-colors bg-[var(--color-surface)] border-[var(--color-border)]">
         {/* Left: Homepage Bug Logo Mark, Problem List Link, Navigation Arrows & Random */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Exact Homepage Bugsnip Logo Component */}
+        <div className="flex items-center gap-2 sm:gap-3 sm:justify-self-start">
+          {/* Bugsnip Logo Component */}
           <a
             href="/"
             className="inline-flex items-center gap-2 focus:outline-none select-none group pr-1"
             title="Bugsnip Home"
             aria-label="Bugsnip Home"
           >
-            <div className="relative flex items-center justify-center">
-              <Bug
-                size={22}
-                strokeWidth={2}
-                className="text-[#FF5722] transition-transform duration-300 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-[#FF5722] blur-md opacity-25 group-hover:opacity-45 transition-opacity pointer-events-none"></div>
-            </div>
-            <span className="font-bold tracking-tight text-white text-base hidden sm:inline">
+            <Bug
+              size={22}
+              strokeWidth={1.75}
+              className="text-[var(--color-accent)]"
+            />
+            <span className="font-semibold tracking-tight text-[var(--color-text)] text-base hidden sm:inline">
               Bugsnip
             </span>
           </a>
 
-          <div className="h-4 w-[1px] bg-white/10 hidden sm:block" />
+          <div className="h-4 w-[1px] bg-[var(--color-border)] hidden sm:block" />
 
           {/* Problem List Link */}
           <a
             href="/problems"
-            className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-md transition-colors text-slate-400 hover:text-white hover:bg-white/5"
+            className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-[var(--radius-control)] transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]"
             title="Return to Problem List"
           >
-            <ChevronLeft size={14} />
+            <ChevronLeft size={14} strokeWidth={1.5} />
             <span className="hidden sm:inline">Problem List</span>
           </a>
 
@@ -716,114 +1161,121 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
               type="button"
               onClick={handlePreviousProblem}
               disabled={!problem.prevSlug}
-              className={`p-1 rounded transition-colors ${
+              className={`p-1 rounded-[var(--radius-control)] transition-colors ${
                 problem.prevSlug
-                  ? 'text-slate-300 hover:bg-white/10'
-                  : 'opacity-30 cursor-not-allowed text-slate-500'
+                  ? 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] cursor-pointer'
+                  : 'opacity-30 cursor-not-allowed text-[var(--color-text-subtle)]'
               }`}
               title={problem.prevSlug ? 'Previous Problem' : 'First Problem'}
               aria-label="Previous Problem"
             >
-              <ChevronLeft size={16} />
+              <ChevronLeft size={16} strokeWidth={1.5} />
             </button>
 
             <button
               type="button"
               onClick={handleNextProblem}
               disabled={!problem.nextSlug}
-              className={`p-1 rounded transition-colors ${
+              className={`p-1 rounded-[var(--radius-control)] transition-colors ${
                 problem.nextSlug
-                  ? 'text-slate-300 hover:bg-white/10'
-                  : 'opacity-30 cursor-not-allowed text-slate-500'
+                  ? 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] cursor-pointer'
+                  : 'opacity-30 cursor-not-allowed text-[var(--color-text-subtle)]'
               }`}
               title={problem.nextSlug ? 'Next Problem' : 'Last Problem'}
               aria-label="Next Problem"
             >
-              <ChevronRight size={16} />
+              <ChevronRight size={16} strokeWidth={1.5} />
             </button>
 
             <button
               type="button"
               onClick={handleRandomProblem}
-              className="p-1 rounded transition-colors ml-0.5 text-slate-400 hover:text-white hover:bg-white/5"
+              className="p-1 rounded-[var(--radius-control)] transition-colors ml-0.5 text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] cursor-pointer"
               title="Pick Random Problem"
               aria-label="Pick Random Problem"
             >
-              <Shuffle size={14} />
+              <Shuffle size={14} strokeWidth={1.5} />
             </button>
           </div>
         </div>
 
-        {/* Center: Run & Submit Actions (both matching the homepage orange brand language) */}
-        <div className="flex items-center gap-2">
-          {/* Run Button (Same orange accent family as homepage 'Log in' button) */}
+        {/* Center: Run & Submit Actions */}
+        <div className="flex items-center gap-2 sm:justify-self-center">
+          {/* Run Button */}
           <button
             id="run-code-btn"
             type="button"
             onClick={handleRunCode}
             disabled={isRunning || isSubmitting}
-            className="group relative inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#FF5722] hover:bg-[#ff7043] active:translate-y-0 transition-all shadow-[0_2px_8px_rgba(255,87,34,0.25)] hover:shadow-[0_4px_16px_rgba(255,87,34,0.4)] hover:-translate-y-0.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-[var(--radius-control)] text-xs font-medium text-[var(--color-on-accent)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             title="Run Code (Ctrl + ↵)"
             aria-label="Run Code"
           >
             {isRunning ? (
               <>
-                <Loader2 size={13} className="animate-spin text-white" />
+                <Loader2 size={13} strokeWidth={1.5} className="animate-spin text-[var(--color-on-accent)]" />
                 <span>Running...</span>
               </>
             ) : (
               <>
-                <Play size={13} className="fill-current" />
+                <Play size={13} strokeWidth={1.5} className="fill-current" />
                 <span>Run<span className="sr-only"> Code</span></span>
-                <span className="hidden md:inline-block text-[10px] opacity-75 font-mono ml-0.5">(Ctrl+↵)</span>
+                <span className="hidden md:inline-block text-[10px] opacity-80 font-mono ml-0.5">(Ctrl+↵)</span>
               </>
             )}
           </button>
 
-          {/* Submit Button (Fully working; secondary button in same theme style) */}
+          {/* Submit Button */}
           <button
             id="submit-code-btn"
             type="button"
             onClick={handleSubmitCode}
             disabled={isRunning || isSubmitting}
-            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-100 bg-[#0f172a] hover:bg-[#1e293b] border border-white/15 hover:border-[#FF5722]/60 hover:text-[#FF5722] active:translate-y-0 transition-all shadow-sm hover:-translate-y-0.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-[var(--radius-control)] text-xs font-medium text-[var(--color-text)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             title="Submit Code (Executes all test cases)"
             aria-label="Submit Code"
           >
             {isSubmitting ? (
               <>
-                <Loader2 size={13} className="animate-spin text-[#FF5722]" />
+                <Loader2 size={13} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" />
                 <span>Submitting...</span>
               </>
             ) : (
               <>
-                <UploadCloud size={13} />
+                <UploadCloud size={13} strokeWidth={1.5} />
                 <span>Submit</span>
               </>
             )}
           </button>
         </div>
 
-        {/* Right: User Auth State */}
-        <div className="flex items-center gap-2">
-          {currentUser ? (
+        {/* Right: User Auth State (3-state: loading skeleton, authenticated avatar, or guest buttons; fixed width prevents CLS) */}
+        <div className="flex items-center justify-end gap-2 w-[140px] h-7 shrink-0 sm:justify-self-end">
+          {authState.status === 'authenticated' && authState.user ? (
             <div
-              className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#FF5722] to-amber-500 flex items-center justify-center text-xs font-bold text-white shadow"
-              title={currentUser.name || currentUser.email}
+              id="workspace-user-avatar"
+              className="w-7 h-7 rounded-full bg-[var(--color-accent)] flex items-center justify-center text-xs font-semibold text-[var(--color-on-accent)]"
+              title={authState.user.name}
             >
-              {(currentUser.name || currentUser.email || 'U')[0].toUpperCase()}
+              {authState.user.initial}
             </div>
+          ) : authState.status === 'loading' ? (
+            <div
+              id="workspace-auth-skeleton"
+              aria-hidden="true"
+              className="w-7 h-7 rounded-full bg-[var(--color-surface-raised)] border border-[var(--color-border)]"
+            />
           ) : (
             <div className="flex items-center gap-1.5">
               <a
                 href={`/login?next=${encodeURIComponent(typeof window !== 'undefined' ? window.location.pathname : `/problems/${problem.slug}`)}`}
-                className="px-2.5 py-1 text-xs font-semibold text-slate-300 hover:text-white rounded-md hover:bg-white/5 transition-colors"
+                className="px-2.5 py-1 text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] rounded-[var(--radius-control)] hover:bg-[var(--color-surface-hover)] transition-colors whitespace-nowrap"
               >
                 Log in
               </a>
               <a
                 href="/signup"
-                className="px-2.5 py-1 text-xs font-semibold text-white bg-[#FF5722] hover:bg-[#ff7043] rounded-md transition-colors shadow-sm"
+                className="px-2.5 py-1 text-xs font-medium text-[var(--color-on-accent)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-[var(--radius-control)] transition-colors whitespace-nowrap"
               >
                 Sign up
               </a>
@@ -833,15 +1285,15 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
       </header>
 
       {/* Mobile Switcher (Visible on small screens < 1024px) */}
-      <div className="lg:hidden shrink-0 flex items-center justify-around border-b border-white/10 bg-[#060b17] text-xs">
+      <div className="lg:hidden shrink-0 flex items-center justify-around border-b border-[var(--color-border)] bg-[var(--color-surface)] text-xs">
         <button
           type="button"
           data-mobile-tab="description"
           onClick={() => setActiveMobileTab('description')}
-          className={`flex-1 py-2 text-xs font-medium text-center border-b-2 transition-all ${
+          className={`flex-1 py-2 text-xs font-medium text-center border-b-2 transition-colors ${
             activeMobileTab === 'description'
-              ? 'border-[#ff5722] text-[#ff5722]'
-              : 'border-transparent text-slate-400 hover:text-slate-200'
+              ? 'border-[var(--color-accent)] text-[var(--color-text)]'
+              : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
           }`}
         >
           Description
@@ -850,10 +1302,10 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
           type="button"
           data-mobile-tab="code"
           onClick={() => setActiveMobileTab('code')}
-          className={`flex-1 py-2 text-xs font-medium text-center border-b-2 transition-all ${
+          className={`flex-1 py-2 text-xs font-medium text-center border-b-2 transition-colors ${
             activeMobileTab === 'code'
-              ? 'border-[#ff5722] text-[#ff5722]'
-              : 'border-transparent text-slate-400 hover:text-slate-200'
+              ? 'border-[var(--color-accent)] text-[var(--color-text)]'
+              : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
           }`}
         >
           Code
@@ -862,15 +1314,30 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
           type="button"
           data-mobile-tab="console"
           onClick={() => setActiveMobileTab('console')}
-          className={`flex-1 py-2 text-xs font-medium text-center border-b-2 transition-all ${
+          className={`flex-1 py-2 text-xs font-medium text-center border-b-2 transition-colors ${
             activeMobileTab === 'console'
-              ? 'border-[#ff5722] text-[#ff5722]'
-              : 'border-transparent text-slate-400 hover:text-slate-200'
+              ? 'border-[var(--color-accent)] text-[var(--color-text)]'
+              : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
           }`}
         >
           Console
         </button>
       </div>
+
+      {/* Transparent viewport overlay during active drag so Monaco/iframes/panes cannot swallow events or select text */}
+      {isDragging && (
+        <div
+          data-testid="split-drag-overlay"
+          aria-hidden="true"
+          onContextMenu={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}
+          className={`fixed inset-0 z-40 bg-transparent select-none ${
+            activeDragAxis === 'x' ? 'cursor-col-resize' : 'cursor-row-resize'
+          }`}
+        />
+      )}
 
       {/* =================================================================== */}
       {/* 2. MAIN WORKSPACE AREA (Desktop Split / Mobile Tabs)               */}
@@ -882,12 +1349,12 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
         <div
           id="problem-pane"
           style={{ width: `${splitX}%` }}
-          className={`flex flex-col rounded-xl border overflow-hidden shadow-lg transition-colors bg-[#0e1628]/95 border-white/10 ${
+          className={`flex flex-col min-w-0 rounded-[var(--radius-card)] border overflow-hidden transition-colors bg-[var(--color-surface)] border-[var(--color-border)] ${
             activeMobileTab !== 'description' ? 'hidden lg:flex' : 'flex w-full'
-          }`}
+          } ${isDragging ? 'pointer-events-none' : ''}`}
         >
           {/* Tab Strip: Description (Active), Solutions (Disabled), Submissions (Active) */}
-          <div className="h-9 shrink-0 flex items-center justify-between px-2 border-b select-none bg-[#080d19] border-white/5">
+          <div className="h-9 shrink-0 flex items-center justify-between px-2 border-b select-none bg-[var(--color-surface-raised)] border-[var(--color-border)]">
             <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
               {/* Description Tab */}
               <button
@@ -896,13 +1363,13 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                   setActiveLeftTab('description');
                   setSelectedSubmissionId(null);
                 }}
-                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-[var(--radius-control)] transition-colors cursor-pointer ${
                   activeLeftTab === 'description'
-                    ? 'bg-[#FF5722]/15 text-[#FF5722] border border-[#FF5722]/30'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border-strong)]'
+                    : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-transparent'
                 }`}
               >
-                <FileText size={13} />
+                <FileText size={13} strokeWidth={1.5} />
                 <span>Description</span>
               </button>
 
@@ -911,12 +1378,12 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                 <button
                   type="button"
                   disabled
-                  className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md text-slate-500 opacity-50 cursor-not-allowed"
+                  className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-[var(--radius-control)] text-[var(--color-text-subtle-aa)] opacity-50 cursor-not-allowed"
                 >
-                  <Users size={13} />
+                  <Users size={13} strokeWidth={1.5} />
                   <span>Solutions</span>
                 </button>
-                <div className="absolute top-full left-0 mt-1 hidden group-hover/tab:block px-2 py-0.5 rounded bg-black/90 text-white text-[10px] font-mono whitespace-nowrap z-50">
+                <div className="absolute top-full left-0 mt-1 hidden group-hover/tab:block px-2 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border-strong)] text-[var(--color-text)] text-[10px] font-mono whitespace-nowrap z-50">
                   Coming soon
                 </div>
               </div>
@@ -928,16 +1395,16 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                   setActiveLeftTab('submissions');
                   setSelectedSubmissionId(null);
                 }}
-                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-[var(--radius-control)] transition-colors cursor-pointer ${
                   activeLeftTab === 'submissions'
-                    ? 'bg-[#FF5722]/15 text-[#FF5722] border border-[#FF5722]/30'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border-strong)]'
+                    : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-transparent'
                 }`}
               >
-                <History size={13} />
+                <History size={13} strokeWidth={1.5} />
                 <span>Submissions</span>
                 {submissionsList.length > 0 && (
-                  <span className="ml-1 text-[10px] px-1.5 py-0.2 rounded-full bg-white/10 text-slate-300">
+                  <span className="ml-1 text-[10px] font-mono px-1.5 py-0.2 rounded-[var(--radius-pill)] bg-[var(--color-surface-hover)] text-[var(--color-text-muted)]">
                     {submissionsList.length}
                   </span>
                 )}
@@ -952,13 +1419,13 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
               <div className="flex-1 overflow-y-auto p-5 sm:p-6 slim-scrollbar">
                 {/* Title & Chips */}
                 <div className="mb-4">
-                  <h1 className="text-xl sm:text-2xl font-bold tracking-tight mb-2.5 text-white">
+                  <h1 className="text-xl sm:text-2xl font-semibold tracking-tight mb-2.5 text-[var(--color-text)]">
                     {problem.problemNumber ? `${problem.problemNumber}. ` : ''}
                     {problem.title}
                   </h1>
 
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${difficultyBadgeStyle(problem.difficulty)}`}>
+                    <span className={`text-[11px] font-medium px-2.5 py-0.5 rounded-[var(--radius-pill)] border ${difficultyBadgeStyle(problem.difficulty)}`}>
                       {problem.difficulty}
                     </span>
 
@@ -966,7 +1433,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                       problem.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[11px] px-2.5 py-0.5 rounded-full border transition-colors bg-white/5 text-slate-300 border-white/10"
+                          className="text-[11px] font-mono px-2 py-0.5 rounded-[var(--radius-control)] border transition-colors bg-[var(--color-surface-raised)] text-[var(--color-text-muted)] border-[var(--color-border)]"
                         >
                           {tag}
                         </span>
@@ -976,20 +1443,18 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
 
                 {/* Markdown Problem Description */}
                 <div
-                  className="problem-markdown-content prose prose-invert prose-sm max-w-none mb-6 text-slate-300"
+                  className="problem-markdown-content prose prose-invert prose-sm max-w-none mb-6 text-[var(--color-text-muted)]"
                   dangerouslySetInnerHTML={{ __html: problem.descriptionHtml || '' }}
                 />
 
                 {/* Constraints Block */}
                 {problem.constraintsText && (
-                  <div className="p-4 rounded-xl border mt-4 bg-[#080d19]/80 border-white/10">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      </svg>
+                  <div className="p-4 rounded-[var(--radius-card)] border mt-4 bg-[var(--color-canvas)] border-[var(--color-border)]">
+                    <h3 className="text-xs font-mono font-medium uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-2 flex items-center gap-1.5">
+                      <Shield size={13} strokeWidth={1.5} aria-hidden="true" />
                       Constraints
                     </h3>
-                    <pre className="text-xs font-mono whitespace-pre-wrap leading-relaxed text-slate-300">
+                    <pre className="text-xs font-mono whitespace-pre-wrap leading-relaxed text-[var(--color-text)]">
                       {problem.constraintsText}
                     </pre>
                   </div>
@@ -997,8 +1462,8 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
               </div>
 
               {/* Bottom Sticky Action Bar */}
-              <div className="h-10 shrink-0 px-4 border-t flex items-center justify-between text-xs transition-colors bg-[#080d19] border-white/5 text-slate-400">
-                <div className="flex items-center gap-3 text-[11px]">
+              <div className="h-10 shrink-0 px-4 border-t flex items-center justify-between text-xs transition-colors bg-[var(--color-surface-raised)] border-[var(--color-border)] text-[var(--color-text-subtle-aa)]">
+                <div className="flex items-center gap-3 text-[11px] font-mono">
                   <span>Time: {problem.timeLimitMs}ms</span>
                   <span>•</span>
                   <span>Memory: {Math.round(problem.memoryLimitKb / 1024)}MB</span>
@@ -1007,12 +1472,12 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className={`inline-flex items-center gap-1 px-2 py-1 rounded transition-colors cursor-pointer ${
-                    linkCopied ? 'text-emerald-400 bg-emerald-500/10' : 'hover:bg-white/10 text-slate-300'
+                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-[var(--radius-control)] transition-colors cursor-pointer ${
+                    linkCopied ? 'text-[var(--color-success)] bg-[var(--color-success-bg)]' : 'hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
                   }`}
                   title="Copy link to problem"
                 >
-                  {linkCopied ? <Check size={12} /> : <Copy size={12} />}
+                  {linkCopied ? <Check size={12} strokeWidth={1.5} /> : <Copy size={12} strokeWidth={1.5} />}
                   <span>{linkCopied ? 'Link Copied!' : 'Share Link'}</span>
                 </button>
               </div>
@@ -1022,19 +1487,24 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
           {/* TAB 2: SUBMISSIONS VIEW */}
           {activeLeftTab === 'submissions' && (
             <div className="flex-1 overflow-y-auto p-4 slim-scrollbar flex flex-col">
-              {!currentUser ? (
+              {!authState.verified && authState.status !== 'anonymous' ? (
+                <div className="flex flex-col items-center justify-center my-auto py-12 text-[var(--color-text-subtle-aa)] gap-2">
+                  <Loader2 size={20} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" />
+                  <span className="text-xs">Checking session...</span>
+                </div>
+              ) : !currentUser ? (
                 /* Unauthenticated View */
                 <div className="flex flex-col items-center justify-center my-auto p-6 text-center">
-                  <div className="w-12 h-12 rounded-xl bg-[#FF5722]/10 border border-[#FF5722]/20 text-[#FF5722] flex items-center justify-center mb-3">
-                    <LogIn size={20} />
+                  <div className="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] flex items-center justify-center mb-3">
+                    <LogIn size={18} strokeWidth={1.5} />
                   </div>
-                  <h3 className="text-sm font-bold text-white mb-1">Sign in to view submissions</h3>
-                  <p className="text-xs text-slate-400 max-w-xs mb-4">
-                    Your past submissions and solutions for this problem are stored securely in your account.
+                  <h3 className="text-sm font-semibold text-[var(--color-text)] mb-1">Sign in to view submissions</h3>
+                  <p className="text-xs text-[var(--color-text-muted)] max-w-xs mb-4">
+                    Your past submissions and solutions for this problem are stored in your account.
                   </p>
                   <a
                     href={`/login?next=${encodeURIComponent(typeof window !== 'undefined' ? window.location.pathname : `/problems/${problem.slug}`)}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#FF5722] hover:bg-[#ff7043] text-white text-xs font-semibold transition-all shadow-md"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] text-xs font-medium transition-colors"
                   >
                     Log In / Sign Up
                   </a>
@@ -1042,59 +1512,59 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
               ) : selectedSubmissionId ? (
                 /* Single Submission Detail View */
                 <div className="flex flex-col h-full space-y-3">
-                  <div className="flex items-center justify-between pb-2 border-b border-white/10">
+                  <div className="flex items-center justify-between pb-2 border-b border-[var(--color-border)]">
                     <button
                       type="button"
                       onClick={() => setSelectedSubmissionId(null)}
-                      className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
                     >
-                      <ArrowLeft size={14} />
+                      <ArrowLeft size={14} strokeWidth={1.5} />
                       <span>Back to all submissions</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={handleLoadSubmissionIntoEditor}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-lg bg-[#FF5722] hover:bg-[#ff7043] text-white transition-all shadow cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-[var(--radius-control)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] transition-colors cursor-pointer"
                       title="Load this code into the active editor"
                     >
-                      <Download size={12} />
+                      <Download size={12} strokeWidth={1.5} />
                       <span>Load into editor</span>
                     </button>
                   </div>
 
                   {loadingDetail || !submissionDetail ? (
-                    <div className="flex items-center justify-center py-12 text-slate-400 text-xs gap-2">
-                      <Loader2 size={16} className="animate-spin text-[#FF5722]" />
+                    <div className="flex items-center justify-center py-12 text-[var(--color-text-muted)] text-xs gap-2">
+                      <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" />
                       <span>Loading submission detail...</span>
                     </div>
                   ) : (
                     <div className="space-y-3 flex-1 flex flex-col">
                       {/* Meta header */}
-                      <div className="flex items-center justify-between flex-wrap gap-2 bg-[#080d19] p-3 rounded-xl border border-white/5">
+                      <div className="flex items-center justify-between flex-wrap gap-2 bg-[var(--color-surface-raised)] p-3 rounded-[var(--radius-card)] border border-[var(--color-border)]">
                         <div className="flex items-center gap-2">
                           <span
-                            className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${verdictBadgeStyle(
+                            className={`text-xs font-medium px-2.5 py-0.5 rounded-[var(--radius-pill)] border ${verdictBadgeStyle(
                               submissionDetail.verdict
                             )}`}
                           >
                             {formatVerdictLabel(submissionDetail.verdict)}
                           </span>
-                          <span className="text-xs text-slate-400">
+                          <span className="text-xs text-[var(--color-text-muted)]">
                             ({submissionDetail.passedCount}/{submissionDetail.totalCount} cases passed)
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-3 text-xs text-slate-400 font-mono">
+                        <div className="flex items-center gap-3 text-xs text-[var(--color-text-muted)] font-mono">
                           {submissionDetail.runtimeMs != null && (
                             <span className="flex items-center gap-1">
-                              <Clock size={12} />
+                              <Clock size={12} strokeWidth={1.5} />
                               <span>{submissionDetail.runtimeMs} ms</span>
                             </span>
                           )}
                           {submissionDetail.memoryKb != null && (
                             <span className="flex items-center gap-1">
-                              <Cpu size={12} />
+                              <Cpu size={12} strokeWidth={1.5} />
                               <span>{Math.round(submissionDetail.memoryKb / 1024)} MB</span>
                             </span>
                           )}
@@ -1103,21 +1573,21 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
 
                       {/* Error message (if compile or runtime error) */}
                       {submissionDetail.errorMessage && (
-                        <div className="p-3 bg-rose-950/20 border border-rose-800/30 rounded-xl">
-                          <span className="text-[11px] font-bold text-rose-400 block mb-1">Error Message:</span>
-                          <pre className="text-xs text-rose-300 font-mono whitespace-pre-wrap">
+                        <div className="p-3 bg-[var(--color-error-bg)] border border-[var(--color-error)]/30 rounded-[var(--radius-card)]">
+                          <span className="text-[11px] font-semibold text-[var(--color-error)] block mb-1">Error Message:</span>
+                          <pre className="text-xs text-[var(--color-text)] font-mono whitespace-pre-wrap">
                             {submissionDetail.errorMessage}
                           </pre>
                         </div>
                       )}
 
                       {/* Submitted Source Code Viewer */}
-                      <div className="flex-1 flex flex-col min-h-[220px] rounded-xl border border-white/10 overflow-hidden bg-[#1e1e1e]">
-                        <div className="h-7 px-3 flex items-center justify-between bg-[#141414] border-b border-white/10 text-[11px] font-mono text-slate-400">
+                      <div className="flex-1 flex flex-col min-h-[220px] rounded-[var(--radius-card)] border border-[var(--color-border)] overflow-hidden bg-[#1e1e1e]">
+                        <div className="h-7 px-3 flex items-center justify-between bg-[var(--color-surface-raised)] border-b border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
                           <span className="uppercase">{submissionDetail.language}</span>
                           <span>Submitted Code</span>
                         </div>
-                        <div className="flex-1">
+                        <div className={`flex-1 ${isDragging ? 'pointer-events-none select-none' : ''}`}>
                           <Editor
                             height="100%"
                             language={
@@ -1129,7 +1599,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                               minimap: { enabled: false },
                               stickyScroll: { enabled: false },
                               fontSize: 12,
-                              fontFamily: "'JetBrains Mono', monospace",
+                              fontFamily: "var(--font-mono), 'JetBrains Mono', monospace",
                               scrollBeyondLastLine: false,
                               lineNumbers: 'on',
                               automaticLayout: true,
@@ -1144,29 +1614,29 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
               ) : (
                 /* Submissions Table List */
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between pb-1 border-b border-white/5 text-xs text-slate-400">
-                    <span className="font-semibold text-slate-300">Your Submissions</span>
+                  <div className="flex items-center justify-between pb-1 border-b border-[var(--color-border)] text-xs text-[var(--color-text-muted)]">
+                    <span className="font-medium text-[var(--color-text)]">Your Submissions</span>
                     <button
                       type="button"
                       onClick={fetchSubmissions}
                       disabled={loadingSubmissions}
-                      className="text-[11px] text-[#FF5722] hover:underline cursor-pointer"
+                      className="text-[11px] text-[var(--color-accent)] hover:underline cursor-pointer"
                     >
                       Refresh
                     </button>
                   </div>
 
                   {loadingSubmissions ? (
-                    <div className="flex items-center justify-center py-12 text-slate-400 text-xs gap-2">
-                      <Loader2 size={16} className="animate-spin text-[#FF5722]" />
+                    <div className="flex items-center justify-center py-12 text-[var(--color-text-muted)] text-xs gap-2">
+                      <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" />
                       <span>Loading submissions...</span>
                     </div>
                   ) : submissionsList.length === 0 ? (
-                    <div className="text-center py-12 text-slate-500 text-xs">
-                      <Terminal size={28} className="mx-auto mb-2 opacity-40" />
-                      <p className="font-medium text-slate-400">No submissions yet.</p>
-                      <p className="text-[11px] mt-1 text-slate-500">
-                        Solve this problem and click "Submit" to test your solution against all cases!
+                    <div className="text-center py-12 text-[var(--color-text-subtle-aa)] text-xs">
+                      <Terminal size={28} strokeWidth={1.5} className="mx-auto mb-2 opacity-40" />
+                      <p className="font-medium text-[var(--color-text-muted)]">No submissions yet.</p>
+                      <p className="text-[11px] mt-1 text-[var(--color-text-subtle-aa)]">
+                        Solve this problem and click "Submit" to test your solution against all cases.
                       </p>
                     </div>
                   ) : (
@@ -1175,32 +1645,32 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                         <div
                           key={sub.id}
                           onClick={() => handleViewSubmissionDetail(sub.id)}
-                          className="p-3 rounded-xl border border-white/5 bg-[#080d19]/80 hover:bg-[#0c1324] hover:border-[#FF5722]/40 transition-all cursor-pointer flex items-center justify-between group"
+                          className="p-3 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] hover:border-[var(--color-border-strong)] transition-colors cursor-pointer flex items-center justify-between group"
                         >
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
                               <span
-                                className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${verdictBadgeStyle(
+                                className={`text-[11px] font-medium px-2 py-0.5 rounded-[var(--radius-pill)] border ${verdictBadgeStyle(
                                   sub.verdict
                                 )}`}
                               >
                                 {formatVerdictLabel(sub.verdict)}
                               </span>
-                              <span className="text-[11px] font-mono text-slate-400 uppercase">
+                              <span className="text-[11px] font-mono text-[var(--color-text-muted)] uppercase">
                                 {sub.language}
                               </span>
                             </div>
-                            <div className="text-[11px] text-slate-500">
+                            <div className="text-[11px] text-[var(--color-text-subtle-aa)]">
                               Passed {sub.passedCount}/{sub.totalCount} test cases
                             </div>
                           </div>
 
                           <div className="text-right space-y-1">
-                            <div className="text-xs font-mono text-slate-300">
+                            <div className="text-xs font-mono text-[var(--color-text)]">
                               {sub.runtimeMs != null ? `${sub.runtimeMs} ms` : '-'}
                             </div>
-                            <div className="text-[10px] text-slate-500 flex items-center gap-1 justify-end">
-                              <Calendar size={10} />
+                            <div className="text-[10px] text-[var(--color-text-subtle-aa)] flex items-center gap-1 justify-end font-mono">
+                              <Calendar size={10} strokeWidth={1.5} />
                               <span>{new Date(sub.createdAt).toLocaleDateString()}</span>
                             </div>
                           </div>
@@ -1217,18 +1687,19 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
         {/* ----------------------------------------------------------------- */}
         {/* RESIZABLE SPLIT HANDLE (VERTICAL X)                               */}
         {/* ----------------------------------------------------------------- */}
-        <div
-          onPointerDown={handlePointerDownX}
-          onDoubleClick={() => setSplitX(44)}
-          className={`hidden lg:flex w-2 -mx-1 shrink-0 z-20 cursor-col-resize items-center justify-center transition-colors group ${
-            isDraggingX ? 'bg-[#ff5722]' : 'hover:bg-[#ff5722]/50'
-          }`}
-          title="Drag to resize panels (Double-click to reset)"
-          role="separator"
-          aria-orientation="vertical"
-        >
-          <div className="w-[2px] h-6 rounded-full bg-slate-600 group-hover:bg-white transition-colors" />
-        </div>
+        <SplitHandle
+          axis="x"
+          value={splitX}
+          isDraggingAxis={isDraggingX}
+          isAnyDragging={isDragging}
+          isHovered={hoveredHandle === 'x'}
+          tooltipSideClass="right-full mr-2 top-1/2 -translate-y-1/2"
+          onPointerDown={handleSplitPointerDown}
+          onLostPointerCapture={handleSplitLostPointerCapture}
+          onDoubleClick={handleSplitReset}
+          onKeyDown={handleSplitKeyDown}
+          onHoverChange={handleSplitHoverChange}
+        />
 
         {/* ----------------------------------------------------------------- */}
         {/* RIGHT AREA: Code Card (Top) + Split (Y) + Console Card (Bottom)    */}
@@ -1238,7 +1709,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
           style={{ width: `${100 - splitX}%` }}
           className={`flex-1 min-w-0 flex flex-col h-full overflow-hidden ${
             activeMobileTab === 'description' ? 'hidden lg:flex' : 'flex w-full'
-          } ${isFullscreen ? 'fixed inset-0 z-50 p-2 bg-[#080c14]' : ''}`}
+          } ${isFullscreen ? 'fixed inset-0 z-50 p-2 bg-[var(--color-canvas)]' : ''}`}
         >
           {/* --------------------------------------------------------------- */}
           {/* 3. CODE CARD                                                    */}
@@ -1252,27 +1723,27 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                 ? 'calc(100% - 36px)'
                 : `${splitY}%`,
             }}
-            className={`flex flex-col rounded-xl border overflow-hidden shadow-lg transition-colors bg-[#0e1628]/95 border-white/10 ${
+            className={`flex flex-col rounded-[var(--radius-card)] border overflow-hidden transition-colors bg-[var(--color-surface)] border-[var(--color-border)] ${
               activeMobileTab === 'console' && !isFullscreen ? 'hidden lg:flex' : 'flex'
             }`}
           >
             {/* Code Card Toolbar */}
-            <div className="h-9 shrink-0 px-3 flex items-center justify-between border-b select-none bg-[#080d19] border-white/5">
+            <div className="h-9 shrink-0 px-3 flex items-center justify-between border-b select-none bg-[var(--color-surface-raised)] border-[var(--color-border)]">
               {/* Left: Code Label & Language Selector */}
               <div className="flex items-center gap-2">
-                <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  <Code2 size={14} className="text-[#ff5722]" />
+                <span className="flex items-center gap-1.5 text-xs font-mono font-medium uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
+                  <Code2 size={14} strokeWidth={1.5} className="text-[var(--color-accent)]" />
                   <span className="hidden sm:inline">Code</span>
                 </span>
 
-                <div className="h-3.5 w-[1px] bg-white/10 mx-1 hidden sm:block" />
+                <div className="h-3.5 w-[1px] bg-[var(--color-border)] mx-1 hidden sm:block" />
 
                 <select
                   id="language-select"
                   value={selectedLanguage}
                   onChange={(e) => setSelectedLanguage(e.target.value)}
                   disabled={isRunning || isSubmitting}
-                  className="text-xs font-medium rounded px-2 py-0.5 border cursor-pointer focus:outline-none focus:border-[#ff5722] transition-colors bg-[#0f172a] text-slate-200 border-white/15"
+                  className="text-xs font-medium rounded-[var(--radius-control)] px-2 py-0.5 border cursor-pointer focus:outline-none focus:border-[var(--color-accent)] transition-colors bg-[var(--color-canvas)] text-[var(--color-text)] border-[var(--color-border)]"
                   aria-label="Select programming language"
                 >
                   {LANGUAGES.map((lang) => (
@@ -1288,37 +1759,37 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                 <button
                   type="button"
                   onClick={handleFormatCode}
-                  className="p-1.5 rounded transition-colors text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"
+                  className="p-1.5 rounded-[var(--radius-control)] transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] cursor-pointer"
                   title="Format code (Monaco Formatter)"
                   aria-label="Format code"
                 >
-                  <AlignLeft size={13} />
+                  <AlignLeft size={13} strokeWidth={1.5} />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setShowResetConfirm(true)}
-                  className="p-1.5 rounded transition-colors text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"
+                  className="p-1.5 rounded-[var(--radius-control)] transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] cursor-pointer"
                   title="Reset to starter code"
                   aria-label="Reset to starter code"
                 >
-                  <RotateCcw size={13} />
+                  <RotateCcw size={13} strokeWidth={1.5} />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setIsFullscreen(!isFullscreen)}
-                  className="p-1.5 rounded transition-colors text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"
+                  className="p-1.5 rounded-[var(--radius-control)] transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] cursor-pointer"
                   title={isFullscreen ? 'Exit Full Screen (Esc)' : 'Full Screen'}
                   aria-label={isFullscreen ? 'Exit Full Screen' : 'Full Screen'}
                 >
-                  {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+                  {isFullscreen ? <Minimize2 size={13} strokeWidth={1.5} /> : <Maximize2 size={13} strokeWidth={1.5} />}
                 </button>
               </div>
             </div>
 
             {/* Monaco Editor Component */}
-            <div className="flex-1 min-h-[160px] relative bg-[#1e1e1e]">
+            <div className={`flex-1 min-h-[80px] relative bg-[#1e1e1e] ${isDragging ? 'pointer-events-none select-none' : ''}`}>
               <Editor
                 height="100%"
                 language={currentMonacoLang}
@@ -1331,7 +1802,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                   stickyScroll: { enabled: false }, // Sticky scroll disabled per Item 5
                   automaticLayout: true,
                   fontSize: 13,
-                  fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
+                  fontFamily: "var(--font-mono), 'JetBrains Mono', 'Fira Code', monospace",
                   scrollBeyondLastLine: false,
                   lineNumbers: 'on',
                   padding: { top: 12, bottom: 12 },
@@ -1339,8 +1810,8 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                   wordWrap: 'on',
                 }}
                 loading={
-                  <div className="flex items-center justify-center h-full text-slate-400 text-xs gap-2">
-                    <Loader2 size={16} className="animate-spin text-[#ff5722]" />
+                  <div className="flex items-center justify-center h-full text-[var(--color-text-muted)] text-xs gap-2">
+                    <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" />
                     <span>Loading Monaco Editor...</span>
                   </div>
                 }
@@ -1348,16 +1819,16 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
             </div>
 
             {/* Footer Status Bar: Autosave & Cursor Ln/Col */}
-            <div className="h-6 shrink-0 px-3 border-t flex items-center justify-between text-[11px] font-mono select-none bg-[#080d19] border-white/5 text-slate-500">
+            <div className="h-6 shrink-0 px-3 border-t flex items-center justify-between text-[11px] font-mono select-none bg-[var(--color-surface-raised)] border-[var(--color-border)] text-[var(--color-text-subtle-aa)]">
               <div className="flex items-center gap-1.5">
                 {saveStatus === 'saving' ? (
-                  <span className="flex items-center gap-1 text-amber-400">
-                    <Loader2 size={10} className="animate-spin" />
+                  <span className="flex items-center gap-1 text-[var(--color-warning)]">
+                    <Loader2 size={10} strokeWidth={1.5} className="animate-spin" />
                     <span>Saving...</span>
                   </span>
                 ) : (
-                  <span className="flex items-center gap-1 text-emerald-400/90">
-                    <Check size={10} />
+                  <span className="flex items-center gap-1 text-[var(--color-success)]">
+                    <Check size={10} strokeWidth={1.5} />
                     <span>Saved</span>
                   </span>
                 )}
@@ -1373,18 +1844,19 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
           {/* RESIZABLE SPLIT HANDLE (HORIZONTAL Y)                           */}
           {/* --------------------------------------------------------------- */}
           {!isFullscreen && (
-            <div
-              onPointerDown={handlePointerDownY}
-              onDoubleClick={() => setSplitY(64)}
-              className={`hidden lg:flex h-2 -my-1 shrink-0 z-20 cursor-row-resize items-center justify-center transition-colors group ${
-                isDraggingY ? 'bg-[#ff5722]' : 'hover:bg-[#ff5722]/50'
-              }`}
-              title="Drag to resize console (Double-click to reset)"
-              role="separator"
-              aria-orientation="horizontal"
-            >
-              <div className="h-[2px] w-8 rounded-full bg-slate-600 group-hover:bg-white transition-colors" />
-            </div>
+            <SplitHandle
+              axis="y"
+              value={splitY}
+              isDraggingAxis={isDraggingY}
+              isAnyDragging={isDragging}
+              isHovered={hoveredHandle === 'y'}
+              tooltipSideClass="bottom-full mb-2 left-1/2 -translate-x-1/2"
+              onPointerDown={handleSplitPointerDown}
+              onLostPointerCapture={handleSplitLostPointerCapture}
+              onDoubleClick={handleSplitReset}
+              onKeyDown={handleSplitKeyDown}
+              onHoverChange={handleSplitHoverChange}
+            />
           )}
 
           {/* --------------------------------------------------------------- */}
@@ -1398,12 +1870,12 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                   ? '36px'
                   : `calc(${100 - splitY}% - 8px)`,
               }}
-              className={`flex flex-col rounded-xl border overflow-hidden shadow-lg transition-all bg-[#0e1628]/95 border-white/10 ${
+              className={`flex flex-col rounded-[var(--radius-card)] border overflow-hidden transition-colors bg-[var(--color-surface)] border-[var(--color-border)] ${
                 activeMobileTab === 'code' ? 'hidden lg:flex' : 'flex'
-              }`}
+              } ${isDragging ? 'pointer-events-none' : ''}`}
             >
               {/* Console Tab Strip & Collapse Toggle */}
-              <div className="h-9 shrink-0 px-2 flex items-center justify-between border-b select-none bg-[#080d19] border-white/5">
+              <div className="h-9 shrink-0 px-2 flex items-center justify-between border-b select-none bg-[var(--color-surface-raised)] border-[var(--color-border)]">
                 <div className="flex items-center gap-1">
                   {/* Testcase Tab */}
                   <button
@@ -1412,13 +1884,13 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                       setActiveConsoleTab('testcase');
                       if (isConsoleCollapsed) setIsConsoleCollapsed(false);
                     }}
-                    className={`flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-[var(--radius-control)] transition-colors cursor-pointer ${
                       activeConsoleTab === 'testcase'
-                        ? 'bg-white/10 text-white border border-white/15'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border-strong)]'
+                        : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-transparent'
                     }`}
                   >
-                    <Terminal size={13} />
+                    <Terminal size={13} strokeWidth={1.5} />
                     <span>Testcase</span>
                   </button>
 
@@ -1429,26 +1901,26 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                       setActiveConsoleTab('result');
                       if (isConsoleCollapsed) setIsConsoleCollapsed(false);
                     }}
-                    className={`flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-[var(--radius-control)] transition-colors cursor-pointer ${
                       activeConsoleTab === 'result'
-                        ? 'bg-white/10 text-white border border-white/15'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border-strong)]'
+                        : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-transparent'
                     }`}
                   >
                     {lastExecutionMode === 'submit' && submitResult ? (
                       submitResult.verdict === 'ACCEPTED' ? (
-                        <CheckCircle2 size={13} className="text-emerald-400" />
+                        <CheckCircle2 size={13} strokeWidth={1.5} className="text-[var(--color-success)]" />
                       ) : (
-                        <XCircle size={13} className="text-rose-400" />
+                        <XCircle size={13} strokeWidth={1.5} className="text-[var(--color-error)]" />
                       )
                     ) : runResult ? (
                       runResult.allPassed ? (
-                        <CheckCircle2 size={13} className="text-emerald-400" />
+                        <CheckCircle2 size={13} strokeWidth={1.5} className="text-[var(--color-success)]" />
                       ) : (
-                        <XCircle size={13} className="text-rose-400" />
+                        <XCircle size={13} strokeWidth={1.5} className="text-[var(--color-error)]" />
                       )
                     ) : (
-                      <CheckCircle2 size={13} />
+                      <CheckCircle2 size={13} strokeWidth={1.5} />
                     )}
                     <span>{lastExecutionMode === 'submit' ? 'Submit Result' : 'Test Result'}</span>
                   </button>
@@ -1458,11 +1930,11 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                 <button
                   type="button"
                   onClick={() => setIsConsoleCollapsed(!isConsoleCollapsed)}
-                  className="p-1 rounded text-slate-400 hover:text-white transition-colors cursor-pointer"
+                  className="p-1 rounded-[var(--radius-control)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
                   title={isConsoleCollapsed ? 'Expand Console' : 'Collapse Console'}
                   aria-label="Toggle Console collapse"
                 >
-                  {isConsoleCollapsed ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                  {isConsoleCollapsed ? <ChevronUp size={15} strokeWidth={1.5} /> : <ChevronDown size={15} strokeWidth={1.5} />}
                 </button>
               </div>
 
@@ -1473,16 +1945,16 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                   {activeConsoleTab === 'testcase' && (
                     <div className="space-y-3">
                       {/* Case Chips */}
-                      <div className="flex items-center gap-2 border-b border-white/5 pb-2">
+                      <div className="flex items-center gap-2 border-b border-[var(--color-border)] pb-2">
                         {problem.sampleTestCases.map((tc, idx) => (
                           <button
                             key={tc.id || idx}
                             type="button"
                             onClick={() => setSelectedCaseIdx(idx)}
-                            className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+                            className={`flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] text-xs font-sans font-medium transition-colors cursor-pointer ${
                               selectedCaseIdx === idx
-                                ? 'bg-white/15 text-white border border-white/20 font-semibold'
-                                : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                                ? 'bg-[var(--color-surface-raised)] text-[var(--color-text)] border border-[var(--color-border-strong)] font-semibold'
+                                : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] border border-transparent'
                             }`}
                           >
                             <span>Case {idx + 1}</span>
@@ -1493,13 +1965,13 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                       {/* Active Case Input Display */}
                       {problem.sampleTestCases[selectedCaseIdx] && (
                         <div className="flex flex-col gap-2">
-                          <span className="text-[11px] font-semibold text-slate-400 font-sans">Sample Input:</span>
-                          <pre className="p-3 rounded-lg border text-xs whitespace-pre overflow-x-auto bg-[#080d19] border-white/10 text-slate-200">
+                          <span className="text-[11px] font-medium text-[var(--color-text-muted)] font-sans">Sample Input:</span>
+                          <pre className="p-3 rounded-[var(--radius-control)] border text-xs whitespace-pre overflow-x-auto bg-[var(--color-canvas)] border-[var(--color-border)] text-[var(--color-text)]">
                             {problem.sampleTestCases[selectedCaseIdx].input}
                           </pre>
 
-                          <span className="text-[11px] font-semibold text-slate-400 font-sans mt-1">Expected Output:</span>
-                          <pre className="p-2.5 rounded-lg border text-xs whitespace-pre overflow-x-auto bg-emerald-950/20 border-emerald-500/20 text-emerald-300">
+                          <span className="text-[11px] font-medium text-[var(--color-text-muted)] font-sans mt-1">Expected Output:</span>
+                          <pre className="p-2.5 rounded-[var(--radius-control)] border text-xs whitespace-pre overflow-x-auto bg-[var(--color-success-bg)] border-[var(--color-success)]/25 text-[var(--color-success)]">
                             {problem.sampleTestCases[selectedCaseIdx].expectedOutput}
                           </pre>
                         </div>
@@ -1512,11 +1984,11 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                     <div>
                       {/* Running or Submitting Spinner State */}
                       {(isRunning || isSubmitting) && (
-                        <div className="flex flex-col items-center justify-center py-8 text-slate-400 gap-2 font-sans">
-                          <Loader2 size={24} className="animate-spin text-[#ff5722]" />
+                        <div className="flex flex-col items-center justify-center py-8 text-[var(--color-text-muted)] gap-2 font-sans">
+                          <Loader2 size={24} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" />
                           <span className="text-xs">
                             {isSubmitting
-                              ? 'Running solution against ALL test cases (sample & hidden)...'
+                              ? 'Running solution against all test cases (sample and hidden)...'
                               : 'Executing solution against sample cases...'}
                           </span>
                         </div>
@@ -1524,10 +1996,10 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
 
                       {/* Initial Empty State */}
                       {!isRunning && !isSubmitting && !runResult && !submitResult && !errorMessage && (
-                        <div className="flex flex-col items-center justify-center py-8 text-slate-500 font-sans text-center">
-                          <Terminal size={28} className="mb-2 opacity-50" />
-                          <p className="text-xs font-medium">You must run or submit your code first.</p>
-                          <p className="text-[11px] text-slate-400 mt-0.5">
+                        <div className="flex flex-col items-center justify-center py-8 text-[var(--color-text-subtle-aa)] font-sans text-center">
+                          <Terminal size={28} strokeWidth={1.5} className="mb-2 opacity-50" />
+                          <p className="text-xs font-medium text-[var(--color-text-muted)]">You must run or submit your code first.</p>
+                          <p className="text-[11px] text-[var(--color-text-subtle-aa)] mt-0.5">
                             Click "Run" for sample cases, or "Submit" to test all test cases.
                           </p>
                         </div>
@@ -1536,17 +2008,17 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                       {/* Error or Unavailable Banner */}
                       {!isRunning && !isSubmitting && errorMessage && (
                         <div
-                          className={`p-3 rounded-lg border font-sans mb-3 ${
+                          className={`p-3 rounded-[var(--radius-card)] border font-sans mb-3 ${
                             errorCode === 'JUDGE0_UNAVAILABLE'
-                              ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
-                              : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                              ? 'bg-[var(--color-warning-bg)] border-[var(--color-warning)]/30 text-[var(--color-warning)]'
+                              : 'bg-[var(--color-error-bg)] border-[var(--color-error)]/30 text-[var(--color-error)]'
                           }`}
                         >
-                          <div className="flex items-center gap-2 font-bold text-xs mb-1">
-                            <AlertTriangle size={15} />
+                          <div className="flex items-center gap-2 font-semibold text-xs mb-1">
+                            <AlertTriangle size={15} strokeWidth={1.5} />
                             <span>{errorCode === 'JUDGE0_UNAVAILABLE' ? 'Judge0 Service Unavailable' : 'Execution Notice'}</span>
                           </div>
-                          <p className="text-xs text-slate-300 leading-relaxed">{errorMessage}</p>
+                          <p className="text-xs text-[var(--color-text)] leading-relaxed">{errorMessage}</p>
                         </div>
                       )}
 
@@ -1554,34 +2026,34 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                       {!isSubmitting && lastExecutionMode === 'submit' && submitResult && (
                         <div className="flex flex-col gap-3">
                           {/* Overall Submit Status Banner */}
-                          <div className="flex items-center justify-between font-sans flex-wrap gap-2 pb-2 border-b border-white/10">
+                          <div className="flex items-center justify-between font-sans flex-wrap gap-2 pb-2 border-b border-[var(--color-border)]">
                             <div className="flex items-center gap-2">
                               <span
-                                className={`text-lg font-bold tracking-tight ${
+                                className={`text-lg font-semibold tracking-tight ${
                                   submitResult.verdict === 'ACCEPTED'
-                                    ? 'text-emerald-400'
+                                    ? 'text-[var(--color-success)]'
                                     : submitResult.verdict === 'TIME_LIMIT_EXCEEDED'
-                                    ? 'text-amber-400'
-                                    : 'text-rose-400'
+                                    ? 'text-[var(--color-warning)]'
+                                    : 'text-[var(--color-error)]'
                                 }`}
                               >
                                 {formatVerdictLabel(submitResult.verdict)}
                               </span>
-                              <span className="text-xs text-slate-400">
+                              <span className="text-xs text-[var(--color-text-muted)]">
                                 ({submitResult.passedCount}/{submitResult.totalCount} test cases passed)
                               </span>
                             </div>
 
-                            <div className="flex items-center gap-3 text-slate-400 text-xs font-mono">
+                            <div className="flex items-center gap-3 text-[var(--color-text-muted)] text-xs font-mono">
                               {submitResult.runtimeMs != null && (
                                 <span className="flex items-center gap-1">
-                                  <Clock size={12} />
+                                  <Clock size={12} strokeWidth={1.5} />
                                   <span>{submitResult.runtimeMs} ms</span>
                                 </span>
                               )}
                               {submitResult.memoryKb != null && (
                                 <span className="flex items-center gap-1">
-                                  <Cpu size={12} />
+                                  <Cpu size={12} strokeWidth={1.5} />
                                   <span>{Math.round(submitResult.memoryKb / 1024)} MB</span>
                                 </span>
                               )}
@@ -1593,12 +2065,12 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                             <div className="space-y-3 font-sans">
                               {/* If failed on a hidden test case */}
                               {submitResult.failedCaseNumber != null && !submitResult.failedCaseIsSample && (
-                                <div className="p-3.5 bg-rose-950/20 border border-rose-800/30 rounded-xl">
-                                  <div className="flex items-center gap-2 text-rose-400 font-bold text-xs mb-1">
-                                    <XCircle size={15} />
+                                <div className="p-3.5 bg-[var(--color-error-bg)] border border-[var(--color-error)]/30 rounded-[var(--radius-card)]">
+                                  <div className="flex items-center gap-2 text-[var(--color-error)] font-semibold text-xs mb-1">
+                                    <XCircle size={15} strokeWidth={1.5} />
                                     <span>Failed on test case {submitResult.failedCaseNumber} (hidden)</span>
                                   </div>
-                                  <p className="text-xs text-slate-300 leading-relaxed font-normal">
+                                  <p className="text-xs text-[var(--color-text-muted)] leading-relaxed font-normal">
                                     Your solution passed {submitResult.passedCount} test cases, but failed on hidden test case {submitResult.failedCaseNumber}.
                                     Hidden test case inputs and expected outputs are not shown to protect challenge integrity.
                                   </p>
@@ -1608,24 +2080,24 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                               {/* If failed on a sample test case */}
                               {submitResult.failedCaseIsSample && submitResult.sampleTestCaseResult && (
                                 <div className="space-y-2 font-mono">
-                                  <div className="text-xs text-rose-400 font-sans font-semibold">
+                                  <div className="text-xs text-[var(--color-error)] font-sans font-semibold">
                                     Failed on Sample Case {submitResult.sampleTestCaseResult.orderIndex + 1}:
                                   </div>
                                   <div className="flex flex-col gap-1">
-                                    <span className="text-[11px] text-slate-400 font-sans">Input:</span>
-                                    <pre className="p-2.5 rounded-lg border text-xs whitespace-pre overflow-x-auto bg-[#080d19] border-white/10 text-slate-200">
+                                    <span className="text-[11px] text-[var(--color-text-muted)] font-sans">Input:</span>
+                                    <pre className="p-2.5 rounded-[var(--radius-control)] border text-xs whitespace-pre overflow-x-auto bg-[var(--color-canvas)] border-[var(--color-border)] text-[var(--color-text)]">
                                       {submitResult.sampleTestCaseResult.input}
                                     </pre>
                                   </div>
                                   <div className="flex flex-col gap-1">
-                                    <span className="text-[11px] text-slate-400 font-sans">Your Output:</span>
-                                    <pre className="p-2.5 rounded-lg border text-xs whitespace-pre overflow-x-auto border-rose-500/30 text-rose-300 bg-rose-950/15">
+                                    <span className="text-[11px] text-[var(--color-text-muted)] font-sans">Your Output:</span>
+                                    <pre className="p-2.5 rounded-[var(--radius-control)] border text-xs whitespace-pre overflow-x-auto border-[var(--color-error)]/30 text-[var(--color-error)] bg-[var(--color-error-bg)]">
                                       {submitResult.sampleTestCaseResult.actualOutput || '(No stdout)'}
                                     </pre>
                                   </div>
                                   <div className="flex flex-col gap-1">
-                                    <span className="text-[11px] text-slate-400 font-sans">Expected Output:</span>
-                                    <pre className="p-2.5 rounded-lg border text-xs whitespace-pre overflow-x-auto bg-emerald-950/20 border-emerald-500/20 text-emerald-300">
+                                    <span className="text-[11px] text-[var(--color-text-muted)] font-sans">Expected Output:</span>
+                                    <pre className="p-2.5 rounded-[var(--radius-control)] border text-xs whitespace-pre overflow-x-auto bg-[var(--color-success-bg)] border-[var(--color-success)]/25 text-[var(--color-success)]">
                                       {submitResult.sampleTestCaseResult.expectedOutput}
                                     </pre>
                                   </div>
@@ -1635,17 +2107,17 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                               {/* Compiler / Error output */}
                               {submitResult.errorMessage && (
                                 <div className="space-y-1 font-mono">
-                                  <div className="flex items-center justify-between text-rose-400 font-bold font-sans text-xs">
+                                  <div className="flex items-center justify-between text-[var(--color-error)] font-semibold font-sans text-xs">
                                     <span>Error Message:</span>
                                     <button
                                       type="button"
                                       onClick={() => handleCopyCompilerOutput(submitResult.errorMessage || '')}
-                                      className="text-[11px] px-2 py-0.5 rounded border transition-colors bg-white/5 text-slate-300 border-white/10 cursor-pointer"
+                                      className="text-[11px] font-medium px-2 py-0.5 rounded-[var(--radius-control)] border transition-colors bg-[var(--color-surface-raised)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border-[var(--color-border)] cursor-pointer"
                                     >
                                       {compileCopied ? 'Copied' : 'Copy'}
                                     </button>
                                   </div>
-                                  <pre className="p-3 bg-rose-950/20 border border-rose-800/30 rounded-lg text-rose-300 overflow-x-auto whitespace-pre-wrap text-[11px] leading-relaxed">
+                                  <pre className="p-3 bg-[var(--color-error-bg)] border border-[var(--color-error)]/30 rounded-[var(--radius-control)] text-[var(--color-text)] overflow-x-auto whitespace-pre-wrap text-[11px] leading-relaxed">
                                     {submitResult.errorMessage}
                                   </pre>
                                 </div>
@@ -1654,10 +2126,10 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                           )}
 
                           {submitResult.verdict === 'ACCEPTED' && (
-                            <div className="p-4 bg-emerald-950/20 border border-emerald-500/30 rounded-xl text-center font-sans space-y-1">
-                              <CheckCircle2 size={32} className="mx-auto text-emerald-400 mb-1" />
-                              <h4 className="text-sm font-bold text-emerald-300">Success! All Test Cases Passed</h4>
-                              <p className="text-xs text-slate-400">
+                            <div className="p-4 bg-[var(--color-success-bg)] border border-[var(--color-success)]/30 rounded-[var(--radius-card)] text-center font-sans space-y-1">
+                              <CheckCircle2 size={28} strokeWidth={1.5} className="mx-auto text-[var(--color-success)] mb-1" />
+                              <h4 className="text-sm font-semibold text-[var(--color-success)]">All Test Cases Passed</h4>
+                              <p className="text-xs text-[var(--color-text-muted)]">
                                 Your solution has been saved to your submission history.
                               </p>
                             </div>
@@ -1671,21 +2143,21 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                           {/* Compilation Error Output */}
                           {runResult.compileOutput ? (
                             <div className="flex flex-col gap-2">
-                              <div className="flex items-center justify-between text-rose-400 font-bold font-sans text-xs">
+                              <div className="flex items-center justify-between text-[var(--color-error)] font-semibold font-sans text-xs">
                                 <span className="flex items-center gap-1.5">
-                                  <XCircle size={14} />
+                                  <XCircle size={14} strokeWidth={1.5} />
                                   <span>Compilation Error</span>
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => handleCopyCompilerOutput(runResult.compileOutput || '')}
-                                  className="text-[11px] px-2 py-0.5 rounded border transition-colors bg-white/5 text-slate-300 border-white/10 cursor-pointer"
+                                  className="text-[11px] font-medium px-2 py-0.5 rounded-[var(--radius-control)] border transition-colors bg-[var(--color-surface-raised)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border-[var(--color-border)] cursor-pointer"
                                 >
                                   {compileCopied ? 'Copied' : 'Copy Message'}
                                 </button>
                               </div>
-                              <span className="text-[11px] font-semibold text-slate-400 font-sans">Compiler Output:</span>
-                              <pre className="p-3 bg-rose-950/20 border border-rose-800/30 rounded-lg text-rose-300 overflow-x-auto whitespace-pre-wrap text-[11px] leading-relaxed">
+                              <span className="text-[11px] font-medium text-[var(--color-text-muted)] font-sans">Compiler Output:</span>
+                              <pre className="p-3 bg-[var(--color-error-bg)] border border-[var(--color-error)]/30 rounded-[var(--radius-control)] text-[var(--color-text)] overflow-x-auto whitespace-pre-wrap text-[11px] leading-relaxed">
                                 {runResult.compileOutput}
                               </pre>
                             </div>
@@ -1696,12 +2168,12 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                               <div className="flex items-center justify-between font-sans flex-wrap gap-2">
                                 <div className="flex items-center gap-2">
                                   <span
-                                    className={`text-base font-bold tracking-tight ${
+                                    className={`text-base font-semibold tracking-tight ${
                                       runResult.allPassed
-                                        ? 'text-emerald-400'
+                                        ? 'text-[var(--color-success)]'
                                         : runResult.status === 'Time Limit Exceeded'
-                                        ? 'text-amber-400'
-                                        : 'text-rose-400'
+                                        ? 'text-[var(--color-warning)]'
+                                        : 'text-[var(--color-error)]'
                                     }`}
                                   >
                                     {runResult.status} ({runResult.totalPassed}/{runResult.totalCases} passed)
@@ -1709,16 +2181,16 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                                 </div>
 
                                 {runResult.testCases[selectedCaseIdx] && (
-                                  <div className="flex items-center gap-3 text-slate-400 text-xs font-mono">
+                                  <div className="flex items-center gap-3 text-[var(--color-text-muted)] text-xs font-mono">
                                     {runResult.testCases[selectedCaseIdx].time && (
                                       <span className="flex items-center gap-1">
-                                        <Clock size={12} />
+                                        <Clock size={12} strokeWidth={1.5} />
                                         <span>{runResult.testCases[selectedCaseIdx].time}</span>
                                       </span>
                                     )}
                                     {runResult.testCases[selectedCaseIdx].memory && (
                                       <span className="flex items-center gap-1">
-                                        <Cpu size={12} />
+                                        <Cpu size={12} strokeWidth={1.5} />
                                         <span>{runResult.testCases[selectedCaseIdx].memory}</span>
                                       </span>
                                     )}
@@ -1727,23 +2199,21 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                               </div>
 
                               {/* Case Selection Chips */}
-                              <div className="flex items-center gap-2 border-b border-white/5 pb-2">
+                              <div className="flex items-center gap-2 border-b border-[var(--color-border)] pb-2">
                                 {runResult.testCases.map((tc, idx) => (
                                   <button
                                     key={tc.testCaseId || idx}
                                     type="button"
                                     onClick={() => setSelectedCaseIdx(idx)}
-                                    className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+                                    className={`flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] text-xs font-sans font-medium transition-colors cursor-pointer ${
                                       selectedCaseIdx === idx
-                                        ? 'bg-white/10 text-white border border-white/20 font-semibold'
-                                        : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                                        ? 'bg-[var(--color-surface-raised)] text-[var(--color-text)] border border-[var(--color-border-strong)] font-semibold'
+                                        : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] border border-transparent'
                                     }`}
                                   >
                                     <span
                                       className={`w-2 h-2 rounded-full ${
-                                        tc.passed
-                                          ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.7)]'
-                                          : 'bg-rose-400 shadow-[0_0_6px_rgba(251,113,133,0.7)]'
+                                        tc.passed ? 'bg-[var(--color-success)]' : 'bg-[var(--color-error)]'
                                       }`}
                                     />
                                     <span>Case {idx + 1}</span>
@@ -1756,20 +2226,20 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                                 <div className="flex flex-col gap-2">
                                   {/* Input */}
                                   <div className="flex flex-col gap-1">
-                                    <span className="text-[11px] font-semibold text-slate-400 font-sans">Input:</span>
-                                    <pre className="p-2.5 rounded-lg border text-xs whitespace-pre overflow-x-auto bg-[#080d19] border-white/10 text-slate-200">
+                                    <span className="text-[11px] font-medium text-[var(--color-text-muted)] font-sans">Input:</span>
+                                    <pre className="p-2.5 rounded-[var(--radius-control)] border text-xs whitespace-pre overflow-x-auto bg-[var(--color-canvas)] border-[var(--color-border)] text-[var(--color-text)]">
                                       {runResult.testCases[selectedCaseIdx].input}
                                     </pre>
                                   </div>
 
                                   {/* Your Output */}
                                   <div className="flex flex-col gap-1">
-                                    <span className="text-[11px] font-semibold text-slate-400 font-sans">Your Output:</span>
+                                    <span className="text-[11px] font-medium text-[var(--color-text-muted)] font-sans">Your Output:</span>
                                     <pre
-                                      className={`p-2.5 rounded-lg border text-xs whitespace-pre overflow-x-auto ${
+                                      className={`p-2.5 rounded-[var(--radius-control)] border text-xs whitespace-pre overflow-x-auto ${
                                         runResult.testCases[selectedCaseIdx].passed
-                                          ? 'border-emerald-500/30 text-emerald-300 bg-emerald-950/15'
-                                          : 'border-rose-500/30 text-rose-300 bg-rose-950/15'
+                                          ? 'border-[var(--color-success)]/30 text-[var(--color-success)] bg-[var(--color-success-bg)]'
+                                          : 'border-[var(--color-error)]/30 text-[var(--color-error)] bg-[var(--color-error-bg)]'
                                       }`}
                                     >
                                       {runResult.testCases[selectedCaseIdx].actualOutput || '(No stdout)'}
@@ -1778,8 +2248,8 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
 
                                   {/* Expected Output */}
                                   <div className="flex flex-col gap-1">
-                                    <span className="text-[11px] font-semibold text-slate-400 font-sans">Expected Output:</span>
-                                    <pre className="p-2.5 rounded-lg border text-xs whitespace-pre overflow-x-auto bg-emerald-950/20 border-emerald-500/20 text-emerald-300">
+                                    <span className="text-[11px] font-medium text-[var(--color-text-muted)] font-sans">Expected Output:</span>
+                                    <pre className="p-2.5 rounded-[var(--radius-control)] border text-xs whitespace-pre overflow-x-auto bg-[var(--color-success-bg)] border-[var(--color-success)]/25 text-[var(--color-success)]">
                                       {runResult.testCases[selectedCaseIdx].expectedOutput}
                                     </pre>
                                   </div>
@@ -1787,8 +2257,8 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                                   {/* Standard Error (if any) */}
                                   {runResult.testCases[selectedCaseIdx].stderr && (
                                     <div className="flex flex-col gap-1 mt-1">
-                                      <span className="text-[11px] font-semibold text-rose-400 font-sans">Standard Error:</span>
-                                      <pre className="p-2.5 bg-rose-950/20 border border-rose-800/30 rounded-lg text-rose-300 whitespace-pre-wrap text-[11px]">
+                                      <span className="text-[11px] font-medium text-[var(--color-error)] font-sans">Standard Error:</span>
+                                      <pre className="p-2.5 bg-[var(--color-error-bg)] border border-[var(--color-error)]/30 rounded-[var(--radius-control)] text-[var(--color-text)] whitespace-pre-wrap text-[11px]">
                                         {runResult.testCases[selectedCaseIdx].stderr}
                                       </pre>
                                     </div>
@@ -1810,12 +2280,12 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
 
       {/* Reset Confirmation Dialog Modal */}
       {showResetConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="max-w-md w-full bg-[#0e1628] border border-white/10 rounded-2xl p-6 shadow-2xl">
-            <h3 className="text-base font-bold text-white mb-2">Reset Starter Code?</h3>
-            <p className="text-xs text-slate-400 leading-relaxed mb-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+          <div className="max-w-md w-full bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-panel)] p-6">
+            <h3 className="text-base font-semibold text-[var(--color-text)] mb-2">Reset Starter Code?</h3>
+            <p className="text-xs text-[var(--color-text-muted)] leading-relaxed mb-6">
               Are you sure you want to revert your code to the original starter template? All of your unsaved edits in{' '}
-              <strong className="text-white">
+              <strong className="text-[var(--color-text)] font-medium">
                 {LANGUAGES.find((l) => l.key === selectedLanguage)?.label}
               </strong>{' '}
               will be discarded.
@@ -1824,14 +2294,14 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
               <button
                 type="button"
                 onClick={() => setShowResetConfirm(false)}
-                className="px-4 py-2 text-xs font-semibold rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-medium rounded-[var(--radius-control)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleResetStarterCode}
-                className="px-4 py-2 text-xs font-semibold rounded-lg text-white bg-rose-600 hover:bg-rose-500 transition-colors shadow-md cursor-pointer"
+                className="px-4 py-2 text-xs font-medium rounded-[var(--radius-control)] text-[var(--color-on-accent)] bg-[var(--color-error)] hover:opacity-90 transition-opacity cursor-pointer"
               >
                 Reset Code
               </button>
