@@ -312,7 +312,7 @@ const hardCount = initialProblems.filter((p) => p.difficulty?.toUpperCase() === 
   }
 
   .search-box:focus-within {
-    border-color: var(--color-accent);
+    border-color: var(--color-border-strong);
   }
 
   .search-icon {
@@ -455,7 +455,9 @@ const hardCount = initialProblems.filter((p) => p.difficulty?.toUpperCase() === 
   }
 
   .problem-title-link:hover {
-    color: var(--color-accent);
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .tags-container {
@@ -535,9 +537,9 @@ const hardCount = initialProblems.filter((p) => p.difficulty?.toUpperCase() === 
   }
 
   .solve-btn:hover {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-on-accent);
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
   }
 
   .empty-state {

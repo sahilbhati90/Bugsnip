@@ -55,6 +55,10 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
 
         String email = (String) oAuth2User.getAttributes().get("email");
         String name = (String) oAuth2User.getAttributes().get("name");
+        String rawAvatarUrl = provider == AuthProvider.GITHUB
+                ? asString(oAuth2User.getAttributes().get("avatar_url"))
+                : asString(oAuth2User.getAttributes().get("picture"));
+        final String avatarUrl = sanitizeAvatarUrl(rawAvatarUrl);
 
         if (name == null || name.isBlank()) {
             name = (String) oAuth2User.getAttributes().get("login");
@@ -63,6 +67,7 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
             }
         }
         final String displayName = name;
+        final String clippedDisplayName = clipDisplayName(displayName);
 
         Object idAttr = oAuth2User.getAttributes().get("id");
         String githubId = (provider == AuthProvider.GITHUB && idAttr != null) ? String.valueOf(idAttr) : null;
@@ -87,8 +92,15 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
                         existingUser.setEmailVerified(true);
                         changed = true;
                     }
-                    if (existingUser.getName() == null || existingUser.getName().isBlank()) {
+                    if ((existingUser.getName() == null || existingUser.getName().isBlank())
+                            && (existingUser.getDisplayName() == null || existingUser.getDisplayName().isBlank())) {
                         existingUser.setName(displayName);
+                        existingUser.setDisplayName(clippedDisplayName);
+                        changed = true;
+                    }
+                    if ((existingUser.getAvatarUrl() == null || existingUser.getAvatarUrl().isBlank())
+                            && avatarUrl != null) {
+                        existingUser.setAvatarUrl(avatarUrl);
                         changed = true;
                     }
                     if (changed) {
@@ -98,6 +110,8 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
                 })
                 .orElseGet(() -> userRepository.save(User.builder()
                         .name(displayName)
+                        .displayName(clippedDisplayName)
+                        .avatarUrl(avatarUrl)
                         .email(email)
                         .passwordHash(null)
                         .provider(provider)
@@ -152,5 +166,32 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
                     return defaultUrl;
                 })
                 .orElse(defaultUrl);
+    }
+
+    private static String asString(Object value) {
+        return value instanceof String s ? s : null;
+    }
+
+    private static String sanitizeAvatarUrl(String rawUrl) {
+        if (rawUrl == null) {
+            return null;
+        }
+        String trimmed = rawUrl.trim();
+        if (trimmed.isEmpty() || trimmed.length() > 500) {
+            return null;
+        }
+        String lower = trimmed.toLowerCase(java.util.Locale.ROOT);
+        if (!lower.startsWith("https://") && !lower.startsWith("http://")) {
+            return null;
+        }
+        return trimmed;
+    }
+
+    private static String clipDisplayName(String name) {
+        if (name == null) {
+            return null;
+        }
+        String trimmed = name.trim();
+        return trimmed.length() > 50 ? trimmed.substring(0, 50) : trimmed;
     }
 }

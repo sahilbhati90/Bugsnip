@@ -31,6 +31,7 @@ colors:
   error-bg: "rgba(248, 81, 73, 0.10)"     # --color-error-bg
   info: "#58a6ff"                  # --color-info
   info-bg: "rgba(88, 166, 255, 0.10)"     # --color-info-bg
+  info-border: "rgba(88, 166, 255, 0.28)" # --color-info-border
 
   # Problem difficulty tokens (text + ~10% fill; never solid bright blocks)
   diff-easy: "#3fb950"             # --color-diff-easy

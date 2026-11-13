@@ -50,7 +50,7 @@ const { hideSeoSection = false } = Astro.props;
             <h1 class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Combine Images Online
             </h1>
-            <span class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[10px] font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider">
+            <span class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[10px] font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               Horizontal • Vertical • Joiner
             </span>
           </div>
@@ -63,7 +63,7 @@ const { hideSeoSection = false } = Astro.props;
       <!-- Header Action / Info Badges -->
       <div class="flex items-center gap-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)] font-mono">
-          <ShieldCheck size={14} className="text-emerald-400" />
+          <ShieldCheck size={14} className="text-[var(--color-text-muted)]" />
           <span>100% Client-Side Engine</span>
         </div>
 
@@ -72,7 +72,7 @@ const { hideSeoSection = false } = Astro.props;
           type="button"
           class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer"
         >
-          <RotateCcw size={13} className="text-[var(--color-accent)]" />
+          <RotateCcw size={13} className="text-[var(--color-text-muted)]" />
           <span>Clear & Start Over</span>
         </button>
       </div>
@@ -83,13 +83,13 @@ const { hideSeoSection = false } = Astro.props;
   <!-- Inline Error / Alert Banner -->
   <div 
     id="error-banner-combine" 
-    class="hidden p-4 rounded-[var(--radius-card)] bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+    class="hidden p-4 rounded-[var(--radius-card)] bg-[var(--color-error-subtle)] border border-[var(--color-error-border)] text-[var(--color-error)] text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
   >
     <div class="flex items-center gap-3">
-      <AlertCircle size={18} className="shrink-0 text-red-400" />
+      <AlertCircle size={18} className="shrink-0 text-[var(--color-error)]" />
       <span id="error-msg-combine">Please upload at least 2 valid images to combine.</span>
     </div>
-    <button id="dismiss-error-combine" type="button" class="text-red-400 hover:text-[var(--color-text)] p-1 cursor-pointer">
+    <button id="dismiss-error-combine" type="button" class="text-[var(--color-error)] hover:text-[var(--color-text)] p-1 cursor-pointer">
       ✕
     </button>
   </div>
@@ -97,13 +97,13 @@ const { hideSeoSection = false } = Astro.props;
   <!-- Warning Banner for Oversized Canvas or Single Image Prompt -->
   <div 
     id="warn-banner-combine" 
-    class="hidden p-4 rounded-[var(--radius-card)] bg-amber-500/10 border border-amber-500/30 text-[var(--color-accent)] text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+    class="hidden p-4 rounded-[var(--radius-card)] bg-[var(--color-warning-subtle)] border border-[var(--color-warning-border)] text-[var(--color-warning)] text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
   >
     <div class="flex items-center gap-3">
-      <Info size={18} className="shrink-0 text-amber-400" />
+      <Info size={18} className="shrink-0 text-[var(--color-warning)]" />
       <span id="warn-msg-combine">Warning: Combined output dimensions exceed 10,000px.</span>
     </div>
-    <button id="dismiss-warn-combine" type="button" class="text-amber-400 hover:text-[var(--color-text)] p-1 cursor-pointer">
+    <button id="dismiss-warn-combine" type="button" class="text-[var(--color-warning)] hover:text-[var(--color-text)] p-1 cursor-pointer">
       ✕
     </button>
   </div>
@@ -111,7 +111,7 @@ const { hideSeoSection = false } = Astro.props;
   <!-- Drag-and-Drop Upload Dropzone -->
   <div 
     id="dropzone-combine" 
-    class="relative p-10 sm:p-14 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all cursor-pointer group text-center space-y-4 overflow-hidden"
+    class="relative p-10 sm:p-14 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] transition-all cursor-pointer group text-center space-y-4 overflow-hidden"
   >
     <input 
       type="file" 
@@ -151,7 +151,7 @@ const { hideSeoSection = false } = Astro.props;
       <button 
         id="demo-photo-btn"
         type="button" 
-        class="inline-flex items-center gap-1.5 text-xs text-[var(--color-accent)] hover:text-[var(--color-accent)] hover:underline font-mono cursor-pointer"
+        class="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:underline font-mono cursor-pointer"
       >
         <Sparkles size={12} />
         <span>Try with sample images</span>
@@ -161,7 +161,7 @@ const { hideSeoSection = false } = Astro.props;
 
   <!-- Loading Spinner -->
   <div id="loading-indicator" class="hidden py-12 text-center space-y-3">
-    <div class="w-10 h-10 border-3 border-[var(--color-accent)] border-t-transparent rounded-full animate-spin mx-auto"></div>
+    <div class="w-10 h-10 border-3 border-[var(--color-border-strong)] border-t-[var(--color-text)] rounded-full animate-spin mx-auto"></div>
     <p id="loading-text" class="text-xs font-mono text-[var(--color-text-muted)]">Validating byte structures & decoding images...</p>
   </div>
 
@@ -175,7 +175,7 @@ const { hideSeoSection = false } = Astro.props;
       <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
         <label class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center justify-between">
           <span class="flex items-center gap-2">
-            <Sliders size={14} className="text-[var(--color-accent)]" />
+            <Sliders size={14} className="text-[var(--color-text-muted)]" />
             <span>Layout Direction</span>
           </span>
         </label>
@@ -184,7 +184,7 @@ const { hideSeoSection = false } = Astro.props;
           <button
             type="button"
             id="btn-layout-horizontal"
-            class="layout-btn flex items-center justify-center gap-2 py-2.5 rounded-[var(--radius-control)] font-semibold transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] cursor-pointer"
+            class="layout-btn flex items-center justify-center gap-2 py-2.5 rounded-[var(--radius-control)] font-semibold transition-all bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] text-[var(--color-text)] cursor-pointer"
             data-layout="horizontal"
           >
             <ArrowRightLeft size={14} />
@@ -205,7 +205,7 @@ const { hideSeoSection = false } = Astro.props;
       <!-- Gap & Alignment Card -->
       <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-5">
         <h2 class="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider flex items-center gap-2">
-          <Sliders size={14} className="text-[var(--color-accent)]" />
+          <Sliders size={14} className="text-[var(--color-text-muted)]" />
           <span>Spacing & Alignment</span>
         </h2>
 
@@ -213,7 +213,7 @@ const { hideSeoSection = false } = Astro.props;
         <div class="space-y-2">
           <div class="flex justify-between items-center text-xs font-mono">
             <span class="text-[var(--color-text-muted)] font-medium">Image Gap / Spacing:</span>
-            <span id="lbl-gap-val" class="text-[var(--color-accent)] font-semibold">10 px</span>
+            <span id="lbl-gap-val" class="text-[var(--color-text)] font-semibold">10 px</span>
           </div>
           <input 
             type="range" 
@@ -221,7 +221,7 @@ const { hideSeoSection = false } = Astro.props;
             min="0" 
             max="100" 
             value="10" 
-            class="w-full accent-[var(--color-accent)] bg-[var(--color-surface)] rounded-[var(--radius-control)] cursor-pointer h-2"
+            class="w-full accent-[var(--color-border-strong)] bg-[var(--color-surface)] rounded-[var(--radius-control)] cursor-pointer h-2"
           />
         </div>
 
@@ -232,7 +232,7 @@ const { hideSeoSection = false } = Astro.props;
           </label>
           <select 
             id="select-align" 
-            class="w-full bg-[var(--color-canvas)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-card)] px-3 py-2.5 text-xs font-mono focus:outline-none focus:border-[var(--color-accent)] cursor-pointer"
+            class="w-full bg-[var(--color-canvas)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-card)] px-3 py-2.5 text-xs font-mono focus:outline-none focus:border-[var(--color-border-strong)] cursor-pointer"
           >
             <option value="center">Center (Pad unequal images)</option>
             <option value="start">Top / Left</option>
@@ -248,7 +248,7 @@ const { hideSeoSection = false } = Astro.props;
       <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
         <div class="flex items-center justify-between text-xs font-mono">
           <label class="text-[var(--color-text)] font-semibold uppercase tracking-wider flex items-center gap-2">
-            <Palette size={14} className="text-[var(--color-accent)]" />
+            <Palette size={14} className="text-[var(--color-text-muted)]" />
             <span>Background Color</span>
           </label>
           <span id="color-hex-val" class="text-[var(--color-text)] font-semibold font-mono">#FFFFFF</span>
@@ -271,7 +271,7 @@ const { hideSeoSection = false } = Astro.props;
               id="color-hex-input" 
               value="FFFFFF" 
               maxlength="6" 
-              class="w-full pl-7 pr-3 py-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs uppercase focus:outline-none focus:border-[var(--color-accent)]" 
+              class="w-full pl-7 pr-3 py-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-xs uppercase focus:outline-none focus:border-[var(--color-border-strong)]" 
             />
           </div>
         </div>
@@ -281,18 +281,18 @@ const { hideSeoSection = false } = Astro.props;
           <button 
             type="button" 
             data-color="transparent" 
-            class="swatch-btn px-2.5 py-1.5 rounded-[var(--radius-control)] border border-white/20 text-[11px] font-mono font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)] bg-slate-950/80 hover:bg-[var(--color-surface-hover)] transition-all cursor-pointer flex items-center gap-1.5"
+            class="swatch-btn px-2.5 py-1.5 rounded-[var(--radius-control)] border border-[var(--color-border)] text-[11px] font-mono font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] transition-all cursor-pointer flex items-center gap-1.5"
             title="Transparent background"
           >
             <span class="w-3.5 h-3.5 rounded-[var(--radius-control)] border border-[var(--color-border-strong)] bg-[linear-gradient(45deg,#ccc_25%,transparent_25%),linear-gradient(-45deg,#ccc_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#ccc_75%),linear-gradient(-45deg,transparent_75%,#ccc_75%)] bg-[length:6px_6px]"></span>
             <span>Transparent</span>
           </button>
-          <button type="button" data-color="#FFFFFF" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-white border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="White"></button>
-          <button type="button" data-color="#000000" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-black border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Black"></button>
-          <button type="button" data-color="#0F172A" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-slate-900 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Dark Slate"></button>
-          <button type="button" data-color="#E2E8F0" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-slate-200 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Light Gray"></button>
-          <button type="button" data-color="#EAB308" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-amber-500 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Amber"></button>
-          <button type="button" data-color="#3B82F6" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-blue-500 border border-white/30 hover:scale-110 transition-transform cursor-pointer shadow" title="Blue"></button>
+          <button type="button" data-color="#FFFFFF" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-white border border-[var(--color-border-strong)] hover:scale-110 transition-transform cursor-pointer" title="White"></button>
+          <button type="button" data-color="#000000" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-black border border-[var(--color-border-strong)] hover:scale-110 transition-transform cursor-pointer" title="Black"></button>
+          <button type="button" data-color="#0F172A" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-[#0F172A] border border-[var(--color-border-strong)] hover:scale-110 transition-transform cursor-pointer" title="Dark Slate"></button>
+          <button type="button" data-color="#E2E8F0" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-[#E2E8F0] border border-[var(--color-border-strong)] hover:scale-110 transition-transform cursor-pointer" title="Light Gray"></button>
+          <button type="button" data-color="#EAB308" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-[#EAB308] border border-[var(--color-border-strong)] hover:scale-110 transition-transform cursor-pointer" title="Amber"></button>
+          <button type="button" data-color="#3B82F6" class="swatch-btn w-7 h-7 rounded-[var(--radius-control)] bg-[#3B82F6] border border-[var(--color-border-strong)] hover:scale-110 transition-transform cursor-pointer" title="Blue"></button>
         </div>
       </div>
 
@@ -305,7 +305,7 @@ const { hideSeoSection = false } = Astro.props;
           <button 
             type="button" 
             id="btn-add-more" 
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors text-xs font-mono font-medium cursor-pointer"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-[var(--color-text)] transition-colors text-xs font-mono font-medium cursor-pointer"
           >
             <Plus size={13} />
             <span>Add More</span>
@@ -326,7 +326,7 @@ const { hideSeoSection = false } = Astro.props;
           <span class="text-[var(--color-text)] font-semibold uppercase tracking-wider">Export Format:</span>
           <select 
             id="select-export-format" 
-            class="bg-[var(--color-canvas)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-card)] px-3 py-2 focus:outline-none focus:border-[var(--color-accent)] cursor-pointer"
+            class="bg-[var(--color-canvas)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-card)] px-3 py-2 focus:outline-none focus:border-[var(--color-border-strong)] cursor-pointer"
           >
             <option value="image/png">PNG (Preserves Alpha / Quality)</option>
             <option value="image/jpeg">JPEG (Smaller File Size)</option>
@@ -336,7 +336,7 @@ const { hideSeoSection = false } = Astro.props;
         <div id="quality-wrapper" class="hidden space-y-2 pt-3 border-t border-[var(--color-border)]">
           <div class="flex justify-between items-center">
             <span class="text-[var(--color-text-muted)]">JPEG Quality:</span>
-            <span id="lbl-quality-val" class="text-[var(--color-accent)] font-semibold">90%</span>
+            <span id="lbl-quality-val" class="text-[var(--color-text)] font-semibold">90%</span>
           </div>
           <input 
             type="range" 
@@ -344,7 +344,7 @@ const { hideSeoSection = false } = Astro.props;
             min="10" 
             max="100" 
             value="90" 
-            class="w-full accent-[var(--color-accent)] bg-[var(--color-surface)] rounded-[var(--radius-control)] cursor-pointer h-2" 
+            class="w-full accent-[var(--color-border-strong)] bg-[var(--color-surface)] rounded-[var(--radius-control)] cursor-pointer h-2" 
           />
         </div>
 
@@ -365,10 +365,10 @@ const { hideSeoSection = false } = Astro.props;
     <div class="lg:col-span-7 space-y-4">
       <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)] px-1">
         <span class="flex items-center gap-2 font-semibold text-[var(--color-text)] uppercase tracking-wider">
-          <Eye size={15} className="text-[var(--color-accent)]" />
+          <Eye size={15} className="text-[var(--color-text-muted)]" />
           Live Preview
         </span>
-        <span id="combined-dims-val" class="text-[var(--color-accent)] font-semibold">0 × 0 px</span>
+        <span id="combined-dims-val" class="text-[var(--color-text)] font-semibold">0 × 0 px</span>
       </div>
 
       <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] flex items-center justify-center min-h-[480px] overflow-auto relative group">
@@ -543,7 +543,7 @@ const { hideSeoSection = false } = Astro.props;
     // Layout Toggle Listeners
     btnLayoutHorizontal?.addEventListener('click', () => {
       currentLayout = 'horizontal';
-      btnLayoutHorizontal.className = 'layout-btn flex items-center justify-center gap-2 py-2.5 rounded-lg font-semibold transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] cursor-pointer';
+      btnLayoutHorizontal.className = 'layout-btn flex items-center justify-center gap-2 py-2.5 rounded-lg font-semibold transition-all bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] text-[var(--color-text)] cursor-pointer';
       btnLayoutVertical!.className = 'layout-btn flex items-center justify-center gap-2 py-2.5 rounded-lg font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer';
       updateAlignmentDropdown();
       renderCombinedCanvas();
@@ -551,7 +551,7 @@ const { hideSeoSection = false } = Astro.props;
 
     btnLayoutVertical?.addEventListener('click', () => {
       currentLayout = 'vertical';
-      btnLayoutVertical.className = 'layout-btn flex items-center justify-center gap-2 py-2.5 rounded-lg font-semibold transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] cursor-pointer';
+      btnLayoutVertical.className = 'layout-btn flex items-center justify-center gap-2 py-2.5 rounded-lg font-semibold transition-all bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] text-[var(--color-text)] cursor-pointer';
       btnLayoutHorizontal!.className = 'layout-btn flex items-center justify-center gap-2 py-2.5 rounded-lg font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer';
       updateAlignmentDropdown();
       renderCombinedCanvas();
@@ -728,7 +728,7 @@ const { hideSeoSection = false } = Astro.props;
 
       loadedImages.forEach((item, idx) => {
         const div = document.createElement('div');
-        div.className = 'flex items-center justify-between p-2.5 rounded-xl bg-[var(--color-canvas)] border border-white/10 text-xs font-mono group hover:border-[var(--color-accent)]/50 transition-all cursor-move select-none';
+        div.className = 'flex items-center justify-between p-2.5 rounded-xl bg-[var(--color-canvas)] border border-[var(--color-border)] text-xs font-mono group hover:border-[var(--color-border-strong)] transition-all cursor-move select-none';
         div.setAttribute('draggable', 'true');
         div.setAttribute('data-index', idx.toString());
 
@@ -737,24 +737,24 @@ const { hideSeoSection = false } = Astro.props;
             <span class="drag-handle text-[var(--color-text-subtle-aa)] group-hover:text-[var(--color-text-muted)] cursor-grab shrink-0">
               ⋮⋮
             </span>
-            <img src="${item.img.src}" alt="Thumbnail for ${item.name}" class="w-9 h-9 object-cover rounded-lg border border-white/10 shrink-0 bg-[var(--color-surface)]" />
+            <img src="${item.img.src}" alt="Thumbnail for ${item.name}" class="w-9 h-9 object-cover rounded-lg border border-[var(--color-border)] shrink-0 bg-[var(--color-surface)]" />
             <div class="truncate">
-              <p class="text-white font-semibold truncate max-w-[130px]" title="${item.name}">${item.name}</p>
+              <p class="text-[var(--color-text)] font-semibold truncate max-w-[130px]" title="${item.name}">${item.name}</p>
               <p class="text-[var(--color-text-subtle-aa)] text-[10px]">${item.width} × ${item.height} px</p>
             </div>
           </div>
 
           <div class="flex items-center gap-1 shrink-0">
-            <button type="button" data-action="up" data-index="${idx}" class="btn-thumb p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors cursor-pointer ${idx === 0 ? 'opacity-30 cursor-not-allowed' : ''}" title="Move Up">↑</button>
-            <button type="button" data-action="down" data-index="${idx}" class="btn-thumb p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors cursor-pointer ${idx === loadedImages.length - 1 ? 'opacity-30 cursor-not-allowed' : ''}" title="Move Down">↓</button>
-            <button type="button" data-action="remove" data-index="${idx}" class="btn-thumb p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 transition-colors cursor-pointer ml-1" title="Remove">✕</button>
+            <button type="button" data-action="up" data-index="${idx}" class="btn-thumb p-1.5 rounded-lg bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors cursor-pointer ${idx === 0 ? 'opacity-30 cursor-not-allowed' : ''}" title="Move Up">↑</button>
+            <button type="button" data-action="down" data-index="${idx}" class="btn-thumb p-1.5 rounded-lg bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors cursor-pointer ${idx === loadedImages.length - 1 ? 'opacity-30 cursor-not-allowed' : ''}" title="Move Down">↓</button>
+            <button type="button" data-action="remove" data-index="${idx}" class="btn-thumb p-1.5 rounded-lg bg-[var(--color-error-subtle)] hover:bg-[var(--color-error-border)] text-[var(--color-error)] transition-colors cursor-pointer ml-1" title="Remove">✕</button>
           </div>
         `;
 
         // HTML5 Drag Events
         div.addEventListener('dragstart', (e) => {
           draggedIndex = idx;
-          div.classList.add('opacity-40', 'border-[var(--color-accent)]');
+          div.classList.add('opacity-40', 'border-[var(--color-border-strong)]');
           if (e.dataTransfer) {
             e.dataTransfer.effectAllowed = 'move';
           }
@@ -763,16 +763,16 @@ const { hideSeoSection = false } = Astro.props;
         div.addEventListener('dragover', (e) => {
           e.preventDefault();
           if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
-          div.classList.add('bg-[var(--color-surface)]', 'border-[var(--color-accent)]');
+          div.classList.add('bg-[var(--color-surface-hover)]', 'border-[var(--color-border-strong)]');
         });
 
         div.addEventListener('dragleave', () => {
-          div.classList.remove('bg-[var(--color-surface)]', 'border-[var(--color-accent)]');
+          div.classList.remove('bg-[var(--color-surface-hover)]', 'border-[var(--color-border-strong)]');
         });
 
         div.addEventListener('drop', (e) => {
           e.preventDefault();
-          div.classList.remove('bg-[var(--color-surface)]', 'border-[var(--color-accent)]');
+          div.classList.remove('bg-[var(--color-surface-hover)]', 'border-[var(--color-border-strong)]');
           if (draggedIndex !== null && draggedIndex !== idx) {
             const movedItem = loadedImages.splice(draggedIndex, 1)[0];
             loadedImages.splice(idx, 0, movedItem);
@@ -782,7 +782,7 @@ const { hideSeoSection = false } = Astro.props;
         });
 
         div.addEventListener('dragend', () => {
-          div.classList.remove('opacity-40', 'border-[var(--color-accent)]');
+          div.classList.remove('opacity-40', 'border-[var(--color-border-strong)]');
           draggedIndex = null;
         });
 
@@ -923,12 +923,12 @@ const { hideSeoSection = false } = Astro.props;
       dropzone.addEventListener('click', () => fileInput?.click());
       dropzone.addEventListener('dragover', (e) => {
         e.preventDefault();
-        dropzone.classList.add('border-[var(--color-accent)]');
+        dropzone.classList.add('border-[var(--color-border-strong)]', 'bg-[var(--color-surface-hover)]');
       });
-      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-[var(--color-accent)]'));
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-[var(--color-border-strong)]', 'bg-[var(--color-surface-hover)]'));
       dropzone.addEventListener('drop', (e) => {
         e.preventDefault();
-        dropzone.classList.remove('border-[var(--color-accent)]');
+        dropzone.classList.remove('border-[var(--color-border-strong)]', 'bg-[var(--color-surface-hover)]');
         if (e.dataTransfer?.files) processFiles(e.dataTransfer.files);
       });
     }

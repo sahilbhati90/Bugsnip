@@ -33,6 +33,24 @@ public class User {
     @Column(nullable = false, length = 100)
     private String name;
 
+    @Column(name = "display_name", length = 50)
+    private String displayName;
+
+    @Column(name = "avatar_url", length = 500)
+    private String avatarUrl;
+
+    @Column(name = "bio", length = 200)
+    private String bio;
+
+    @Column(name = "college", length = 100)
+    private String college;
+
+    @Column(name = "branch", length = 100)
+    private String branch;
+
+    @Column(name = "year_of_study")
+    private Integer yearOfStudy;
+
     @Column(nullable = false, unique = true, length = 255)
     private String email;
 

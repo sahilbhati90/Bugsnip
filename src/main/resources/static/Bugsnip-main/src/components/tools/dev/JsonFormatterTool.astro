@@ -99,7 +99,7 @@ const {
           <div class="tab-container flex items-center gap-1 bg-[var(--color-canvas)] p-1 rounded-[var(--radius-control)] border border-[var(--color-border)]">
             <button 
               data-left-tab="editor" 
-              class="left-tab-btn active px-3 py-1 text-xs font-semibold rounded-[var(--radius-control)] text-[var(--color-text)] bg-[#FF5722]/90 shadow transition-colors flex items-center gap-1.5 cursor-pointer"
+              class="left-tab-btn active px-3 py-1 text-xs font-semibold rounded-[var(--radius-control)] text-[var(--color-text)] bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Code2 size={13} strokeWidth={2} />
               <span>Editor</span>
@@ -147,21 +147,21 @@ const {
             <button 
               id="btn-sample-left" 
               title="Load Sample JSON" 
-              class="p-1.5 rounded-[var(--radius-control)] hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
+              class="p-1.5 rounded-[var(--radius-control)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             >
               <Sparkles size={14} strokeWidth={2} />
             </button>
             <button 
               id="btn-clear-left" 
               title="Clear Input" 
-              class="p-1.5 rounded-[var(--radius-control)] hover:text-red-400 hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
+              class="p-1.5 rounded-[var(--radius-control)] hover:text-[var(--color-error)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             >
               <Trash2 size={14} strokeWidth={2} />
             </button>
             <button 
               id="btn-copy-left" 
               title="Copy Input" 
-              class="p-1.5 rounded-[var(--radius-control)] hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
+              class="p-1.5 rounded-[var(--radius-control)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             >
               <Copy size={14} strokeWidth={2} />
             </button>
@@ -170,7 +170,7 @@ const {
 
             <button 
               id="btn-format-trigger" 
-              class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-on-accent)] text-[11px] font-semibold hover:bg-[var(--color-accent-hover)] transition-colors cursor-pointer flex items-center gap-1 shadow-sm"
+              class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-on-accent)] text-[11px] font-semibold hover:bg-[var(--color-accent-hover)] transition-colors cursor-pointer flex items-center gap-1"
             >
               <span>Format</span>
               <CornerDownLeft size={11} strokeWidth={2.5} />
@@ -201,7 +201,7 @@ const {
               id="json-src-input" 
               spellcheck="false" 
               placeholder='Paste JSON here e.g. {"name":"Alice","age":25}' 
-              class="w-full h-full p-4 bg-transparent text-emerald-400 focus:outline-none resize-none leading-6 tracking-wide font-mono"
+              class="w-full h-full p-4 bg-transparent text-[var(--color-text)] focus:outline-none resize-none leading-6 tracking-wide font-mono"
             >&#123;
   "name": "Alice",
   "age": 25,
@@ -235,7 +235,7 @@ const {
               id="left-type-out-editor" 
               readonly 
               spellcheck="false" 
-              class="w-full h-full p-4 bg-transparent text-[var(--color-accent)] focus:outline-none resize-none leading-6 tracking-wide font-mono"
+              class="w-full h-full p-4 bg-transparent text-[var(--color-text)] focus:outline-none resize-none leading-6 tracking-wide font-mono"
             ></textarea>
           </div>
 
@@ -255,28 +255,28 @@ const {
           <div class="tab-container flex items-center gap-1 bg-[var(--color-canvas)] p-1 rounded-[var(--radius-control)] border border-[var(--color-border)]">
             <button 
               data-right-tab="editor" 
-              class={`right-tab-btn ${defaultRightTab === 'editor' ? 'active text-[var(--color-on-accent)] bg-[var(--color-accent)] font-semibold' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] font-medium'} px-3 py-1 text-xs rounded-[var(--radius-control)] transition-colors flex items-center gap-1.5 cursor-pointer`}
+              class={`right-tab-btn ${defaultRightTab === 'editor' ? 'active text-[var(--color-text)] bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] font-semibold' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] font-medium'} px-3 py-1 text-xs rounded-[var(--radius-control)] transition-colors flex items-center gap-1.5 cursor-pointer`}
             >
               <Code2 size={13} strokeWidth={2} />
               <span>Editor</span>
             </button>
             <button 
               data-right-tab="table" 
-              class={`right-tab-btn ${defaultRightTab === 'table' ? 'active text-[var(--color-on-accent)] bg-[var(--color-accent)] font-semibold' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] font-medium'} px-3 py-1 text-xs rounded-[var(--radius-control)] transition-colors flex items-center gap-1.5 cursor-pointer`}
+              class={`right-tab-btn ${defaultRightTab === 'table' ? 'active text-[var(--color-text)] bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] font-semibold' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] font-medium'} px-3 py-1 text-xs rounded-[var(--radius-control)] transition-colors flex items-center gap-1.5 cursor-pointer`}
             >
               <TableIcon size={13} strokeWidth={2} />
               <span>Table</span>
             </button>
             <button 
               data-right-tab="tree" 
-              class={`right-tab-btn ${defaultRightTab === 'tree' ? 'active text-[var(--color-on-accent)] bg-[var(--color-accent)] font-semibold' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] font-medium'} px-3 py-1 text-xs rounded-[var(--radius-control)] transition-colors flex items-center gap-1.5 cursor-pointer`}
+              class={`right-tab-btn ${defaultRightTab === 'tree' ? 'active text-[var(--color-text)] bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] font-semibold' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] font-medium'} px-3 py-1 text-xs rounded-[var(--radius-control)] transition-colors flex items-center gap-1.5 cursor-pointer`}
             >
               <Network size={13} strokeWidth={2} />
               <span>Tree</span>
             </button>
             <button 
               data-right-tab="type" 
-              class={`right-tab-btn ${defaultRightTab === 'type' ? 'active text-[var(--color-on-accent)] bg-[var(--color-accent)] font-semibold' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] font-medium'} px-3 py-1 text-xs rounded-[var(--radius-control)] transition-colors flex items-center gap-1.5 cursor-pointer`}
+              class={`right-tab-btn ${defaultRightTab === 'type' ? 'active text-[var(--color-text)] bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] font-semibold' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] font-medium'} px-3 py-1 text-xs rounded-[var(--radius-control)] transition-colors flex items-center gap-1.5 cursor-pointer`}
             >
               <FileCode size={13} strokeWidth={2} />
               <span>Type</span>
@@ -287,7 +287,7 @@ const {
           <div class="flex items-center gap-2 text-[var(--color-text-muted)] text-xs action-buttons">
             
             <div class="lang-badge hidden sm:flex items-center gap-1 text-[11px] font-mono bg-[var(--color-surface-raised)] px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)] text-[var(--color-text-muted)]">
-              <span id="lang-indicator-label" class="text-[var(--color-accent)] font-semibold">
+              <span id="lang-indicator-label" class="text-[var(--color-text)] font-semibold">
                 {defaultRightTab === 'editor' ? (defaultAction === 'minify' ? 'JSON (Minified)' : 'JSON') : defaultRightTab === 'table' ? 'Tabular' : defaultRightTab === 'tree' ? 'Tree Node' : 'TypeScript'}
               </span>
             </div>
@@ -295,7 +295,7 @@ const {
             <button 
               id="btn-copy-right" 
               title="Copy Output" 
-              class="p-1.5 rounded-[var(--radius-control)] hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer flex items-center gap-1 text-xs"
+              class="p-1.5 rounded-[var(--radius-control)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer flex items-center gap-1 text-xs"
             >
               <Copy size={14} strokeWidth={2} />
               <span id="txt-copy-right" class="hidden sm:inline">Copy</span>
@@ -304,7 +304,7 @@ const {
             <button 
               id="btn-download-right" 
               title="Download Output" 
-              class="p-1.5 rounded-[var(--radius-control)] hover:text-sky-400 hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
+              class="p-1.5 rounded-[var(--radius-control)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors cursor-pointer"
             >
               <Download size={14} strokeWidth={2} />
             </button>
@@ -313,7 +313,7 @@ const {
 
             <button 
               id="btn-minify-right" 
-              class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-white/20 text-[var(--color-text)] text-[11px] font-semibold transition-colors cursor-pointer minify-btn"
+              class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text)] text-[11px] font-semibold transition-colors cursor-pointer minify-btn"
             >
               Minify
             </button>
@@ -371,7 +371,7 @@ const {
               id="type-out-editor" 
               readonly 
               spellcheck="false" 
-              class="w-full h-full p-4 bg-transparent text-[var(--color-accent)] focus:outline-none resize-none leading-6 tracking-wide font-mono"
+              class="w-full h-full p-4 bg-transparent text-[var(--color-text)] focus:outline-none resize-none leading-6 tracking-wide font-mono"
             >export interface Response &#123;
   name: string;
   age: number;
@@ -391,13 +391,13 @@ const {
     <!-- ========================================== -->
     <div 
       id="json-status-bar" 
-      class="px-4 py-2.5 bg-[#0e1019] border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--color-text-muted)] font-mono transition-colors"
+      class="px-4 py-2.5 bg-[var(--color-surface-raised)] border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--color-text-muted)] font-mono transition-colors"
     >
       
       <!-- Left: Status Banner -->
-      <div id="json-status-banner" class="flex items-center gap-2 text-emerald-400 font-semibold">
+      <div id="json-status-banner" class="flex items-center gap-2 text-[var(--color-success)] font-semibold">
         <Check size={14} strokeWidth={2.5} />
-        <span id="json-status-text">✓ Valid JSON</span>
+        <span id="json-status-text">Valid JSON</span>
       </div>
 
       <!-- Center / Stats -->
@@ -412,7 +412,7 @@ const {
         <span class="hidden md:inline-flex items-center gap-1 text-[var(--color-text-muted)] meta-info">
           <span>English</span> • <span>15 px</span>
         </span>
-        <span class="privacy-badge flex items-center gap-1 text-[var(--color-accent)] font-semibold bg-[var(--color-accent)]/10 px-2 py-0.5 rounded-[var(--radius-control)] border border-[var(--color-accent)]/25">
+        <span class="privacy-badge flex items-center gap-1 text-[var(--color-text-muted)] font-medium bg-[var(--color-surface)] px-2 py-0.5 rounded-[var(--radius-control)] border border-[var(--color-border)]">
           <ShieldCheck size={12} strokeWidth={2} />
           <span>100% Client-Side</span>
         </span>
@@ -447,7 +447,7 @@ const {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
           <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] mb-3">
-            <ShieldCheck className="w-5 h-5 min-w-[20px] min-h-[20px] text-emerald-400 shrink-0" width="20" height="20" />
+            <ShieldCheck className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0" width="20" height="20" />
           </div>
           <h3 class="text-base font-semibold text-[var(--color-text)]">100% Client-Side Privacy</h3>
           <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
@@ -457,7 +457,7 @@ const {
 
         <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
           <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] mb-3">
-            <Code2 className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-accent)] shrink-0" width="20" height="20" />
+            <Code2 className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0" width="20" height="20" />
           </div>
           <h3 class="text-base font-semibold text-[var(--color-text)]">Interactive Tree & Type Generation</h3>
           <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
@@ -467,7 +467,7 @@ const {
 
         <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
           <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] mb-3">
-            <TableIcon className="w-5 h-5 min-w-[20px] min-h-[20px] text-blue-400 shrink-0" width="20" height="20" />
+            <TableIcon className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0" width="20" height="20" />
           </div>
           <h3 class="text-base font-semibold text-[var(--color-text)]">Tabular Grid & Minifier</h3>
           <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
@@ -479,7 +479,7 @@ const {
       <!-- FAQ Accordion Section -->
       <div class="space-y-4 max-w-4xl mx-auto">
         <h2 class="text-xl font-semibold text-[var(--color-text)] flex items-center gap-2 mb-6">
-          <Info className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-accent)] shrink-0" width="20" height="20" />
+          <Info className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0" width="20" height="20" />
           <span>Frequently Asked Questions</span>
         </h2>
 
@@ -614,15 +614,15 @@ const {
       const sample = data[0];
       if (typeof sample === 'object' && sample !== null) {
         const keys = Array.from(new Set(data.flatMap(item => typeof item === 'object' && item ? Object.keys(item) : [])));
-        let html = '<table class="w-full text-left border-collapse border border-white/10 rounded-lg overflow-hidden">';
-        html += '<thead class="bg-[var(--color-surface-raised)] text-[var(--color-accent)] font-mono"><tr>';
-        keys.forEach(k => { html += `<th class="p-2 border border-white/10">${k}</th>`; });
+        let html = '<table class="w-full text-left border-collapse border border-[var(--color-border)] rounded-lg overflow-hidden">';
+        html += '<thead class="bg-[var(--color-surface-raised)] text-[var(--color-text)] font-mono"><tr>';
+        keys.forEach(k => { html += `<th class="p-2 border border-[var(--color-border)]">${k}</th>`; });
         html += '</tr></thead><tbody>';
         data.forEach(row => {
-          html += '<tr class="border-b border-white/5 hover:bg-white/5">';
+          html += '<tr class="border-b border-[var(--color-border)] hover:bg-[var(--color-surface-hover)]">';
           keys.forEach(k => {
             const v = row && row[k] !== undefined ? JSON.stringify(row[k]) : '';
-            html += `<td class="p-2 border border-white/10 font-mono text-[11px]">${v}</td>`;
+            html += `<td class="p-2 border border-[var(--color-border)] font-mono text-[11px]">${v}</td>`;
           });
           html += '</tr>';
         });
@@ -633,11 +633,11 @@ const {
     }
 
     // Key-Value Object Table
-    let html = '<table class="w-full text-left border-collapse border border-white/10 rounded-lg overflow-hidden">';
-    html += '<thead class="bg-[var(--color-surface-raised)] text-[var(--color-accent)] font-mono"><tr><th class="p-2 border border-white/10">Key</th><th class="p-2 border border-white/10">Value</th></tr></thead><tbody>';
+    let html = '<table class="w-full text-left border-collapse border border-[var(--color-border)] rounded-lg overflow-hidden">';
+    html += '<thead class="bg-[var(--color-surface-raised)] text-[var(--color-text)] font-mono"><tr><th class="p-2 border border-[var(--color-border)]">Key</th><th class="p-2 border border-[var(--color-border)]">Value</th></tr></thead><tbody>';
     for (const [k, v] of Object.entries(data)) {
       const valStr = typeof v === 'object' ? JSON.stringify(v) : String(v);
-      html += `<tr class="border-b border-white/5 hover:bg-white/5"><td class="p-2 border border-white/10 font-mono text-[var(--color-accent)]">${k}</td><td class="p-2 border border-white/10 font-mono text-[11px]">${valStr}</td></tr>`;
+      html += `<tr class="border-b border-[var(--color-border)] hover:bg-[var(--color-surface-hover)]"><td class="p-2 border border-[var(--color-border)] font-mono text-[var(--color-text)]">${k}</td><td class="p-2 border border-[var(--color-border)] font-mono text-[11px]">${valStr}</td></tr>`;
     }
     html += '</tbody></table>';
     container.innerHTML = html;
@@ -648,10 +648,10 @@ const {
     if (!container) return;
     
     function createTreeNode(key: string | null, val: any): string {
-      if (val === null) return `<div><span class="text-[var(--color-accent)] font-medium">${key ? key + ': ' : ''}</span><span class="text-rose-500 font-semibold">null</span></div>`;
-      if (typeof val === 'boolean') return `<div><span class="text-[var(--color-accent)] font-medium">${key ? key + ': ' : ''}</span><span class="text-amber-600 font-semibold">${val}</span></div>`;
-      if (typeof val === 'number') return `<div><span class="text-[var(--color-accent)] font-medium">${key ? key + ': ' : ''}</span><span class="text-sky-600 font-semibold">${val}</span></div>`;
-      if (typeof val === 'string') return `<div><span class="text-[var(--color-accent)] font-medium">${key ? key + ': ' : ''}</span><span class="text-emerald-600 font-medium">"${val}"</span></div>`;
+      if (val === null) return `<div><span class="text-[var(--color-text)] font-medium">${key ? key + ': ' : ''}</span><span class="text-[var(--color-error)] font-semibold">null</span></div>`;
+      if (typeof val === 'boolean') return `<div><span class="text-[var(--color-text)] font-medium">${key ? key + ': ' : ''}</span><span class="text-[var(--color-warning)] font-semibold">${val}</span></div>`;
+      if (typeof val === 'number') return `<div><span class="text-[var(--color-text)] font-medium">${key ? key + ': ' : ''}</span><span class="text-[var(--color-info)] font-semibold">${val}</span></div>`;
+      if (typeof val === 'string') return `<div><span class="text-[var(--color-text)] font-medium">${key ? key + ': ' : ''}</span><span class="text-[var(--color-success)] font-medium">"${val}"</span></div>`;
 
       const isArr = Array.isArray(val);
       const label = isArr ? `Array(${val.length})` : `Object`;
@@ -663,9 +663,9 @@ const {
       });
 
       return `
-        <details open class="ml-3 my-0.5 border-l border-white/10 pl-2">
+        <details open class="ml-3 my-0.5 border-l border-[var(--color-border)] pl-2">
           <summary class="cursor-pointer text-[var(--color-text-muted)] hover:text-[var(--color-text)] select-none">
-            <span class="text-[var(--color-accent)] font-semibold">${key ? key + ': ' : ''}</span>
+            <span class="text-[var(--color-text)] font-semibold">${key ? key + ': ' : ''}</span>
             <span class="text-xs text-[var(--color-text-subtle-aa)] font-mono">[${label}]</span>
           </summary>
           <div class="mt-1 space-y-1">${nodesHtml}</div>
@@ -700,8 +700,8 @@ const {
       
       // Update Valid status
       if (statusBanner && statusText) {
-        statusBanner.className = 'flex items-center gap-2 text-emerald-400 font-semibold';
-        statusText.textContent = '✓ Valid JSON';
+        statusBanner.className = 'flex items-center gap-2 text-[var(--color-success)] font-semibold';
+        statusText.textContent = 'Valid JSON';
       }
 
       // 1. Formatted or Minified JSON Output
@@ -732,8 +732,8 @@ const {
     } catch (err: any) {
       parsedJson = null;
       if (statusBanner && statusText) {
-        statusBanner.className = 'flex items-center gap-2 text-rose-400 font-semibold';
-        statusText.textContent = '❌ Syntax Error: ' + err.message;
+        statusBanner.className = 'flex items-center gap-2 text-[var(--color-error)] font-semibold';
+        statusText.textContent = 'Syntax Error: ' + err.message;
       }
       outEditor.value = '// Error parsing JSON payload:\n// ' + err.message;
       typeEditor.value = '// Invalid JSON input';
@@ -746,9 +746,9 @@ const {
     activeLeftTab = targetTab;
     document.querySelectorAll('.left-tab-btn').forEach(btn => {
       if (btn.getAttribute('data-left-tab') === targetTab) {
-        btn.className = 'left-tab-btn active px-3 py-1 text-xs font-semibold rounded-md text-white bg-[var(--color-accent)]/90 shadow transition-colors flex items-center gap-1.5 cursor-pointer';
+        btn.className = 'left-tab-btn active px-3 py-1 text-xs font-semibold rounded-[var(--radius-control)] text-[var(--color-text)] bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] transition-colors flex items-center gap-1.5 cursor-pointer';
       } else {
-        btn.className = 'left-tab-btn px-3 py-1 text-xs font-medium rounded-md text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer';
+        btn.className = 'left-tab-btn px-3 py-1 text-xs font-medium rounded-[var(--radius-control)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors flex items-center gap-1.5 cursor-pointer';
       }
     });
 
@@ -761,9 +761,9 @@ const {
     activeRightTab = targetTab;
     document.querySelectorAll('.right-tab-btn').forEach(btn => {
       if (btn.getAttribute('data-right-tab') === targetTab) {
-        btn.className = 'right-tab-btn active px-3 py-1 text-xs font-semibold rounded-md text-white bg-[var(--color-accent)]/90 shadow transition-colors flex items-center gap-1.5 cursor-pointer';
+        btn.className = 'right-tab-btn active px-3 py-1 text-xs font-semibold rounded-[var(--radius-control)] text-[var(--color-text)] bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] transition-colors flex items-center gap-1.5 cursor-pointer';
       } else {
-        btn.className = 'right-tab-btn px-3 py-1 text-xs font-medium rounded-md text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5 transition-colors flex items-center gap-1.5 cursor-pointer';
+        btn.className = 'right-tab-btn px-3 py-1 text-xs font-medium rounded-[var(--radius-control)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors flex items-center gap-1.5 cursor-pointer';
       }
     });
 

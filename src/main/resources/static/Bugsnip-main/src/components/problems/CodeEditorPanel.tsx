@@ -220,7 +220,7 @@ export const CodeEditorPanel: React.FC<CodeEditorPanelProps> = ({
             value={selectedLanguage}
             onChange={handleLanguageChange}
             disabled={isRunning}
-            className="bg-[var(--color-canvas)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-control)] px-3 py-1.5 text-xs font-medium focus:outline-none focus:border-[var(--color-accent)] transition-colors cursor-pointer"
+            className="bg-[var(--color-canvas)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-control)] px-3 py-1.5 text-xs font-medium focus:outline-none focus:border-[var(--color-border-strong)] transition-colors cursor-pointer"
           >
             {LANGUAGES.map((lang) => (
               <option key={lang.key} value={lang.key}>
@@ -264,7 +264,7 @@ export const CodeEditorPanel: React.FC<CodeEditorPanelProps> = ({
       </div>
 
       {/* Monaco Editor Container */}
-      <div className="flex-1 min-h-[360px] relative bg-[#1e1e1e]">
+      <div className="flex-1 min-h-[360px] relative bg-[var(--color-surface)]">
         <Editor
           height="100%"
           language={currentMonacoLang}
@@ -288,7 +288,7 @@ export const CodeEditorPanel: React.FC<CodeEditorPanelProps> = ({
           }}
           loading={
             <div className="flex items-center justify-center h-full text-[var(--color-text-muted)] text-xs gap-2">
-              <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" aria-hidden="true" />
+              <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-[var(--color-text-muted)]" aria-hidden="true" />
               Loading editor...
             </div>
           }
@@ -327,7 +327,7 @@ export const CodeEditorPanel: React.FC<CodeEditorPanelProps> = ({
           {/* Running State */}
           {isRunning && (
             <div className="flex flex-col items-center justify-center py-8 text-[var(--color-text-muted)] gap-2">
-              <Loader2 size={24} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" aria-hidden="true" />
+              <Loader2 size={24} strokeWidth={1.5} className="animate-spin text-[var(--color-text-muted)]" aria-hidden="true" />
               <span>Submitting code to Judge0 execution engine...</span>
             </div>
           )}

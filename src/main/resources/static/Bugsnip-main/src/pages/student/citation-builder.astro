@@ -175,11 +175,11 @@ const relatedTools = [
 
       <!-- Semantic Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-[var(--color-text-muted)]">
-        <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
+        <a href="/" class="hover:text-[var(--color-text)] transition-colors flex items-center gap-1">
           <span>Home</span>
         </a>
         <ChevronRight size={12} stroke-width={1.5} class="text-[var(--color-text-subtle-aa)]" aria-hidden="true" />
-        <a href="/student" class="hover:text-[var(--color-accent)] transition-colors">
+        <a href="/student" class="hover:text-[var(--color-text)] transition-colors">
           Student &amp; Academic Utilities
         </a>
         <ChevronRight size={12} stroke-width={1.5} class="text-[var(--color-text-subtle-aa)]" aria-hidden="true" />
@@ -201,7 +201,7 @@ const relatedTools = [
           Bugsnip's free <strong>Citation Builder</strong> generates accurately formatted bibliography citations and in-text references for academic papers, essays, and research in <strong>APA 7th</strong>, <strong>MLA 9th</strong>, and <strong>Chicago 17th</strong> (Notes-Bibliography) style. Enter your source details and see both the in-text parenthetical citation and the full reference list entry update in real time — entirely inside your browser with zero server uploads.
         </p>
         <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
-          After building your citations, use the <a href="/student/word-counter" class="text-[var(--color-accent)] hover:underline">Word Counter</a> to check essay length, the <a href="/student/clean-text" class="text-[var(--color-accent)] hover:underline">Clean Text Sanitizer</a> to remove unwanted formatting from copied source details before entering them, or convert research PDFs with the <a href="/student/pdf-word-converter" class="text-[var(--color-accent)] hover:underline">PDF to Word Converter</a>.
+          After building your citations, use the <a href="/student/word-counter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] transition-colors">Word Counter</a> to check essay length, the <a href="/student/clean-text" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] transition-colors">Clean Text Sanitizer</a> to remove unwanted formatting from copied source details before entering them, or convert research PDFs with the <a href="/student/pdf-word-converter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] transition-colors">PDF to Word Converter</a>.
         </p>
       </div>
 
@@ -386,7 +386,7 @@ const relatedTools = [
             </div>
             <a
               href="/student"
-              class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors shrink-0"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors shrink-0"
             >
               <span>View all student tools</span>
               <ChevronRight size={14} stroke-width={1.5} aria-hidden="true" />
@@ -409,7 +409,7 @@ const relatedTools = [
                     </span>
                   </div>
                   <div>
-                    <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
+                    <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-text)] transition-colors">
                       {relTool.title}
                     </h3>
                     <p class="text-xs text-[var(--color-text-muted)] mt-1 line-clamp-2 leading-relaxed">

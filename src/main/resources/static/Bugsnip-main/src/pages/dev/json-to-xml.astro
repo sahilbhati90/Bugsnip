@@ -165,11 +165,11 @@ const relatedTools = [
       
       <!-- Semantic Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-[var(--color-text-muted)]">
-        <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
+        <a href="/" class="hover:text-[var(--color-text)] transition-colors flex items-center gap-1">
           <span>Home</span>
         </a>
         <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
-        <a href="/dev" class="hover:text-[var(--color-accent)] transition-colors">
+        <a href="/dev" class="hover:text-[var(--color-text)] transition-colors">
           Developer Tools
         </a>
         <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
@@ -313,7 +313,7 @@ const relatedTools = [
           </div>
           <a
             href="/dev"
-            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:underline"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
           >
             <span>View all dev tools</span>
             <ChevronRight size={14} />
@@ -337,7 +337,7 @@ const relatedTools = [
                       {toolItem.badge}
                     </span>
                   </div>
-                  <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
+                  <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-text)] transition-colors">
                     {toolItem.title}
                   </h3>
                   <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">

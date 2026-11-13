@@ -116,32 +116,32 @@ import OAuthButtons from '../components/auth/OAuthButtons.astro';
 
   .auth-title {
     font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-text-primary, #f8fafc);
+    font-weight: 600;
+    color: var(--color-text);
     letter-spacing: -0.025em;
     margin: 0 0 0.375rem 0;
   }
 
   .auth-subtitle {
     font-size: 0.875rem;
-    color: var(--color-text-secondary, #94a3b8);
+    color: var(--color-text-muted);
     margin: 0;
   }
 
   .forgot-password-link {
     font-size: 0.8125rem;
-    color: var(--color-brand-primary, #ff5722);
+    color: var(--color-text-muted);
     text-decoration: none;
-    transition: color 0.15s ease;
+    transition: color var(--motion-fast);
   }
 
   .forgot-password-link:hover {
-    color: var(--color-brand-hover, #ff7043);
+    color: var(--color-text);
     text-decoration: underline;
   }
 
   .forgot-password-link:focus-visible {
-    outline: 2px solid var(--color-brand-primary, #ff5722);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -166,23 +166,23 @@ import OAuthButtons from '../components/auth/OAuthButtons.astro';
     -webkit-appearance: none;
     width: 1.05rem;
     height: 1.05rem;
-    border: 1px solid var(--color-input-border, rgba(255, 255, 255, 0.15));
-    border-radius: var(--radius-xs, 4px);
-    background-color: var(--color-bg-input, rgba(10, 16, 30, 0.85));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface-raised);
     cursor: pointer;
     position: relative;
-    transition: var(--transition, all 0.2s ease);
+    transition: border-color var(--motion-fast), background-color var(--motion-fast);
     outline: none;
     margin: 0;
   }
 
   .custom-checkbox:hover {
-    border-color: rgba(255, 255, 255, 0.3);
+    border-color: var(--color-border-strong);
   }
 
   .custom-checkbox:checked {
-    background-color: var(--color-brand-primary, #ff5722);
-    border-color: var(--color-brand-primary, #ff5722);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
   }
 
   .custom-checkbox:checked::after {
@@ -192,18 +192,19 @@ import OAuthButtons from '../components/auth/OAuthButtons.astro';
     top: 1.5px;
     width: 4px;
     height: 8px;
-    border: solid white;
+    border: solid var(--color-on-accent);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
   }
 
   .custom-checkbox:focus-visible {
-    box-shadow: 0 0 0 2px var(--color-input-focus-ring, rgba(255, 87, 34, 0.35));
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 
   .checkbox-label {
     font-size: 0.8125rem;
-    color: var(--color-text-secondary, #94a3b8);
+    color: var(--color-text-muted);
   }
 
   .auth-card-footer {
@@ -216,23 +217,23 @@ import OAuthButtons from '../components/auth/OAuthButtons.astro';
   }
 
   .footer-prompt {
-    color: var(--color-text-secondary, #94a3b8);
+    color: var(--color-text-muted);
   }
 
   .footer-action-link {
-    color: var(--color-brand-primary, #ff5722);
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 0.15s ease;
+    color: var(--color-text);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--motion-fast);
   }
 
   .footer-action-link:hover {
-    color: var(--color-brand-hover, #ff7043);
-    text-decoration: underline;
+    color: var(--color-text-muted);
   }
 
   .footer-action-link:focus-visible {
-    outline: 2px solid var(--color-brand-primary, #ff5722);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
     border-radius: 2px;
   }

@@ -19,21 +19,21 @@ import {
   <!-- Upload / Drop Zone -->
   <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" class="hidden" />
   <label for="pdf-file-input" id="pdf-drop-zone"
-    class="block border-2 border-dashed rounded-[var(--radius-card)] p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-accent)]/60 hover:bg-[var(--color-surface-hover)]/80">
+    class="block border-2 border-dashed rounded-[var(--radius-card)] p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 border-[var(--color-border)] bg-[var(--color-canvas)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)]">
     <div class="max-w-md mx-auto space-y-4">
       <div class="w-16 h-16 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] mx-auto">
         <FileUp size={32} strokeWidth={1.5} />
       </div>
       <div>
         <h3 class="text-lg font-semibold text-[var(--color-text)]">
-          Drop your PDF file here, or <span class="text-[var(--color-accent)] underline decoration-[var(--color-accent)]/50">browse</span>
+          Drop your PDF file here, or <span class="underline decoration-[var(--color-border-strong)]">browse</span>
         </h3>
         <p class="text-xs text-[var(--color-text-muted)] mt-1">
           Supports technical documents, e-books, specs &amp; whitepapers. 100% private client-side parsing.
         </p>
       </div>
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
-        <Sparkles size={13} class="text-amber-400" />
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
+        <Sparkles size={13} class="text-[var(--color-text-muted)]" />
         <span>Zero server uploads &bull; Offline secure</span>
       </div>
     </div>
@@ -52,7 +52,7 @@ import {
         </div>
       </div>
       <button id="pdf-remove-btn"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] text-[var(--color-text-muted)] hover:text-rose-400 hover:bg-rose-950/40 border border-[var(--color-border)] transition-colors text-xs font-mono">
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] text-[var(--color-text-muted)] hover:text-[var(--color-error)] hover:bg-[var(--color-error-bg)] border border-[var(--color-border)] hover:border-[var(--color-error-border)] transition-colors text-xs font-mono">
         <Trash2 size={14} />
         <span>Remove PDF</span>
       </button>
@@ -62,11 +62,11 @@ import {
     <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)]">
       <div class="flex flex-wrap items-center gap-3">
         <div class="flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-muted)]">
-          <Filter size={14} class="text-[var(--color-accent)]" />
+          <Filter size={14} class="text-[var(--color-text-muted)]" />
           <span>Page Filter:</span>
         </div>
         <select id="pdf-page-filter"
-          class="bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-control)] px-3 py-1.5 text-xs font-mono focus:outline-none focus:border-[var(--color-accent)]">
+          class="bg-[var(--color-canvas)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-control)] px-3 py-1.5 text-xs font-mono focus:outline-none focus:border-[var(--color-border-strong)]">
           <option value="all">All Pages</option>
           <option value="single">Single Page</option>
           <option value="range">Custom Page Range</option>
@@ -75,16 +75,16 @@ import {
         <div id="pdf-single-page-input" class="hidden flex items-center gap-2">
           <span class="text-xs text-[var(--color-text-muted)] font-mono">Page:</span>
           <input id="pdf-single-page" type="number" min="1" value="1"
-            class="w-16 bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-control)] px-2 py-1 text-xs font-mono focus:outline-none focus:border-[var(--color-accent)]" />
+            class="w-16 bg-[var(--color-canvas)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-control)] px-2 py-1 text-xs font-mono focus:outline-none focus:border-[var(--color-border-strong)]" />
         </div>
 
         <div id="pdf-range-inputs" class="hidden flex items-center gap-2 font-mono text-xs">
           <span class="text-[var(--color-text-muted)]">From:</span>
           <input id="pdf-range-start" type="number" min="1" value="1"
-            class="w-16 bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-control)] px-2 py-1 text-xs focus:outline-none focus:border-[var(--color-accent)]" />
+            class="w-16 bg-[var(--color-canvas)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-control)] px-2 py-1 text-xs focus:outline-none focus:border-[var(--color-border-strong)]" />
           <span class="text-[var(--color-text-muted)]">To:</span>
           <input id="pdf-range-end" type="number" min="1" value="1"
-            class="w-16 bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-control)] px-2 py-1 text-xs focus:outline-none focus:border-[var(--color-accent)]" />
+            class="w-16 bg-[var(--color-canvas)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-control)] px-2 py-1 text-xs focus:outline-none focus:border-[var(--color-border-strong)]" />
         </div>
       </div>
 
@@ -97,7 +97,7 @@ import {
   </div>
 
   <!-- Error Banner -->
-  <div id="pdf-error-banner" class="hidden p-4 rounded-[var(--radius-card)] bg-rose-950/40 border border-rose-800/60 text-rose-300 text-xs flex items-center gap-2">
+  <div id="pdf-error-banner" class="hidden p-4 rounded-[var(--radius-card)] bg-[var(--color-error-bg)] border border-[var(--color-error-border)] text-[var(--color-error)] text-xs flex items-center gap-2">
     <AlertCircle size={16} class="shrink-0" />
     <span id="pdf-error-text"></span>
   </div>
@@ -106,12 +106,12 @@ import {
   <div class="space-y-3">
     <div class="flex items-center justify-between">
       <span class="text-xs font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider flex items-center gap-2">
-        <FileText size={14} class="text-[var(--color-accent)]" />
+        <FileText size={14} class="text-[var(--color-text-muted)]" />
         <span>Extracted Markdown Output</span>
       </span>
       <div class="flex items-center gap-2">
         <button id="pdf-copy-btn"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] hover:border-[var(--color-accent)]/50 transition-colors text-xs font-mono">
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] hover:border-[var(--color-border-strong)] transition-colors text-xs font-mono">
           <Copy size={14} stroke-width={1.5} class="shrink-0" aria-hidden="true" />
           <span id="pdf-copy-label">Copy Markdown</span>
         </button>
@@ -125,31 +125,19 @@ import {
 
     <div class="relative">
       <div id="pdf-loading-overlay" class="hidden absolute inset-0 bg-[var(--color-canvas)] rounded-[var(--radius-card)] flex flex-col items-center justify-center gap-3 z-10">
-        <Loader2 size={28} stroke-width={1.5} class="animate-spin text-[var(--color-accent)]" aria-hidden="true" />
+        <Loader2 size={28} stroke-width={1.5} class="animate-spin text-[var(--color-text-muted)]" aria-hidden="true" />
         <p class="text-xs font-mono text-[var(--color-text-muted)]">Extracting text &amp; formatting PDF structure...</p>
       </div>
       <textarea
         id="pdf-md-output"
         rows={16}
         placeholder="Drag and drop a PDF file above to extract headings, text paragraphs, and bullet lists into clean Markdown..."
-        class="w-full bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-card)] p-4 font-mono text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-[var(--color-accent)] resize-y"
+        class="w-full bg-[var(--color-canvas)] text-[var(--color-text)] border border-[var(--color-border)] rounded-[var(--radius-card)] p-4 font-mono text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-[var(--color-border-strong)] resize-y"
       ></textarea>
     </div>
   </div>
 
 </div>
-
-<style>
-  select, input[type="number"], textarea {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-    border-color: #1e293b !important;
-  }
-  option {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-  }
-</style>
 
 <script is:inline>
   (function () {
@@ -548,8 +536,8 @@ import {
       // ── Events ────────────────────────────────────────────────────────────────
       dropZone.addEventListener('dragover', function(e) {
         e.preventDefault();
-        dropZone.style.setProperty('border-color', '#ff5722', 'important');
-        dropZone.style.setProperty('background',   'rgba(255,87,34,0.08)', 'important');
+        dropZone.style.setProperty('border-color', 'var(--color-border-strong)', 'important');
+        dropZone.style.setProperty('background',   'var(--color-surface-hover)', 'important');
       });
       dropZone.addEventListener('dragleave', function() {
         dropZone.style.removeProperty('border-color');

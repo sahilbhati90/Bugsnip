@@ -283,11 +283,11 @@ const cleaningRules = [
       
       <!-- Semantic Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-[var(--color-text-muted)]">
-        <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
+        <a href="/" class="hover:text-[var(--color-text)] transition-colors flex items-center gap-1">
           <span>Home</span>
         </a>
         <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
-        <a href="/student" class="hover:text-[var(--color-accent)] transition-colors">
+        <a href="/student" class="hover:text-[var(--color-text)] transition-colors">
           Student & Academic Utilities
         </a>
         <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
@@ -309,7 +309,7 @@ const cleaningRules = [
           Bugsnip’s free online <strong>Clean Text & Extra Space Remover</strong> empowers writers, students, researchers, and developers to normalize messy text. Strip duplicate spaces, tabs, excess line breaks, HTML tags, duplicate lines, and smart quotes instantly in your browser with zero server uploads.
         </p>
         <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
-          Need to format capitalization or calculate essay stats after cleaning? Transform casing with our <a href="/student/text-case-converter" class="text-[var(--color-accent)] hover:underline">Text Case Converter</a>, check word and character counts with the <a href="/student/word-counter" class="text-[var(--color-accent)] hover:underline">Word Counter</a>, or export notes into Word using the <a href="/student/pdf-word-converter" class="text-[var(--color-accent)] hover:underline">PDF to Word Converter</a>.
+          Need to format capitalization or calculate essay stats after cleaning? Transform casing with our <a href="/student/text-case-converter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] transition-colors">Text Case Converter</a>, check word and character counts with the <a href="/student/word-counter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] transition-colors">Word Counter</a>, or export notes into Word using the <a href="/student/pdf-word-converter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] transition-colors">PDF to Word Converter</a>.
         </p>
       </div>
 
@@ -453,7 +453,7 @@ const cleaningRules = [
             </div>
             <a
               href="/student"
-              class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors shrink-0"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors shrink-0"
             >
               <span>View all student tools</span>
               <ChevronRight size={14} />
@@ -478,7 +478,7 @@ const cleaningRules = [
                       </span>
                     </div>
                     <div>
-                      <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
+                      <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-text)] transition-colors">
                         {relTool.title}
                       </h3>
                       <p class="text-xs text-[var(--color-text-muted)] mt-1 line-clamp-2 leading-relaxed">

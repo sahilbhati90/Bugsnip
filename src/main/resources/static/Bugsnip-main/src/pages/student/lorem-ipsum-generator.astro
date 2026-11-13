@@ -156,7 +156,7 @@ const relatedTools = [
   type="website"
   jsonLd={jsonLdSchema}
 >
-  <main class="min-h-screen bg-[var(--color-canvas)] text-[var(--color-text)] antialiased selection:bg-[var(--color-accent)]/30 selection:text-[var(--color-text)]">
+  <main class="min-h-screen bg-[var(--color-canvas)] text-[var(--color-text)] antialiased selection:bg-[var(--color-border-strong)] selection:text-[var(--color-text)]">
     <!-- Hero / Header Section -->
     <div class="border-b border-[var(--color-border)]">
       <div class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 pb-10">
@@ -164,11 +164,11 @@ const relatedTools = [
         <nav aria-label="Breadcrumb" class="mb-6">
           <ol class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)]">
             <li>
-              <a href="/" class="hover:text-[var(--color-accent)] transition-colors">Home</a>
+              <a href="/" class="hover:text-[var(--color-text)] transition-colors">Home</a>
             </li>
             <li class="text-[var(--color-text-subtle-aa)]">/</li>
             <li>
-              <a href="/student" class="hover:text-[var(--color-accent)] transition-colors">Student & Academic Utilities</a>
+              <a href="/student" class="hover:text-[var(--color-text)] transition-colors">Student & Academic Utilities</a>
             </li>
             <li class="text-[var(--color-text-subtle-aa)]">/</li>
             <li class="text-[var(--color-text-muted)] font-semibold truncate" aria-current="page">
@@ -189,7 +189,7 @@ const relatedTools = [
           </h1>
 
           <p class="text-[var(--color-text-muted)] text-base sm:text-lg leading-relaxed">
-            Generate clean <strong class="text-[var(--color-text)]">Lorem Ipsum placeholder copy</strong> and <strong class="text-[var(--color-text)]">synthetic student mock data</strong> (names, emails, phone numbers, addresses, dates, and UUIDs) directly in your browser. Format outputs as plain text, <strong class="text-[var(--color-text)]">JSON</strong>, or <strong class="text-[var(--color-text)]">CSV</strong> tables for coding assignments, web design mockups, and presentations. Analyze word limits with our <a href="/student/word-counter" class="text-[var(--color-accent)] underline underline-offset-2 hover:text-[var(--color-accent)]">Word Counter</a> or format essay titles with the <a href="/student/text-case-converter" class="text-[var(--color-accent)] underline underline-offset-2 hover:text-[var(--color-accent)]">Text Case Converter</a>.
+            Generate clean <strong class="text-[var(--color-text)]">Lorem Ipsum placeholder copy</strong> and <strong class="text-[var(--color-text)]">synthetic student mock data</strong> (names, emails, phone numbers, addresses, dates, and UUIDs) directly in your browser. Format outputs as plain text, <strong class="text-[var(--color-text)]">JSON</strong>, or <strong class="text-[var(--color-text)]">CSV</strong> tables for coding assignments, web design mockups, and presentations. Analyze word limits with our <a href="/student/word-counter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] transition-colors">Word Counter</a> or format essay titles with the <a href="/student/text-case-converter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] transition-colors">Text Case Converter</a>.
           </p>
         </div>
       </div>
@@ -245,7 +245,7 @@ const relatedTools = [
           </div>
           <a
             href="/student"
-            class="text-xs font-mono text-[var(--color-accent)] hover:text-[var(--color-accent)] flex items-center gap-1 shrink-0 transition-colors"
+            class="text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] flex items-center gap-1 shrink-0 transition-colors"
           >
             <span>View all student tools</span>
             <ArrowRight class="w-3.5 h-3.5" />
@@ -269,7 +269,7 @@ const relatedTools = [
                       {tool.badge}
                     </span>
                   </div>
-                  <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
+                  <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-text)] transition-colors">
                     {tool.title}
                   </h3>
                   <p class="text-xs text-[var(--color-text-muted)] line-clamp-2 leading-relaxed">
@@ -304,14 +304,14 @@ const relatedTools = [
         <div class="max-w-4xl mx-auto space-y-3">
           {faqs.map((faq, index) => (
             <details class="group rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] overflow-hidden transition-colors">
-              <summary class="flex items-center justify-between p-5 cursor-pointer select-none text-sm font-semibold text-[var(--color-text)] group-open:text-[var(--color-accent)] transition-colors">
+              <summary class="flex items-center justify-between p-5 cursor-pointer select-none text-sm font-semibold text-[var(--color-text)] transition-colors">
                 <span class="flex items-center gap-3 pr-4 text-left">
                   <span class="text-xs font-mono text-[var(--color-text-muted)] font-semibold bg-[var(--color-surface-raised)] px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--color-border)] shrink-0">
                     Q{index + 1}
                   </span>
                   <span>{faq.question}</span>
                 </span>
-                <ChevronDown class="w-4 h-4 text-[var(--color-text-muted)] group-open:rotate-180 group-open:text-[var(--color-accent)] transition-colors duration-200 ml-2 shrink-0" />
+                <ChevronDown class="w-4 h-4 text-[var(--color-text-muted)] group-open:rotate-180 group-open:text-[var(--color-text)] transition-colors duration-200 ml-2 shrink-0" />
               </summary>
               <div class="px-5 pb-5 text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed border-t border-[var(--color-border)] pt-4">
                 {faq.answer}

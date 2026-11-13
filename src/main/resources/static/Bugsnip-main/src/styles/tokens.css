@@ -83,6 +83,7 @@
 
   --color-info: #58a6ff;
   --color-info-bg: rgba(88, 166, 255, 0.1);
+  --color-info-border: rgba(88, 166, 255, 0.28);
 
   /* Problem Difficulty Tokens */
   --color-diff-easy: var(--color-success);

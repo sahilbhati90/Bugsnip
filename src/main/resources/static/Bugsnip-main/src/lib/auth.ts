@@ -42,6 +42,7 @@ export interface AuthSnapshot {
 export type AuthListener = (snapshot: AuthSnapshot) => void;
 
 const listeners = new Set<AuthListener>();
+const AUTH_INSTANCE_ID = Math.random().toString(36).slice(2);
 let inFlightMe: Promise<User | null> | null = null;
 let currentSnapshot: AuthSnapshot | null = null;
 let globalSyncAttached = false;
@@ -97,10 +98,18 @@ function attachGlobalAuthSync(): void {
 
   window.addEventListener(AUTH_STATE_EVENT, (event: Event) => {
     const detail = (event as CustomEvent)?.detail;
+    if (detail?.source === AUTH_INSTANCE_ID) return;
     if (detail?.status === 'anonymous') {
       if (!currentSnapshot || currentSnapshot.status !== 'anonymous') {
         updateSnapshot({ status: 'anonymous', user: null, verifiedUser: null, verified: false });
       }
+    } else if (detail?.status === 'authenticated' && detail.user) {
+      updateSnapshot({
+        status: 'authenticated',
+        user: detail.user,
+        verifiedUser: detail.verifiedUser ?? currentSnapshot?.verifiedUser ?? null,
+        verified: Boolean(detail.verifiedUser ?? currentSnapshot?.verified),
+      });
     }
   });
 
@@ -147,12 +156,27 @@ export function getInitialAuthState(): AuthSnapshot {
 
 export function setAuthenticatedUser(user: User): AuthSnapshot {
   const hint = saveAuthHint(user);
-  return updateSnapshot({
+  const next = updateSnapshot({
     status: 'authenticated',
     user: hint,
     verifiedUser: user,
     verified: true,
   });
+  if (typeof window !== 'undefined') {
+    try {
+      window.dispatchEvent(
+        new CustomEvent(AUTH_STATE_EVENT, {
+          detail: {
+            source: AUTH_INSTANCE_ID,
+            status: 'authenticated',
+            user: hint,
+            verifiedUser: user,
+          },
+        })
+      );
+    } catch {}
+  }
+  return next;
 }
 
 export function setAnonymousState(preservePendingAfterMs?: number): AuthSnapshot {

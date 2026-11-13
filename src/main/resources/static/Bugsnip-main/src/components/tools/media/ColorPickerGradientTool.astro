@@ -23,9 +23,9 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
   <!-- Toast Notification Container -->
   <div 
     id="toast-notification" 
-    class="fixed bottom-6 right-6 z-50 transform translate-y-12 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 px-4 py-3 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-accent)] text-[var(--color-text)]"
+    class="fixed bottom-6 right-6 z-50 transform translate-y-12 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 px-4 py-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border-strong)] shadow-[var(--shadow-overlay)] text-[var(--color-text)]"
   >
-    <div class="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--color-accent)]/20 border border-[var(--color-accent)] flex items-center justify-center text-emerald-400 shrink-0">
+    <div class="w-7 h-7 rounded-[var(--radius-control)] bg-[var(--color-success-bg)] border border-[var(--color-success)]/30 flex items-center justify-center text-[var(--color-success)] shrink-0">
       <Check size={16} strokeWidth={2.5} />
     </div>
     <div>
@@ -38,7 +38,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
     <div class="inline-flex p-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)]">
       <button 
         id="tab-btn-single" 
-        class="tab-btn flex items-center gap-2.5 px-6 py-3 rounded-[var(--radius-card)] text-sm font-semibold transition-all duration-200 bg-[var(--color-accent)] text-[var(--color-on-accent)]"
+        class="tab-btn flex items-center gap-2.5 px-6 py-3 rounded-[var(--radius-card)] text-sm font-semibold transition-all duration-200 bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] text-[var(--color-text)]"
         data-tab="single"
       >
         <Palette size={18} strokeWidth={2.2} />
@@ -64,13 +64,13 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
         <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6 relative overflow-hidden">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
-              <Palette size={18} className="text-[var(--color-accent)]" />
+              <Palette size={18} className="text-[var(--color-text-muted)]" />
               Visual Color Inspector
             </h3>
             
             <button 
               id="btn-eyedropper" 
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 text-xs font-mono font-medium transition-all"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] text-xs font-mono font-medium transition-all"
               title="Pick color from anywhere on your screen"
               aria-label="Pick color from screen using EyeDropper"
             >
@@ -86,7 +86,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
               class="w-full h-44 rounded-[var(--radius-card)] border border-[var(--color-border-strong)] transition-all flex flex-col justify-between p-4 relative overflow-hidden cursor-pointer group"
               style="background-color: #6366F1;"
             >
-              <!-- Ambient Glow overlay -->
+              <!-- Contrast scrim for legible text overlay over arbitrary user colors -->
               <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none"></div>
 
               <!-- Top Row Info -->
@@ -94,7 +94,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
                 <span class="px-2.5 py-1 rounded-[var(--radius-control)] bg-black/40 text-[11px] font-mono text-white/90 border border-[var(--color-border)] uppercase tracking-wider">
                   Active Swatch
                 </span>
-                <span id="eyedropper-badge" class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/20 text-[10px] font-mono text-emerald-300 border border-[var(--color-accent)] hidden">
+                <span id="eyedropper-badge" class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-success-subtle)] text-[10px] font-mono text-[var(--color-success)] border border-[var(--color-success-border)] hidden">
                   EyeDropper Ready
                 </span>
               </div>
@@ -103,10 +103,10 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
               <div class="relative z-10 flex items-end justify-between">
                 <div>
                   <p class="text-xs font-mono text-white/70 uppercase">HEX CODE</p>
-                  <p id="main-hex-display" class="text-2xl font-mono font-semibold text-[var(--color-text)] drop-shadow-md">#6366F1</p>
+                  <p id="main-hex-display" class="text-2xl font-mono font-semibold text-white">#6366F1</p>
                 </div>
 
-                <label class="relative inline-flex items-center justify-center p-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-white/20 border border-[var(--color-border-strong)] text-[var(--color-text)] cursor-pointer transition-all">
+                <label class="relative inline-flex items-center justify-center p-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] text-[var(--color-text)] cursor-pointer transition-all">
                   <Palette size={20} />
                   <input 
                     type="color" 
@@ -130,7 +130,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
                   id="hex-text-input" 
                   value="6366F1" 
                   maxlength="7"
-                  class="w-full pl-7 pr-4 py-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-sm uppercase focus:outline-none focus:border-[var(--color-accent)]"
+                  class="w-full pl-7 pr-4 py-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-sm uppercase focus:outline-none focus:border-[var(--color-border-strong)]"
                 />
               </div>
 
@@ -148,7 +148,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
 
           <!-- EyeDropper API Info Box -->
           <div id="eyedropper-notice" class="p-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)] flex items-start gap-2.5">
-            <Eye size={16} className="text-amber-400 shrink-0 mt-0.5" />
+            <Eye size={16} className="text-[var(--color-text-muted)] shrink-0 mt-0.5" />
             <p>Use the EyeDropper tool to sample exact pixel colors anywhere on your monitor screen (Chrome, Edge, Opera).</p>
           </div>
 
@@ -162,7 +162,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
         <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
-              <Sliders size={18} className="text-[var(--color-accent)]" />
+              <Sliders size={18} className="text-[var(--color-text-muted)]" />
               <span>Color Format Conversions</span>
             </h3>
             <span class="text-xs font-mono text-[var(--color-text-muted)]">Click to Copy</span>
@@ -170,10 +170,10 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- HEX Card -->
-            <div class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-1 hover:border-[var(--color-accent)] transition-all group">
+            <div class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-1 hover:border-[var(--color-border-strong)] transition-all group">
               <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
                 <span>HEX</span>
-                <button class="btn-copy-format text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors" data-format="hex">
+                <button class="btn-copy-format text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors" data-format="hex">
                   <Copy size={14} />
                 </button>
               </div>
@@ -181,10 +181,10 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
             </div>
 
             <!-- RGB Card -->
-            <div class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-1 hover:border-[var(--color-accent)] transition-all group">
+            <div class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-1 hover:border-[var(--color-border-strong)] transition-all group">
               <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
                 <span>RGB</span>
-                <button class="btn-copy-format text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors" data-format="rgb">
+                <button class="btn-copy-format text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors" data-format="rgb">
                   <Copy size={14} />
                 </button>
               </div>
@@ -192,10 +192,10 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
             </div>
 
             <!-- HSL Card -->
-            <div class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-1 hover:border-[var(--color-accent)] transition-all group">
+            <div class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-1 hover:border-[var(--color-border-strong)] transition-all group">
               <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
                 <span>HSL</span>
-                <button class="btn-copy-format text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors" data-format="hsl">
+                <button class="btn-copy-format text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors" data-format="hsl">
                   <Copy size={14} />
                 </button>
               </div>
@@ -203,10 +203,10 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
             </div>
 
             <!-- OKLCH Card -->
-            <div class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-1 hover:border-[var(--color-accent)] transition-all group">
+            <div class="p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-1 hover:border-[var(--color-border-strong)] transition-all group">
               <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
                 <span>OKLCH (Modern CSS)</span>
-                <button class="btn-copy-format text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors" data-format="oklch">
+                <button class="btn-copy-format text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors" data-format="oklch">
                   <Copy size={14} />
                 </button>
               </div>
@@ -219,7 +219,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
         <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
-              <Sparkles size={18} className="text-[var(--color-accent)]" />
+              <Sparkles size={18} className="text-[var(--color-text-muted)]" />
               10-Step Shades & Tints
             </h3>
             <span class="text-xs font-mono text-[var(--color-text-muted)]">Lighter → Darker</span>
@@ -233,7 +233,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
         <!-- Harmonious Color Schemes -->
         <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-6">
           <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
-            <Share2 size={18} className="text-[var(--color-accent)]" />
+            <Share2 size={18} className="text-[var(--color-text-muted)]" />
             Harmonious Color Palettes
           </h3>
 
@@ -280,12 +280,12 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
           
           <div class="flex items-center justify-between">
             <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
-              <Sliders size={18} className="text-[var(--color-accent)]" />
+              <Sliders size={18} className="text-[var(--color-text-muted)]" />
               Gradient Type & Angle
             </h3>
             <button 
               id="btn-reverse-stops" 
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] text-xs font-mono transition-all border border-[var(--color-border)]"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] text-xs font-mono transition-all border border-[var(--color-border)]"
               title="Reverse Color Stop Positions"
               aria-label="Reverse color stop positions"
             >
@@ -298,7 +298,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
           <div class="grid grid-cols-2 gap-3 p-1 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)]">
             <button 
               id="grad-type-linear" 
-              class="grad-type-btn py-2 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] shadow"
+              class="grad-type-btn py-2 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] text-[var(--color-text)]"
               data-type="linear"
             >
               Linear Gradient
@@ -316,7 +316,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
           <div id="angle-control-container" class="space-y-4">
             <div class="flex items-center justify-between">
               <label class="text-xs font-mono text-[var(--color-text-muted)]">Angle Direction</label>
-              <span id="angle-value-display" class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/20 text-[var(--color-accent)] font-mono text-xs font-semibold border border-[var(--color-accent)]">135°</span>
+              <span id="angle-value-display" class="px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] text-[var(--color-text)] font-mono text-xs font-semibold border border-[var(--color-border)]">135°</span>
             </div>
 
             <input 
@@ -325,7 +325,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
               min="0" 
               max="360" 
               value="135" 
-              class="w-full accent-[var(--color-accent)] h-2 rounded-[var(--radius-control)] bg-[var(--color-canvas)] cursor-pointer"
+              class="w-full accent-[var(--color-border-strong)] h-2 rounded-[var(--radius-control)] bg-[var(--color-canvas)] cursor-pointer"
             />
 
             <!-- Preset Angle Direction Buttons -->
@@ -344,12 +344,12 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
           
           <div class="flex items-center justify-between">
             <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
-              <Layers size={18} className="text-[var(--color-accent)]" />
+              <Layers size={18} className="text-[var(--color-text-muted)]" />
               Color Stops ({'<'}stops{'>'})
             </h3>
             <button 
               id="btn-add-stop" 
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] text-xs font-mono font-semibold transition-all"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-[var(--color-text)] text-xs font-mono font-semibold transition-all"
             >
               <Plus size={14} />
               <span>Add Stop</span>
@@ -384,7 +384,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
         <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
-              <Eye size={18} className="text-[var(--color-accent)]" />
+              <Eye size={18} className="text-[var(--color-text-muted)]" />
               Live Gradient Canvas
             </h3>
             <span class="text-xs font-mono text-[var(--color-text-muted)]">Real-time Preview</span>
@@ -399,14 +399,14 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
               <span class="px-3 py-1 rounded-[var(--radius-control)] bg-black/40 text-xs font-mono text-white/90 border border-[var(--color-border-strong)]">
                 CSS3 Gradient Preview
               </span>
-              <span class="px-3 py-1 rounded-[var(--radius-control)] bg-white/20 text-xs font-mono text-[var(--color-text)] font-semibold">
+              <span class="px-3 py-1 rounded-[var(--radius-control)] bg-black/40 text-xs font-mono text-white font-semibold border border-[var(--color-border-strong)]">
                 Bugsnip Studio
               </span>
             </div>
 
             <div class="relative z-10 max-w-sm space-y-2">
-              <div class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] drop-shadow-md">Modern Web Gradients</div>
-              <p class="text-xs text-white/80 leading-relaxed drop-shadow">
+              <div class="text-xl sm:text-2xl font-semibold text-white">Modern Web Gradients</div>
+              <p class="text-xs text-white/80 leading-relaxed">
                 Production-ready multi-stop CSS background code for modern landing pages, cards, and UI components.
               </p>
             </div>
@@ -417,7 +417,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
         <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
-              <Copy size={18} className="text-[var(--color-accent)]" />
+              <Copy size={18} className="text-[var(--color-text-muted)]" />
               Export CSS Code
             </h3>
 
@@ -430,7 +430,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
             </button>
           </div>
 
-          <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] font-mono text-xs text-[var(--color-accent)] leading-relaxed overflow-x-auto relative group">
+          <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] font-mono text-xs text-[var(--color-text)] leading-relaxed overflow-x-auto relative group">
             <pre id="css-code-display" class="whitespace-pre-wrap break-all select-all">background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);</pre>
           </div>
         </div>
@@ -439,7 +439,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
         <div class="p-6 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
-              <Sparkles size={18} className="text-[var(--color-accent)]" />
+              <Sparkles size={18} className="text-[var(--color-text-muted)]" />
               Trendy Gradient Presets
             </h3>
             <span class="text-xs font-mono text-[var(--color-text-muted)]">Click to apply</span>
@@ -619,11 +619,11 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
       btn.addEventListener('click', () => {
         const tab = btn.getAttribute('data-tab');
         tabBtns.forEach(b => {
-          b.classList.remove('bg-[var(--color-accent)]', 'text-[var(--color-on-accent)]');
-          b.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-white/5');
+          b.classList.remove('bg-[var(--color-surface-hover)]', 'border', 'border-[var(--color-border-strong)]', 'text-[var(--color-text)]');
+          b.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-[var(--color-surface-hover)]');
         });
-        btn.classList.add('bg-[var(--color-accent)]', 'text-[var(--color-on-accent)]');
-        btn.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-white/5');
+        btn.classList.add('bg-[var(--color-surface-hover)]', 'border', 'border-[var(--color-border-strong)]', 'text-[var(--color-text)]');
+        btn.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-[var(--color-surface-hover)]');
 
         document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
         const activePanel = document.getElementById(`tab-content-${tab}`);
@@ -686,7 +686,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
       const div = document.createElement('div');
       div.className = 'group relative flex flex-col items-center cursor-pointer';
       div.innerHTML = `
-        <div class="w-full h-12 rounded-lg border border-white/10 shadow-sm transition-transform group-hover:scale-105" style="background-color: ${stepHex};"></div>
+        <div class="w-full h-12 rounded-lg border border-[var(--color-border)] transition-transform group-hover:scale-105" style="background-color: ${stepHex};"></div>
         <span class="text-[10px] font-mono text-[var(--color-text-muted)] mt-1 opacity-80 group-hover:opacity-100 group-hover:text-[var(--color-text)] transition-all">${stepHex}</span>
       `;
       div.addEventListener('click', () => {
@@ -730,17 +730,17 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
     if (!el) return;
     el.innerHTML = items.map(item => `
       <div 
-        class="palette-card p-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] flex items-center justify-between gap-2 hover:border-[var(--color-accent)]/40 transition-all cursor-pointer group"
+        class="palette-card p-2.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] flex items-center justify-between gap-2 hover:border-[var(--color-border-strong)] transition-all cursor-pointer group"
         onclick="navigator.clipboard.writeText('${item.hex}'); window.showToastNotification('Copied ${item.hex}');"
       >
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-8 h-8 rounded-[var(--radius-control)] border border-[var(--color-border-strong)] shrink-0" style="background-color: ${item.hex};"></div>
           <div class="min-w-0">
             <p class="text-[11px] font-mono text-[var(--color-text-muted)] truncate">${item.name}</p>
-            <p class="text-xs font-mono font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">${item.hex}</p>
+            <p class="text-xs font-mono font-semibold text-[var(--color-text)] group-hover:text-[var(--color-text)] transition-colors">${item.hex}</p>
           </div>
         </div>
-        <span class="text-[var(--color-text-subtle-aa)] group-hover:text-[var(--color-accent)] transition-colors text-xs font-mono shrink-0">Copy</span>
+        <span class="text-[var(--color-text-subtle-aa)] group-hover:text-[var(--color-text)] transition-colors text-xs font-mono shrink-0">Copy</span>
       </div>
     `).join('');
   }
@@ -785,7 +785,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
       interactiveBar.querySelectorAll('.stop-marker').forEach(m => m.remove());
       sortedStops.forEach(stop => {
         const marker = document.createElement('div');
-        marker.className = 'stop-marker absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-6 rounded-md bg-white border-2 border-slate-900 shadow-md cursor-grab z-10 transition-transform hover:scale-110';
+        marker.className = 'stop-marker absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-6 rounded-md bg-white border-2 border-[var(--color-canvas)] cursor-grab z-10 transition-transform hover:scale-110';
         marker.style.left = `${stop.position}%`;
         marker.title = `Stop ${stop.color} at ${stop.position}%`;
         interactiveBar.appendChild(marker);
@@ -811,13 +811,13 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
 
     sortedStops.forEach((stop, index) => {
       const item = document.createElement('div');
-      item.className = 'p-3.5 rounded-xl bg-[var(--color-canvas)] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md';
+      item.className = 'p-3.5 rounded-xl bg-[var(--color-canvas)] border border-[var(--color-border)] flex flex-col sm:flex-row items-center justify-between gap-3';
       
       const disableDelete = colorStops.length <= 2;
 
       item.innerHTML = `
         <div class="flex items-center gap-3 w-full sm:w-auto">
-          <label class="relative w-9 h-9 rounded-xl border border-white/20 cursor-pointer overflow-hidden shrink-0 shadow-inner" style="background-color: ${stop.color};">
+          <label class="relative w-9 h-9 rounded-xl border border-[var(--color-border-strong)] cursor-pointer overflow-hidden shrink-0" style="background-color: ${stop.color};">
             <input 
               type="color" 
               value="${stop.color}" 
@@ -831,7 +831,7 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
               type="text" 
               value="${stop.color.toUpperCase()}" 
               maxlength="7"
-              class="stop-hex-input block w-24 bg-transparent border-none p-0 text-xs font-mono font-semibold text-white uppercase focus:outline-none focus:text-[var(--color-accent)]"
+              class="stop-hex-input block w-24 bg-transparent border-none p-0 text-xs font-mono font-semibold text-[var(--color-text)] uppercase focus:outline-none focus:text-[var(--color-text)]"
               data-id="${stop.id}"
             />
           </div>
@@ -843,14 +843,14 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
             min="0" 
             max="100" 
             value="${stop.position}" 
-            class="stop-pos-slider w-full accent-[var(--color-accent)] h-1.5 rounded-lg bg-white/10 cursor-pointer"
+            class="stop-pos-slider w-full accent-[var(--color-border-strong)] h-1.5 rounded-lg bg-[var(--color-surface-raised)] cursor-pointer"
             data-id="${stop.id}"
           />
           <span class="text-xs font-mono font-semibold text-[var(--color-text-muted)] w-10 text-right">${stop.position}%</span>
         </div>
 
         <button 
-          class="btn-delete-stop p-2 rounded-lg bg-white/5 hover:bg-red-500/20 text-[var(--color-text-muted)] hover:text-red-400 transition-all ${disableDelete ? 'opacity-30 cursor-not-allowed' : ''}"
+          class="btn-delete-stop p-2 rounded-lg bg-[var(--color-surface-raised)] hover:bg-[var(--color-error-subtle)] text-[var(--color-text-muted)] hover:text-[var(--color-error)] transition-all ${disableDelete ? 'opacity-30 cursor-not-allowed' : ''}"
           data-id="${stop.id}"
           ${disableDelete ? 'disabled' : ''}
           title="Remove color stop"
@@ -922,10 +922,10 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
 
       return `
         <button 
-          class="preset-card group p-2.5 rounded-xl bg-[var(--color-canvas)] border border-white/10 hover:border-[var(--color-accent)]/50 transition-all flex flex-col gap-2 text-left"
+          class="preset-card group p-2.5 rounded-xl bg-[var(--color-canvas)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] transition-all flex flex-col gap-2 text-left"
           data-preset-idx="${idx}"
         >
-          <div class="w-full h-14 rounded-lg border border-white/10 shadow-md group-hover:scale-102 transition-transform" style="background: ${css};"></div>
+          <div class="w-full h-14 rounded-lg border border-[var(--color-border)] group-hover:scale-102 transition-transform" style="background: ${css};"></div>
           <span class="text-xs font-mono font-semibold text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] transition-colors">${p.name}</span>
         </button>
       `;
@@ -942,12 +942,12 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
           
           // Update type buttons UI
           document.querySelectorAll('.grad-type-btn').forEach(b => {
-            b.classList.remove('bg-[var(--color-accent)]', 'text-black');
+            b.classList.remove('bg-[var(--color-surface-hover)]', 'border', 'border-[var(--color-border-strong)]', 'text-[var(--color-text)]');
             b.classList.add('text-[var(--color-text-muted)]');
           });
           const activeTypeBtn = document.getElementById(`grad-type-${gradientType}`);
           if (activeTypeBtn) {
-            activeTypeBtn.classList.add('bg-[var(--color-accent)]', 'text-black');
+            activeTypeBtn.classList.add('bg-[var(--color-surface-hover)]', 'border', 'border-[var(--color-border-strong)]', 'text-[var(--color-text)]');
             activeTypeBtn.classList.remove('text-[var(--color-text-muted)]');
           }
 
@@ -1029,10 +1029,10 @@ import { Trash2 as LucideTrash2 } from 'lucide-astro';
         const type = btn.getAttribute('data-type');
         gradientType = type;
         document.querySelectorAll('.grad-type-btn').forEach(b => {
-          b.classList.remove('bg-[var(--color-accent)]', 'text-black');
+          b.classList.remove('bg-[var(--color-surface-hover)]', 'border', 'border-[var(--color-border-strong)]', 'text-[var(--color-text)]');
           b.classList.add('text-[var(--color-text-muted)]');
         });
-        btn.classList.add('bg-[var(--color-accent)]', 'text-black');
+        btn.classList.add('bg-[var(--color-surface-hover)]', 'border', 'border-[var(--color-border-strong)]', 'text-[var(--color-text)]');
         btn.classList.remove('text-[var(--color-text-muted)]');
 
         const angleContainer = document.getElementById('angle-control-container');

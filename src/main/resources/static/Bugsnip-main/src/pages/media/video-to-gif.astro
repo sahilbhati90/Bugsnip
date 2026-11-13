@@ -198,13 +198,13 @@ const relatedTools = [
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4">
         <ol class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)]">
           <li class="inline-flex items-center">
-            <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
+            <a href="/" class="hover:text-[var(--color-text)] transition-colors flex items-center gap-1">
               <span>Home</span>
             </a>
           </li>
           <li class="text-[var(--color-text-subtle-aa)]">/</li>
           <li class="inline-flex items-center">
-            <a href="/media" class="hover:text-[var(--color-accent)] transition-colors">
+            <a href="/media" class="hover:text-[var(--color-text)] transition-colors">
               <span>Media Utilities</span>
             </a>
           </li>
@@ -336,12 +336,12 @@ const relatedTools = [
               Related Free Media & Developer Tools
             </h2>
             <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1 max-w-3xl leading-relaxed">
-              Explore more media utilities on Bugsnip. If you need to extract audio or trim clips, use our <a href="/media/audio-trimmer" class="text-[var(--color-accent)] hover:underline font-medium">Audio Trimmer &amp; Cutter</a>. To optimize visual assets, try Bugsnip&apos;s <a href="/media/image-compressor" class="text-[var(--color-accent)] hover:underline font-medium">Image Compressor</a> or <a href="/media/image-format-converter" class="text-[var(--color-accent)] hover:underline font-medium">Image Format Converter</a>, and customize photo dimensions with <a href="/media/crop-resize-image" class="text-[var(--color-accent)] hover:underline font-medium">Crop &amp; Resize Image</a>.
+              Explore more media utilities on Bugsnip. If you need to extract audio or trim clips, use our <a href="/media/audio-trimmer" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] font-medium transition-colors">Audio Trimmer &amp; Cutter</a>. To optimize visual assets, try Bugsnip&apos;s <a href="/media/image-compressor" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] font-medium transition-colors">Image Compressor</a> or <a href="/media/image-format-converter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] font-medium transition-colors">Image Format Converter</a>, and customize photo dimensions with <a href="/media/crop-resize-image" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] font-medium transition-colors">Crop &amp; Resize Image</a>.
             </p>
           </div>
           <a
             href="/media"
-            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:underline shrink-0"
+            class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors shrink-0"
           >
             <span>View all media tools</span>
             <ChevronRight size={14} aria-hidden="true" />
@@ -365,7 +365,7 @@ const relatedTools = [
                       {toolItem.badge}
                     </span>
                   </div>
-                  <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
+                  <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-text)] transition-colors">
                     {toolItem.title}
                   </h3>
                   <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">

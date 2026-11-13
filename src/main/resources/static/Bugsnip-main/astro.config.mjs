@@ -20,7 +20,16 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
-      include: ['papaparse', 'xlsx']
+      include: [
+        'papaparse',
+        'xlsx',
+        'react',
+        'react-dom',
+        'react-dom/client',
+        'react/jsx-runtime',
+        'react/jsx-dev-runtime',
+        'lucide-react',
+      ]
     },
     server: {
       watch: {

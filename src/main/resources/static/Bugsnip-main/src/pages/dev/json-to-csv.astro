@@ -211,11 +211,11 @@ const relatedTools = [
       
       <!-- Semantic Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-[var(--color-text-muted)]">
-        <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
+        <a href="/" class="hover:text-[var(--color-text)] transition-colors flex items-center gap-1">
           <span>Home</span>
         </a>
         <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
-        <a href="/dev" class="hover:text-[var(--color-accent)] transition-colors">
+        <a href="/dev" class="hover:text-[var(--color-text)] transition-colors">
           Developer Tools
         </a>
         <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
@@ -409,12 +409,12 @@ const relatedTools = [
                 Related Developer Utilities
               </h2>
               <p class="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
-                If you need to inspect, validate, or minify your data before converting, explore our <a href="/dev/json-formatter" class="text-[var(--color-accent)] hover:underline">JSON Formatter</a> and <a href="/dev/json-minifier" class="text-[var(--color-accent)] hover:underline">JSON Minifier</a> in the Developer Suite.
+                If you need to inspect, validate, or minify your data before converting, explore our <a href="/dev/json-formatter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] transition-colors">JSON Formatter</a> and <a href="/dev/json-minifier" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] transition-colors">JSON Minifier</a> in the Developer Suite.
               </p>
             </div>
             <a
               href="/dev"
-              class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors shrink-0"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors shrink-0"
             >
               <span>View all developer tools</span>
               <ChevronRight size={14} />
@@ -439,7 +439,7 @@ const relatedTools = [
                       </span>
                     </div>
                     <div>
-                      <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
+                      <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-text)] transition-colors">
                         {relTool.title}
                       </h3>
                       <p class="text-xs text-[var(--color-text-muted)] mt-1 line-clamp-2 leading-relaxed">

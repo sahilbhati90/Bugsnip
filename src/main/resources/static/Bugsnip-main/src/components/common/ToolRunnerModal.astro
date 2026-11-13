@@ -83,7 +83,7 @@ import {
               id="json-input"
               rows="12"
               placeholder='Paste JSON here e.g. {"name":"Bugsnip","features":["Format","Compress"],"private":true}'
-              class="w-full p-4 rounded-[8px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] placeholder:text-[var(--color-text-subtle-aa)] font-mono text-[13px] focus:outline-none focus:border-[var(--color-accent)] resize-none"
+              class="w-full p-4 rounded-[8px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] placeholder:text-[var(--color-text-subtle-aa)] font-mono text-[13px] focus:outline-none focus:border-[var(--color-border-strong)] resize-none"
             ></textarea>
           </div>
           <div>
@@ -109,7 +109,7 @@ import {
             id="jwt-input"
             rows="3"
             placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-            class="w-full p-3 rounded-[8px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] placeholder:text-[var(--color-text-subtle-aa)] font-mono text-[13px] focus:outline-none focus:border-[var(--color-accent)]"
+            class="w-full p-3 rounded-[8px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] placeholder:text-[var(--color-text-subtle-aa)] font-mono text-[13px] focus:outline-none focus:border-[var(--color-border-strong)]"
           ></textarea>
         </div>
 
@@ -134,7 +134,7 @@ import {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block font-mono text-[12px] text-[var(--color-text-muted)] uppercase tracking-[0.06em] mb-1.5">Input Text</label>
-            <textarea id="b64-input" rows="8" placeholder="Enter text to encode or decode..." class="w-full p-4 rounded-[8px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-[13px] focus:outline-none focus:border-[var(--color-accent)]"></textarea>
+            <textarea id="b64-input" rows="8" placeholder="Enter text to encode or decode..." class="w-full p-4 rounded-[8px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-[13px] focus:outline-none focus:border-[var(--color-border-strong)]"></textarea>
           </div>
           <div>
             <label class="block font-mono text-[12px] text-[var(--color-text-muted)] uppercase tracking-[0.06em] mb-1.5">Result Output</label>
@@ -166,13 +166,13 @@ import {
 
         <div>
           <label class="block font-mono text-[12px] text-[var(--color-text-muted)] uppercase tracking-[0.06em] mb-1.5">Document Text</label>
-          <textarea id="wc-input" rows="8" placeholder="Type or paste text here to count words live..." class="w-full p-4 rounded-[8px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-[14px] focus:outline-none focus:border-[var(--color-accent)]"></textarea>
+          <textarea id="wc-input" rows="8" placeholder="Type or paste text here to count words live..." class="w-full p-4 rounded-[8px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-[14px] focus:outline-none focus:border-[var(--color-border-strong)]"></textarea>
         </div>
       </div>
 
       <!-- Image Compressor Workspace -->
       <div id="workspace-image-compressor" class="tool-workspace hidden space-y-4">
-        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-accent)] transition-colors cursor-pointer flex flex-col items-center justify-center">
+        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-text-muted)] transition-colors cursor-pointer flex flex-col items-center justify-center">
           <Upload size={24} strokeWidth={1.5} className="text-[var(--color-text-muted)] mb-2" />
           <div class="text-[14px] font-semibold text-[var(--color-text)] mb-1">Drag &amp; drop image files here</div>
           <div class="text-[13px] text-[var(--color-text-muted)] mb-4">Supports PNG, JPG, WebP &amp; SVG up to 50MB locally in browser</div>
@@ -199,7 +199,7 @@ import {
 
       <!-- Merge & Split PDF Workspace -->
       <div id="workspace-pdf-merger" class="tool-workspace hidden space-y-4">
-        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-accent)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-text-muted)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
           <FileType2 size={24} strokeWidth={1.5} className="text-[var(--color-text-muted)]" />
           <div>
             <div class="text-[14px] font-semibold text-[var(--color-text)] mb-1">Select PDF files</div>
@@ -237,7 +237,7 @@ import {
 
       <!-- Compress PDF Size Workspace -->
       <div id="workspace-pdf-compressor" class="tool-workspace hidden space-y-4">
-        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-accent)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-text-muted)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
           <Minimize2 size={24} strokeWidth={1.5} className="text-[var(--color-text-muted)]" />
           <div>
             <div class="text-[14px] font-semibold text-[var(--color-text)] mb-1">Upload PDF file to compress</div>
@@ -269,11 +269,11 @@ import {
         <div class="flex items-center justify-between bg-[var(--color-surface-raised)] p-3 rounded-[8px] border border-[var(--color-border)] text-[13px] text-[var(--color-text-muted)]">
           <span class="font-medium text-[var(--color-text)]">Conversion mode</span>
           <div class="flex items-center gap-2">
-            <button id="btn-mode-pdf2word" class="h-8 px-3 rounded-[6px] bg-[var(--color-accent)] text-[var(--color-on-accent)] font-medium text-[12px] cursor-pointer">PDF to Word (DOCX)</button>
-            <button id="btn-mode-word2pdf" class="h-8 px-3 rounded-[6px] bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] font-medium text-[12px] cursor-pointer">Word to PDF</button>
+            <button id="btn-mode-pdf2word" class="h-8 px-3 rounded-[6px] bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] border-l-2 border-l-[var(--color-accent)] text-[var(--color-text)] font-medium text-[12px] cursor-pointer">PDF to Word (DOCX)</button>
+            <button id="btn-mode-word2pdf" class="h-8 px-3 rounded-[6px] bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-medium text-[12px] cursor-pointer">Word to PDF</button>
           </div>
         </div>
-        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-accent)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-text-muted)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
           <div class="text-[14px] font-semibold text-[var(--color-text)] mb-1">Drop document file here</div>
           <div class="text-[13px] text-[var(--color-text-muted)]">Convert formatting directly inside your browser.</div>
           <input type="file" id="pdf-word-input" class="hidden" />
@@ -297,12 +297,12 @@ import {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block font-mono text-[12px] text-[var(--color-text-muted)] uppercase tracking-[0.06em] mb-1.5">Input Text</label>
-            <textarea id="case-input" rows="8" placeholder="Enter text or identifier names..." class="w-full p-4 rounded-[8px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-[13px] focus:outline-none focus:border-[var(--color-accent)]"></textarea>
+            <textarea id="case-input" rows="8" placeholder="Enter text or identifier names..." class="w-full p-4 rounded-[8px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-mono text-[13px] focus:outline-none focus:border-[var(--color-border-strong)]"></textarea>
           </div>
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label class="block font-mono text-[12px] text-[var(--color-text-muted)] uppercase tracking-[0.06em]">Converted Output</label>
-              <button id="case-copy-btn" class="text-[12px] font-medium text-[var(--color-accent)] hover:underline flex items-center gap-1 cursor-pointer">
+              <button id="case-copy-btn" class="text-[12px] font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] flex items-center gap-1 cursor-pointer transition-colors">
                 <Copy size={12} strokeWidth={1.75} />
                 <span id="case-copy-txt">Copy</span>
               </button>
@@ -322,12 +322,12 @@ import {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block font-mono text-[12px] text-[var(--color-text-muted)] uppercase tracking-[0.06em] mb-1.5">Input Text</label>
-            <textarea id="clean-input" rows="8" placeholder="Paste messy text with extra spaces, tabs, or broken lines..." class="w-full p-4 rounded-[8px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-[13px] focus:outline-none focus:border-[var(--color-accent)]"></textarea>
+            <textarea id="clean-input" rows="8" placeholder="Paste messy text with extra spaces, tabs, or broken lines..." class="w-full p-4 rounded-[8px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-[var(--color-text)] font-sans text-[13px] focus:outline-none focus:border-[var(--color-border-strong)]"></textarea>
           </div>
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label class="block font-mono text-[12px] text-[var(--color-text-muted)] uppercase tracking-[0.06em]">Sanitized Output</label>
-              <button id="clean-copy-btn" class="text-[12px] font-medium text-[var(--color-accent)] hover:underline flex items-center gap-1 cursor-pointer">
+              <button id="clean-copy-btn" class="text-[12px] font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] flex items-center gap-1 cursor-pointer transition-colors">
                 <Copy size={12} strokeWidth={1.75} />
                 <span id="clean-copy-txt">Copy Clean Text</span>
               </button>
@@ -360,12 +360,12 @@ import {
         <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--color-surface-raised)] p-3 rounded-[8px] border border-[var(--color-border)] text-[13px] text-[var(--color-text-muted)]">
           <span class="font-medium text-[var(--color-text)]">Target format</span>
           <div class="flex items-center gap-2">
-            <button id="fmt-btn-png2webp" class="h-8 px-3 rounded-[6px] bg-[var(--color-accent)] text-[var(--color-on-accent)] font-medium text-[12px] cursor-pointer">PNG to WebP</button>
-            <button id="fmt-btn-jpg2png" class="h-8 px-3 rounded-[6px] bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] font-medium text-[12px] cursor-pointer">JPG to PNG</button>
-            <button id="fmt-btn-webp2jpg" class="h-8 px-3 rounded-[6px] bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] font-medium text-[12px] cursor-pointer">WebP to JPG</button>
+            <button id="fmt-btn-png2webp" class="h-8 px-3 rounded-[6px] bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] border-l-2 border-l-[var(--color-accent)] text-[var(--color-text)] font-medium text-[12px] cursor-pointer">PNG to WebP</button>
+            <button id="fmt-btn-jpg2png" class="h-8 px-3 rounded-[6px] bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-medium text-[12px] cursor-pointer">JPG to PNG</button>
+            <button id="fmt-btn-webp2jpg" class="h-8 px-3 rounded-[6px] bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-medium text-[12px] cursor-pointer">WebP to JPG</button>
           </div>
         </div>
-        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-accent)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-text-muted)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
           <Image size={24} strokeWidth={1.5} className="text-[var(--color-text-muted)]" />
           <div>
             <div class="text-[14px] font-semibold text-[var(--color-text)] mb-1">Upload image file</div>
@@ -400,7 +400,7 @@ import {
             </select>
           </div>
         </div>
-        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-accent)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-text-muted)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
           <div class="text-[14px] font-semibold text-[var(--color-text)] mb-1">Upload photo or graphic to crop</div>
           <div class="text-[13px] text-[var(--color-text-muted)]">Scale dimensions locally without uploading images.</div>
           <input type="file" id="crop-file-input" accept="image/*" class="hidden" />
@@ -413,7 +413,7 @@ import {
 
       <!-- Audio Trimmer Workspace -->
       <div id="workspace-audio-trimmer" class="tool-workspace hidden space-y-4">
-        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-accent)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-text-muted)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
           <Scissors size={24} strokeWidth={1.5} className="text-[var(--color-text-muted)]" />
           <div>
             <div class="text-[14px] font-semibold text-[var(--color-text)] mb-1">Upload audio file (MP3, WAV, AAC)</div>
@@ -447,7 +447,7 @@ import {
             </select>
           </div>
         </div>
-        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-accent)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-text-muted)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
           <div class="text-[14px] font-semibold text-[var(--color-text)] mb-1">Upload video file (MP4, WebM)</div>
           <div class="text-[13px] text-[var(--color-text-muted)]">Convert video clips into animated GIF files offline.</div>
           <input type="file" id="video-file-input" accept="video/*" class="hidden" />
@@ -472,7 +472,7 @@ import {
             </div>
             <div class="text-[13px] text-[var(--color-text)] font-medium space-y-1">
               <span>Angle: <span id="grad-angle-txt" class="font-mono text-[var(--color-text-muted)]">135 deg</span></span>
-              <input type="range" id="grad-angle" min="0" max="360" value="135" class="w-full accent-[var(--color-accent)]" />
+              <input type="range" id="grad-angle" min="0" max="360" value="135" class="w-full accent-[var(--color-text-muted)]" />
             </div>
           </div>
           <div class="space-y-3 flex flex-col justify-between">
@@ -493,11 +493,11 @@ import {
         <div class="flex items-center justify-between bg-[var(--color-surface-raised)] p-3 rounded-[8px] border border-[var(--color-border)] text-[13px] text-[var(--color-text-muted)]">
           <span class="font-medium text-[var(--color-text)]">Conversion mode</span>
           <div class="flex items-center gap-2">
-            <button id="svg-btn-svg2png" class="h-8 px-3 rounded-[6px] bg-[var(--color-accent)] text-[var(--color-on-accent)] font-medium text-[12px] cursor-pointer">SVG to High-Res PNG</button>
-            <button id="svg-btn-png2svg" class="h-8 px-3 rounded-[6px] bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)] font-medium text-[12px] cursor-pointer">PNG to Vector SVG</button>
+            <button id="svg-btn-svg2png" class="h-8 px-3 rounded-[6px] bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] border-l-2 border-l-[var(--color-accent)] text-[var(--color-text)] font-medium text-[12px] cursor-pointer">SVG to High-Res PNG</button>
+            <button id="svg-btn-png2svg" class="h-8 px-3 rounded-[6px] bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] font-medium text-[12px] cursor-pointer">PNG to Vector SVG</button>
           </div>
         </div>
-        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-accent)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
+        <div class="p-8 border border-dashed border-[var(--color-border-strong)] rounded-[8px] bg-[var(--color-canvas)] text-center hover:border-[var(--color-text-muted)] transition-colors cursor-pointer flex flex-col items-center justify-center space-y-3">
           <div class="text-[14px] font-semibold text-[var(--color-text)] mb-1">Upload SVG or PNG file</div>
           <div class="text-[13px] text-[var(--color-text-muted)]">Rasterize vectors locally in your browser.</div>
           <input type="file" id="svg-file-input" class="hidden" />
@@ -613,15 +613,15 @@ import {
       const parsed = JSON.parse(jsonInput.value);
       jsonOutput.value = JSON.stringify(parsed, null, 4);
       if (jsonStatus) {
-        jsonStatus.classList.remove('hidden', 'bg-red-500/20', 'text-red-400');
-        jsonStatus.classList.add('bg-emerald-500/20', 'text-emerald-300');
+        jsonStatus.classList.remove('hidden', 'bg-[var(--color-error-bg)]', 'text-[var(--color-error)]', 'border', 'border-[var(--color-error-border)]');
+        jsonStatus.classList.add('bg-[var(--color-success-bg)]', 'text-[var(--color-success)]', 'border', 'border-[var(--color-success-border)]');
         jsonStatus.textContent = '✓ Valid JSON formatted successfully';
       }
     } catch (err: any) {
       if (jsonStatus) {
-        jsonStatus.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300');
-        jsonStatus.classList.add('bg-red-500/20', 'text-red-400');
-        jsonStatus.textContent = '❌ Syntax Error: ' + err.message;
+        jsonStatus.classList.remove('hidden', 'bg-[var(--color-success-bg)]', 'text-[var(--color-success)]', 'border', 'border-[var(--color-success-border)]');
+        jsonStatus.classList.add('bg-[var(--color-error-bg)]', 'text-[var(--color-error)]', 'border', 'border-[var(--color-error-border)]');
+        jsonStatus.textContent = 'Syntax Error: ' + err.message;
       }
     }
   });
@@ -632,15 +632,15 @@ import {
       const parsed = JSON.parse(jsonInput.value);
       jsonOutput.value = JSON.stringify(parsed);
       if (jsonStatus) {
-        jsonStatus.classList.remove('hidden', 'bg-red-500/20', 'text-red-400');
-        jsonStatus.classList.add('bg-emerald-500/20', 'text-emerald-300');
+        jsonStatus.classList.remove('hidden', 'bg-[var(--color-error-bg)]', 'text-[var(--color-error)]', 'border', 'border-[var(--color-error-border)]');
+        jsonStatus.classList.add('bg-[var(--color-success-bg)]', 'text-[var(--color-success)]', 'border', 'border-[var(--color-success-border)]');
         jsonStatus.textContent = '✓ Minified successfully';
       }
     } catch (err: any) {
       if (jsonStatus) {
-        jsonStatus.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300');
-        jsonStatus.classList.add('bg-red-500/20', 'text-red-400');
-        jsonStatus.textContent = '❌ Syntax Error: ' + err.message;
+        jsonStatus.classList.remove('hidden', 'bg-[var(--color-success-bg)]', 'text-[var(--color-success)]', 'border', 'border-[var(--color-success-border)]');
+        jsonStatus.classList.add('bg-[var(--color-error-bg)]', 'text-[var(--color-error)]', 'border', 'border-[var(--color-error-border)]');
+        jsonStatus.textContent = 'Syntax Error: ' + err.message;
       }
     }
   });

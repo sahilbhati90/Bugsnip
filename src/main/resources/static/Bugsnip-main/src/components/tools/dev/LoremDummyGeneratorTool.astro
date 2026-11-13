@@ -34,9 +34,9 @@ import {
       <button
         id="tab-btn-lorem"
         type="button"
-        class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all duration-200 bg-[var(--color-accent)]/20 border border-[var(--color-accent)] text-[var(--color-accent)] shadow-sm"
+        class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all duration-200 bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] text-[var(--color-text)]"
       >
-        <FileText class="w-4 h-4 text-[var(--color-accent)] shrink-0" width="16" height="16" />
+        <FileText class="w-4 h-4 text-[var(--color-text-muted)] shrink-0" width="16" height="16" />
         <span>Lorem Ipsum Generator</span>
       </button>
       <button
@@ -52,7 +52,7 @@ import {
     <!-- Status Bar -->
     <div class="flex items-center justify-between sm:justify-end gap-3">
       <div class="flex items-center gap-2 text-[11px] font-mono text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--color-border)]">
-        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span class="w-2 h-2 rounded-full bg-[var(--color-text-muted)]"></span>
         <span>100% Client-Side JS</span>
       </div>
     </div>
@@ -70,25 +70,25 @@ import {
       <div id="section-lorem-controls" class="p-5 sm:p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-5">
         <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
           <div class="text-sm font-mono font-semibold uppercase tracking-wider text-[var(--color-text)] flex items-center gap-2">
-            <Sliders class="w-4 h-4 text-[var(--color-accent)]" width="16" height="16" />
+            <Sliders class="w-4 h-4 text-[var(--color-text-muted)]" width="16" height="16" />
             <span>Lorem Ipsum Settings</span>
           </div>
-          <span class="text-[11px] font-mono text-[#FF5722]/90 bg-[var(--color-accent)]/10 px-2.5 py-0.5 rounded border border-[#FF5722]/20">Classic / Random</span>
+          <span class="text-[11px] font-mono text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] px-2.5 py-0.5 rounded border border-[var(--color-border)]">Classic / Random</span>
         </div>
 
         <!-- Mode Toggle: Paragraphs / Sentences / Words -->
         <div class="space-y-2">
           <label class="text-xs font-medium text-[var(--color-text-muted)]">Generate By</label>
           <div class="grid grid-cols-3 gap-2">
-            <label class="relative flex items-center justify-center p-2.5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-canvas)] hover:border-[var(--color-border-strong)] cursor-pointer text-xs font-mono text-[var(--color-text-muted)] has-[:checked]:border-[#FF5722]/50 has-[:checked]:bg-[#FF5722]/10 has-[:checked]:text-[#FF5722] transition-all">
+            <label class="relative flex items-center justify-center p-2.5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-canvas)] hover:border-[var(--color-border-strong)] cursor-pointer text-xs font-mono text-[var(--color-text-muted)] has-[:checked]:border-[var(--color-border-strong)] has-[:checked]:bg-[var(--color-surface-hover)] has-[:checked]:text-[var(--color-text)] transition-all">
               <input type="radio" name="lorem-unit" value="paragraphs" checked class="sr-only" />
               <span>Paragraphs</span>
             </label>
-            <label class="relative flex items-center justify-center p-2.5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-canvas)] hover:border-[var(--color-border-strong)] cursor-pointer text-xs font-mono text-[var(--color-text-muted)] has-[:checked]:border-[#FF5722]/50 has-[:checked]:bg-[#FF5722]/10 has-[:checked]:text-[#FF5722] transition-all">
+            <label class="relative flex items-center justify-center p-2.5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-canvas)] hover:border-[var(--color-border-strong)] cursor-pointer text-xs font-mono text-[var(--color-text-muted)] has-[:checked]:border-[var(--color-border-strong)] has-[:checked]:bg-[var(--color-surface-hover)] has-[:checked]:text-[var(--color-text)] transition-all">
               <input type="radio" name="lorem-unit" value="sentences" class="sr-only" />
               <span>Sentences</span>
             </label>
-            <label class="relative flex items-center justify-center p-2.5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-canvas)] hover:border-[var(--color-border-strong)] cursor-pointer text-xs font-mono text-[var(--color-text-muted)] has-[:checked]:border-[#FF5722]/50 has-[:checked]:bg-[#FF5722]/10 has-[:checked]:text-[#FF5722] transition-all">
+            <label class="relative flex items-center justify-center p-2.5 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-canvas)] hover:border-[var(--color-border-strong)] cursor-pointer text-xs font-mono text-[var(--color-text-muted)] has-[:checked]:border-[var(--color-border-strong)] has-[:checked]:bg-[var(--color-surface-hover)] has-[:checked]:text-[var(--color-text)] transition-all">
               <input type="radio" name="lorem-unit" value="words" class="sr-only" />
               <span>Words</span>
             </label>
@@ -107,7 +107,7 @@ import {
             min="1"
             max="1000"
             value="5"
-            class="w-full px-3.5 py-2.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-sm font-mono text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)] focus:ring-1 focus:ring-[#FF5722]/50 transition-colors"
+            class="w-full px-3.5 py-2.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-sm font-mono text-[var(--color-text)] focus:outline-none focus:border-[var(--color-border-strong)] transition-colors"
           />
         </div>
 
@@ -118,7 +118,7 @@ import {
               id="lorem-start-classic"
               type="checkbox"
               checked
-              class="w-4 h-4 rounded border-[var(--color-border)] bg-[var(--color-canvas)] text-[var(--color-accent)] focus:ring-[#FF5722]/30 accent-[var(--color-accent)] cursor-pointer"
+              class="w-4 h-4 rounded border-[var(--color-border)] bg-[var(--color-canvas)] text-[var(--color-text)] accent-[var(--color-text)] focus:ring-0 cursor-pointer"
             />
             <span>Start with "Lorem ipsum dolor sit amet..."</span>
           </label>
@@ -127,9 +127,9 @@ import {
             <input
               id="lorem-html-tags"
               type="checkbox"
-              class="w-4 h-4 rounded border-[var(--color-border)] bg-[var(--color-canvas)] text-[var(--color-accent)] focus:ring-[#FF5722]/30 accent-[var(--color-accent)] cursor-pointer"
+              class="w-4 h-4 rounded border-[var(--color-border)] bg-[var(--color-canvas)] text-[var(--color-text)] accent-[var(--color-text)] focus:ring-0 cursor-pointer"
             />
-            <span>Wrap in HTML <code class="px-1 py-0.5 bg-[var(--color-canvas)] rounded text-[var(--color-accent)] font-mono text-[11px]">&lt;p&gt;</code> tags</span>
+            <span>Wrap in HTML <code class="px-1 py-0.5 bg-[var(--color-canvas)] rounded text-[var(--color-text)] font-mono text-[11px]">&lt;p&gt;</code> tags</span>
           </label>
         </div>
 
@@ -146,7 +146,7 @@ import {
             id="lorem-seed-input"
             type="number"
             placeholder="e.g. 12345 (Leave empty for random)"
-            class="w-full px-3.5 py-2 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-xs font-mono text-[var(--color-text)] placeholder:text-[var(--color-text-subtle)] focus:outline-none focus:border-[var(--color-accent)]"
+            class="w-full px-3.5 py-2 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-xs font-mono text-[var(--color-text)] placeholder:text-[var(--color-text-subtle)] focus:outline-none focus:border-[var(--color-border-strong)]"
           />
         </div>
       </div>
@@ -157,77 +157,77 @@ import {
       <div id="section-dummy-controls" class="p-5 sm:p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] space-y-5 hidden">
         <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
           <div class="text-sm font-mono font-semibold uppercase tracking-wider text-[var(--color-text)] flex items-center gap-2">
-            <Database class="w-4 h-4 text-[var(--color-accent)]" width="16" height="16" />
+            <Database class="w-4 h-4 text-[var(--color-text-muted)]" width="16" height="16" />
             <span>Dummy Data Fields</span>
           </div>
-          <span class="text-[11px] font-mono text-[#FF5722]/90 bg-[var(--color-accent)]/10 px-2.5 py-0.5 rounded border border-[#FF5722]/20">Select Types</span>
+          <span class="text-[11px] font-mono text-[var(--color-text-muted)] bg-[var(--color-surface-raised)] px-2.5 py-0.5 rounded border border-[var(--color-border)]">Select Types</span>
         </div>
 
         <!-- Field Selection Checkbox Chips Grid -->
         <div class="space-y-2">
           <div class="flex justify-between items-center text-xs">
             <label class="font-medium text-[var(--color-text-muted)]">Data Fields to Include</label>
-            <button id="btn-select-all-fields" type="button" class="text-[11px] font-mono text-[var(--color-accent)] hover:underline">Select All</button>
+            <button id="btn-select-all-fields" type="button" class="text-[11px] font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:underline">Select All</button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <label class="flex items-center gap-2.5 p-2.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] cursor-pointer hover:border-[var(--color-border-strong)] transition-colors">
-              <input type="checkbox" data-dummy-field="name" checked class="w-4 h-4 accent-[var(--color-accent)] rounded border-[var(--color-border)]" />
-              <User class="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" width="14" height="14" />
+              <input type="checkbox" data-dummy-field="name" checked class="w-4 h-4 accent-[var(--color-text)] rounded border-[var(--color-border)]" />
+              <User class="w-3.5 h-3.5 text-[var(--color-text-muted)] shrink-0" width="14" height="14" />
               <span class="text-[var(--color-text)]">Full Name</span>
             </label>
 
             <label class="flex items-center gap-2.5 p-2.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] cursor-pointer hover:border-[var(--color-border-strong)] transition-colors">
-              <input type="checkbox" data-dummy-field="email" checked class="w-4 h-4 accent-[var(--color-accent)] rounded border-[var(--color-border)]" />
-              <Mail class="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" width="14" height="14" />
+              <input type="checkbox" data-dummy-field="email" checked class="w-4 h-4 accent-[var(--color-text)] rounded border-[var(--color-border)]" />
+              <Mail class="w-3.5 h-3.5 text-[var(--color-text-muted)] shrink-0" width="14" height="14" />
               <span class="text-[var(--color-text)]">Email Address</span>
             </label>
 
             <label class="flex items-center gap-2.5 p-2.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] cursor-pointer hover:border-[var(--color-border-strong)] transition-colors">
-              <input type="checkbox" data-dummy-field="phone" checked class="w-4 h-4 accent-[var(--color-accent)] rounded border-[var(--color-border)]" />
-              <Phone class="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" width="14" height="14" />
+              <input type="checkbox" data-dummy-field="phone" checked class="w-4 h-4 accent-[var(--color-text)] rounded border-[var(--color-border)]" />
+              <Phone class="w-3.5 h-3.5 text-[var(--color-text-muted)] shrink-0" width="14" height="14" />
               <span class="text-[var(--color-text)]">Phone Number</span>
             </label>
 
             <label class="flex items-center gap-2.5 p-2.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] cursor-pointer hover:border-[var(--color-border-strong)] transition-colors">
-              <input type="checkbox" data-dummy-field="address" class="w-4 h-4 accent-[var(--color-accent)] rounded border-[var(--color-border)]" />
-              <MapPin class="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" width="14" height="14" />
+              <input type="checkbox" data-dummy-field="address" class="w-4 h-4 accent-[var(--color-text)] rounded border-[var(--color-border)]" />
+              <MapPin class="w-3.5 h-3.5 text-[var(--color-text-muted)] shrink-0" width="14" height="14" />
               <span class="text-[var(--color-text)]">Street Address</span>
             </label>
 
             <label class="flex items-center gap-2.5 p-2.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] cursor-pointer hover:border-[var(--color-border-strong)] transition-colors">
-              <input type="checkbox" data-dummy-field="company" class="w-4 h-4 accent-[var(--color-accent)] rounded border-[var(--color-border)]" />
-              <Building2 class="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" width="14" height="14" />
+              <input type="checkbox" data-dummy-field="company" class="w-4 h-4 accent-[var(--color-text)] rounded border-[var(--color-border)]" />
+              <Building2 class="w-3.5 h-3.5 text-[var(--color-text-muted)] shrink-0" width="14" height="14" />
               <span class="text-[var(--color-text)]">Company Name</span>
             </label>
 
             <label class="flex items-center gap-2.5 p-2.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] cursor-pointer hover:border-[var(--color-border-strong)] transition-colors">
-              <input type="checkbox" data-dummy-field="jobTitle" class="w-4 h-4 accent-[var(--color-accent)] rounded border-[var(--color-border)]" />
-              <Briefcase class="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" width="14" height="14" />
+              <input type="checkbox" data-dummy-field="jobTitle" class="w-4 h-4 accent-[var(--color-text)] rounded border-[var(--color-border)]" />
+              <Briefcase class="w-3.5 h-3.5 text-[var(--color-text-muted)] shrink-0" width="14" height="14" />
               <span class="text-[var(--color-text)]">Job Title</span>
             </label>
 
             <label class="flex items-center gap-2.5 p-2.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] cursor-pointer hover:border-[var(--color-border-strong)] transition-colors">
-              <input type="checkbox" data-dummy-field="date" class="w-4 h-4 accent-[var(--color-accent)] rounded border-[var(--color-border)]" />
-              <Calendar class="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" width="14" height="14" />
+              <input type="checkbox" data-dummy-field="date" class="w-4 h-4 accent-[var(--color-text)] rounded border-[var(--color-border)]" />
+              <Calendar class="w-3.5 h-3.5 text-[var(--color-text-muted)] shrink-0" width="14" height="14" />
               <span class="text-[var(--color-text)]">Random Date</span>
             </label>
 
             <label class="flex items-center gap-2.5 p-2.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] cursor-pointer hover:border-[var(--color-border-strong)] transition-colors">
-              <input type="checkbox" data-dummy-field="uuid" class="w-4 h-4 accent-[var(--color-accent)] rounded border-[var(--color-border)]" />
-              <Key class="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" width="14" height="14" />
+              <input type="checkbox" data-dummy-field="uuid" class="w-4 h-4 accent-[var(--color-text)] rounded border-[var(--color-border)]" />
+              <Key class="w-3.5 h-3.5 text-[var(--color-text-muted)] shrink-0" width="14" height="14" />
               <span class="text-[var(--color-text)]">UUID (v4)</span>
             </label>
 
             <label class="flex items-center gap-2.5 p-2.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] cursor-pointer hover:border-[var(--color-border-strong)] transition-colors">
-              <input type="checkbox" data-dummy-field="randomNumber" class="w-4 h-4 accent-[var(--color-accent)] rounded border-[var(--color-border)]" />
-              <Hash class="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" width="14" height="14" />
+              <input type="checkbox" data-dummy-field="randomNumber" class="w-4 h-4 accent-[var(--color-text)] rounded border-[var(--color-border)]" />
+              <Hash class="w-3.5 h-3.5 text-[var(--color-text-muted)] shrink-0" width="14" height="14" />
               <span class="text-[var(--color-text)]">Random Number</span>
             </label>
 
             <label class="flex items-center gap-2.5 p-2.5 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] cursor-pointer hover:border-[var(--color-border-strong)] transition-colors">
-              <input type="checkbox" data-dummy-field="booleanValue" class="w-4 h-4 accent-[var(--color-accent)] rounded border-[var(--color-border)]" />
-              <ToggleLeft class="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" width="14" height="14" />
+              <input type="checkbox" data-dummy-field="booleanValue" class="w-4 h-4 accent-[var(--color-text)] rounded border-[var(--color-border)]" />
+              <ToggleLeft class="w-3.5 h-3.5 text-[var(--color-text-muted)] shrink-0" width="14" height="14" />
               <span class="text-[var(--color-text)]">Boolean (True/False)</span>
             </label>
           </div>
@@ -240,7 +240,7 @@ import {
           <div id="dummy-date-opts" class="grid grid-cols-2 gap-2 text-xs">
             <div class="space-y-1">
               <label class="text-[11px] font-mono text-[var(--color-text-muted)]">Date Format</label>
-              <select id="dummy-date-format" class="w-full p-2 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-control)] text-xs font-mono text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)]">
+              <select id="dummy-date-format" class="w-full p-2 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-control)] text-xs font-mono text-[var(--color-text)] focus:outline-none focus:border-[var(--color-border-strong)]">
                 <option value="YYYY-MM-DD">YYYY-MM-DD</option>
                 <option value="DD/MM/YYYY">DD/MM/YYYY</option>
                 <option value="MM/DD/YYYY">MM/DD/YYYY</option>
@@ -278,7 +278,7 @@ import {
               min="1"
               max="1000"
               value="10"
-              class="w-full px-3.5 py-2 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-xs font-mono text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)]"
+              class="w-full px-3.5 py-2 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-xs font-mono text-[var(--color-text)] focus:outline-none focus:border-[var(--color-border-strong)]"
             />
           </div>
 
@@ -286,7 +286,7 @@ import {
             <label for="dummy-output-format" class="text-xs font-medium text-[var(--color-text-muted)]">Output Format</label>
             <select
               id="dummy-output-format"
-              class="w-full px-3.5 py-2 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-xs font-mono text-[var(--color-accent)] focus:outline-none focus:border-[var(--color-accent)] cursor-pointer"
+              class="w-full px-3.5 py-2 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-xs font-mono text-[var(--color-text)] focus:outline-none focus:border-[var(--color-border-strong)] cursor-pointer"
             >
               <option value="json">JSON (Array of Objects)</option>
               <option value="csv">CSV (Comma-Separated)</option>
@@ -308,7 +308,7 @@ import {
             id="dummy-seed-input"
             type="number"
             placeholder="e.g. 9999 (Leave empty for random)"
-            class="w-full px-3.5 py-2 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-xs font-mono text-[var(--color-text)] placeholder:text-[var(--color-text-subtle)] focus:outline-none focus:border-[var(--color-accent)]"
+            class="w-full px-3.5 py-2 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-xs font-mono text-[var(--color-text)] placeholder:text-[var(--color-text-subtle)] focus:outline-none focus:border-[var(--color-border-strong)]"
           />
         </div>
       </div>
@@ -322,7 +322,7 @@ import {
         <!-- Workspace Header & Action Buttons -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-border)] pb-4">
           <div class="flex items-center gap-2.5">
-            <div class="p-2 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[#FF5722]/20 text-[var(--color-accent)]">
+            <div class="p-2 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)]">
               <Sparkles class="w-4 h-4" width="16" height="16" />
             </div>
             <div>
@@ -339,7 +339,7 @@ import {
               class="flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text)] hover:text-[var(--color-text)] text-xs font-mono font-medium transition-all border border-[var(--color-border)]"
               title="Generate new variation"
             >
-              <RefreshCw class="w-3.5 h-3.5 text-[var(--color-accent)]" width="14" height="14" />
+              <RefreshCw class="w-3.5 h-3.5 text-[var(--color-text-muted)]" width="14" height="14" />
               <span>Regenerate</span>
             </button>
 
@@ -350,7 +350,7 @@ import {
               title="Copy to clipboard"
             >
               <Copy id="copy-icon" class="w-3.5 h-3.5" width="14" height="14" />
-              <Check id="check-icon" class="w-3.5 h-3.5 hidden text-[var(--color-text)]" width="14" height="14" />
+              <Check id="check-icon" class="w-3.5 h-3.5 hidden" width="14" height="14" />
               <span id="copy-btn-text">Copy</span>
             </button>
 
@@ -360,15 +360,15 @@ import {
               class="flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text)] hover:text-[var(--color-text)] text-xs font-mono font-medium transition-all border border-[var(--color-border)]"
               title="Download file"
             >
-              <Download class="w-3.5 h-3.5 text-[var(--color-accent)]" width="14" height="14" />
+              <Download class="w-3.5 h-3.5 text-[var(--color-text-muted)]" width="14" height="14" />
               <span id="export-btn-label">Export .txt</span>
             </button>
           </div>
         </div>
 
         <!-- Inline Validation Warning Box (Hidden unless invalid input or count capped) -->
-        <div id="validation-warning" class="hidden p-3 bg-[var(--color-accent)]/10 border border-[var(--color-accent)] rounded-[var(--radius-card)] flex items-center gap-3 text-xs text-[var(--color-accent)] font-mono">
-          <AlertTriangle class="w-4 h-4 text-[var(--color-accent)] shrink-0" width="16" height="16" />
+        <div id="validation-warning" class="hidden p-3 bg-[var(--color-warning-bg)] border border-[var(--color-warning-border)] rounded-[var(--radius-card)] flex items-center gap-3 text-xs text-[var(--color-warning)] font-mono">
+          <AlertTriangle class="w-4 h-4 text-[var(--color-warning)] shrink-0" width="16" height="16" />
           <span id="validation-warning-text">Count capped at 1,000 items to protect browser performance.</span>
         </div>
 
@@ -379,7 +379,7 @@ import {
             readonly
             spellcheck="false"
             placeholder="Generated text will appear here..."
-            class="w-full flex-1 p-4 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] font-mono text-xs text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)] resize-none leading-relaxed selection:bg-[#FF5722]/30 selection:text-white"
+            class="w-full flex-1 p-4 bg-[var(--color-canvas)] border border-[var(--color-border)] rounded-[var(--radius-card)] font-mono text-xs text-[var(--color-text)] focus:outline-none focus:border-[var(--color-border-strong)] resize-none leading-relaxed selection:bg-[var(--color-surface-hover)] selection:text-[var(--color-text)]"
           ></textarea>
         </div>
 
@@ -458,14 +458,14 @@ import {
     function setTab(tab: 'lorem' | 'dummy') {
       activeTab = tab;
       if (tab === 'lorem') {
-        tabBtnLorem.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 bg-[var(--color-accent)]/20 border border-[var(--color-accent)]/30 text-[var(--color-accent)] shadow-sm";
-        tabBtnDummy.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-raised)]";
+        tabBtnLorem.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all duration-200 bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] text-[var(--color-text)]";
+        tabBtnDummy.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all duration-200 text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]";
         
         sectionLoremControls.classList.remove('hidden');
         sectionDummyControls.classList.add('hidden');
       } else {
-        tabBtnDummy.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 bg-[var(--color-accent)]/20 border border-[var(--color-accent)]/30 text-[var(--color-accent)] shadow-sm";
-        tabBtnLorem.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-raised)]";
+        tabBtnDummy.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all duration-200 bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] text-[var(--color-text)]";
+        tabBtnLorem.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all duration-200 text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]";
 
         sectionDummyControls.classList.remove('hidden');
         sectionLoremControls.classList.add('hidden');

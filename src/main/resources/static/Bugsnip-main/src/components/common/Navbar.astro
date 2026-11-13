@@ -91,7 +91,7 @@ const isToolsActive = toolCategories.some((cat) => isRouteActive(cat.href));
 
 <header
   id="common-site-navbar"
-  class="sticky top-0 z-40 w-full border-b border-[var(--color-border)] bg-[var(--color-canvas)]/90 backdrop-blur-md transition-colors"
+  class="sticky top-0 z-40 w-full border-b border-[var(--color-border)] bg-[var(--color-bg-navbar)] transition-colors"
 >
   <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4">
     <!-- Left: Logo Mark (unchanged) -->
@@ -117,7 +117,7 @@ const isToolsActive = toolCategories.some((cat) => isRouteActive(cat.href));
             class={`inline-flex items-center justify-center whitespace-nowrap ${link.widthClass} h-9 px-3 text-sm font-medium rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
               active
                 ? 'text-[var(--color-accent)] bg-[var(--color-accent-subtle)] border-[var(--color-accent)]/25'
-                : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5 border-transparent'
+                : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-raised)] border-transparent'
             }`}
           >
             {link.label}
@@ -136,7 +136,7 @@ const isToolsActive = toolCategories.some((cat) => isRouteActive(cat.href));
           class={`w-[88px] h-9 px-3 text-sm font-medium rounded-md border transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
             isToolsActive
               ? 'text-[var(--color-accent)] bg-[var(--color-accent-subtle)] border-[var(--color-accent)]/25'
-              : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5 border-transparent'
+              : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-raised)] border-transparent'
           }`}
         >
           <span>Tools</span>
@@ -170,7 +170,7 @@ const isToolsActive = toolCategories.some((cat) => isRouteActive(cat.href));
                   class={`group/item flex items-center gap-3 px-3 py-2.5 rounded-lg border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
                     catActive
                       ? 'bg-[var(--color-accent-subtle)] border-[var(--color-accent)]/25 text-[var(--color-text)]'
-                      : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5'
+                      : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]'
                   }`}
                 >
                   <Icon
@@ -267,7 +267,7 @@ const isToolsActive = toolCategories.some((cat) => isRouteActive(cat.href));
             aria-expanded="false"
             aria-controls="user-menu-dropdown"
             aria-label={`${initialDisplayName} account menu`}
-            class="relative inline-flex items-center justify-center w-9 h-9 rounded-full overflow-hidden bg-[#FF5722] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] text-xs font-semibold tracking-wide select-none cursor-pointer hover:ring-2 hover:ring-[#FF5722]/75 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-canvas)] transition-colors duration-150 shrink-0"
+            class="relative inline-flex items-center justify-center w-9 h-9 rounded-full overflow-hidden bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] text-xs font-semibold tracking-wide select-none cursor-pointer hover:ring-2 hover:ring-[var(--color-accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-canvas)] transition-colors duration-150 shrink-0"
           >
             <img
               id="common-nav-user-avatar-img"
@@ -308,7 +308,7 @@ const isToolsActive = toolCategories.some((cat) => isRouteActive(cat.href));
                     href={item.href}
                     role="menuitem"
                     data-user-menu-item
-                    class="flex items-center gap-2.5 w-full px-2.5 py-2 text-sm text-[var(--color-text)] hover:bg-white/5 focus:bg-white/5 rounded-lg transition-colors focus:outline-none"
+                    class="flex items-center gap-2.5 w-full px-2.5 py-2 text-sm text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] focus:bg-[var(--color-surface-hover)] rounded-lg transition-colors focus:outline-none"
                   >
                     <Icon size={16} strokeWidth={1.5} className="text-[var(--color-text-muted)] shrink-0" aria-hidden="true" />
                     <span>{item.label}</span>
@@ -379,7 +379,7 @@ const isToolsActive = toolCategories.some((cat) => isRouteActive(cat.href));
           class={`flex items-center justify-between w-full min-h-[46px] px-3 py-2.5 rounded-md text-sm font-medium border transition-colors ${
             active
               ? 'text-[var(--color-accent)] bg-[var(--color-accent-subtle)] border-[var(--color-accent)]/25'
-              : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5 border-transparent'
+              : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-raised)] border-transparent'
           }`}
         >
           <span>{link.label}</span>
@@ -398,7 +398,7 @@ const isToolsActive = toolCategories.some((cat) => isRouteActive(cat.href));
         class={`flex items-center justify-between w-full min-h-[46px] px-3 py-2.5 rounded-md text-sm font-medium border transition-colors cursor-pointer ${
           isToolsActive
             ? 'text-[var(--color-accent)] bg-[var(--color-accent-subtle)] border-[var(--color-accent)]/25'
-            : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5 border-transparent'
+            : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-raised)] border-transparent'
         }`}
       >
         <span>Tools</span>
@@ -426,7 +426,7 @@ const isToolsActive = toolCategories.some((cat) => isRouteActive(cat.href));
               class={`flex items-center gap-3 w-full min-h-[46px] px-3 py-2 rounded-lg border transition-colors ${
                 catActive
                   ? 'bg-[var(--color-accent-subtle)] border-[var(--color-accent)]/25 text-[var(--color-text)]'
-                  : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-white/5'
+                  : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-raised)]'
               }`}
             >
               <Icon
@@ -490,7 +490,7 @@ const isToolsActive = toolCategories.some((cat) => isRouteActive(cat.href));
         class="bugsnip-auth-in flex-col gap-2 w-full rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] p-3"
       >
         <div class="flex items-center gap-3 px-1 pb-2 border-b border-[var(--color-border)]">
-          <div class="w-9 h-9 rounded-full overflow-hidden bg-[#FF5722] text-[var(--color-on-accent)] text-xs font-semibold flex items-center justify-center shrink-0">
+          <div class="w-9 h-9 rounded-full overflow-hidden bg-[var(--color-accent)] text-[var(--color-on-accent)] text-xs font-semibold flex items-center justify-center shrink-0">
             <img
               id="mobile-nav-user-avatar-img"
               alt=""
@@ -514,7 +514,7 @@ const isToolsActive = toolCategories.some((cat) => isRouteActive(cat.href));
               <a
                 href={item.href}
                 data-mobile-nav-link
-                class="flex items-center gap-2.5 w-full min-h-[44px] px-3 py-2 rounded-lg text-sm text-[var(--color-text)] hover:bg-white/5 transition-colors"
+                class="flex items-center gap-2.5 w-full min-h-[44px] px-3 py-2 rounded-lg text-sm text-[var(--color-text)] hover:bg-[var(--color-surface-hover)] transition-colors"
               >
                 <Icon size={16} strokeWidth={1.5} className="text-[var(--color-text-muted)] shrink-0" aria-hidden="true" />
                 <span>{item.label}</span>
@@ -775,13 +775,13 @@ const isToolsActive = toolCategories.some((cat) => isRouteActive(cat.href));
         userMenuPanel.inert = false;
         userMenuPanel.classList.remove('opacity-0', 'scale-95', 'invisible', 'pointer-events-none');
         userMenuPanel.classList.add('opacity-100', 'scale-100', 'visible', 'pointer-events-auto');
-        userMenuTrigger.classList.add('ring-[#FF5722]/80', 'shadow-[0_0_16px_rgba(255,87,34,0.45)]');
+        userMenuTrigger.classList.add('ring-2', 'ring-[var(--color-accent)]');
       } else {
         if (returnFocus) userMenuTrigger.focus();
         userMenuPanel.inert = true;
         userMenuPanel.classList.remove('opacity-100', 'scale-100', 'visible', 'pointer-events-auto');
         userMenuPanel.classList.add('opacity-0', 'scale-95', 'invisible', 'pointer-events-none');
-        userMenuTrigger.classList.remove('ring-[#FF5722]/80', 'shadow-[0_0_16px_rgba(255,87,34,0.45)]');
+        userMenuTrigger.classList.remove('ring-2', 'ring-[var(--color-accent)]');
       }
     }
 

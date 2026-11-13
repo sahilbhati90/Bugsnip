@@ -16,6 +16,7 @@ public class UserResponse {
     private Long id;
     private String name;
     private String email;
+    private String avatarUrl;
     private AuthProvider provider;
     private boolean emailVerified;
 
@@ -23,10 +24,14 @@ public class UserResponse {
         if (user == null) {
             return null;
         }
+        String effectiveName = (user.getDisplayName() != null && !user.getDisplayName().isBlank())
+                ? user.getDisplayName()
+                : user.getName();
         return UserResponse.builder()
                 .id(user.getId())
-                .name(user.getName())
+                .name(effectiveName)
                 .email(user.getEmail())
+                .avatarUrl(user.getAvatarUrl())
                 .provider(user.getProvider())
                 .emailVerified(user.isEmailVerified())
                 .build();

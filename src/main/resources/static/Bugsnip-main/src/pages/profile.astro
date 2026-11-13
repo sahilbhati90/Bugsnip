@@ -1,18 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import AccountPlaceholderPage from '../components/common/AccountPlaceholderPage.astro';
+import ProfileWorkspace from '../components/profile/ProfileWorkspace';
 ---
 
 <Layout
   title="My Profile | Bugsnip"
-  description="Manage your Bugsnip account profile."
+  description="Manage your Bugsnip account profile, bio, and academic details."
   canonicalUrl="https://bugsnip.com/profile"
   robots="noindex"
 >
-  <AccountPlaceholderPage
-    heading="My Profile"
-    description="Your account profile view is coming soon."
-    icon="profile"
-  />
+  <ProfileWorkspace client:load />
 </Layout>
-

@@ -43,7 +43,7 @@ import {
             <h2 class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] tracking-tight">
               Flip Image Online
             </h2>
-            <span class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[10px] font-mono font-semibold text-[var(--color-accent)] uppercase tracking-wider">
+            <span class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[10px] font-mono font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
               Horizontal • Vertical • Mirror
             </span>
           </div>
@@ -56,7 +56,7 @@ import {
       <!-- Header Action / Info Badges -->
       <div class="flex items-center gap-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)] font-mono">
-          <ShieldCheck size={14} className="text-emerald-400" />
+          <ShieldCheck size={14} className="text-[var(--color-text-muted)]" />
           <span>100% Client-Side</span>
         </div>
 
@@ -65,7 +65,7 @@ import {
           type="button"
           class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer"
         >
-          <RotateCcw size={13} className="text-[var(--color-accent)]" />
+          <RotateCcw size={13} className="text-[var(--color-text-muted)]" />
           <span>Upload Another Image</span>
         </button>
       </div>
@@ -76,13 +76,13 @@ import {
   <!-- Inline Error / Alert Banner -->
   <div 
     id="error-banner" 
-    class="hidden p-4 rounded-[var(--radius-card)] bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
+    class="hidden p-4 rounded-[var(--radius-card)] bg-[var(--color-error-subtle)] border border-[var(--color-error-border)] text-[var(--color-error)] text-xs font-mono flex items-center justify-between gap-3 animate-fadeIn"
   >
     <div class="flex items-center gap-3">
-      <AlertCircle size={18} className="shrink-0 text-red-400" />
+      <AlertCircle size={18} className="shrink-0 text-[var(--color-error)]" />
       <span id="error-message">Invalid file type. Please upload a valid PNG, JPG, JPEG, or WebP image.</span>
     </div>
-    <button id="dismiss-error-btn" type="button" class="text-red-400 hover:text-[var(--color-text)] p-1 cursor-pointer">
+    <button id="dismiss-error-btn" type="button" class="text-[var(--color-error)] hover:text-[var(--color-text)] p-1 cursor-pointer">
       ✕
     </button>
   </div>
@@ -90,7 +90,7 @@ import {
   <!-- Drag-and-Drop Upload Dropzone -->
   <div 
     id="dropzone" 
-    class="relative p-10 sm:p-14 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all cursor-pointer group text-center space-y-4 overflow-hidden"
+    class="relative p-10 sm:p-14 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] transition-all cursor-pointer group text-center space-y-4 overflow-hidden"
   >
     <input 
       type="file" 
@@ -129,7 +129,7 @@ import {
       <button 
         id="demo-photo-btn"
         type="button" 
-        class="inline-flex items-center gap-1.5 text-xs text-[var(--color-accent)] hover:text-[var(--color-accent)] hover:underline font-mono cursor-pointer"
+        class="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:underline font-mono cursor-pointer"
       >
         <Sparkles size={12} />
         <span>Try with sample graphic</span>
@@ -139,7 +139,7 @@ import {
 
   <!-- Loading Spinner -->
   <div id="loading-indicator" class="hidden py-12 text-center space-y-3">
-    <div class="w-10 h-10 border-3 border-[var(--color-accent)] border-t-transparent rounded-full animate-spin mx-auto"></div>
+    <div class="w-10 h-10 border-3 border-[var(--color-border-strong)] border-t-[var(--color-text)] rounded-full animate-spin mx-auto"></div>
     <p class="text-xs font-mono text-[var(--color-text-muted)]">Validating image data & initializing canvas...</p>
   </div>
 
@@ -153,12 +153,12 @@ import {
       <div class="p-5 rounded-[var(--radius-panel)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4">
         <div class="flex items-center justify-between px-1 py-1 border-b border-[var(--color-border)]">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-accent)]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-text-muted)]"></span>
             <span class="text-xs font-mono text-[var(--color-text-muted)] font-semibold">Live Render Canvas</span>
           </div>
 
           <div class="flex items-center gap-2">
-            <span id="flip-status-badge" class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/15 border border-[var(--color-accent)] text-[10px] font-mono font-semibold text-[var(--color-accent)] uppercase">
+            <span id="flip-status-badge" class="px-2.5 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[10px] font-mono font-semibold text-[var(--color-text-muted)] uppercase">
               Original Orientation
             </span>
             <span id="file-info-badge" class="text-[11px] font-mono text-[var(--color-text-muted)] truncate max-w-[180px]">
@@ -200,7 +200,7 @@ import {
         
         <div class="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
           <h3 class="text-sm font-semibold text-[var(--color-text)] flex items-center gap-2">
-            <Sliders size={16} className="text-[var(--color-accent)]" /> Flip Controls
+            <Sliders size={16} className="text-[var(--color-text-muted)]" /> Flip Controls
           </h3>
           <span class="text-[11px] font-mono text-[var(--color-text-muted)]">Click to Toggle</span>
         </div>
@@ -214,7 +214,7 @@ import {
             type="button" 
             class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text)] transition-all flex flex-col items-center justify-center gap-2 group cursor-pointer"
           >
-            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)] group-hover:border-[var(--color-accent)]/40 transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] group-hover:border-[var(--color-border-strong)] transition-all">
               <FlipHorizontal size={20} />
             </div>
             <span class="text-xs font-semibold text-[var(--color-text)]">Flip Horizontal</span>
@@ -227,7 +227,7 @@ import {
             type="button" 
             class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text)] transition-all flex flex-col items-center justify-center gap-2 group cursor-pointer"
           >
-            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)] group-hover:border-[var(--color-accent)]/40 transition-all">
+            <div class="w-10 h-10 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] group-hover:border-[var(--color-border-strong)] transition-all">
               <FlipVertical size={20} />
             </div>
             <span class="text-xs font-semibold text-[var(--color-text)]">Flip Vertical</span>
@@ -252,7 +252,7 @@ import {
               type="button" 
               class="py-2 px-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all text-[11px] flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <RotateCcw size={12} className="text-[var(--color-accent)]" />
+              <RotateCcw size={12} className="text-[var(--color-text-muted)]" />
               <span>Reset Orientation</span>
             </button>
           </div>
@@ -282,9 +282,9 @@ import {
   <!-- Download Toast -->
   <div 
     id="download-toast"
-    class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-accent)] text-[var(--color-accent)] text-xs font-mono flex items-center gap-2.5 animate-fadeIn"
+    class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-success-border)] text-[var(--color-success)] text-xs font-mono flex items-center gap-2.5 animate-fadeIn shadow-[var(--shadow-overlay)]"
   >
-    <CheckCircle2 size={16} className="text-[var(--color-accent)]" />
+    <CheckCircle2 size={16} className="text-[var(--color-success)]" />
     <span>Flipped image saved to downloads!</span>
   </div>
 
@@ -351,17 +351,17 @@ import {
     // Drag & Drop events
     dropzone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropzone.classList.add('border-[var(--color-accent)]', 'bg-white/5');
+      dropzone.classList.add('border-[var(--color-border-strong)]', 'bg-[var(--color-surface-hover)]');
     });
 
     dropzone.addEventListener('dragleave', (e) => {
       e.preventDefault();
-      dropzone.classList.remove('border-[var(--color-accent)]', 'bg-white/5');
+      dropzone.classList.remove('border-[var(--color-border-strong)]', 'bg-[var(--color-surface-hover)]');
     });
 
     dropzone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropzone.classList.remove('border-[var(--color-accent)]', 'bg-white/5');
+      dropzone.classList.remove('border-[var(--color-border-strong)]', 'bg-[var(--color-surface-hover)]');
       if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
         processFile(e.dataTransfer.files[0]);
       }
@@ -504,31 +504,31 @@ import {
   function updateFlipUI() {
     // Horizontal Toggle UI
     if (isFlipH) {
-      toggleFlipHBtn.classList.add('bg-[var(--color-accent)]/15', 'border-[var(--color-accent)]/50');
-      toggleFlipHBtn.classList.remove('bg-white/5', 'border-white/10');
+      toggleFlipHBtn.classList.add('bg-[var(--color-surface-hover)]', 'border-[var(--color-border-strong)]');
+      toggleFlipHBtn.classList.remove('bg-[var(--color-surface-raised)]', 'border-[var(--color-border)]');
       labelFlipHState.textContent = 'Active (H)';
-      labelFlipHState.classList.add('text-[var(--color-accent)]', 'font-semibold');
+      labelFlipHState.classList.add('text-[var(--color-text)]', 'font-semibold');
       labelFlipHState.classList.remove('text-[var(--color-text-muted)]');
     } else {
-      toggleFlipHBtn.classList.remove('bg-[var(--color-accent)]/15', 'border-[var(--color-accent)]/50');
-      toggleFlipHBtn.classList.add('bg-white/5', 'border-white/10');
+      toggleFlipHBtn.classList.remove('bg-[var(--color-surface-hover)]', 'border-[var(--color-border-strong)]');
+      toggleFlipHBtn.classList.add('bg-[var(--color-surface-raised)]', 'border-[var(--color-border)]');
       labelFlipHState.textContent = 'Off';
-      labelFlipHState.classList.remove('text-[var(--color-accent)]', 'font-semibold');
+      labelFlipHState.classList.remove('text-[var(--color-text)]', 'font-semibold');
       labelFlipHState.classList.add('text-[var(--color-text-muted)]');
     }
 
     // Vertical Toggle UI
     if (isFlipV) {
-      toggleFlipVBtn.classList.add('bg-[var(--color-accent)]/15', 'border-[var(--color-accent)]/50');
-      toggleFlipVBtn.classList.remove('bg-white/5', 'border-white/10');
+      toggleFlipVBtn.classList.add('bg-[var(--color-surface-hover)]', 'border-[var(--color-border-strong)]');
+      toggleFlipVBtn.classList.remove('bg-[var(--color-surface-raised)]', 'border-[var(--color-border)]');
       labelFlipVState.textContent = 'Active (V)';
-      labelFlipVState.classList.add('text-[var(--color-accent)]', 'font-semibold');
+      labelFlipVState.classList.add('text-[var(--color-text)]', 'font-semibold');
       labelFlipVState.classList.remove('text-[var(--color-text-muted)]');
     } else {
-      toggleFlipVBtn.classList.remove('bg-[var(--color-accent)]/15', 'border-[var(--color-accent)]/50');
-      toggleFlipVBtn.classList.add('bg-white/5', 'border-white/10');
+      toggleFlipVBtn.classList.remove('bg-[var(--color-surface-hover)]', 'border-[var(--color-border-strong)]');
+      toggleFlipVBtn.classList.add('bg-[var(--color-surface-raised)]', 'border-[var(--color-border)]');
       labelFlipVState.textContent = 'Off';
-      labelFlipVState.classList.remove('text-[var(--color-accent)]', 'font-semibold');
+      labelFlipVState.classList.remove('text-[var(--color-text)]', 'font-semibold');
       labelFlipVState.classList.add('text-[var(--color-text-muted)]');
     }
 

@@ -36,7 +36,7 @@ import {
       <div>
         <h2 class="text-lg font-semibold text-[var(--color-text)] tracking-tight flex items-center gap-2" id="tool-title">
           Live Text & Word Counter
-          <span class="px-2 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-400 font-semibold uppercase">Real-Time</span>
+          <span class="px-2 py-0.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[10px] font-mono text-[var(--color-text-muted)] font-semibold uppercase">Real-Time</span>
         </h2>
         <p class="text-xs text-[var(--color-text-muted)]">Instant client-side word, sentence, and Unicode character statistics.</p>
       </div>
@@ -52,7 +52,7 @@ import {
         type="button" 
         class="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer"
       >
-        <FileText size={14} stroke-width={1.5} class="text-emerald-400" aria-hidden="true" />
+        <FileText size={14} stroke-width={1.5} class="text-[var(--color-text-muted)]" aria-hidden="true" />
         <span>Sample Text</span>
       </button>
 
@@ -63,7 +63,7 @@ import {
         class="inline-flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-xs font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer"
         title="Export text analysis report as TXT"
       >
-        <Download size={14} stroke-width={1.5} class="text-blue-400" aria-hidden="true" />
+        <Download size={14} stroke-width={1.5} class="text-[var(--color-text-muted)]" aria-hidden="true" />
         <span>Export .txt</span>
       </button>
 
@@ -71,10 +71,10 @@ import {
       <button 
         id="copy-text-btn" 
         type="button" 
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-card)] bg-[var(--color-accent)]/20 hover:bg-emerald-500/30 border border-[var(--color-accent)] text-xs font-semibold text-emerald-400 transition-all cursor-pointer relative"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-xs font-semibold text-[var(--color-on-accent)] transition-all cursor-pointer relative"
       >
         <Copy id="copy-icon" class="w-3.5 h-3.5" size={14} stroke-width={1.5} aria-hidden="true" />
-        <Check id="check-icon" class="w-3.5 h-3.5 hidden text-emerald-300" size={14} stroke-width={1.5} aria-hidden="true" />
+        <Check id="check-icon" class="w-3.5 h-3.5 hidden text-[var(--color-on-accent)]" size={14} stroke-width={1.5} aria-hidden="true" />
         <span id="copy-btn-text">Copy Text</span>
       </button>
 
@@ -82,7 +82,7 @@ import {
       <button 
         id="clear-text-btn" 
         type="button" 
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-card)] bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-xs font-semibold text-red-400 transition-all cursor-pointer"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-error-bg)] border border-[var(--color-border)] hover:border-[var(--color-error)]/30 text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-error)] transition-all cursor-pointer"
       >
         <Trash2 size={14} stroke-width={1.5} aria-hidden="true" />
         <span>Clear</span>
@@ -94,10 +94,10 @@ import {
   <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" id="stats-grid">
     
     <!-- Card 1: Words (Featured) -->
-    <div class="p-4 sm:p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-accent)] relative overflow-hidden transition-all hover:border-[var(--color-accent)] group" id="stat-card-words">
+    <div class="p-4 sm:p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] relative overflow-hidden transition-all hover:border-[var(--color-border-strong)] group" id="stat-card-words">
       <div class="flex items-center justify-between text-[var(--color-text-muted)] mb-2">
-        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400">Words</span>
-        <AlignLeft size={16} stroke-width={1.5} class="text-emerald-400/70" aria-hidden="true" />
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Words</span>
+        <AlignLeft size={16} stroke-width={1.5} class="text-[var(--color-text-muted)]" aria-hidden="true" />
       </div>
       <div class="text-2xl sm:text-4xl font-semibold text-[var(--color-text)] tracking-tight font-mono transition-transform" id="stat-words">0</div>
       <p class="text-[11px] text-[var(--color-text-muted)] mt-1 font-mono">Word count</p>
@@ -107,7 +107,7 @@ import {
     <div class="p-4 sm:p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] relative overflow-hidden transition-all hover:border-[var(--color-border-strong)] group" id="stat-card-chars-with">
       <div class="flex items-center justify-between text-[var(--color-text-muted)] mb-2">
         <span class="text-xs font-mono font-semibold uppercase tracking-wider">Chars (All)</span>
-        <Hash size={16} stroke-width={1.5} class="text-blue-400/70" aria-hidden="true" />
+        <Hash size={16} stroke-width={1.5} class="text-[var(--color-text-muted)]" aria-hidden="true" />
       </div>
       <div class="text-2xl sm:text-4xl font-semibold text-[var(--color-text)] tracking-tight font-mono transition-transform" id="stat-chars-with">0</div>
       <p class="text-[11px] text-[var(--color-text-muted)] mt-1 font-mono">Unicode length (with spaces)</p>
@@ -117,7 +117,7 @@ import {
     <div class="p-4 sm:p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] relative overflow-hidden transition-all hover:border-[var(--color-border-strong)] group" id="stat-card-chars-no">
       <div class="flex items-center justify-between text-[var(--color-text-muted)] mb-2">
         <span class="text-xs font-mono font-semibold uppercase tracking-wider">Chars (No space)</span>
-        <Zap size={16} stroke-width={1.5} class="text-[var(--color-accent)]" aria-hidden="true" />
+        <Zap size={16} stroke-width={1.5} class="text-[var(--color-text-muted)]" aria-hidden="true" />
       </div>
       <div class="text-2xl sm:text-4xl font-semibold text-[var(--color-text)] tracking-tight font-mono transition-transform" id="stat-chars-no">0</div>
       <p class="text-[11px] text-[var(--color-text-muted)] mt-1 font-mono">Excludes whitespace</p>
@@ -127,7 +127,7 @@ import {
     <div class="p-4 sm:p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] relative overflow-hidden transition-all hover:border-[var(--color-border-strong)] group" id="stat-card-sentences">
       <div class="flex items-center justify-between text-[var(--color-text-muted)] mb-2">
         <span class="text-xs font-mono font-semibold uppercase tracking-wider">Sentences</span>
-        <MessageCircle size={16} stroke-width={1.5} class="text-amber-400/70" aria-hidden="true" />
+        <MessageCircle size={16} stroke-width={1.5} class="text-[var(--color-text-muted)]" aria-hidden="true" />
       </div>
       <div class="text-2xl sm:text-4xl font-semibold text-[var(--color-text)] tracking-tight font-mono transition-transform" id="stat-sentences">0</div>
       <p class="text-[11px] text-[var(--color-text-muted)] mt-1 font-mono">Punctuated statements</p>
@@ -137,7 +137,7 @@ import {
     <div class="p-4 sm:p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] relative overflow-hidden transition-all hover:border-[var(--color-border-strong)] group" id="stat-card-lines">
       <div class="flex items-center justify-between text-[var(--color-text-muted)] mb-2">
         <span class="text-xs font-mono font-semibold uppercase tracking-wider">Lines</span>
-        <List size={16} stroke-width={1.5} class="text-cyan-400/70" aria-hidden="true" />
+        <List size={16} stroke-width={1.5} class="text-[var(--color-text-muted)]" aria-hidden="true" />
       </div>
       <div class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight font-mono transition-transform" id="stat-lines">0</div>
       <p class="text-[11px] text-[var(--color-text-muted)] mt-1 font-mono">Line breaks (\n)</p>
@@ -147,7 +147,7 @@ import {
     <div class="p-4 sm:p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] relative overflow-hidden transition-all hover:border-[var(--color-border-strong)] group" id="stat-card-paragraphs">
       <div class="flex items-center justify-between text-[var(--color-text-muted)] mb-2">
         <span class="text-xs font-mono font-semibold uppercase tracking-wider">Paragraphs</span>
-        <Newspaper size={16} stroke-width={1.5} class="text-teal-400/70" aria-hidden="true" />
+        <Newspaper size={16} stroke-width={1.5} class="text-[var(--color-text-muted)]" aria-hidden="true" />
       </div>
       <div class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] tracking-tight font-mono transition-transform" id="stat-paragraphs">0</div>
       <p class="text-[11px] text-[var(--color-text-muted)] mt-1 font-mono">Text blocks</p>
@@ -157,7 +157,7 @@ import {
     <div class="p-4 sm:p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] relative overflow-hidden transition-all hover:border-[var(--color-border-strong)] group" id="stat-card-reading">
       <div class="flex items-center justify-between text-[var(--color-text-muted)] mb-2">
         <span class="text-xs font-mono font-semibold uppercase tracking-wider">Reading Time</span>
-        <Clock size={16} stroke-width={1.5} class="text-pink-400/70" aria-hidden="true" />
+        <Clock size={16} stroke-width={1.5} class="text-[var(--color-text-muted)]" aria-hidden="true" />
       </div>
       <div class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] tracking-tight font-mono transition-transform" id="stat-reading">0 sec</div>
       <p class="text-[11px] text-[var(--color-text-muted)] mt-1 font-mono">Avg 200 WPM</p>
@@ -167,7 +167,7 @@ import {
     <div class="p-4 sm:p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] relative overflow-hidden transition-all hover:border-[var(--color-border-strong)] group" id="stat-card-speaking">
       <div class="flex items-center justify-between text-[var(--color-text-muted)] mb-2">
         <span class="text-xs font-mono font-semibold uppercase tracking-wider">Speaking Time</span>
-        <Mic size={16} stroke-width={1.5} class="text-emerald-400/70" aria-hidden="true" />
+        <Mic size={16} stroke-width={1.5} class="text-[var(--color-text-muted)]" aria-hidden="true" />
       </div>
       <div class="text-xl sm:text-2xl font-semibold text-[var(--color-text)] tracking-tight font-mono transition-transform" id="stat-speaking">0 sec</div>
       <p class="text-[11px] text-[var(--color-text-muted)] mt-1 font-mono">Avg 130 WPM</p>
@@ -179,7 +179,7 @@ import {
   <div class="p-5 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] space-y-3" id="target-goal-card">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <CheckCircle2 size={16} stroke-width={1.5} class="text-emerald-400" aria-hidden="true" />
+        <CheckCircle2 size={16} stroke-width={1.5} class="text-[var(--color-text-muted)]" aria-hidden="true" />
         <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--color-text)]">Target Word Count Goal</span>
       </div>
 
@@ -192,7 +192,7 @@ import {
           min="0" 
           step="50" 
           placeholder="e.g. 500" 
-          class="w-28 px-3 py-1.5 rounded-[var(--radius-control)] bg-black/40 border border-[var(--color-border)] text-xs text-[var(--color-text)] font-mono focus:outline-none focus:border-[var(--color-accent)] transition-colors"
+          class="w-28 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-canvas)] border border-[var(--color-border)] text-xs text-[var(--color-text)] font-mono focus:outline-none focus:border-[var(--color-border-strong)] transition-colors"
         />
         <button 
           id="reset-target-btn" 
@@ -206,7 +206,7 @@ import {
     <div class="space-y-1.5">
       <div class="flex justify-between items-center text-xs font-mono">
         <span id="target-progress-text" class="text-[var(--color-text-muted)]">Set a target goal above to track your essay limit progress.</span>
-        <span id="target-percent-text" class="font-semibold text-emerald-400">0%</span>
+        <span id="target-percent-text" class="font-semibold text-[var(--color-text)]">0%</span>
       </div>
       <div class="w-full h-2.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] overflow-hidden border border-[var(--color-border)]">
         <div id="target-progress-bar" class="h-full rounded-[var(--radius-control)] transition-all duration-300 w-0"></div>
@@ -218,16 +218,16 @@ import {
   <div class="relative rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] overflow-hidden group transition-colors duration-300" id="editor-container">
     
     <!-- Textarea Label & Top Toolbar -->
-    <div class="flex items-center justify-between px-5 py-3 bg-black/30 border-b border-[var(--color-border)] text-xs text-[var(--color-text-muted)] font-mono">
+    <div class="flex items-center justify-between px-5 py-3 bg-[var(--color-surface-raised)] border-b border-[var(--color-border)] text-xs text-[var(--color-text-muted)] font-mono">
       <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-success)]"></span>
         <span class="font-semibold text-[var(--color-text-muted)]">Input Editor</span>
         <span class="text-[11px] text-[var(--color-text-muted)] hidden sm:inline">(Type or paste your text below)</span>
       </div>
 
       <div class="flex items-center gap-3">
-        <span id="live-typing-status" class="text-[11px] text-emerald-400/80 hidden font-mono">Typing...</span>
-        <span class="text-[11px] text-[var(--color-text-muted)]">Shortcut: <kbd class="px-1.5 py-0.5 rounded bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)]">Ctrl+A</kbd></span>
+        <span id="live-typing-status" class="text-[11px] text-[var(--color-text-muted)] hidden font-mono">Typing...</span>
+        <span class="text-[11px] text-[var(--color-text-muted)]">Shortcut: <kbd class="px-1.5 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)]">Ctrl+A</kbd></span>
       </div>
     </div>
 
@@ -236,13 +236,13 @@ import {
       id="text-input-area"
       rows="12"
       placeholder="Type or paste your text here to count words, characters, sentences, lines, and reading time in real-time..."
-      class="w-full p-5 bg-transparent text-[var(--color-text)] placeholder-slate-500 font-sans text-base leading-relaxed focus:outline-none resize-y min-h-[300px] transition-colors"
+      class="w-full p-5 bg-transparent text-[var(--color-text)] placeholder:text-[var(--color-text-subtle-aa)] font-sans text-base leading-relaxed focus:outline-none resize-y min-h-[300px] transition-colors"
       aria-label="Text input area for counting words and characters"
       spellcheck="true"
     ></textarea>
 
     <!-- Bottom Status Bar inside Editor -->
-    <div class="flex flex-wrap items-center justify-between px-5 py-2.5 bg-black/40 border-t border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)]">
+    <div class="flex flex-wrap items-center justify-between px-5 py-2.5 bg-[var(--color-surface-raised)] border-t border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)]">
       <div class="flex items-center gap-4">
         <span>Cursor: <strong id="cursor-pos-indicator" class="text-[var(--color-text-muted)]">Line 1, Col 1</strong></span>
         <span class="hidden sm:inline">•</span>
@@ -250,7 +250,7 @@ import {
       </div>
 
       <div class="flex items-center gap-3">
-        <span class="text-emerald-400 flex items-center gap-1 text-[11px]">
+        <span class="text-[var(--color-text-muted)] flex items-center gap-1 text-[11px]">
           <Check size={14} stroke-width={1.5} aria-hidden="true" />
           Client-Side Active
         </span>
@@ -266,7 +266,7 @@ import {
       <div>
         <h3 class="text-base font-semibold text-[var(--color-text)] flex items-center gap-2">
           <span>Top 5 Word Frequency & Keyword Density</span>
-          <span class="px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20 text-[10px] font-mono text-blue-400 font-semibold uppercase">Excludes Stopwords</span>
+          <span class="px-2 py-0.5 rounded bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[10px] font-mono text-[var(--color-text-muted)] font-semibold uppercase">Excludes Stopwords</span>
         </h3>
         <p class="text-xs text-[var(--color-text-muted)] mt-0.5">Most repeated words excluding common fillers like "the", "is", "and".</p>
       </div>
@@ -274,7 +274,7 @@ import {
       <!-- Case Sensitivity Toggle Switch -->
       <label class="inline-flex items-center gap-2.5 cursor-pointer self-start sm:self-auto select-none">
         <input type="checkbox" id="case-sensitivity-toggle" class="sr-only peer" />
-        <div class="w-9 h-5 bg-[var(--color-surface-raised)] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[var(--color-border)] after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[var(--color-accent)] relative border border-[var(--color-border)]"></div>
+        <div class="w-9 h-5 bg-[var(--color-surface-raised)] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-[var(--color-text)] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[var(--color-text)] after:border-[var(--color-border)] after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[var(--color-accent)] relative border border-[var(--color-border)]"></div>
         <span class="text-xs font-mono text-[var(--color-text-muted)]">Case-sensitive</span>
       </label>
     </div>
@@ -290,12 +290,12 @@ import {
   <!-- Keyboard Shortcuts & Quick Info Bar -->
   <div class="p-4 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[var(--color-text-muted)]">
     <div class="flex items-center gap-2">
-      <Info size={16} stroke-width={1.5} class="text-amber-400 shrink-0" aria-hidden="true" />
+      <Info size={16} stroke-width={1.5} class="text-[var(--color-text-muted)] shrink-0" aria-hidden="true" />
       <span>Keyboard Shortcuts:</span>
     </div>
     <div class="flex flex-wrap items-center gap-4 text-[11px]">
-      <span><kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-[var(--color-border)] text-[var(--color-text-muted)]">Ctrl + A</kbd> Select All</span>
-      <span><kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-[var(--color-border)] text-[var(--color-text-muted)]">Ctrl + C</kbd> Copy Text</span>
+      <span><kbd class="px-1.5 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)]">Ctrl + A</kbd> Select All</span>
+      <span><kbd class="px-1.5 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)]">Ctrl + C</kbd> Copy Text</span>
     </div>
   </div>
 
@@ -411,7 +411,7 @@ Why is client-side processing crucial?
         targetProgressText.textContent = 'Set a target goal above to track essay word limits.';
         targetPercentText.textContent = '0%';
         targetProgressBar.style.width = '0%';
-        targetProgressBar.className = 'h-full bg-[var(--color-accent)] rounded-full transition-all duration-300 w-0';
+        targetProgressBar.className = 'h-full bg-[var(--color-border-strong)] rounded-full transition-all duration-300 w-0';
         return;
       }
 
@@ -425,7 +425,7 @@ Why is client-side processing crucial?
       } else {
         const remaining = targetGoal - currentWords;
         targetProgressText.textContent = `${currentWords.toLocaleString()} / ${targetGoal.toLocaleString()} words (${remaining.toLocaleString()} remaining)`;
-        targetProgressBar.className = 'h-full bg-[var(--color-accent)] rounded-full transition-all duration-300';
+        targetProgressBar.className = 'h-full bg-[var(--color-text-muted)] rounded-full transition-all duration-300';
       }
     }
 
@@ -435,7 +435,7 @@ Why is client-side processing crucial?
 
       if (frequencies.length === 0 || totalWords === 0) {
         frequencyContainer.innerHTML = `
-          <div class="py-8 text-center text-xs text-[var(--color-text-muted)] font-mono border border-dashed border-white/10 rounded-xl">
+          <div class="py-8 text-center text-xs text-[var(--color-text-muted)] font-mono border border-dashed border-[var(--color-border)] rounded-xl">
             Type or paste text to generate word density and frequency analysis.
           </div>
         `;
@@ -454,11 +454,11 @@ Why is client-side processing crucial?
                 <span class="font-semibold text-[var(--color-text)]">'${escapeHtml(item.word)}'</span>
               </span>
               <span class="text-[var(--color-text-muted)] text-[11px]">
-                <strong class="text-emerald-400">${item.count}</strong> ${item.count === 1 ? 'time' : 'times'} (${item.percentage}%)
+                <strong class="text-[var(--color-text)]">${item.count}</strong> ${item.count === 1 ? 'time' : 'times'} (${item.percentage}%)
               </span>
             </div>
-            <div class="w-full h-2 rounded-full bg-[var(--color-surface-raised)] overflow-hidden border border-white/5">
-              <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${relativeBarWidth}%"></div>
+            <div class="w-full h-2 rounded-full bg-[var(--color-surface-raised)] overflow-hidden border border-[var(--color-border)]">
+              <div class="h-full bg-[var(--color-border-strong)] rounded-full transition-all duration-300" style="width: ${relativeBarWidth}%"></div>
             </div>
           </div>
         `;

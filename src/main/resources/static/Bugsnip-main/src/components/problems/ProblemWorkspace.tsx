@@ -279,12 +279,12 @@ const SplitHandle: React.FC<SplitHandleProps> = ({
       onKeyDown={(e) => onKeyDown(axis, e)}
       className={`relative hidden lg:flex shrink-0 z-20 items-center justify-center transition-colors group focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-accent)] ${
         isVertical ? 'w-2 -mx-1 cursor-col-resize' : 'h-2 -my-1 cursor-row-resize'
-      } ${isDraggingAxis ? 'bg-[#ff5722]' : 'hover:bg-[#ff5722]/50'}`}
+      } ${isDraggingAxis ? 'bg-[var(--color-border-strong)]' : 'hover:bg-[var(--color-surface-hover)]'}`}
     >
       <div
         className={`rounded-full transition-colors ${
           isVertical ? 'w-[2px] h-6' : 'h-[2px] w-8'
-        } ${isDraggingAxis ? 'bg-[var(--color-on-accent)]' : 'bg-[var(--color-border-strong)] group-hover:bg-[var(--color-text)]'}`}
+        } ${isDraggingAxis ? 'bg-[var(--color-text)]' : 'bg-[var(--color-border-strong)] group-hover:bg-[var(--color-text)]'}`}
       />
       {isHovered && !isAnyDragging && (
         <div
@@ -1237,7 +1237,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
           >
             {isSubmitting ? (
               <>
-                <Loader2 size={13} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" />
+                <Loader2 size={13} strokeWidth={1.5} className="animate-spin text-[var(--color-text-muted)]" />
                 <span>Submitting...</span>
               </>
             ) : (
@@ -1292,7 +1292,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
           onClick={() => setActiveMobileTab('description')}
           className={`flex-1 py-2 text-xs font-medium text-center border-b-2 transition-colors ${
             activeMobileTab === 'description'
-              ? 'border-[var(--color-accent)] text-[var(--color-text)]'
+              ? 'border-[var(--color-border-strong)] text-[var(--color-text)]'
               : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
           }`}
         >
@@ -1304,7 +1304,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
           onClick={() => setActiveMobileTab('code')}
           className={`flex-1 py-2 text-xs font-medium text-center border-b-2 transition-colors ${
             activeMobileTab === 'code'
-              ? 'border-[var(--color-accent)] text-[var(--color-text)]'
+              ? 'border-[var(--color-border-strong)] text-[var(--color-text)]'
               : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
           }`}
         >
@@ -1316,7 +1316,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
           onClick={() => setActiveMobileTab('console')}
           className={`flex-1 py-2 text-xs font-medium text-center border-b-2 transition-colors ${
             activeMobileTab === 'console'
-              ? 'border-[var(--color-accent)] text-[var(--color-text)]'
+              ? 'border-[var(--color-border-strong)] text-[var(--color-text)]'
               : 'border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
           }`}
         >
@@ -1489,7 +1489,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
             <div className="flex-1 overflow-y-auto p-4 slim-scrollbar flex flex-col">
               {!authState.verified && authState.status !== 'anonymous' ? (
                 <div className="flex flex-col items-center justify-center my-auto py-12 text-[var(--color-text-subtle-aa)] gap-2">
-                  <Loader2 size={20} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" />
+                  <Loader2 size={20} strokeWidth={1.5} className="animate-spin text-[var(--color-text-muted)]" />
                   <span className="text-xs">Checking session...</span>
                 </div>
               ) : !currentUser ? (
@@ -1535,7 +1535,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
 
                   {loadingDetail || !submissionDetail ? (
                     <div className="flex items-center justify-center py-12 text-[var(--color-text-muted)] text-xs gap-2">
-                      <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" />
+                      <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-[var(--color-text-muted)]" />
                       <span>Loading submission detail...</span>
                     </div>
                   ) : (
@@ -1582,7 +1582,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                       )}
 
                       {/* Submitted Source Code Viewer */}
-                      <div className="flex-1 flex flex-col min-h-[220px] rounded-[var(--radius-card)] border border-[var(--color-border)] overflow-hidden bg-[#1e1e1e]">
+                      <div className="flex-1 flex flex-col min-h-[220px] rounded-[var(--radius-card)] border border-[var(--color-border)] overflow-hidden bg-[var(--color-surface)]">
                         <div className="h-7 px-3 flex items-center justify-between bg-[var(--color-surface-raised)] border-b border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
                           <span className="uppercase">{submissionDetail.language}</span>
                           <span>Submitted Code</span>
@@ -1620,7 +1620,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                       type="button"
                       onClick={fetchSubmissions}
                       disabled={loadingSubmissions}
-                      className="text-[11px] text-[var(--color-accent)] hover:underline cursor-pointer"
+                      className="text-[11px] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:underline cursor-pointer"
                     >
                       Refresh
                     </button>
@@ -1628,7 +1628,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
 
                   {loadingSubmissions ? (
                     <div className="flex items-center justify-center py-12 text-[var(--color-text-muted)] text-xs gap-2">
-                      <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" />
+                      <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-[var(--color-text-muted)]" />
                       <span>Loading submissions...</span>
                     </div>
                   ) : submissionsList.length === 0 ? (
@@ -1732,7 +1732,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
               {/* Left: Code Label & Language Selector */}
               <div className="flex items-center gap-2">
                 <span className="flex items-center gap-1.5 text-xs font-mono font-medium uppercase tracking-[0.06em] text-[var(--color-text-muted)]">
-                  <Code2 size={14} strokeWidth={1.5} className="text-[var(--color-accent)]" />
+                  <Code2 size={14} strokeWidth={1.5} className="text-[var(--color-text-muted)]" />
                   <span className="hidden sm:inline">Code</span>
                 </span>
 
@@ -1743,7 +1743,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                   value={selectedLanguage}
                   onChange={(e) => setSelectedLanguage(e.target.value)}
                   disabled={isRunning || isSubmitting}
-                  className="text-xs font-medium rounded-[var(--radius-control)] px-2 py-0.5 border cursor-pointer focus:outline-none focus:border-[var(--color-accent)] transition-colors bg-[var(--color-canvas)] text-[var(--color-text)] border-[var(--color-border)]"
+                  className="text-xs font-medium rounded-[var(--radius-control)] px-2 py-0.5 border cursor-pointer focus:outline-none focus:border-[var(--color-border-strong)] transition-colors bg-[var(--color-canvas)] text-[var(--color-text)] border-[var(--color-border)]"
                   aria-label="Select programming language"
                 >
                   {LANGUAGES.map((lang) => (
@@ -1789,7 +1789,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
             </div>
 
             {/* Monaco Editor Component */}
-            <div className={`flex-1 min-h-[80px] relative bg-[#1e1e1e] ${isDragging ? 'pointer-events-none select-none' : ''}`}>
+            <div className={`flex-1 min-h-[80px] relative bg-[var(--color-surface)] ${isDragging ? 'pointer-events-none select-none' : ''}`}>
               <Editor
                 height="100%"
                 language={currentMonacoLang}
@@ -1811,7 +1811,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                 }}
                 loading={
                   <div className="flex items-center justify-center h-full text-[var(--color-text-muted)] text-xs gap-2">
-                    <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" />
+                    <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-[var(--color-text-muted)]" />
                     <span>Loading Monaco Editor...</span>
                   </div>
                 }
@@ -1985,7 +1985,7 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                       {/* Running or Submitting Spinner State */}
                       {(isRunning || isSubmitting) && (
                         <div className="flex flex-col items-center justify-center py-8 text-[var(--color-text-muted)] gap-2 font-sans">
-                          <Loader2 size={24} strokeWidth={1.5} className="animate-spin text-[var(--color-accent)]" />
+                          <Loader2 size={24} strokeWidth={1.5} className="animate-spin text-[var(--color-text-muted)]" />
                           <span className="text-xs">
                             {isSubmitting
                               ? 'Running solution against all test cases (sample and hidden)...'

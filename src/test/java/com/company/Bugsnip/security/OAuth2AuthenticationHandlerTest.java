@@ -381,4 +381,98 @@ class OAuth2AuthenticationHandlerTest {
         verify(authorizationRequestRepository).removeAuthorizationRequestCookies(request, response);
         assertEquals("http://localhost:4321/login?error=oauth", response.getRedirectedUrl());
     }
+
+    @Test
+    @DisplayName("New OAuth login populates displayName and avatarUrl without overwriting edited profile on repeat login")
+    void testOAuthDoesNotOverwriteUserEditedProfileFields() throws Exception {
+        String email = "editeduser@example.com";
+        Map<String, Object> googleAttributes = Map.of(
+                "email", email,
+                "name", "Google Display",
+                "picture", "https://lh3.googleusercontent.com/new-photo.jpg",
+                "sub", "google-sub-999"
+        );
+        OAuth2User googlePrincipal = new DefaultOAuth2User(
+                Collections.singleton(new SimpleGrantedAuthority("ROLE_USER")),
+                googleAttributes,
+                "email"
+        );
+        OAuth2AuthenticationToken token = new OAuth2AuthenticationToken(
+                googlePrincipal,
+                googlePrincipal.getAuthorities(),
+                "google"
+        );
+
+        User editedUser = User.builder()
+                .id(88L)
+                .email(email)
+                .name("Edited Custom Name")
+                .displayName("Edited Custom Name")
+                .avatarUrl("https://existing.example.com/custom.png")
+                .provider(AuthProvider.GOOGLE)
+                .emailVerified(true)
+                .build();
+
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        MockHttpServletResponse response = new MockHttpServletResponse();
+
+        when(userRepository.findByEmail(email)).thenReturn(Optional.of(editedUser));
+        when(jwtService.generateToken(any(User.class))).thenReturn("mock-jwt-token");
+        when(jwtService.createJwtCookie("mock-jwt-token")).thenReturn(
+                ResponseCookie.from("bugsnip_token", "mock-jwt-token").httpOnly(true).path("/").build()
+        );
+
+        successHandler.onAuthenticationSuccess(request, response, token);
+
+        verify(userRepository, never()).save(any());
+        assertEquals("Edited Custom Name", editedUser.getDisplayName());
+        assertEquals("https://existing.example.com/custom.png", editedUser.getAvatarUrl());
+    }
+
+    @Test
+    @DisplayName("New GitHub OAuth user receives avatar_url and displayName while repeat login fills only empty avatarUrl")
+    void testGitHubOAuthPopulatesAvatarUrlOnlyWhenEmpty() throws Exception {
+        String email = "ghuser@example.com";
+        Long githubId = 445566L;
+        Map<String, Object> attrs = new HashMap<>();
+        attrs.put("email", email);
+        attrs.put("name", "GitHub Dev");
+        attrs.put("login", "ghdev");
+        attrs.put("id", githubId);
+        attrs.put("avatar_url", "https://avatars.githubusercontent.com/u/445566?v=4");
+
+        OAuth2User principal = new DefaultOAuth2User(
+                Collections.singleton(new SimpleGrantedAuthority("ROLE_USER")),
+                attrs,
+                "id"
+        );
+        OAuth2AuthenticationToken token = new OAuth2AuthenticationToken(principal, principal.getAuthorities(), "github");
+
+        User existingWithoutAvatar = User.builder()
+                .id(89L)
+                .email(email)
+                .githubId(String.valueOf(githubId))
+                .name("User Chosen Name")
+                .displayName("User Chosen Name")
+                .avatarUrl(null)
+                .provider(AuthProvider.GITHUB)
+                .emailVerified(true)
+                .build();
+
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        MockHttpServletResponse response = new MockHttpServletResponse();
+
+        when(userRepository.findByGithubId(String.valueOf(githubId))).thenReturn(Optional.of(existingWithoutAvatar));
+        when(userRepository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(jwtService.generateToken(any(User.class))).thenReturn("mock-jwt-token");
+        when(jwtService.createJwtCookie("mock-jwt-token")).thenReturn(
+                ResponseCookie.from("bugsnip_token", "mock-jwt-token").httpOnly(true).path("/").build()
+        );
+
+        successHandler.onAuthenticationSuccess(request, response, token);
+
+        verify(userRepository).save(existingWithoutAvatar);
+        assertEquals("User Chosen Name", existingWithoutAvatar.getDisplayName());
+        assertEquals("https://avatars.githubusercontent.com/u/445566?v=4", existingWithoutAvatar.getAvatarUrl());
+    }
 }

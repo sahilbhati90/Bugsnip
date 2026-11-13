@@ -42,7 +42,7 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
       
       <!-- Tool Title -->
       <div class="flex items-center gap-2 text-[var(--color-text)] font-semibold text-sm shrink-0">
-        <Scissors className="text-[var(--color-accent)]" size={20} />
+        <Scissors className="text-[var(--color-text-muted)]" size={20} />
         <span>Split CSV File Online</span>
       </div>
 
@@ -53,9 +53,9 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
         <button
           type="button"
           id="btn-sample-splitcsv"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:border-[var(--color-border-strong)] transition-colors cursor-pointer"
         >
-          <Sparkles size={13} className="text-amber-400" />
+          <Sparkles size={13} className="text-[var(--color-text-muted)]" />
           <span>Sample CSV</span>
         </button>
 
@@ -63,9 +63,9 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
         <button
           type="button"
           id="btn-upload-splitcsv"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:border-[var(--color-border-strong)] transition-colors cursor-pointer"
         >
-          <Upload size={13} className="text-blue-400" />
+          <Upload size={13} className="text-[var(--color-text-muted)]" />
           <span>Upload CSV</span>
         </button>
         <input type="file" id="file-input-splitcsv" accept=".csv,.tsv,.txt" class="hidden" />
@@ -74,7 +74,7 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
         <button
           type="button"
           id="btn-clear-splitcsv"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-red-400 hover:border-red-500/30 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-error)] hover:border-[var(--color-error-border)] transition-colors cursor-pointer"
         >
           <Trash2 size={13} />
           <span>Clear</span>
@@ -94,7 +94,7 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
           <button
             type="button"
             id="btn-mode-rows-splitcsv"
-            class="split-mode-btn flex-1 py-1.5 px-2 rounded-[var(--radius-control)] font-semibold text-center transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] shadow cursor-pointer"
+            class="split-mode-btn flex-1 py-1.5 px-2 rounded-[var(--radius-control)] font-semibold text-center transition-all bg-[var(--color-surface-hover)] text-[var(--color-text)] border border-[var(--color-border-strong)] cursor-pointer"
             data-mode="by-rows"
           >
             By Rows per File
@@ -118,7 +118,7 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
           id="input-target-splitcsv"
           min="1"
           value="3"
-          class="w-full bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-control)] px-3 py-1.5 text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)] font-semibold"
+          class="w-full bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-control)] px-3 py-1.5 text-[var(--color-text)] focus:outline-none focus:border-[var(--color-border-strong)] font-semibold"
         />
       </div>
 
@@ -129,7 +129,7 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
             type="checkbox"
             id="chk-header-splitcsv"
             checked
-            class="rounded border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-accent)] focus:ring-0 cursor-pointer"
+            class="rounded border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-text)] accent-[var(--color-text)] focus:ring-0 cursor-pointer"
           />
           <span class="font-semibold">Include Header Row in Every File</span>
         </label>
@@ -138,20 +138,20 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
     </div>
 
     <!-- Error Alert Banner -->
-    <div id="alert-error-splitcsv" class="hidden p-4 bg-red-500/10 border border-red-500/30 rounded-[var(--radius-card)] text-red-400 text-xs font-mono flex items-start gap-3">
-      <AlertTriangle size={18} className="shrink-0 mt-0.5 text-red-400" />
+    <div id="alert-error-splitcsv" class="hidden p-4 bg-[var(--color-error-bg)] border border-[var(--color-error-border)] rounded-[var(--radius-card)] text-[var(--color-error)] text-xs font-mono flex items-start gap-3">
+      <AlertTriangle size={18} className="shrink-0 mt-0.5 text-[var(--color-error)]" />
       <div id="alert-error-msg-splitcsv" class="leading-relaxed"></div>
     </div>
 
     <!-- Soft Warning Banner for Large Datasets -->
-    <div id="alert-warn-splitcsv" class="hidden p-4 bg-amber-500/10 border border-amber-500/30 rounded-[var(--radius-card)] text-[var(--color-accent)] text-xs font-mono flex items-start gap-3">
-      <Info size={18} className="shrink-0 mt-0.5 text-amber-400" />
+    <div id="alert-warn-splitcsv" class="hidden p-4 bg-[var(--color-warning-bg)] border border-[var(--color-warning-border)] rounded-[var(--radius-card)] text-[var(--color-warning)] text-xs font-mono flex items-start gap-3">
+      <Info size={18} className="shrink-0 mt-0.5 text-[var(--color-warning)]" />
       <div id="alert-warn-msg-splitcsv" class="leading-relaxed"></div>
     </div>
 
     <!-- Split Preview Summary Banner -->
-    <div id="preview-banner-splitcsv" class="p-4 bg-[var(--color-accent)]/10 border border-emerald-500/20 rounded-[var(--radius-card)] text-emerald-300 text-xs font-mono flex items-start gap-3">
-      <Archive size={18} className="shrink-0 mt-0.5 text-emerald-400" />
+    <div id="preview-banner-splitcsv" class="p-4 bg-[var(--color-surface-raised)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-[var(--color-text-muted)] text-xs font-mono flex items-start gap-3">
+      <Archive size={18} className="shrink-0 mt-0.5 text-[var(--color-text-muted)]" />
       <div id="preview-msg-splitcsv" class="leading-relaxed">
         Load or paste CSV data to configure split settings and preview output files.
       </div>
@@ -161,13 +161,13 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
     <div class="flex flex-col space-y-3">
       <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
         <span class="flex items-center gap-1.5 font-semibold text-[var(--color-text)]">
-          <FileCode size={14} className="text-[var(--color-accent)]" />
+          <FileCode size={14} className="text-[var(--color-text-muted)]" />
           Source CSV Input Data
         </span>
         <span id="char-count-splitcsv">0 chars • 0 lines</span>
       </div>
 
-      <div id="dropzone-splitcsv" class="relative group min-h-[300px] flex flex-col rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-canvas)] overflow-hidden focus-within:border-[#FF5722]/60 transition-all">
+      <div id="dropzone-splitcsv" class="relative group min-h-[300px] flex flex-col rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-canvas)] overflow-hidden focus-within:border-[var(--color-border-strong)] transition-all">
         <textarea
           id="csv-input-splitcsv"
           class="w-full h-80 p-4 bg-transparent text-[var(--color-text)] font-mono text-xs leading-relaxed focus:outline-none resize-none overflow-y-auto"
@@ -176,7 +176,7 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
         ></textarea>
 
         <!-- Drag & Drop Overlay -->
-        <div id="drop-overlay-splitcsv" class="absolute inset-0 bg-[var(--color-accent)]/20 border-2 border-dashed border-[var(--color-accent)] rounded-[var(--radius-card)] flex items-center justify-center pointer-events-none opacity-0 transition-opacity">
+        <div id="drop-overlay-splitcsv" class="absolute inset-0 bg-[var(--color-surface-hover)] border-2 border-dashed border-[var(--color-border-strong)] rounded-[var(--radius-card)] flex items-center justify-center pointer-events-none opacity-0 transition-opacity">
           <div class="text-center space-y-2">
             <Upload size={32} className="text-[var(--color-text)] mx-auto" />
             <p class="text-sm font-mono font-semibold text-[var(--color-text)]">Drop CSV File to Split</p>
@@ -188,7 +188,7 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
     <!-- Bottom Action Bar: ZIP Download Button -->
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[var(--color-border)] pt-5">
       <div class="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)]">
-        <ShieldCheck size={16} className="text-emerald-400" />
+        <ShieldCheck size={16} className="text-[var(--color-text-muted)]" />
         <span>100% Client-Side JSZip Packaging • Zero Server Uploads</span>
       </div>
 
@@ -196,7 +196,7 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
         type="button"
         id="btn-download-zip-splitcsv"
         disabled
-        class="w-full sm:w-auto px-7 py-2.5 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-mono font-semibold text-xs flex items-center justify-center gap-2 hover:shadow-orange-500/20 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        class="w-full sm:w-auto px-7 py-2.5 rounded-[var(--radius-card)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-mono font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
       >
         <Archive size={15} id="icon-zip-splitcsv" />
         <Loader2 size={15} id="icon-loading-splitcsv" class="hidden animate-spin" />
@@ -285,15 +285,15 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
       currentMode = mode;
       if (btnModeRows && btnModeFiles && lblTarget && inputTarget) {
         if (mode === 'by-rows') {
-          btnModeRows.className = 'split-mode-btn flex-1 py-1.5 px-2 rounded-md font-semibold text-center transition-all bg-[var(--color-accent)] text-white shadow cursor-pointer';
-          btnModeFiles.className = 'split-mode-btn flex-1 py-1.5 px-2 rounded-md font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer';
+          btnModeRows.className = 'split-mode-btn flex-1 py-1.5 px-2 rounded-[var(--radius-control)] font-semibold text-center transition-all bg-[var(--color-surface-hover)] text-[var(--color-text)] border border-[var(--color-border-strong)] cursor-pointer';
+          btnModeFiles.className = 'split-mode-btn flex-1 py-1.5 px-2 rounded-[var(--radius-control)] font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer';
           lblTarget.textContent = 'Number of Rows per File:';
           if (inputTarget.value === '' || parseInt(inputTarget.value, 10) <= 0) {
             inputTarget.value = '3';
           }
         } else {
-          btnModeFiles.className = 'split-mode-btn flex-1 py-1.5 px-2 rounded-md font-semibold text-center transition-all bg-[var(--color-accent)] text-white shadow cursor-pointer';
-          btnModeRows.className = 'split-mode-btn flex-1 py-1.5 px-2 rounded-md font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer';
+          btnModeFiles.className = 'split-mode-btn flex-1 py-1.5 px-2 rounded-[var(--radius-control)] font-semibold text-center transition-all bg-[var(--color-surface-hover)] text-[var(--color-text)] border border-[var(--color-border-strong)] cursor-pointer';
+          btnModeRows.className = 'split-mode-btn flex-1 py-1.5 px-2 rounded-[var(--radius-control)] font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-all cursor-pointer';
           lblTarget.textContent = 'Target Number of Files:';
           if (inputTarget.value === '' || parseInt(inputTarget.value, 10) <= 0) {
             inputTarget.value = '3';
@@ -357,7 +357,7 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
       const targetVal = parseInt(rawTargetVal, 10);
       if (isNaN(targetVal) || targetVal <= 0) {
         showError('Invalid split target: Please enter a positive number (at least 1).');
-        if (previewMsg) previewMsg.innerHTML = '<span class="text-red-400">Invalid split configuration. Target must be at least 1.</span>';
+        if (previewMsg) previewMsg.innerHTML = '<span class="text-[var(--color-error)]">Invalid split configuration. Target must be at least 1.</span>';
         setButtonsEnabled(false);
         return;
       }
@@ -398,7 +398,7 @@ const sampleCsv = `id,first_name,last_name,email,gender,ip_address,city
 
       const headerSuffix = hasHeader ? ' (with preserved header row in every file)' : ' (without header row)';
       if (previewMsg) {
-        previewMsg.innerHTML = `<strong class="text-emerald-200 block mb-0.5">Split Preview Summary:</strong> Total ${totalDataRows.toLocaleString()} data rows. ${noteText}${headerSuffix}`;
+        previewMsg.innerHTML = `<strong class="text-[var(--color-text)] block mb-0.5">Split Preview Summary:</strong> Total ${totalDataRows.toLocaleString()} data rows. ${noteText}${headerSuffix}`;
       }
 
       if (textDownload) {

@@ -64,7 +64,7 @@ const {
           <button
             type="button"
             id="tab-encode-btn"
-            class="b64-mode-tab flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] cursor-pointer"
+            class="b64-mode-tab flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all bg-[var(--color-surface-hover)] text-[var(--color-text)] border border-[var(--color-border-strong)] cursor-pointer"
             data-mode="encode"
           >
             <Type size={14} />
@@ -86,7 +86,7 @@ const {
           <input 
             type="checkbox" 
             id="opt-url-safe" 
-            class="rounded border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-accent)] focus:ring-0 cursor-pointer w-3.5 h-3.5"
+            class="rounded border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] focus:ring-0 cursor-pointer w-3.5 h-3.5"
           />
           <span>URL-Safe Base64 (- and _)</span>
         </label>
@@ -99,14 +99,14 @@ const {
           id="load-sample-btn"
           class="flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] bg-[var(--color-canvas)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)] transition-colors cursor-pointer"
         >
-          <Sparkles size={13} className="text-amber-400" />
+          <Sparkles size={13} className="text-[var(--color-text-muted)]" />
           <span>Load Sample</span>
         </button>
 
         <button
           type="button"
           id="clear-all-btn"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] bg-[var(--color-canvas)] hover:bg-rose-500/20 text-[var(--color-text-muted)] hover:text-rose-300 border border-[var(--color-border)] hover:border-rose-500/30 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-[var(--radius-control)] bg-[var(--color-canvas)] hover:bg-[var(--color-error-bg)] text-[var(--color-text-muted)] hover:text-[var(--color-error)] border border-[var(--color-border)] hover:border-[var(--color-error-border)] transition-colors cursor-pointer"
         >
           <Trash2 size={13} />
           <span>Clear</span>
@@ -121,17 +121,17 @@ const {
       <!-- Sub Input Type Selector: Text vs File/Image -->
       <div class="flex items-center gap-4 text-xs font-mono">
         <label class="inline-flex items-center gap-2 cursor-pointer text-[var(--color-text-muted)]">
-          <input type="radio" name="encode-input-type" value="text" checked class="bg-[var(--color-surface)] border-[var(--color-border)] text-[var(--color-accent)] focus:ring-0 cursor-pointer" />
+          <input type="radio" name="encode-input-type" value="text" checked class="bg-[var(--color-surface)] border-[var(--color-border)] text-[var(--color-text)] focus:ring-0 cursor-pointer" />
           <span>Plain Text / Unicode</span>
         </label>
         <label class="inline-flex items-center gap-2 cursor-pointer text-[var(--color-text-muted)]">
-          <input type="radio" name="encode-input-type" value="file" class="bg-[var(--color-surface)] border-[var(--color-border)] text-[var(--color-accent)] focus:ring-0 cursor-pointer" />
+          <input type="radio" name="encode-input-type" value="file" class="bg-[var(--color-surface)] border-[var(--color-border)] text-[var(--color-text)] focus:ring-0 cursor-pointer" />
           <span>File / Image Upload</span>
         </label>
 
         <div id="encode-format-opts" class="hidden ml-auto items-center gap-3">
           <label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--color-text-muted)] hover:text-[var(--color-text)]">
-            <input type="checkbox" id="opt-data-url-prefix" checked class="rounded border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-accent)] focus:ring-0 cursor-pointer w-3 h-3" />
+            <input type="checkbox" id="opt-data-url-prefix" checked class="rounded border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] focus:ring-0 cursor-pointer w-3 h-3" />
             <span>Include Data URL Prefix (data:image/...)</span>
           </label>
         </div>
@@ -143,7 +143,7 @@ const {
         <div class="space-y-2 flex flex-col">
           <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
             <span class="font-semibold text-[var(--color-text)] flex items-center gap-1.5">
-              <FileText size={14} className="text-[var(--color-accent)]" />
+              <FileText size={14} className="text-[var(--color-text-muted)]" />
               <span>Input Data</span>
             </span>
             <span id="encode-input-stats">0 chars</span>
@@ -155,18 +155,18 @@ const {
               id="encode-text-input"
               rows="12"
               placeholder="Paste plain text, Unicode strings, JSON payloads, or code snippets here to encode..."
-              class="w-full h-full min-h-[260px] p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] font-mono text-xs text-[var(--color-text)] placeholder-slate-500 focus:outline-none focus:border-[var(--color-accent)] transition-colors resize-y"
+              class="w-full h-full min-h-[260px] p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] font-mono text-xs text-[var(--color-text)] placeholder:text-[var(--color-text-subtle-aa)] focus:outline-none focus:border-[var(--color-border-strong)] transition-colors resize-y"
             ></textarea>
           </div>
 
           <!-- File Upload Container (Hidden by default) -->
           <div id="encode-file-container" class="hidden flex-1 flex-col space-y-3">
-            <label class="flex flex-col items-center justify-center min-h-[200px] border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-accent)] rounded-[var(--radius-card)] bg-[var(--color-canvas)] p-6 text-center cursor-pointer transition-all group">
+            <label class="flex flex-col items-center justify-center min-h-[200px] border-2 border-dashed border-[var(--color-border)] hover:border-[var(--color-border-strong)] rounded-[var(--radius-card)] bg-[var(--color-canvas)] p-6 text-center cursor-pointer transition-all group">
               <input type="file" id="encode-file-input" class="hidden" />
               <div class="w-12 h-12 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] mb-3 transition-transform">
                 <Upload size={22} />
               </div>
-              <span class="text-xs font-mono font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
+              <span class="text-xs font-mono font-semibold text-[var(--color-text)] transition-colors">
                 Drop image or file here, or click to browse
               </span>
               <span class="text-[11px] font-mono text-[var(--color-text-muted)] mt-1">
@@ -190,8 +190,8 @@ const {
         <!-- Right: Base64 Encoded Output -->
         <div class="space-y-2 flex flex-col">
           <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
-            <span class="font-semibold text-emerald-400 flex items-center gap-1.5">
-              <Sparkles size={14} />
+            <span class="font-semibold text-[var(--color-text)] flex items-center gap-1.5">
+              <Sparkles size={14} className="text-[var(--color-text-muted)]" />
               <span>Base64 Encoded Output</span>
             </span>
             <span id="encode-output-stats">0 chars</span>
@@ -203,7 +203,7 @@ const {
               readonly
               rows="12"
               placeholder="Base64 output string will appear here automatically..."
-              class="w-full h-full min-h-[260px] p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] font-mono text-xs text-emerald-300 focus:outline-none resize-y"
+              class="w-full h-full min-h-[260px] p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] font-mono text-xs text-[var(--color-text)] placeholder:text-[var(--color-text-subtle-aa)] focus:outline-none resize-y"
             ></textarea>
           </div>
 
@@ -212,7 +212,7 @@ const {
             <button
               type="button"
               id="copy-encode-btn"
-              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-canvas)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text)] hover:text-[var(--color-text)] border border-[var(--color-border)] font-semibold transition-all cursor-pointer shadow-sm"
+              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-canvas)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text)] hover:text-[var(--color-text)] border border-[var(--color-border)] font-semibold transition-all cursor-pointer"
             >
               <Copy size={13} />
               <span id="copy-encode-label">Copy Base64</span>
@@ -242,7 +242,7 @@ const {
         <div class="space-y-2 flex flex-col">
           <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
             <span class="font-semibold text-[var(--color-text)] flex items-center gap-1.5">
-              <Type size={14} className="text-[var(--color-accent)]" />
+              <Type size={14} className="text-[var(--color-text-muted)]" />
               <span>Base64 Input String</span>
             </span>
             <span id="decode-input-stats">0 chars</span>
@@ -253,12 +253,12 @@ const {
               id="decode-text-input"
               rows="12"
               placeholder="Paste Base64 string or Data URL (data:image/png;base64,...) here to decode..."
-              class="w-full h-full min-h-[260px] p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] font-mono text-xs text-[var(--color-text)] placeholder-slate-500 focus:outline-none focus:border-[var(--color-accent)] transition-colors resize-y"
+              class="w-full h-full min-h-[260px] p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] font-mono text-xs text-[var(--color-text)] placeholder:text-[var(--color-text-subtle-aa)] focus:outline-none focus:border-[var(--color-border-strong)] transition-colors resize-y"
             ></textarea>
           </div>
 
           <!-- Error Alert Banner -->
-          <div id="decode-error-banner" class="hidden p-3 rounded-[var(--radius-card)] bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-mono flex items-start gap-2">
+          <div id="decode-error-banner" class="hidden p-3 rounded-[var(--radius-card)] bg-[var(--color-error-bg)] border border-[var(--color-error-border)] text-[var(--color-error)] text-xs font-mono flex items-start gap-2">
             <span id="decode-error-message">⚠️ Invalid Base64 string format. Check input for missing or malformed characters.</span>
           </div>
         </div>
@@ -266,13 +266,13 @@ const {
         <!-- Right: Decoded Output Area & Live Preview -->
         <div class="space-y-2 flex flex-col">
           <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)] flex-wrap gap-2">
-            <span class="font-semibold text-blue-400 flex items-center gap-1.5">
-              <FileCode size={14} />
+            <span class="font-semibold text-[var(--color-text)] flex items-center gap-1.5">
+              <FileCode size={14} className="text-[var(--color-text-muted)]" />
               <span>Decoded Plain Text / Content</span>
             </span>
 
             <div class="flex items-center gap-2">
-              <span id="decode-detected-badge" class="hidden px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/10 border border-amber-500/20 text-amber-400">
+              <span id="decode-detected-badge" class="hidden px-2 py-0.5 rounded text-[10px] font-semibold bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)]">
                 Binary Data
               </span>
               
@@ -287,12 +287,12 @@ const {
           </div>
 
           <!-- Double Base64 Encoded Alert Banner -->
-          <div id="double-encoded-banner" class="hidden p-2.5 rounded-[var(--radius-card)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[var(--color-accent)] text-xs font-mono flex items-center justify-between gap-2">
+          <div id="double-encoded-banner" class="hidden p-2.5 rounded-[var(--radius-card)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text)] text-xs font-mono flex items-center justify-between gap-2">
             <span class="flex items-center gap-1.5">
-              <Sparkles size={13} className="text-[var(--color-accent)]" />
+              <Sparkles size={13} className="text-[var(--color-text-muted)]" />
               <span>Double Base64 Encoding Detected</span>
             </span>
-            <button type="button" id="decode-inner-layer-btn" class="px-2.5 py-1 rounded bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-semibold text-[10px] transition-colors cursor-pointer shrink-0">
+            <button type="button" id="decode-inner-layer-btn" class="px-2.5 py-1 rounded bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border-strong)] text-[var(--color-text)] font-semibold text-[10px] transition-colors cursor-pointer shrink-0">
               Decode Inner Layer
             </button>
           </div>
@@ -304,15 +304,15 @@ const {
               readonly
               rows="12"
               placeholder="Decoded text content will appear here..."
-              class="w-full h-full min-h-[260px] p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] font-mono text-xs text-blue-200 focus:outline-none resize-y whitespace-pre"
+              class="w-full h-full min-h-[260px] p-3.5 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] font-mono text-xs text-[var(--color-text)] placeholder:text-[var(--color-text-subtle-aa)] focus:outline-none resize-y whitespace-pre"
             ></textarea>
           </div>
 
           <!-- Image/Binary Preview Container (Shown when base64 is an image/binary) -->
           <div id="decode-media-preview-container" class="hidden p-4 rounded-[var(--radius-card)] bg-[var(--color-canvas)] border border-[var(--color-border)] space-y-3">
             <div class="flex items-center justify-between text-xs font-mono text-[var(--color-text-muted)]">
-              <span class="font-semibold text-emerald-400 flex items-center gap-1.5">
-                <ImageIcon size={14} />
+              <span class="font-semibold text-[var(--color-text)] flex items-center gap-1.5">
+                <ImageIcon size={14} className="text-[var(--color-text-muted)]" />
                 <span>Detected Media Preview</span>
               </span>
               <span id="decode-media-info" class="text-[var(--color-text-muted)]">PNG Image</span>
@@ -328,7 +328,7 @@ const {
             <button
               type="button"
               id="copy-decode-btn"
-              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-canvas)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text)] hover:text-[var(--color-text)] border border-[var(--color-border)] font-semibold transition-all cursor-pointer shadow-sm"
+              class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-canvas)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text)] hover:text-[var(--color-text)] border border-[var(--color-border)] font-semibold transition-all cursor-pointer"
             >
               <Copy size={13} />
               <span id="copy-decode-label">Copy Text</span>
@@ -374,8 +374,8 @@ const {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
         <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
-          <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm mb-2">
-            <ShieldCheck className="w-5 h-5 min-w-[20px] min-h-[20px] text-emerald-400 shrink-0" width="20" height="20" />
+          <div class="flex items-center gap-2 text-[var(--color-text)] font-semibold text-sm mb-2">
+            <ShieldCheck className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0" width="20" height="20" />
             <span>100% Client-Side Processing</span>
           </div>
           <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
@@ -384,8 +384,8 @@ const {
         </div>
 
         <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
-          <div class="flex items-center gap-2 text-[var(--color-accent)] font-semibold text-sm mb-2">
-            <Type className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-accent)] shrink-0" width="20" height="20" />
+          <div class="flex items-center gap-2 text-[var(--color-text)] font-semibold text-sm mb-2">
+            <Type className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0" width="20" height="20" />
             <span>UTF-8 & Unicode Safe</span>
           </div>
           <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
@@ -394,8 +394,8 @@ const {
         </div>
 
         <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
-          <div class="flex items-center gap-2 text-blue-400 font-semibold text-sm mb-2">
-            <ImageIcon className="w-5 h-5 min-w-[20px] min-h-[20px] text-blue-400 shrink-0" width="20" height="20" />
+          <div class="flex items-center gap-2 text-[var(--color-text)] font-semibold text-sm mb-2">
+            <ImageIcon className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0" width="20" height="20" />
             <span>Image & File Conversions</span>
           </div>
           <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
@@ -408,7 +408,7 @@ const {
       <!-- Interactive FAQ Accordion -->
       <div class="space-y-4 max-w-4xl mx-auto">
         <h2 class="text-xl font-semibold text-[var(--color-text)] flex items-center gap-2 mb-6">
-          <HelpCircle className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-accent)] shrink-0" width="20" height="20" />
+          <HelpCircle className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0" width="20" height="20" />
           <span>Frequently Asked Questions</span>
         </h2>
 
@@ -428,18 +428,6 @@ const {
     </div>
   )}
 </div>
-
-<style>
-  select, input, textarea {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-    border-color: #1e293b !important;
-  }
-  option {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-  }
-</style>
 
 <!-- Client-Side Base64 Interactive Logic -->
 <script>
@@ -505,19 +493,19 @@ const {
     function setMode(mode: string) {
       currentMode = mode;
       if (mode === 'encode') {
-        tabEncodeBtn.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]');
-        tabEncodeBtn.classList.add('bg-[var(--color-accent)]', 'text-[var(--color-on-accent)]');
-        tabDecodeBtn.classList.remove('bg-[var(--color-accent)]', 'text-[var(--color-on-accent)]');
-        tabDecodeBtn.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]');
+        tabEncodeBtn.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-[var(--color-surface-hover)]');
+        tabEncodeBtn.classList.add('bg-[var(--color-surface-hover)]', 'text-[var(--color-text)]', 'border', 'border-[var(--color-border-strong)]');
+        tabDecodeBtn.classList.remove('bg-[var(--color-surface-hover)]', 'text-[var(--color-text)]', 'border', 'border-[var(--color-border-strong)]');
+        tabDecodeBtn.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-[var(--color-surface-hover)]');
 
         panelEncode.classList.remove('hidden');
         panelDecode.classList.add('hidden');
         processEncode();
       } else {
-        tabDecodeBtn.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]');
-        tabDecodeBtn.classList.add('bg-[var(--color-accent)]', 'text-[var(--color-on-accent)]');
-        tabEncodeBtn.classList.remove('bg-[var(--color-accent)]', 'text-[var(--color-on-accent)]');
-        tabEncodeBtn.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]');
+        tabDecodeBtn.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-[var(--color-surface-hover)]');
+        tabDecodeBtn.classList.add('bg-[var(--color-surface-hover)]', 'text-[var(--color-text)]', 'border', 'border-[var(--color-border-strong)]');
+        tabEncodeBtn.classList.remove('bg-[var(--color-surface-hover)]', 'text-[var(--color-text)]', 'border', 'border-[var(--color-border-strong)]');
+        tabEncodeBtn.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-[var(--color-surface-hover)]');
 
         panelDecode.classList.remove('hidden');
         panelEncode.classList.add('hidden');
@@ -645,13 +633,13 @@ const {
         ['dragenter', 'dragover'].forEach(eventName => {
           dropLabel.addEventListener(eventName, (e) => {
             e.preventDefault();
-            dropLabel.classList.add('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
+            dropLabel.classList.add('border-[var(--color-border-strong)]', 'bg-[var(--color-surface-hover)]');
           }, false);
         });
         ['dragleave', 'drop'].forEach(eventName => {
           dropLabel.addEventListener(eventName, (e) => {
             e.preventDefault();
-            dropLabel.classList.remove('border-[var(--color-accent)]', 'bg-[var(--color-accent)]/5');
+            dropLabel.classList.remove('border-[var(--color-border-strong)]', 'bg-[var(--color-surface-hover)]');
           }, false);
         });
         dropLabel.addEventListener('drop', (e: DragEvent) => {

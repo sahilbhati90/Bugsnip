@@ -64,7 +64,7 @@ const {
           <button
             type="button"
             id="view-split-btn"
-            class="view-mode-btn flex items-center gap-2 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all bg-[var(--color-accent)] text-[var(--color-on-accent)] cursor-pointer"
+            class="view-mode-btn flex items-center gap-2 px-3.5 py-1.5 rounded-[var(--radius-control)] text-xs font-mono font-semibold transition-all bg-[var(--color-surface-hover)] text-[var(--color-text)] border border-[var(--color-border-strong)] cursor-pointer"
             data-mode="split"
             title="Side-by-Side Split View"
           >
@@ -88,7 +88,7 @@ const {
           <input 
             type="checkbox" 
             id="opt-ignore-whitespace" 
-            class="rounded border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] text-[var(--color-accent)] focus:ring-0 cursor-pointer w-3.5 h-3.5"
+            class="rounded border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] text-[var(--color-text)] focus:ring-0 cursor-pointer w-3.5 h-3.5"
           />
           <span>Ignore Whitespace</span>
         </label>
@@ -102,7 +102,7 @@ const {
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)] transition-colors cursor-pointer"
           title="Load sample code for demonstration"
         >
-          <Sparkles size={13} className="text-amber-400" />
+          <Sparkles size={13} className="text-[var(--color-text-muted)]" />
           <span>Load Example</span>
         </button>
 
@@ -112,14 +112,14 @@ const {
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] border border-[var(--color-border)] transition-colors cursor-pointer"
           title="Swap Left (Original) & Right (Modified) Text"
         >
-          <ArrowLeftRight size={13} className="text-blue-400" />
+          <ArrowLeftRight size={13} className="text-[var(--color-text-muted)]" />
           <span>Swap Panels</span>
         </button>
 
         <button
           type="button"
           id="clear-all-btn"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-error)] border border-[var(--color-border)] transition-colors cursor-pointer"
           title="Clear both inputs"
         >
           <Trash2 size={13} />
@@ -129,7 +129,7 @@ const {
         <button
           type="button"
           id="copy-summary-btn"
-          class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 hover:bg-[#FF5722]/20 text-[var(--color-accent)] font-semibold border border-[var(--color-accent)] transition-colors cursor-pointer"
+          class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text)] font-medium border border-[var(--color-border)] hover:border-[var(--color-border-strong)] transition-colors cursor-pointer"
           title="Copy Diff Summary to Clipboard"
         >
           <Copy size={13} />
@@ -147,7 +147,7 @@ const {
         <!-- Panel Header -->
         <div class="px-4 py-2.5 bg-[var(--color-surface-raised)] border-b border-[var(--color-border)] flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-error)] inline-block"></span>
             <span class="text-xs font-mono font-semibold text-[var(--color-text)]">Original (Left)</span>
           </div>
 
@@ -168,7 +168,7 @@ const {
           spellcheck="false"
           placeholder="Paste original text or code here, or click Upload..."
           style="min-height: 300px; height: 300px;"
-          class="w-full min-h-[300px] p-3 bg-[var(--color-canvas)] text-[var(--color-text)] font-mono text-xs sm:text-sm leading-relaxed border-none resize-y focus:outline-none focus:ring-1 focus:ring-[#FF5722]/50"
+          class="w-full min-h-[300px] p-3 bg-[var(--color-canvas)] text-[var(--color-text)] font-mono text-xs sm:text-sm leading-relaxed border-none resize-y focus:outline-none focus:ring-1 focus:ring-[var(--color-border-strong)]"
         ></textarea>
       </div>
 
@@ -177,7 +177,7 @@ const {
         <!-- Panel Header -->
         <div class="px-4 py-2.5 bg-[var(--color-surface-raised)] border-b border-[var(--color-border)] flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-success)] inline-block"></span>
             <span class="text-xs font-mono font-semibold text-[var(--color-text)]">Modified (Right)</span>
           </div>
 
@@ -198,7 +198,7 @@ const {
           spellcheck="false"
           placeholder="Paste modified text or code here, or click Upload..."
           style="min-height: 300px; height: 300px;"
-          class="w-full min-h-[300px] p-3 bg-[var(--color-canvas)] text-[var(--color-text)] font-mono text-xs sm:text-sm leading-relaxed border-none resize-y focus:outline-none focus:ring-1 focus:ring-[#FF5722]/50"
+          class="w-full min-h-[300px] p-3 bg-[var(--color-canvas)] text-[var(--color-text)] font-mono text-xs sm:text-sm leading-relaxed border-none resize-y focus:outline-none focus:ring-1 focus:ring-[var(--color-border-strong)]"
         ></textarea>
       </div>
 
@@ -210,7 +210,7 @@ const {
       <!-- Diff Viewer Header Bar -->
       <div class="px-4 py-3 bg-[var(--color-surface-raised)] border-b border-[var(--color-border)] flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <GitCompare size={16} className="text-[var(--color-accent)]" />
+          <GitCompare size={16} className="text-[var(--color-text-muted)]" />
           <span class="text-xs font-mono font-semibold text-[var(--color-text)] tracking-wide uppercase" id="diff-view-title">
             Side-by-Side Diff Output
           </span>
@@ -221,12 +221,12 @@ const {
 
         <div class="flex items-center gap-4 text-xs font-mono">
           <div class="flex items-center gap-3">
-            <span class="flex items-center gap-1.5 text-rose-400">
-              <span class="w-2.5 h-2.5 rounded bg-rose-500/80"></span>
+            <span class="flex items-center gap-1.5 text-[var(--color-error)]">
+              <span class="w-2.5 h-2.5 rounded bg-[var(--color-error)]"></span>
               <span>Removed</span>
             </span>
-            <span class="flex items-center gap-1.5 text-emerald-400">
-              <span class="w-2.5 h-2.5 rounded bg-emerald-500/80"></span>
+            <span class="flex items-center gap-1.5 text-[var(--color-success)]">
+              <span class="w-2.5 h-2.5 rounded bg-[var(--color-success)]"></span>
               <span>Added</span>
             </span>
           </div>
@@ -237,19 +237,19 @@ const {
       <div id="diff-split-container" class="w-full grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[var(--color-border)] bg-[var(--color-canvas)] font-mono text-xs sm:text-sm overflow-x-auto min-h-[300px] max-h-[600px]">
         
         <!-- Left Side: Original File Output -->
-        <div id="diff-split-left" class="overflow-y-auto overflow-x-auto h-full scroll-pane divide-y divide-white/[0.03]">
+        <div id="diff-split-left" class="overflow-y-auto overflow-x-auto h-full scroll-pane divide-y divide-[var(--color-border)]">
           <!-- Rendered via JS -->
         </div>
 
         <!-- Right Side: Modified File Output -->
-        <div id="diff-split-right" class="overflow-y-auto overflow-x-auto h-full scroll-pane divide-y divide-white/[0.03]">
+        <div id="diff-split-right" class="overflow-y-auto overflow-x-auto h-full scroll-pane divide-y divide-[var(--color-border)]">
           <!-- Rendered via JS -->
         </div>
 
       </div>
 
       <!-- Unified (Inline) Diff Viewer View (Hidden by default) -->
-      <div id="diff-unified-container" class="hidden w-full bg-[var(--color-canvas)] font-mono text-xs sm:text-sm overflow-y-auto overflow-x-auto min-h-[300px] max-h-[600px] divide-y divide-white/[0.03]">
+      <div id="diff-unified-container" class="hidden w-full bg-[var(--color-canvas)] font-mono text-xs sm:text-sm overflow-y-auto overflow-x-auto min-h-[300px] max-h-[600px] divide-y divide-[var(--color-border)]">
         <!-- Rendered via JS -->
       </div>
 
@@ -260,19 +260,19 @@ const {
       
       <!-- Metrics Badges -->
       <div class="flex flex-wrap items-center gap-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[var(--color-accent)] font-semibold">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-success-bg)] border border-[var(--color-success-border)] text-[var(--color-success)] font-semibold">
           <span id="metric-added">+0</span> lines added
         </span>
 
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-rose-500/10 border border-rose-500/20 text-rose-400 font-semibold">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-error-bg)] border border-[var(--color-error-border)] text-[var(--color-error)] font-semibold">
           <span id="metric-removed">-0</span> lines removed
         </span>
 
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-slate-500/10 border border-slate-500/20 text-[var(--color-text-muted)]">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)]">
           <span id="metric-unchanged">0</span> unchanged
         </span>
 
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-amber-500/10 border border-amber-500/20 text-amber-400">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)]">
           <span id="metric-total-changes">0</span> total changes
         </span>
       </div>
@@ -312,8 +312,8 @@ const {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
         <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
-          <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm mb-2">
-            <ShieldCheck className="w-5 h-5 min-w-[20px] min-h-[20px] text-emerald-400 shrink-0" width="20" height="20" />
+          <div class="flex items-center gap-2 text-[var(--color-text)] font-semibold text-sm mb-2">
+            <ShieldCheck className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0" width="20" height="20" />
             <span>100% Client-Side Privacy</span>
           </div>
           <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
@@ -322,8 +322,8 @@ const {
         </div>
 
         <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
-          <div class="flex items-center gap-2 text-[var(--color-accent)] font-semibold text-sm mb-2">
-            <GitCompare className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-accent)] shrink-0" width="20" height="20" />
+          <div class="flex items-center gap-2 text-[var(--color-text)] font-semibold text-sm mb-2">
+            <GitCompare className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0" width="20" height="20" />
             <span>Character & Line Precision</span>
           </div>
           <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
@@ -332,8 +332,8 @@ const {
         </div>
 
         <div class="p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-card)] text-left space-y-2">
-          <div class="flex items-center gap-2 text-blue-400 font-semibold text-sm mb-2">
-            <Split className="w-5 h-5 min-w-[20px] min-h-[20px] text-blue-400 shrink-0" width="20" height="20" />
+          <div class="flex items-center gap-2 text-[var(--color-text)] font-semibold text-sm mb-2">
+            <Split className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0" width="20" height="20" />
             <span>Split & Unified Modes</span>
           </div>
           <p class="text-xs text-[var(--color-text-muted)] leading-relaxed">
@@ -346,7 +346,7 @@ const {
       <!-- Interactive FAQ Accordion -->
       <div class="space-y-4 max-w-4xl mx-auto">
         <h2 class="text-xl font-semibold text-[var(--color-text)] flex items-center gap-2 mb-6">
-          <HelpCircle className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-accent)] shrink-0" width="20" height="20" />
+          <HelpCircle className="w-5 h-5 min-w-[20px] min-h-[20px] text-[var(--color-text-muted)] shrink-0" width="20" height="20" />
           <span>Frequently Asked Questions</span>
         </h2>
 
@@ -431,12 +431,12 @@ const {
       if (n === 0) {
         return { 
           html1: '', 
-          html2: s2 ? `<mark class="bg-emerald-500/40 text-emerald-100 rounded px-[2px] font-semibold">${escapeHtml(s2)}</mark>` : '' 
+          html2: s2 ? `<mark class="bg-[var(--color-success-bg)] text-[var(--color-success)] border border-[var(--color-success-border)] rounded px-[2px] font-semibold">${escapeHtml(s2)}</mark>` : '' 
         };
       }
       if (m === 0) {
         return { 
-          html1: s1 ? `<mark class="bg-rose-500/40 text-rose-100 rounded px-[2px] font-semibold">${escapeHtml(s1)}</mark>` : '', 
+          html1: s1 ? `<mark class="bg-[var(--color-error-bg)] text-[var(--color-error)] border border-[var(--color-error-border)] rounded px-[2px] font-semibold">${escapeHtml(s1)}</mark>` : '', 
           html2: '' 
         };
       }
@@ -460,8 +460,8 @@ const {
       const mid2 = s2.slice(start, end2 + 1);
 
       if (mid1.length > 500 || mid2.length > 500) {
-        const m1 = mid1 ? `<mark class="bg-rose-500/40 text-rose-100 rounded px-[2px] font-semibold">${escapeHtml(mid1)}</mark>` : '';
-        const m2 = mid2 ? `<mark class="bg-emerald-500/40 text-emerald-100 rounded px-[2px] font-semibold">${escapeHtml(mid2)}</mark>` : '';
+        const m1 = mid1 ? `<mark class="bg-[var(--color-error-bg)] text-[var(--color-error)] border border-[var(--color-error-border)] rounded px-[2px] font-semibold">${escapeHtml(mid1)}</mark>` : '';
+        const m2 = mid2 ? `<mark class="bg-[var(--color-success-bg)] text-[var(--color-success)] border border-[var(--color-success-border)] rounded px-[2px] font-semibold">${escapeHtml(mid2)}</mark>` : '';
         return {
           html1: escapeHtml(prefix) + m1 + escapeHtml(suffix),
           html2: escapeHtml(prefix) + m2 + escapeHtml(suffix)
@@ -491,13 +491,13 @@ const {
 
       const flushDel = () => {
         if (delBuf) {
-          midHtml1 += `<mark class="bg-rose-500/40 text-rose-100 rounded px-[2px] font-semibold">${escapeHtml(delBuf)}</mark>`;
+          midHtml1 += `<mark class="bg-[var(--color-error-bg)] text-[var(--color-error)] border border-[var(--color-error-border)] rounded px-[2px] font-semibold">${escapeHtml(delBuf)}</mark>`;
           delBuf = '';
         }
       };
       const flushAdd = () => {
         if (addBuf) {
-          midHtml2 += `<mark class="bg-emerald-500/40 text-emerald-100 rounded px-[2px] font-semibold">${escapeHtml(addBuf)}</mark>`;
+          midHtml2 += `<mark class="bg-[var(--color-success-bg)] text-[var(--color-success)] border border-[var(--color-success-border)] rounded px-[2px] font-semibold">${escapeHtml(addBuf)}</mark>`;
           addBuf = '';
         }
       };
@@ -718,21 +718,21 @@ const {
           const rightNumStr = row.rightNum !== null ? row.rightNum : '';
 
           leftHtml += `
-            <div class="flex items-start hover:bg-white/[0.02] text-[var(--color-text-muted)] min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-white/5 shrink-0">${leftNumStr}</span>
+            <div class="flex items-start hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-[var(--color-border)] shrink-0">${leftNumStr}</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
             </div>`;
 
           rightHtml += `
-            <div class="flex items-start hover:bg-white/[0.02] text-[var(--color-text-muted)] min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-white/5 shrink-0">${rightNumStr}</span>
+            <div class="flex items-start hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-[var(--color-border)] shrink-0">${rightNumStr}</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.rightHtml || ' '}</span>
             </div>`;
 
           unifiedHtml += `
-            <div class="flex items-start hover:bg-white/[0.02] text-[var(--color-text-muted)] min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-white/5 shrink-0">${leftNumStr}</span>
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-white/5 shrink-0">${rightNumStr}</span>
+            <div class="flex items-start hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-[var(--color-border)] shrink-0">${leftNumStr}</span>
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-[var(--color-border)] shrink-0">${rightNumStr}</span>
               <span class="w-8 py-0.5 text-center font-mono text-[var(--color-text-subtle-aa)] select-none shrink-0">&nbsp;</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
             </div>`;
@@ -742,28 +742,28 @@ const {
           addedCount++;
 
           leftHtml += `
-            <div class="flex items-start bg-rose-950/40 text-rose-200 border-l-2 border-rose-500 hover:bg-rose-950/60 min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-rose-400/70 bg-rose-950/60 border-r border-rose-500/20 shrink-0">${row.leftNum}</span>
+            <div class="flex items-start bg-[var(--color-error-bg)] text-[var(--color-text)] border-l-2 border-[var(--color-error)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-error)] bg-[var(--color-surface)] border-r border-[var(--color-error-border)] shrink-0">${row.leftNum}</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
             </div>`;
 
           rightHtml += `
-            <div class="flex items-start bg-emerald-950/40 text-emerald-200 border-l-2 border-emerald-500 hover:bg-emerald-950/60 min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-emerald-400/70 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">${row.rightNum}</span>
+            <div class="flex items-start bg-[var(--color-success-bg)] text-[var(--color-text)] border-l-2 border-[var(--color-success)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-success)] bg-[var(--color-surface)] border-r border-[var(--color-success-border)] shrink-0">${row.rightNum}</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.rightHtml || ' '}</span>
             </div>`;
 
           unifiedHtml += `
-            <div class="flex items-start bg-rose-950/40 text-rose-200 border-l-2 border-rose-500 hover:bg-rose-950/60 min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-rose-400/70 bg-rose-950/60 border-r border-rose-500/20 shrink-0">${row.leftNum}</span>
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-700 bg-rose-950/60 border-r border-rose-500/20 shrink-0">-</span>
-              <span class="w-8 py-0.5 text-center font-mono text-rose-400 select-none font-semibold shrink-0">-</span>
+            <div class="flex items-start bg-[var(--color-error-bg)] text-[var(--color-text)] border-l-2 border-[var(--color-error)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-error)] bg-[var(--color-surface)] border-r border-[var(--color-error-border)] shrink-0">${row.leftNum}</span>
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-surface)] border-r border-[var(--color-error-border)] shrink-0">-</span>
+              <span class="w-8 py-0.5 text-center font-mono text-[var(--color-error)] select-none font-semibold shrink-0">-</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
             </div>
-            <div class="flex items-start bg-emerald-950/40 text-emerald-200 border-l-2 border-emerald-500 hover:bg-emerald-950/60 min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-700 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">+</span>
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-emerald-400/70 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">${row.rightNum}</span>
-              <span class="w-8 py-0.5 text-center font-mono text-emerald-400 select-none font-semibold shrink-0">+</span>
+            <div class="flex items-start bg-[var(--color-success-bg)] text-[var(--color-text)] border-l-2 border-[var(--color-success)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-surface)] border-r border-[var(--color-success-border)] shrink-0">+</span>
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-success)] bg-[var(--color-surface)] border-r border-[var(--color-success-border)] shrink-0">${row.rightNum}</span>
+              <span class="w-8 py-0.5 text-center font-mono text-[var(--color-success)] select-none font-semibold shrink-0">+</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.rightHtml || ' '}</span>
             </div>`;
 
@@ -771,22 +771,22 @@ const {
           removedCount++;
 
           leftHtml += `
-            <div class="flex items-start bg-rose-950/40 text-rose-200 border-l-2 border-rose-500 hover:bg-rose-950/60 min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-rose-400/70 bg-rose-950/60 border-r border-rose-500/20 shrink-0">${row.leftNum}</span>
+            <div class="flex items-start bg-[var(--color-error-bg)] text-[var(--color-text)] border-l-2 border-[var(--color-error)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-error)] bg-[var(--color-surface)] border-r border-[var(--color-error-border)] shrink-0">${row.leftNum}</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
             </div>`;
 
           rightHtml += `
-            <div class="flex items-start bg-white/[0.01] text-[var(--color-text-subtle-aa)] min-h-[22px] select-none">
-              <span class="w-12 py-0.5 px-2 text-right font-mono text-slate-700 bg-[var(--color-canvas)] border-r border-white/5 shrink-0">-</span>
+            <div class="flex items-start bg-[var(--color-surface)] text-[var(--color-text-subtle-aa)] min-h-[22px] select-none">
+              <span class="w-12 py-0.5 px-2 text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-[var(--color-border)] shrink-0">-</span>
               <span class="py-0.5 px-3 font-mono opacity-20 flex-1">&nbsp;</span>
             </div>`;
 
           unifiedHtml += `
-            <div class="flex items-start bg-rose-950/40 text-rose-200 border-l-2 border-rose-500 hover:bg-rose-950/60 min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-rose-400/70 bg-rose-950/60 border-r border-rose-500/20 shrink-0">${row.leftNum}</span>
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-700 bg-rose-950/60 border-r border-rose-500/20 shrink-0">-</span>
-              <span class="w-8 py-0.5 text-center font-mono text-rose-400 select-none font-semibold shrink-0">-</span>
+            <div class="flex items-start bg-[var(--color-error-bg)] text-[var(--color-text)] border-l-2 border-[var(--color-error)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-error)] bg-[var(--color-surface)] border-r border-[var(--color-error-border)] shrink-0">${row.leftNum}</span>
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-surface)] border-r border-[var(--color-error-border)] shrink-0">-</span>
+              <span class="w-8 py-0.5 text-center font-mono text-[var(--color-error)] select-none font-semibold shrink-0">-</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.leftHtml || ' '}</span>
             </div>`;
 
@@ -794,22 +794,22 @@ const {
           addedCount++;
 
           leftHtml += `
-            <div class="flex items-start bg-white/[0.01] text-[var(--color-text-subtle-aa)] min-h-[22px] select-none">
-              <span class="w-12 py-0.5 px-2 text-right font-mono text-slate-700 bg-[var(--color-canvas)] border-r border-white/5 shrink-0">-</span>
+            <div class="flex items-start bg-[var(--color-surface)] text-[var(--color-text-subtle-aa)] min-h-[22px] select-none">
+              <span class="w-12 py-0.5 px-2 text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-canvas)] border-r border-[var(--color-border)] shrink-0">-</span>
               <span class="py-0.5 px-3 font-mono opacity-20 flex-1">&nbsp;</span>
             </div>`;
 
           rightHtml += `
-            <div class="flex items-start bg-emerald-950/40 text-emerald-200 border-l-2 border-emerald-500 hover:bg-emerald-950/60 min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-emerald-400/70 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">${row.rightNum}</span>
+            <div class="flex items-start bg-[var(--color-success-bg)] text-[var(--color-text)] border-l-2 border-[var(--color-success)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-success)] bg-[var(--color-surface)] border-r border-[var(--color-success-border)] shrink-0">${row.rightNum}</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.rightHtml || ' '}</span>
             </div>`;
 
           unifiedHtml += `
-            <div class="flex items-start bg-emerald-950/40 text-emerald-200 border-l-2 border-emerald-500 hover:bg-emerald-950/60 min-h-[22px]">
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-slate-700 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">+</span>
-              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-emerald-400/70 bg-emerald-950/60 border-r border-emerald-500/20 shrink-0">${row.rightNum}</span>
-              <span class="w-8 py-0.5 text-center font-mono text-emerald-400 select-none font-semibold shrink-0">+</span>
+            <div class="flex items-start bg-[var(--color-success-bg)] text-[var(--color-text)] border-l-2 border-[var(--color-success)] min-h-[22px]">
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-text-subtle-aa)] bg-[var(--color-surface)] border-r border-[var(--color-success-border)] shrink-0">+</span>
+              <span class="w-12 py-0.5 px-2 select-none text-right font-mono text-[var(--color-success)] bg-[var(--color-surface)] border-r border-[var(--color-success-border)] shrink-0">${row.rightNum}</span>
+              <span class="w-8 py-0.5 text-center font-mono text-[var(--color-success)] select-none font-semibold shrink-0">+</span>
               <span class="py-0.5 px-3 whitespace-pre font-mono overflow-x-auto flex-1">${row.rightHtml || ' '}</span>
             </div>`;
         }
@@ -864,24 +864,24 @@ const {
       currentViewMode = mode;
       if (mode === 'split') {
         if (viewSplitBtn) {
-          viewSplitBtn.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-white/5');
-          viewSplitBtn.classList.add('bg-[var(--color-accent)]', 'text-white', 'shadow-lg');
+          viewSplitBtn.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-[var(--color-surface-hover)]');
+          viewSplitBtn.classList.add('bg-[var(--color-surface-hover)]', 'text-[var(--color-text)]', 'border', 'border-[var(--color-border-strong)]');
         }
         if (viewUnifiedBtn) {
-          viewUnifiedBtn.classList.remove('bg-[var(--color-accent)]', 'text-white', 'shadow-lg');
-          viewUnifiedBtn.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-white/5');
+          viewUnifiedBtn.classList.remove('bg-[var(--color-surface-hover)]', 'text-[var(--color-text)]', 'border', 'border-[var(--color-border-strong)]');
+          viewUnifiedBtn.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-[var(--color-surface-hover)]');
         }
         if (diffSplitContainer) diffSplitContainer.classList.remove('hidden');
         if (diffUnifiedContainer) diffUnifiedContainer.classList.add('hidden');
         if (diffViewTitle) diffViewTitle.textContent = 'Side-by-Side Diff Output';
       } else {
         if (viewUnifiedBtn) {
-          viewUnifiedBtn.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-white/5');
-          viewUnifiedBtn.classList.add('bg-[var(--color-accent)]', 'text-white', 'shadow-lg');
+          viewUnifiedBtn.classList.remove('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-[var(--color-surface-hover)]');
+          viewUnifiedBtn.classList.add('bg-[var(--color-surface-hover)]', 'text-[var(--color-text)]', 'border', 'border-[var(--color-border-strong)]');
         }
         if (viewSplitBtn) {
-          viewSplitBtn.classList.remove('bg-[var(--color-accent)]', 'text-white', 'shadow-lg');
-          viewSplitBtn.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-white/5');
+          viewSplitBtn.classList.remove('bg-[var(--color-surface-hover)]', 'text-[var(--color-text)]', 'border', 'border-[var(--color-border-strong)]');
+          viewSplitBtn.classList.add('text-[var(--color-text-muted)]', 'hover:text-[var(--color-text)]', 'hover:bg-[var(--color-surface-hover)]');
         }
         if (diffSplitContainer) diffSplitContainer.classList.add('hidden');
         if (diffUnifiedContainer) diffUnifiedContainer.classList.remove('hidden');

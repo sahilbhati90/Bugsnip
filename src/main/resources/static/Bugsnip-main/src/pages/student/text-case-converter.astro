@@ -286,11 +286,11 @@ const caseFormats = [
       
       <!-- Semantic Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-mono text-[var(--color-text-muted)]">
-        <a href="/" class="hover:text-[var(--color-accent)] transition-colors flex items-center gap-1">
+        <a href="/" class="hover:text-[var(--color-text)] transition-colors flex items-center gap-1">
           <span>Home</span>
         </a>
         <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
-        <a href="/student" class="hover:text-[var(--color-accent)] transition-colors">
+        <a href="/student" class="hover:text-[var(--color-text)] transition-colors">
           Student & Academic Utilities
         </a>
         <ChevronRight size={12} className="text-[var(--color-text-subtle-aa)]" />
@@ -312,7 +312,7 @@ const caseFormats = [
           Bugsnip’s free online <strong>Text Case Converter</strong> allows writers, students, copywriters, and software developers to transform text capitalization instantly. Convert between 12 distinct case formats including UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, and kebab-case directly in your browser with zero server uploads.
         </p>
         <p class="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed">
-          Need to clean up whitespace or count words in your converted text? You can sanitize duplicated spaces using our <a href="/student/clean-text" class="text-[var(--color-accent)] hover:underline">Clean Text Sanitizer</a>, check word and character counts with the <a href="/student/word-counter" class="text-[var(--color-accent)] hover:underline">Word Counter</a>, or export notes into Word using the <a href="/student/pdf-word-converter" class="text-[var(--color-accent)] hover:underline">PDF to Word Converter</a>.
+          Need to clean up whitespace or count words in your converted text? You can sanitize duplicated spaces using our <a href="/student/clean-text" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] transition-colors">Clean Text Sanitizer</a>, check word and character counts with the <a href="/student/word-counter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] transition-colors">Word Counter</a>, or export notes into Word using the <a href="/student/pdf-word-converter" class="text-[var(--color-text)] underline decoration-[var(--color-border-strong)] hover:decoration-[var(--color-text)] transition-colors">PDF to Word Converter</a>.
         </p>
       </div>
 
@@ -456,7 +456,7 @@ const caseFormats = [
             </div>
             <a
               href="/student"
-              class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors shrink-0"
+              class="inline-flex items-center gap-1 text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors shrink-0"
             >
               <span>View all student tools</span>
               <ChevronRight size={14} />
@@ -481,7 +481,7 @@ const caseFormats = [
                       </span>
                     </div>
                     <div>
-                      <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">
+                      <h3 class="text-sm font-semibold text-[var(--color-text)] group-hover:text-[var(--color-text)] transition-colors">
                         {relTool.title}
                       </h3>
                       <p class="text-xs text-[var(--color-text-muted)] mt-1 line-clamp-2 leading-relaxed">
