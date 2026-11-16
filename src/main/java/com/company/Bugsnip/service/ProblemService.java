@@ -12,6 +12,7 @@ import com.company.Bugsnip.dto.response.SubmissionDetailResponse;
 import com.company.Bugsnip.dto.response.SubmissionSummaryResponse;
 import com.company.Bugsnip.dto.response.SubmitResponse;
 import com.company.Bugsnip.dto.response.TestCaseRunResult;
+import com.company.Bugsnip.dto.response.UserSubmissionResponse;
 import com.company.Bugsnip.entity.Difficulty;
 import com.company.Bugsnip.entity.Problem;
 import com.company.Bugsnip.entity.Submission;
@@ -451,6 +452,18 @@ public class ProblemService {
                         .memoryKb(s.getMemoryKb())
                         .createdAt(s.getCreatedAt())
                         .build())
+                .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public List<UserSubmissionResponse> getAllUserSubmissions(Long userId) {
+        if (userId == null) {
+            throw new IllegalArgumentException("User ID is required to fetch submissions.");
+        }
+
+        List<Submission> submissions = submissionRepository.findByUserIdOrderByCreatedAtDesc(userId);
+        return submissions.stream()
+                .map(UserSubmissionResponse::from)
                 .collect(Collectors.toList());
     }
 

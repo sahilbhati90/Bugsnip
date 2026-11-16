@@ -1,18 +1,12 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import AccountPlaceholderPage from '../components/common/AccountPlaceholderPage.astro';
+import DashboardShell from '../components/dashboard/DashboardShell.astro';
+import { OverviewWorkspace } from '../components/dashboard/OverviewWorkspace';
 ---
 
-<Layout
-  title="Dashboard | Bugsnip"
-  description="View your Bugsnip developer workspace and activity overview."
-  canonicalUrl="https://bugsnip.com/dashboard"
-  robots="noindex"
+<DashboardShell
+  title="Dashboard — Bugsnip"
+  description="Your personalized learning overview, course progress, and recent practice submissions on Bugsnip."
+  activeSection="overview"
 >
-  <AccountPlaceholderPage
-    heading="Dashboard"
-    description="Your personalized Bugsnip dashboard is coming soon."
-    icon="dashboard"
-  />
-</Layout>
-
+  <OverviewWorkspace client:only="react" />
+</DashboardShell>

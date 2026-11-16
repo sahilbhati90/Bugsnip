@@ -460,7 +460,7 @@ import OAuthButtons from '../components/auth/OAuthButtons.astro';
 
         // Redirect safely
         const params = new URLSearchParams(window.location.search);
-        const destination = sanitizeNextUrl(params.get('next'), '/problems');
+        const destination = sanitizeNextUrl(params.get('next'), '/dashboard');
         window.location.replace(destination);
       } catch (err: any) {
         // Reset loading state

@@ -15,6 +15,8 @@ export default defineConfig({
     '/ai/flip-image': '/media/flip-image',
     '/ai/black-white-filter': '/media/black-white-filter',
     '/ai/add-border-to-image': '/media/add-border-to-image',
+    '/problems': '/dashboard/courses/dsa',
+    '/submissions': '/dashboard/courses/dsa?tab=submissions',
   },
   integrations: [react()],
   vite: {

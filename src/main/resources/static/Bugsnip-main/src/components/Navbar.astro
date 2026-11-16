@@ -315,14 +315,14 @@ const initialLetter = ssrAuthUser?.initial || 'U';
 
       <nav class="navbar-nav-links" aria-label="Main Navigation">
         <a
-          href="/problems"
-          class={`nav-link ${currentPath.startsWith('/problems') ? 'active' : ''}`}
+          href="/dashboard/courses/dsa"
+          class={`nav-link ${currentPath.startsWith('/dashboard/courses/dsa') && !currentPath.includes('submissions') ? 'active' : ''}`}
         >
           Problems
         </a>
         <a
-          href="/submissions"
-          class={`nav-link ${currentPath.startsWith('/submissions') ? 'active' : ''}`}
+          href="/dashboard/courses/dsa?tab=submissions"
+          class={`nav-link ${currentPath.includes('submissions') ? 'active' : ''}`}
         >
           Submissions
         </a>

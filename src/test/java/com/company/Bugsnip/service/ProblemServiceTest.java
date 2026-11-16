@@ -304,5 +304,40 @@ class ProblemServiceTest {
         assertNotNull(detail);
         assertEquals("secret", detail.getSourceCode());
     }
+
+    @Test
+    @DisplayName("getAllUserSubmissions returns list of user submissions mapped properly")
+    void testGetAllUserSubmissions() {
+        User owner = User.builder().id(10L).build();
+        Submission sub1 = Submission.builder()
+                .id(101L)
+                .user(owner)
+                .problem(sampleProblem)
+                .language("python")
+                .verdict(SubmissionVerdict.ACCEPTED)
+                .passedCount(3)
+                .totalCount(3)
+                .runtimeMs(45L)
+                .memoryKb(12345L)
+                .build();
+
+        when(submissionRepository.findByUserIdOrderByCreatedAtDesc(10L))
+                .thenReturn(List.of(sub1));
+
+        var result = problemService.getAllUserSubmissions(10L);
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals(101L, result.get(0).getId());
+        assertEquals("two-sum", result.get(0).getProblemSlug());
+        assertEquals("Two Sum", result.get(0).getProblemTitle());
+        assertEquals(SubmissionVerdict.ACCEPTED, result.get(0).getVerdict());
+    }
+
+    @Test
+    @DisplayName("getAllUserSubmissions throws IllegalArgumentException when userId is null")
+    void testGetAllUserSubmissionsNullUserId() {
+        assertThrows(IllegalArgumentException.class, () ->
+                problemService.getAllUserSubmissions(null));
+    }
 }
 

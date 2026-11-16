@@ -1,18 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import AccountPlaceholderPage from '../components/common/AccountPlaceholderPage.astro';
+import SettingsWorkspace from '../components/settings/SettingsWorkspace';
 ---
 
 <Layout
   title="Settings | Bugsnip"
-  description="Configure your Bugsnip account preferences and settings."
+  description="Configure your Bugsnip account preferences, editor options, and data privacy."
   canonicalUrl="https://bugsnip.com/settings"
   robots="noindex"
 >
-  <AccountPlaceholderPage
-    heading="Settings"
-    description="Account preferences and settings are coming soon."
-    icon="settings"
-  />
+  <SettingsWorkspace client:load />
 </Layout>
-

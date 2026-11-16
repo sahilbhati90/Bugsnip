@@ -2,6 +2,13 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Editor from '@monaco-editor/react';
 import { apiFetch, ApiError } from '../../lib/api';
 import {
+  getMySettings,
+  loadEditorPreferencesLocally,
+  saveEditorPreferencesLocally,
+  settingsToFormValues,
+  type SettingsFormValues,
+} from '../../lib/settings';
+import {
   getInitialAuthState,
   resolveAuthState,
   subscribeAuthState,
@@ -303,8 +310,35 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
   // Left pane active tab
   const [activeLeftTab, setActiveLeftTab] = useState<'description' | 'submissions'>('description');
 
-  // Selected language and code store
-  const [selectedLanguage, setSelectedLanguage] = useState<string>('python');
+  // Selected language and code store - initialized with saved user preference if available
+  const [editorPrefs, setEditorPrefs] = useState<SettingsFormValues | null>(() => loadEditorPreferencesLocally());
+  const [selectedLanguage, setSelectedLanguage] = useState<string>(() => {
+    const saved = loadEditorPreferencesLocally();
+    if (saved?.preferredLanguage && LANGUAGES.some((l) => l.key === saved.preferredLanguage)) {
+      return saved.preferredLanguage;
+    }
+    return 'python';
+  });
+
+  useEffect(() => {
+    if (!editorPrefs) {
+      void getMySettings()
+        .then((s) => {
+          const prefs = settingsToFormValues(s);
+          setEditorPrefs(prefs);
+          saveEditorPreferencesLocally(prefs);
+          setSelectedLanguage((current) => {
+            if (current === 'python' && prefs.preferredLanguage && LANGUAGES.some((l) => l.key === prefs.preferredLanguage)) {
+              return prefs.preferredLanguage;
+            }
+            return current;
+          });
+        })
+        .catch(() => {
+          // Ignore if unauthenticated or network error
+        });
+    }
+  }, [editorPrefs]);
   const [codes, setCodes] = useState<Record<string, string>>(() => {
     const init: Record<string, string> = {};
     LANGUAGES.forEach((lang) => {
@@ -1145,14 +1179,14 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
 
           <div className="h-4 w-[1px] bg-[var(--color-border)] hidden sm:block" />
 
-          {/* Problem List Link */}
+          {/* DSA Course Link */}
           <a
-            href="/problems"
+            href="/dashboard/courses/dsa"
             className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-[var(--radius-control)] transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]"
-            title="Return to Problem List"
+            title="Return to DSA Course"
           >
             <ChevronLeft size={14} strokeWidth={1.5} />
-            <span className="hidden sm:inline">Problem List</span>
+            <span className="hidden sm:inline">DSA Course</span>
           </a>
 
           {/* Previous / Next Arrows */}
@@ -1801,12 +1835,12 @@ export const ProblemWorkspace: React.FC<ProblemWorkspaceProps> = ({ problem, all
                   minimap: { enabled: false },
                   stickyScroll: { enabled: false }, // Sticky scroll disabled per Item 5
                   automaticLayout: true,
-                  fontSize: 13,
+                  fontSize: editorPrefs?.editorFontSize ?? 13,
                   fontFamily: "var(--font-mono), 'JetBrains Mono', 'Fira Code', monospace",
                   scrollBeyondLastLine: false,
                   lineNumbers: 'on',
                   padding: { top: 12, bottom: 12 },
-                  tabSize: 4,
+                  tabSize: editorPrefs?.tabSize ?? 4,
                   wordWrap: 'on',
                 }}
                 loading={

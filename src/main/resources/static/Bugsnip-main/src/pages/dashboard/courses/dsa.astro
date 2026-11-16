@@ -1,0 +1,12 @@
+---
+import DashboardShell from '../../../components/dashboard/DashboardShell.astro';
+import { DsaCourseWorkspace } from '../../../components/dashboard/DsaCourseWorkspace';
+---
+
+<DashboardShell
+  title="Data Structures & Algorithms — Bugsnip"
+  description="Practice algorithmic problem solving, master common patterns, and multi-language test execution."
+  activeSection="courses"
+>
+  <DsaCourseWorkspace client:only="react" />
+</DashboardShell>

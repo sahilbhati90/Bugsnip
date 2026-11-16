@@ -2,7 +2,7 @@ import { defineMiddleware } from 'astro:middleware';
 import { toAuthHint } from './lib/authHint';
 
 // Routes that require an active authenticated user session
-const PROTECTED_PREFIXES = ['/submissions', '/profile', '/settings'];
+const PROTECTED_PREFIXES = ['/dashboard', '/submissions', '/profile', '/settings'];
 
 const STATIC_OR_INTERNAL_PREFIXES = ['/_astro/', '/@', '/node_modules/', '/src/', '/api/'];
 const STATIC_EXT_RE = /\.(css|js|mjs|ts|tsx|jsx|map|svg|png|jpe?g|webp|gif|ico|woff2?|ttf|eot|json|xml|txt)$/i;

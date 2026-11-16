@@ -31,6 +31,7 @@ public class RateLimiterService {
     private final Map<Long, Deque<Long>> userRunTimestamps = new ConcurrentHashMap<>();
     private final Map<Long, Deque<Long>> userSubmitTimestamps = new ConcurrentHashMap<>();
     private final Map<Long, Deque<Long>> userProfileUpdateTimestamps = new ConcurrentHashMap<>();
+    private final Map<Long, Deque<Long>> userSettingsUpdateTimestamps = new ConcurrentHashMap<>();
     private final Set<String> inFlightSubmissions = ConcurrentHashMap.newKeySet();
 
     public void checkRateLimit(Long userId) {
@@ -144,11 +145,43 @@ public class RateLimiterService {
         });
     }
 
+    public void checkSettingsUpdateRateLimit(Long userId) {
+        if (userId == null) {
+            return;
+        }
+
+        long now = Instant.now().toEpochMilli();
+
+        userSettingsUpdateTimestamps.compute(userId, (id, timestamps) -> {
+            if (timestamps == null) {
+                timestamps = new ArrayDeque<>();
+            }
+
+            while (!timestamps.isEmpty() && (now - timestamps.peekFirst() > WINDOW_MS)) {
+                timestamps.pollFirst();
+            }
+
+            if (timestamps.size() >= MAX_PROFILE_UPDATE_REQUESTS) {
+                long oldest = timestamps.peekFirst();
+                long waitMs = WINDOW_MS - (now - oldest);
+                int waitSeconds = (int) Math.ceil(Math.max(1, waitMs) / 1000.0);
+                throw new RateLimitExceededException(
+                        "Too many settings updates. Please wait " + waitSeconds + " seconds before trying again.",
+                        waitSeconds
+                );
+            }
+
+            timestamps.addLast(now);
+            return timestamps;
+        });
+    }
+
     public void resetForUser(Long userId) {
         if (userId != null) {
             userRunTimestamps.remove(userId);
             userSubmitTimestamps.remove(userId);
             userProfileUpdateTimestamps.remove(userId);
+            userSettingsUpdateTimestamps.remove(userId);
             inFlightSubmissions.removeIf(key -> key.startsWith(userId + ":"));
         }
     }

@@ -6,7 +6,7 @@ interface Props {
   next?: string;
 }
 
-const { mode = 'login', next = Astro.url.searchParams.get('next') || '/problems' } = Astro.props;
+const { mode = 'login', next = Astro.url.searchParams.get('next') || '/dashboard' } = Astro.props;
 
 const googleUrl = getOAuthUrl('google', next);
 const githubUrl = getOAuthUrl('github', next);

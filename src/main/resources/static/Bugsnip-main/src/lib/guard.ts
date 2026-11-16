@@ -4,7 +4,7 @@ import { getCurrentUser, type User } from './auth';
  * Validates that a string is a safe relative path to prevent open-redirect vulnerabilities.
  * Ensures the target starts with a single '/' and does not contain protocol specifiers or '//'.
  */
-export function sanitizeNextUrl(nextParam: string | null | undefined, fallback = '/problems'): string {
+export function sanitizeNextUrl(nextParam: string | null | undefined, fallback = '/dashboard'): string {
   if (!nextParam) return fallback;
 
   try {
@@ -57,7 +57,7 @@ export async function redirectIfAuthenticated(): Promise<void> {
     const user = await getCurrentUser();
     if (user) {
       const params = new URLSearchParams(window.location.search);
-      const target = sanitizeNextUrl(params.get('next'), '/problems');
+      const target = sanitizeNextUrl(params.get('next'), '/dashboard');
       window.location.replace(target);
     }
   } catch {

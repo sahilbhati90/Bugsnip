@@ -1,0 +1,12 @@
+---
+import DashboardShell from '../../../components/dashboard/DashboardShell.astro';
+import { CoursesCatalog } from '../../../components/dashboard/CoursesCatalog';
+---
+
+<DashboardShell
+  title="Courses — Bugsnip"
+  description="Explore hands-on programming courses with algorithmic challenges and automated feedback on Bugsnip."
+  activeSection="courses"
+>
+  <CoursesCatalog client:only="react" />
+</DashboardShell>
