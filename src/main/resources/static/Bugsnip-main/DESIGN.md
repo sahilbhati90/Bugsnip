@@ -41,6 +41,14 @@ colors:
   diff-hard: "#f85149"             # --color-diff-hard
   diff-hard-bg: "rgba(248, 81, 73, 0.10)"
 
+  # Muted code syntax tokens (non-accent; never use brand orange for code)
+  syntax-keyword: "#cf85de"        # --color-syntax-keyword
+  syntax-type: "#58a6ff"           # --color-syntax-type
+  syntax-string: "#7ee787"         # --color-syntax-string
+  syntax-number: "#79c0ff"         # --color-syntax-number
+  syntax-comment: "#8b949e"        # --color-syntax-comment
+  syntax-punctuation: "#c9d1d9"    # --color-syntax-punctuation
+
 typography:
   display:
     fontFamily: "Geist, -apple-system, BlinkMacSystemFont, sans-serif"

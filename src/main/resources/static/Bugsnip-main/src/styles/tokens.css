@@ -93,6 +93,14 @@
   --color-diff-hard: var(--color-error);
   --color-diff-hard-bg: var(--color-error-bg);
 
+  /* Muted Syntax Tokens (Non-accent; code never uses Bugsnip orange) */
+  --color-syntax-keyword: #cf85de;
+  --color-syntax-type: #58a6ff;
+  --color-syntax-string: #7ee787;
+  --color-syntax-number: #79c0ff;
+  --color-syntax-comment: #8b949e;
+  --color-syntax-punctuation: #c9d1d9;
+
   /* Shapes & Elevation */
   --radius-control: 6px;
   --radius-card: 8px;
@@ -157,5 +165,11 @@ html.light {
   --color-text-subtle-aa: #595959;
   --color-on-accent: #0a0a0a;
   --color-bg-navbar: rgba(255, 255, 255, 0.92);
+  --color-syntax-keyword: #8a3fa8;
+  --color-syntax-type: #0550ae;
+  --color-syntax-string: #116329;
+  --color-syntax-number: #0550ae;
+  --color-syntax-comment: #57606a;
+  --color-syntax-punctuation: #24292f;
 }
 

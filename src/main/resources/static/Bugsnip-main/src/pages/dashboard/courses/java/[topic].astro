@@ -1,7 +1,10 @@
 ---
 import { ChevronLeft, ChevronRight, BookOpen, LayoutGrid } from 'lucide-astro';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import DashboardShell from '../../../../components/dashboard/DashboardShell.astro';
+import { LessonPlayer } from '../../../../components/lesson/LessonPlayer';
 import { getCourseTopic, getAdjacentTopics } from '../../../../lib/courseContent';
+import { getChapterBySlug } from '../../../../data/lessons';
 
 const { topic: topicSlug } = Astro.params;
 
@@ -15,120 +18,141 @@ if (!topic) {
   return Astro.redirect('/404');
 }
 
+const chapter = getChapterBySlug(topicSlug);
 const { prev, next } = getAdjacentTopics('java', topicSlug);
 ---
 
-<DashboardShell
-  title={`${topic.title} — Java Course | Bugsnip`}
-  description={topic.summary}
-  activeSection="courses"
->
-  <div class="space-y-8">
-    {/* Breadcrumb: Courses / Java / <topic.title> */}
-    <nav aria-label="Breadcrumb">
-      <ol class="flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-muted)] flex-wrap">
-        <li>
-          <a
-            href="/dashboard/courses"
-            class="inline-flex items-center gap-1 hover:text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded"
-          >
-            <ChevronLeft size={13} stroke-width={1.5} />
-            <span>Courses</span>
-          </a>
-        </li>
-        <li aria-hidden="true" class="text-[var(--color-border-strong)]">/</li>
-        <li>
-          <a
-            href="/dashboard/courses/java"
-            class="hover:text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded"
-          >
-            Java
-          </a>
-        </li>
-        <li aria-hidden="true" class="text-[var(--color-border-strong)]">/</li>
-        <li class="text-[var(--color-text)] font-medium truncate max-w-[200px] sm:max-w-none">
-          {topic.title}
-        </li>
-      </ol>
-    </nav>
+{
+  chapter ? (
+    <BaseLayout
+      title={`${chapter.title} — Java Course | Bugsnip`}
+      description={`Learn ${chapter.title} with interactive explanations, questions, and animations.`}
+      hideNavbar={true}
+      hideFooter={true}
+      fullHeight={true}
+    >
+      <LessonPlayer client:load chapter={chapter} />
+    </BaseLayout>
+  ) : (
+    <DashboardShell
+      title={`${topic.title} — Java Course | Bugsnip`}
+      description={topic.summary}
+      activeSection="courses"
+    >
+      <div class="space-y-8">
+        {/* Breadcrumb: Courses / Java / <topic.title> */}
+        <nav aria-label="Breadcrumb">
+          <ol class="flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-muted)] flex-wrap">
+            <li>
+              <a
+                href="/dashboard/courses"
+                class="inline-flex items-center gap-1 hover:text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded"
+              >
+                <ChevronLeft size={13} stroke-width={1.5} />
+                <span>Courses</span>
+              </a>
+            </li>
+            <li aria-hidden="true" class="text-[var(--color-border-strong)]">/</li>
+            <li>
+              <a
+                href="/dashboard/courses/java"
+                class="hover:text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded"
+              >
+                Java
+              </a>
+            </li>
+            <li aria-hidden="true" class="text-[var(--color-border-strong)]">/</li>
+            <li class="text-[var(--color-text)] font-medium truncate max-w-[200px] sm:max-w-none">
+              {topic.title}
+            </li>
+          </ol>
+        </nav>
 
-    {/* Topic Header */}
-    <div class="space-y-3">
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[var(--color-surface)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
-        <span>Topic {String(topic.order).padStart(2, '0')}</span>
-      </div>
-      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--color-text)]">
-        {topic.title}
-      </h1>
-      <p class="text-sm text-[var(--color-text-muted)] max-w-2xl leading-relaxed">
-        {topic.summary}
-      </p>
-    </div>
+        {/* Topic Header */}
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[var(--color-surface)] border border-[var(--color-border)] text-[11px] font-mono text-[var(--color-text-muted)]">
+            <span>Topic {String(topic.order).padStart(2, '0')}</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--color-text)]">
+            {topic.title}
+          </h1>
+          <p class="text-sm text-[var(--color-text-muted)] max-w-2xl leading-relaxed">
+            {topic.summary}
+          </p>
+        </div>
 
-    {/* Body: Clean empty state card */}
-    <div class="p-10 sm:p-14 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] text-center space-y-3">
-      <div class="w-12 h-12 rounded-xl bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] flex items-center justify-center mx-auto">
-        <BookOpen size={22} stroke-width={1.5} />
-      </div>
-      <h2 class="text-base sm:text-lg font-semibold text-[var(--color-text)]">
-        This lesson is being written
-      </h2>
-      <p class="text-sm text-[var(--color-text-muted)] max-w-md mx-auto leading-relaxed">
-        Explanations, visuals and guided practice will appear here.
-      </p>
-    </div>
+        {/* Body: Clean empty state card */}
+        <div class="p-10 sm:p-14 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] text-center space-y-3">
+          <div className="w-12 h-12 rounded-xl bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text-muted)] flex items-center justify-center mx-auto">
+            <BookOpen size={22} stroke-width={1.5} />
+          </div>
+          <h2 class="text-base sm:text-lg font-semibold text-[var(--color-text)]">
+            This lesson is being written
+          </h2>
+          <p class="text-sm text-[var(--color-text-muted)] max-w-md mx-auto leading-relaxed">
+            Explanations, visuals and guided practice will appear here.
+          </p>
+        </div>
 
-    {/* Navigation bar at the bottom */}
-    <nav class="pt-4 border-t border-[var(--color-border)] flex flex-col sm:flex-row items-center justify-between gap-4" aria-label="Topic navigation">
-      <div>
-        {prev ? (
-          <a
-            href={`/dashboard/courses/java/${prev.slug}`}
-            class="inline-flex items-center gap-2 h-9 px-4 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-xs sm:text-sm font-medium text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
-          >
-            <ChevronLeft size={16} stroke-width={1.5} />
-            <span>Previous topic</span>
-          </a>
-        ) : (
-          <span
-            class="inline-flex items-center gap-2 h-9 px-4 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs sm:text-sm font-medium text-[var(--color-text-subtle)] opacity-40 cursor-not-allowed select-none"
-            aria-disabled="true"
-          >
-            <ChevronLeft size={16} stroke-width={1.5} />
-            <span>Previous topic</span>
-          </span>
-        )}
-      </div>
+        {/* Navigation bar at the bottom */}
+        <nav class="pt-4 border-t border-[var(--color-border)] flex flex-col sm:flex-row items-center justify-between gap-4" aria-label="Topic navigation">
+          <div>
+            {prev ? (
+              <a
+                href={`/dashboard/courses/java/${prev.slug}`}
+                class="inline-flex items-center gap-2 h-9 px-4 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-xs sm:text-sm font-medium text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
+              >
+                <ChevronLeft size={16} stroke-width={1.5} />
+                <span>Previous topic</span>
+              </a>
+            ) : (
+              <span
+                class="inline-flex items-center gap-2 h-9 px-4 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs sm:text-sm font-medium text-[var(--color-text-subtle)] opacity-40 cursor-not-allowed select-none"
+                aria-disabled="true"
+              >
+                <ChevronLeft size={16} stroke-width={1.5} />
+                <span>Previous topic</span>
+              </span>
+            )}
+          </div>
 
-      <div>
-        <a
-          href="/dashboard/courses/java"
-          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded py-1 px-2"
-        >
-          <LayoutGrid size={14} stroke-width={1.5} />
-          <span>Back to roadmap</span>
-        </a>
-      </div>
+          <div>
+            <a
+              href="/dashboard/courses/java"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded py-1 px-2"
+            >
+              <LayoutGrid size={14} stroke-width={1.5} />
+              <span>Back to roadmap</span>
+            </a>
+          </div>
 
-      <div>
-        {next ? (
-          <a
-            href={`/dashboard/courses/java/${next.slug}`}
-            class="inline-flex items-center gap-2 h-9 px-4 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-xs sm:text-sm font-medium text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
-          >
-            <span>Next topic</span>
-            <ChevronRight size={16} stroke-width={1.5} />
-          </a>
-        ) : (
-          <span
-            class="inline-flex items-center gap-2 h-9 px-4 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs sm:text-sm font-medium text-[var(--color-text-subtle)] opacity-40 cursor-not-allowed select-none"
-            aria-disabled="true"
-          >
-            <span>Next topic</span>
-            <ChevronRight size={16} stroke-width={1.5} />
-          </span>
-        )}
+          <div>
+            {next ? (
+              <a
+                href={`/dashboard/courses/java/${next.slug}`}
+                class="inline-flex items-center gap-2 h-9 px-4 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-xs sm:text-sm font-medium text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
+              >
+                <span>Next topic</span>
+                <ChevronRight size={16} stroke-width={1.5} />
+              </a>
+            ) : (
+              <span
+                class="inline-flex items-center gap-2 h-9 px-4 rounded-[var(--radius-control)] bg-[var(--color-surface)] border border-[var(--color-border)] text-xs sm:text-sm font-medium text-[var(--color-text-subtle)] opacity-40 cursor-not-allowed select-none"
+                aria-disabled="true"
+              >
+                <span>Next topic</span>
+                <ChevronRight size={16} stroke-width={1.5} />
+              </span>
+            )}
+          </div>
+        </nav>
       </div>
-    </nav>
-  </div>
-</DashboardShell>
+    </DashboardShell>
+  )
+}
+
+<style is:global>
+  astro-dev-toolbar {
+    display: none !important;
+  }
+</style>

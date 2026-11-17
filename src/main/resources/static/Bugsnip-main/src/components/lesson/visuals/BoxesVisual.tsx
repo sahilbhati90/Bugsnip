@@ -23,11 +23,13 @@ export const BoxesVisual: React.FC<BoxesVisualProps> = ({ boxes }) => {
             className="flex flex-col p-3 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)]"
           >
             <div className="flex items-center justify-between text-[11px] font-mono text-[var(--color-text-muted)] border-b border-[var(--color-border)] pb-1 mb-2">
-              <span className="text-[var(--color-info)] font-semibold">{box.type}</span>
+              <span className="text-[var(--color-syntax-type)] font-semibold">{box.type}</span>
               <span className="text-[var(--color-text)] font-medium">{box.name}</span>
             </div>
             <div className="flex items-center justify-center py-2">
-              <span className="font-mono text-base font-semibold text-[var(--color-accent)] break-all">
+              <span className={`font-mono text-base font-semibold break-all ${
+                box.value.startsWith('"') ? 'text-[var(--color-syntax-string)]' : 'text-[var(--color-syntax-number)]'
+              }`}>
                 {box.value}
               </span>
             </div>

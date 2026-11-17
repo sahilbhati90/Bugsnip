@@ -1,66 +1,57 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { RotateCcw, AlertTriangle } from 'lucide-react';
+import React from 'react';
+import { AlertTriangle } from 'lucide-react';
+import { useVisualAnimation } from './useVisualAnimation';
+import { VisualControls } from './VisualControls';
 
 interface RejectVisualProps {
   code: string;
   value: string;
   error: string;
+  loop?: boolean;
+  restMs?: number;
+  pauseAllAnimations?: boolean;
+  isCompletedSection?: boolean;
 }
 
-export const RejectVisual: React.FC<RejectVisualProps> = ({ code, value, error }) => {
-  const [animationStep, setAnimationStep] = useState<number>(0);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const startAnimation = () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      setAnimationStep(3);
-      return;
-    }
-
-    setAnimationStep(0);
-    // Step 1: Chip slides toward box
-    timerRef.current = setTimeout(() => {
-      setAnimationStep(1);
-      // Step 2: Box turns error-colored and chip bounces back
-      timerRef.current = setTimeout(() => {
-        setAnimationStep(2);
-        // Step 3: Compiler error message fades in
-        timerRef.current = setTimeout(() => {
-          setAnimationStep(3);
-        }, 300);
-      }, 400);
-    }, 150);
-  };
-
-  useEffect(() => {
-    startAnimation();
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, [code, value, error]);
+export const RejectVisual: React.FC<RejectVisualProps> = ({
+  code,
+  value,
+  error,
+  loop = true,
+  restMs = 1800,
+  pauseAllAnimations = false,
+  isCompletedSection = false,
+}) => {
+  const { activeStep, isPlaying, containerRef, togglePlay, restart } = useVisualAnimation({
+    totalSteps: 4,
+    stepDurationMs: 400,
+    initialDelayMs: 200,
+    loop,
+    restMs,
+    pauseAllAnimations,
+    isCompletedSection,
+  });
 
   return (
-    <div className="w-full my-3 p-4 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)]">
-      {/* Top bar: Code snippet + Replay button */}
-      <div className="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-[var(--color-border)]">
-        <div className="font-mono text-xs sm:text-sm px-2.5 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text)]">
+    <div
+      ref={containerRef}
+      className="w-full my-3 p-4 rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)]"
+      role="region"
+      aria-label="Type mismatch rejection"
+    >
+      <VisualControls
+        label="Type mismatch rejection"
+        replayAriaLabel="Replay type mismatch rejection animation"
+        isPlaying={isPlaying}
+        onTogglePlay={togglePlay}
+        onRestart={restart}
+      />
+
+      {/* Code snippet banner */}
+      <div className="flex items-center justify-center mb-4">
+        <div className="font-mono text-xs sm:text-sm px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-[var(--color-text)]">
           {code}
         </div>
-
-        <button
-          type="button"
-          onClick={startAnimation}
-          className="inline-flex items-center gap-1.5 px-2 py-1 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-[11px] font-mono text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] cursor-pointer"
-          aria-label="Replay type mismatch rejection animation"
-        >
-          <RotateCcw size={12} strokeWidth={1.75} aria-hidden="true" />
-          <span>Replay</span>
-        </button>
       </div>
 
       {/* Animation Stage: Chip trying to enter box */}
@@ -72,11 +63,11 @@ export const RejectVisual: React.FC<RejectVisualProps> = ({ code, value, error }
           </span>
           <div
             className={`px-4 py-2 rounded-[var(--radius-control)] font-mono text-sm font-semibold border transition-transform duration-300 ${
-              animationStep === 1
-                ? 'translate-x-6 sm:translate-x-10 scale-105 border-[var(--color-border-strong)] bg-[var(--color-surface-hover)] text-[var(--color-text)]'
-                : animationStep >= 2
+              activeStep === 1
+                ? 'translate-x-6 sm:translate-x-10 scale-105 border-[var(--color-border-strong)] bg-[var(--color-surface-hover)] text-[var(--color-syntax-number)]'
+                : activeStep >= 2
                   ? 'translate-x-0 border-[var(--color-error)] text-[var(--color-error)] bg-[var(--color-error-bg)]'
-                  : 'translate-x-0 border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-text)]'
+                  : 'translate-x-0 border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-syntax-number)]'
             }`}
           >
             {value}
@@ -84,25 +75,29 @@ export const RejectVisual: React.FC<RejectVisualProps> = ({ code, value, error }
         </div>
 
         {/* Arrow indicator */}
-        <div className="text-[var(--color-text-subtle)] font-mono text-xs rotate-90 sm:rotate-0">
+        <div className="text-[var(--color-text-subtle)] font-mono text-xs rotate-90 sm:rotate-0" aria-hidden="true">
           ➔
         </div>
 
         {/* Int Box */}
-        <div className="flex flex-col items-center">
-          <div className="flex items-center justify-between w-full px-1 mb-1 text-[11px] font-mono text-[var(--color-text-muted)]">
-            <span>type: int</span>
-            <span>name: price</span>
+        <div className="flex flex-col items-center w-40 sm:w-44">
+          <div className="flex items-center justify-between w-full px-2 mb-1.5 text-[11px] font-mono text-[var(--color-text-muted)] gap-3">
+            <span>
+              type: <strong className="text-[var(--color-text)] font-semibold">int</strong>
+            </span>
+            <span>
+              name: <strong className="text-[var(--color-text)] font-semibold">price</strong>
+            </span>
           </div>
           <div
-            className={`w-32 h-16 rounded-[var(--radius-card)] border-2 flex items-center justify-center transition-all duration-300 ${
-              animationStep >= 2
+            className={`w-full h-16 rounded-[var(--radius-card)] border-2 flex items-center justify-center transition-all duration-300 ${
+              activeStep >= 2
                 ? 'border-[var(--color-error)] bg-[var(--color-error-bg)] text-[var(--color-error)]'
                 : 'border-[var(--color-border)] bg-[var(--color-canvas)] text-[var(--color-text-subtle)]'
             }`}
           >
             <span className="text-xs font-mono font-medium">
-              {animationStep >= 2 ? 'REJECTED' : 'int only'}
+              {activeStep >= 2 ? 'REJECTED' : 'int only'}
             </span>
           </div>
         </div>
@@ -111,7 +106,7 @@ export const RejectVisual: React.FC<RejectVisualProps> = ({ code, value, error }
       {/* Compiler Error Banner */}
       <div
         className={`mt-4 p-3 rounded-[var(--radius-control)] border transition-opacity duration-300 ${
-          animationStep >= 3
+          activeStep >= 3
             ? 'opacity-100 bg-[var(--color-error-bg)] border-[var(--color-error-border)]'
             : 'opacity-0 pointer-events-none'
         }`}

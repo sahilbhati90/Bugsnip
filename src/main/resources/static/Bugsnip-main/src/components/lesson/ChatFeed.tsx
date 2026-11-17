@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { ArrowDown } from 'lucide-react';
 import type { ChatMessage, Doubt } from './types';
 import { ChatMessageItem } from './ChatMessageItem';
 
@@ -7,10 +8,15 @@ interface ChatFeedProps {
   allDoubts: Doubt[];
   availableDoubtIds: string[];
   liveAnnouncement: string;
+  speedWordsPerSec?: number;
+  pauseAllAnimations?: boolean;
+  isCompletedSection?: boolean;
   onTypingComplete: (messageId: string) => void;
   onSelectDoubt: (doubt: Doubt) => void;
-  onCompleteConcept: () => void;
-  onReplayLesson: () => void;
+  onCompleteSection: () => void;
+  onAnswerMCQ: (questionId: string, correct: boolean, attempts: number, optionId: string) => void;
+  onSelfAssessOpen: (questionId: string, covered: boolean) => void;
+  onReplayLesson?: () => void;
 }
 
 export const ChatFeed: React.FC<ChatFeedProps> = ({
@@ -18,12 +24,19 @@ export const ChatFeed: React.FC<ChatFeedProps> = ({
   allDoubts,
   availableDoubtIds,
   liveAnnouncement,
+  speedWordsPerSec = 4.5,
+  pauseAllAnimations = false,
+  isCompletedSection = false,
   onTypingComplete,
   onSelectDoubt,
-  onCompleteConcept,
+  onCompleteSection,
+  onAnswerMCQ,
+  onSelfAssessOpen,
   onReplayLesson,
 }) => {
   const feedRef = useRef<HTMLDivElement>(null);
+  const bottomAnchorRef = useRef<HTMLDivElement>(null);
+  const [isScrolledUp, setIsScrolledUp] = useState<boolean>(false);
   const isAtBottomRef = useRef<boolean>(true);
 
   // Monitor user scroll position to avoid yanking if user scrolled up
@@ -31,7 +44,19 @@ export const ChatFeed: React.FC<ChatFeedProps> = ({
     const el = feedRef.current;
     if (!el) return;
     const distanceToBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
-    isAtBottomRef.current = distanceToBottom < 100;
+    const atBottom = distanceToBottom < 120;
+    isAtBottomRef.current = atBottom;
+    setIsScrolledUp(!atBottom);
+  }, []);
+
+  const scrollToBottom = useCallback(() => {
+    const el = feedRef.current;
+    if (!el) return;
+    el.scrollTo({
+      top: el.scrollHeight,
+      behavior: 'smooth',
+    });
+    setIsScrolledUp(false);
   }, []);
 
   // Auto-scroll when messages update, only if user was already at or near bottom
@@ -51,7 +76,7 @@ export const ChatFeed: React.FC<ChatFeedProps> = ({
     <div
       ref={feedRef}
       onScroll={handleScroll}
-      className="flex-1 w-full overflow-y-auto px-4 py-6 focus:outline-none"
+      className="relative flex-1 w-full overflow-y-auto px-4 sm:px-6 py-6 focus:outline-none"
       tabIndex={-1}
       aria-label="Chat conversation feed"
     >
@@ -60,20 +85,40 @@ export const ChatFeed: React.FC<ChatFeedProps> = ({
         {liveAnnouncement}
       </div>
 
-      <div className="max-w-[720px] mx-auto w-full flex flex-col space-y-1">
+      {/* Main Lane: max-w-[1280px], centered, with 24px gutters (16px on mobile) */}
+      <div className="max-w-[1280px] mx-auto w-full flex flex-col space-y-2">
         {messages.map((msg) => (
           <ChatMessageItem
             key={msg.id}
             message={msg}
             allDoubts={allDoubts}
             availableDoubtIds={availableDoubtIds}
+            speedWordsPerSec={speedWordsPerSec}
+            pauseAllAnimations={pauseAllAnimations}
+            isCompletedSection={isCompletedSection}
             onTypingComplete={onTypingComplete}
             onSelectDoubt={onSelectDoubt}
-            onCompleteConcept={onCompleteConcept}
+            onCompleteSection={onCompleteSection}
+            onAnswerMCQ={onAnswerMCQ}
+            onSelfAssessOpen={onSelfAssessOpen}
             onReplayLesson={onReplayLesson}
           />
         ))}
+        <div ref={bottomAnchorRef} aria-hidden="true" className="h-4" />
       </div>
+
+      {/* Floating "Jump to latest" button when user has scrolled up */}
+      {isScrolledUp && (
+        <button
+          type="button"
+          onClick={scrollToBottom}
+          aria-label="Jump to latest message"
+          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--color-surface-raised)] border border-[var(--color-border-strong)] text-xs font-mono text-[var(--color-text)] shadow-lg hover:bg-[var(--color-surface-hover)] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] animate-in fade-in slide-in-from-bottom-2 duration-200"
+        >
+          <ArrowDown size={13} strokeWidth={2} />
+          <span>Jump to latest</span>
+        </button>
+      )}
     </div>
   );
 };

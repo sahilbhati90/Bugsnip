@@ -1,47 +1,61 @@
-export type VisualBeat =
-  | { visual: 'assign'; type: string; name: string; value: string }
-  | { visual: 'reject'; code: string; value: string; error: string }
-  | { visual: 'table'; rows: [string, string, string][] }
-  | { visual: 'boxes'; boxes: Array<{ type: string; name: string; value: string }> };
+import type {
+  Chapter,
+  Section,
+  Beat,
+  TutorText,
+  Media,
+  Question,
+  MCQQuestion,
+  OpenQuestion,
+  Opt,
+  Rubric,
+  Doubt,
+  Assessment,
+  AssessmentBand,
+  SectionStatus,
+  VisualBeat,
+} from '../../types/lesson';
 
-export type Beat = string | VisualBeat;
+export type {
+  Chapter,
+  Section,
+  Beat,
+  TutorText,
+  Media,
+  Question,
+  MCQQuestion,
+  OpenQuestion,
+  Opt,
+  Rubric,
+  Doubt,
+  Assessment,
+  AssessmentBand,
+  SectionStatus,
+  VisualBeat,
+};
 
-export interface Doubt {
-  id: string;
-  question: string;
-  answer: string;
-}
-
-export interface Concept {
-  id: string;
-  title: string;
-  intro: string;
-  beats: Beat[];
-  doubts: Doubt[];
-}
-
-export interface LessonSummary {
-  points: string[];
-  closingNote: string;
-}
-
-export interface Lesson {
-  slug: string;
-  title: string;
-  courseSlug: string;
-  courseTitle: string;
-  concepts: Concept[];
-  summary: LessonSummary;
-}
-
-export type ConceptStatus = 'not_started' | 'playing' | 'done';
+// Aliases for backward compatibility
+export type Concept = Section;
+export type Lesson = Chapter;
+export type ConceptStatus = SectionStatus;
 
 export type ChatMessage =
   | {
       id: string;
       type: 'tutor';
       text: string;
+      media?: Media;
+      layout?: 'right' | 'left';
+      pauseAfterMs?: number;
       isTyping?: boolean;
+      badge?: string;
+      isRunStart?: boolean;
+      showTutorLabel?: boolean;
+    }
+  | {
+      id: string;
+      type: 'media_beat';
+      media: Media;
     }
   | {
       id: string;
@@ -55,19 +69,35 @@ export type ChatMessage =
     }
   | {
       id: string;
+      type: 'question';
+      question: Question;
+      status: 'active' | 'answered';
+      selectedOptionId?: string;
+      attempts?: number;
+      revealedAnswer?: boolean;
+      studentAnswer?: string;
+      rubricActive?: boolean;
+      revealedHintsCount?: number;
+      covered?: boolean;
+    }
+  | {
+      id: string;
       type: 'doubt_gate';
-      conceptId: string;
+      sectionId: string;
       isCompleted: boolean;
-      isLastConcept: boolean;
+      isLastSection: boolean;
     }
   | {
       id: string;
       type: 'summary';
-      summary: LessonSummary;
+      summary: {
+        points: string[];
+        closingNote: string;
+      };
     };
 
 export interface FreeDoubtRecord {
-  conceptId: string;
+  sectionId: string;
   text: string;
   timestamp: number;
 }

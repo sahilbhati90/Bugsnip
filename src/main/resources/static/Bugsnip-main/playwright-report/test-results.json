@@ -1,13 +1,13 @@
 {
   "config": {
     "argv": [
-      "C:\\Program Files\\nodejs\\node.exe",
-      "C:\\Users\\Administrator\\Documents\\Sahil\\Bugsnip\\src\\main\\resources\\static\\Bugsnip-main\\node_modules\\@playwright\\test\\cli.js",
+      "/usr/bin/node",
+      "/home/sahil-bhaita/Videos/Bugsnip/src/main/resources/static/Bugsnip-main/node_modules/.bin/playwright",
       "test",
-      "tests/problem-split-resize.spec.ts"
+      "tests/lesson-player-v3.spec.ts"
     ],
-    "configFile": "C:\\Users\\Administrator\\Documents\\Sahil\\Bugsnip\\src\\main\\resources\\static\\Bugsnip-main\\playwright.config.ts",
-    "rootDir": "C:/Users/Administrator/Documents/Sahil/Bugsnip/src/main/resources/static/Bugsnip-main/tests",
+    "configFile": "/home/sahil-bhaita/Videos/Bugsnip/src/main/resources/static/Bugsnip-main/playwright.config.ts",
+    "rootDir": "/home/sahil-bhaita/Videos/Bugsnip/src/main/resources/static/Bugsnip-main/tests",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -23,7 +23,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "C:/Users/Administrator/Documents/Sahil/Bugsnip/src/main/resources/static/Bugsnip-main/test-results",
+        "outputDir": "/home/sahil-bhaita/Videos/Bugsnip/src/main/resources/static/Bugsnip-main/test-results",
         "repeatEach": 1,
         "retries": 1,
         "metadata": {
@@ -31,7 +31,7 @@
         },
         "id": "chromium",
         "name": "chromium",
-        "testDir": "C:/Users/Administrator/Documents/Sahil/Bugsnip/src/main/resources/static/Bugsnip-main/tests",
+        "testDir": "/home/sahil-bhaita/Videos/Bugsnip/src/main/resources/static/Bugsnip-main/tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -78,20 +78,20 @@
   },
   "suites": [
     {
-      "title": "problem-split-resize.spec.ts",
-      "file": "problem-split-resize.spec.ts",
+      "title": "lesson-player-v3.spec.ts",
+      "file": "lesson-player-v3.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [],
       "suites": [
         {
-          "title": "Problem Workspace Resizable Panels",
-          "file": "problem-split-resize.spec.ts",
-          "line": 34,
+          "title": "Lesson Player v3 Conversational Upgrade Suite",
+          "file": "lesson-player-v3.spec.ts",
+          "line": 26,
           "column": 6,
           "specs": [
             {
-              "title": "1 & 2. Right-button drag resizes vertical and horizontal handles and clears highlight on release",
+              "title": "1. Stage layout, Bugsnip brand avatar on run start, mono label, and calm pacing with speed controls",
               "ok": true,
               "tags": [],
               "tests": [
@@ -106,12 +106,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2267,
+                      "duration": 917,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-11T11:58:41.589Z",
+                      "startTime": "2026-11-17T13:08:54.268Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -119,13 +119,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "99613b5c437c0e1942c5-a1cc18184971e332ba39",
-              "file": "problem-split-resize.spec.ts",
-              "line": 46,
+              "id": "c610dc6eced6b2b0bd23-4ba237448b46bf565bc2",
+              "file": "lesson-player-v3.spec.ts",
+              "line": 42,
               "column": 3
             },
             {
-              "title": "3. Context menu is suppressed on handles and post-drag, but works elsewhere on the page",
+              "title": "2. Missing asset fallback shows neutral dashed frame without breaking playback",
               "ok": true,
               "tags": [],
               "tests": [
@@ -140,12 +140,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2072,
+                      "duration": 1293,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-11T11:58:43.947Z",
+                      "startTime": "2026-11-17T13:08:55.288Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -153,13 +153,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "99613b5c437c0e1942c5-d870caa29bf49c56a838",
-              "file": "problem-split-resize.spec.ts",
-              "line": 127,
+              "id": "c610dc6eced6b2b0bd23-73aa23cea40fc0645ad2",
+              "file": "lesson-player-v3.spec.ts",
+              "line": 76,
               "column": 3
             },
             {
-              "title": "4. Left-button drag also works on both handles",
+              "title": "3. Real media loading and accessible lightbox modal with focus trap and Escape key",
               "ok": true,
               "tags": [],
               "tests": [
@@ -174,12 +174,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1874,
+                      "duration": 855,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-11T11:58:46.027Z",
+                      "startTime": "2026-11-17T13:08:56.600Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -187,13 +187,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "99613b5c437c0e1942c5-a6a5c826019e024f9f08",
-              "file": "problem-split-resize.spec.ts",
-              "line": 191,
+              "id": "c610dc6eced6b2b0bd23-174ae9de07d02cae6544",
+              "file": "lesson-player-v3.spec.ts",
+              "line": 102,
               "column": 3
             },
             {
-              "title": "5. Mouse release outside window, window blur, tab switch, pointercancel, and Escape end drag cleanly",
+              "title": "4. Looping animations with pause, resume, restart, and global Pause All toggle",
               "ok": true,
               "tags": [],
               "tests": [
@@ -208,12 +208,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2523,
+                      "duration": 5474,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-11T11:58:47.909Z",
+                      "startTime": "2026-11-17T13:08:57.473Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -221,13 +221,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "99613b5c437c0e1942c5-b67da9f4738710bf5637",
-              "file": "problem-split-resize.spec.ts",
-              "line": 210,
+              "id": "c610dc6eced6b2b0bd23-6f70b9fc984535b61e89",
+              "file": "lesson-player-v3.spec.ts",
+              "line": 126,
               "column": 3
             },
             {
-              "title": "6. Dragging across the Monaco editor does not select text or drop the drag",
+              "title": "5. Student bubbles right-aligned for every student action (MCQ, Open question, Doubt chip)",
               "ok": true,
               "tags": [],
               "tests": [
@@ -242,12 +242,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1901,
+                      "duration": 7037,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-11T11:58:50.440Z",
+                      "startTime": "2026-11-17T13:09:02.960Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -255,13 +255,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "99613b5c437c0e1942c5-572b654b39c2eee6f528",
-              "file": "problem-split-resize.spec.ts",
-              "line": 285,
+              "id": "c610dc6eced6b2b0bd23-04ab84c09556e3bffe71",
+              "file": "lesson-player-v3.spec.ts",
+              "line": 152,
               "column": 3
             },
             {
-              "title": "7. Double-click resets only that handle to default size with no mode toggle",
+              "title": "6. Mobile view stacks split turns with text first and bubbles up to 85%",
               "ok": true,
               "tags": [],
               "tests": [
@@ -276,12 +276,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2070,
+                      "duration": 735,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-11T11:58:52.351Z",
+                      "startTime": "2026-11-17T13:09:10.013Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -289,77 +289,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "99613b5c437c0e1942c5-af46969f733e902e0ec6",
-              "file": "problem-split-resize.spec.ts",
-              "line": 321,
-              "column": 3
-            },
-            {
-              "title": "8. Sizes persist on drag end (not during move), restore on refresh, and Monaco lays out properly",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1892,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-11T11:58:54.429Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "99613b5c437c0e1942c5-b32727b7b0f69406d7d3",
-              "file": "problem-split-resize.spec.ts",
-              "line": 367,
-              "column": 3
-            },
-            {
-              "title": "9. Custom tooltip does not cover Case 1/2 chips, keyboard arrow resizing works, and bounds/collapse hold",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 2168,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-11T11:58:56.330Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "99613b5c437c0e1942c5-c03d8cd6e5f9f4dda281",
-              "file": "problem-split-resize.spec.ts",
-              "line": 426,
+              "id": "c610dc6eced6b2b0bd23-d7863d9dd541d5f584a9",
+              "file": "lesson-player-v3.spec.ts",
+              "line": 185,
               "column": 3
             }
           ]
@@ -369,9 +301,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-11T11:58:40.942Z",
-    "duration": 17624.487999999998,
-    "expected": 8,
+    "startTime": "2026-11-17T13:08:52.447Z",
+    "duration": 18360.891,
+    "expected": 6,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
