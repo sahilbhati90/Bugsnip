@@ -30,10 +30,6 @@
 # ----------------------------------------------------------------------------
 
 set -euf
-if [ -z "${JAVA_HOME-}" ] && [ -d "/home/sahil-bhaita/Downloads/jdk-25.0.5.0.2" ]; then
-  export JAVA_HOME="/home/sahil-bhaita/Downloads/jdk-25.0.5.0.2"
-  export PATH="$JAVA_HOME/bin:$PATH"
-fi
 [ "${MVNW_VERBOSE-}" != debug ] || set -x
 
 # OS specific support.
