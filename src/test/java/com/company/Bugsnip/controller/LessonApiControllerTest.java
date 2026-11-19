@@ -3,6 +3,7 @@ package com.company.Bugsnip.controller;
 import com.company.Bugsnip.dto.response.*;
 import com.company.Bugsnip.exception.GlobalExceptionHandler;
 import com.company.Bugsnip.service.CourseLessonService;
+import com.company.Bugsnip.service.LessonProgressService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -33,6 +34,9 @@ class LessonApiControllerTest {
     @Mock
     private CourseLessonService courseLessonService;
 
+    @Mock
+    private LessonProgressService lessonProgressService;
+
     private MockMvc mockMvc;
     private ObjectMapper objectMapper;
 
@@ -40,9 +44,30 @@ class LessonApiControllerTest {
     void setUp() {
         objectMapper = new ObjectMapper();
         CourseController courseController = new CourseController(courseLessonService);
-        LessonController lessonController = new LessonController(courseLessonService);
+        LessonController lessonController = new LessonController(courseLessonService, lessonProgressService);
+
+        org.springframework.web.method.support.HandlerMethodArgumentResolver userPrincipalResolver =
+                new org.springframework.web.method.support.HandlerMethodArgumentResolver() {
+                    @Override
+                    public boolean supportsParameter(org.springframework.core.MethodParameter parameter) {
+                        return parameter.getParameterType().isAssignableFrom(com.company.Bugsnip.security.UserPrincipal.class);
+                    }
+
+                    @Override
+                    public Object resolveArgument(org.springframework.core.MethodParameter parameter,
+                                                  org.springframework.web.method.support.ModelAndViewContainer mavContainer,
+                                                  org.springframework.web.context.request.NativeWebRequest webRequest,
+                                                  org.springframework.web.bind.support.WebDataBinderFactory binderFactory) {
+                        return new com.company.Bugsnip.security.UserPrincipal(
+                                1L, "Test User", "test@example.com", "pass",
+                                com.company.Bugsnip.entity.AuthProvider.LOCAL, null,
+                                java.util.Collections.emptyList()
+                        );
+                    }
+                };
 
         mockMvc = MockMvcBuilders.standaloneSetup(courseController, lessonController)
+                .setCustomArgumentResolvers(userPrincipalResolver)
                 .setControllerAdvice(new GlobalExceptionHandler())
                 .build();
     }
@@ -188,7 +213,7 @@ class LessonApiControllerTest {
                 .followUp("If a third product costs ₹200, which step changes?")
                 .build();
 
-        when(courseLessonService.revealCheckpoint("introduction", "q-total-price")).thenReturn(response);
+        when(lessonProgressService.revealCheckpoint(1L, "introduction", "q-total-price")).thenReturn(response);
 
         mockMvc.perform(get("/api/lessons/introduction/checkpoints/q-total-price/reveal"))
                 .andExpect(status().isOk())
@@ -205,7 +230,7 @@ class LessonApiControllerTest {
                 .hints(List.of("Hint 1", "Hint 2"))
                 .build();
 
-        when(courseLessonService.getCheckpointHints("introduction", "q-total-price")).thenReturn(response);
+        when(lessonProgressService.getCheckpointHints(1L, "introduction", "q-total-price")).thenReturn(response);
 
         mockMvc.perform(get("/api/lessons/introduction/checkpoints/q-total-price/hints"))
                 .andExpect(status().isOk())
@@ -222,7 +247,7 @@ class LessonApiControllerTest {
                 .explanation("Right. It is used to build many kinds of software.")
                 .build();
 
-        when(courseLessonService.checkMcqAnswer("introduction", "q-java-meaning", "b")).thenReturn(response);
+        when(lessonProgressService.checkMcqAnswer(eq(1L), eq("introduction"), eq("q-java-meaning"), any())).thenReturn(response);
 
         mockMvc.perform(post("/api/lessons/introduction/mcq/q-java-meaning/check")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -294,7 +319,7 @@ class LessonApiControllerTest {
                 .results(List.of())
                 .build();
 
-        when(courseLessonService.submitAssessment(eq("introduction"), any())).thenReturn(response);
+        when(lessonProgressService.submitAssessment(eq(1L), eq("introduction"), any())).thenReturn(response);
 
         mockMvc.perform(post("/api/lessons/introduction/assessment/submit")
                         .contentType(MediaType.APPLICATION_JSON)

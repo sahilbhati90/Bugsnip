@@ -1,6 +1,5 @@
 package com.company.Bugsnip.dto.request;
 
-import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -11,6 +10,11 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CheckAnswerRequest {
-    @NotBlank(message = "optionId is required")
     private String optionId;
+    @Builder.Default
+    private Boolean showAnswer = false;
+
+    public boolean isShowAnswer() {
+        return Boolean.TRUE.equals(showAnswer);
+    }
 }

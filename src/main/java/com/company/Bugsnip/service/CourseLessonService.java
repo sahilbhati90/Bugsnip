@@ -431,7 +431,7 @@ public class CourseLessonService {
         return lesson;
     }
 
-    private JsonNode findNodeInLesson(String lessonSlug, String nodeId) {
+    public JsonNode findNodeInLesson(String lessonSlug, String nodeId) {
         Lesson lesson = getPublishedLesson(lessonSlug);
         List<LessonSection> sections = lessonSectionRepository.findByLessonIdOrderBySectionOrderAsc(lesson.getId());
 

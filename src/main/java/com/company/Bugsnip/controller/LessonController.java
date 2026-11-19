@@ -2,20 +2,27 @@ package com.company.Bugsnip.controller;
 
 import com.company.Bugsnip.dto.request.AssessmentSubmitRequest;
 import com.company.Bugsnip.dto.request.CheckAnswerRequest;
+import com.company.Bugsnip.dto.request.UpdateProgressRequest;
 import com.company.Bugsnip.dto.response.AnswerCheckResponse;
 import com.company.Bugsnip.dto.response.AssessmentResponse;
 import com.company.Bugsnip.dto.response.AssessmentSubmitResponse;
 import com.company.Bugsnip.dto.response.CheckpointHintsResponse;
 import com.company.Bugsnip.dto.response.CheckpointRevealResponse;
 import com.company.Bugsnip.dto.response.DoubtAnswerResponse;
+import com.company.Bugsnip.dto.response.LessonProgressResponse;
 import com.company.Bugsnip.dto.response.LessonSectionDetailResponse;
+import com.company.Bugsnip.security.UserPrincipal;
 import com.company.Bugsnip.service.CourseLessonService;
+import com.company.Bugsnip.service.LessonProgressService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,6 +33,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class LessonController {
 
     private final CourseLessonService courseLessonService;
+    private final LessonProgressService lessonProgressService;
 
     /**
      * Section details for the lesson player (requires authentication).
@@ -41,6 +49,44 @@ public class LessonController {
     }
 
     /**
+     * Get user's progress for a lesson.
+     */
+    @GetMapping("/{lessonSlug}/progress")
+    public ResponseEntity<LessonProgressResponse> getLessonProgress(
+            @PathVariable String lessonSlug,
+            @AuthenticationPrincipal UserPrincipal userPrincipal
+    ) {
+        if (userPrincipal == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        return ResponseEntity.ok(lessonProgressService.getLessonProgress(userPrincipal.getId(), lessonSlug));
+    }
+
+    /**
+     * Update user's progress (current section and node ID).
+     */
+    @PutMapping("/{lessonSlug}/progress")
+    public ResponseEntity<LessonProgressResponse> updateProgress(
+            @PathVariable String lessonSlug,
+            @Valid @RequestBody UpdateProgressRequest request,
+            @AuthenticationPrincipal UserPrincipal userPrincipal
+    ) {
+        if (userPrincipal == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        return ResponseEntity.ok(lessonProgressService.updateProgress(userPrincipal.getId(), lessonSlug, request));
+    }
+
+    /**
+     * Mark a section completed. When last section is completed, lesson status becomes COMPLETED.
+     */
+    @PostMapping("/{lessonSlug}/sections/{sectionOrder}/complete")
+    public ResponseEntity<LessonProgressResponse> completeSection(
+            @PathVariable String lessonSlug,
+            @PathVariable Integer sectionOrder,
+            @AuthenticationPrincipal UserPrincipal userPrincipal
+    ) {
+        if (userPrincipal == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        return ResponseEntity.ok(lessonProgressService.completeSection(userPrincipal.getId(), lessonSlug, sectionOrder));
+    }
+
+    /**
      * Reveal open checkpoint rubric and author explanation on demand.
      * @deprecated Phase 4 replaces this with AI assessment.
      */
@@ -48,9 +94,11 @@ public class LessonController {
     @GetMapping("/{lessonSlug}/checkpoints/{checkpointId}/reveal")
     public ResponseEntity<CheckpointRevealResponse> revealCheckpoint(
             @PathVariable String lessonSlug,
-            @PathVariable String checkpointId
+            @PathVariable String checkpointId,
+            @AuthenticationPrincipal UserPrincipal userPrincipal
     ) {
-        return ResponseEntity.ok(courseLessonService.revealCheckpoint(lessonSlug, checkpointId));
+        if (userPrincipal == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        return ResponseEntity.ok(lessonProgressService.revealCheckpoint(userPrincipal.getId(), lessonSlug, checkpointId));
     }
 
     /**
@@ -59,27 +107,31 @@ public class LessonController {
     @GetMapping("/{lessonSlug}/checkpoints/{checkpointId}/hints")
     public ResponseEntity<CheckpointHintsResponse> getCheckpointHints(
             @PathVariable String lessonSlug,
-            @PathVariable String checkpointId
+            @PathVariable String checkpointId,
+            @AuthenticationPrincipal UserPrincipal userPrincipal
     ) {
-        return ResponseEntity.ok(courseLessonService.getCheckpointHints(lessonSlug, checkpointId));
+        if (userPrincipal == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        return ResponseEntity.ok(lessonProgressService.getCheckpointHints(userPrincipal.getId(), lessonSlug, checkpointId));
     }
 
     /**
-     * Check multiple choice question answer.
+     * Check multiple choice question answer with attempts tracking and Show Answer fallback.
      */
-    @PostMapping("/{lessonSlug}/mcq/{questionId}/check")
+    @PostMapping({ "/{lessonSlug}/mcq/{questionId}/check", "/{lessonSlug}/questions/{questionId}/check" })
     public ResponseEntity<AnswerCheckResponse> checkMcqAnswer(
             @PathVariable String lessonSlug,
             @PathVariable String questionId,
-            @Valid @RequestBody CheckAnswerRequest request
+            @Valid @RequestBody CheckAnswerRequest request,
+            @AuthenticationPrincipal UserPrincipal userPrincipal
     ) {
-        return ResponseEntity.ok(courseLessonService.checkMcqAnswer(lessonSlug, questionId, request.getOptionId()));
+        if (userPrincipal == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        return ResponseEntity.ok(lessonProgressService.checkMcqAnswer(userPrincipal.getId(), lessonSlug, questionId, request));
     }
 
     /**
      * Fetch scripted answer for a doubt chip.
      */
-    @GetMapping("/{lessonSlug}/doubts/{chipId}")
+    @GetMapping({ "/{lessonSlug}/doubts/{chipId}", "/{lessonSlug}/doubts/{chipId}/answer" })
     public ResponseEntity<DoubtAnswerResponse> getDoubtAnswer(
             @PathVariable String lessonSlug,
             @PathVariable String chipId
@@ -98,7 +150,7 @@ public class LessonController {
     }
 
     /**
-     * Check individual assessment question answer.
+     * Check individual assessment question answer (stateless check).
      */
     @PostMapping("/{lessonSlug}/assessment/questions/{questionId}/check")
     public ResponseEntity<AnswerCheckResponse> checkAssessmentQuestion(
@@ -110,13 +162,16 @@ public class LessonController {
     }
 
     /**
-     * Submit full assessment for server-side scoring & score band calculation.
+     * Submit full assessment for server-side scoring & score band calculation,
+     * persisting the submission in assessment_results.
      */
     @PostMapping("/{lessonSlug}/assessment/submit")
     public ResponseEntity<AssessmentSubmitResponse> submitAssessment(
             @PathVariable String lessonSlug,
-            @Valid @RequestBody AssessmentSubmitRequest request
+            @Valid @RequestBody AssessmentSubmitRequest request,
+            @AuthenticationPrincipal UserPrincipal userPrincipal
     ) {
-        return ResponseEntity.ok(courseLessonService.submitAssessment(lessonSlug, request.getAnswers()));
+        if (userPrincipal == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        return ResponseEntity.ok(lessonProgressService.submitAssessment(userPrincipal.getId(), lessonSlug, request));
     }
 }
