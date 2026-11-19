@@ -36,3 +36,16 @@ build/
 .env
 .env.local
 .env.*.local
+
+### Frontend ###
+frontend/node_modules/
+frontend/dist/
+frontend/.astro/
+frontend/.vscode/
+frontend/.env
+frontend/.env.production
+frontend/.env.*.local
+frontend/playwright-report/
+frontend/test-results/
+node_modules/
+
