@@ -42,16 +42,29 @@ export interface BackendNodeBase {
 
 export interface MessageNode extends BackendNodeBase {
   type: 'message';
-  content: string;
+  text: string;
+  content?: string;
   speaker?: 'tutor' | 'takeaway' | string;
+  media?: {
+    type?: 'image' | 'video';
+    src: string;
+    alt?: string;
+    caption?: string;
+    width?: number;
+    height?: number;
+  };
+  layout?: 'right' | 'left';
+  pauseAfterMs?: number;
 }
 
 export interface VisualNode extends BackendNodeBase {
   type: 'visual';
   visualType: string;
+  autoplay?: boolean;
+  props?: Record<string, any>;
+  data?: Record<string, any>;
   title?: string;
   caption?: string;
-  data?: Record<string, any>;
   alt?: string;
 }
 
@@ -162,8 +175,10 @@ export interface RubricItemDto {
 
 export interface CheckpointRevealResponse {
   checkpointId: string;
-  rubricItems: RubricItemDto[];
+  rubric?: Array<{ id: string; text: string } | string>;
+  rubricItems?: RubricItemDto[];
   whyItMatters?: string;
+  followUp?: string;
   modelAnswer?: string;
 }
 
@@ -266,6 +281,119 @@ export async function fetchLessonOutline(
 }
 
 /**
+ * Runtime validation and safe normalization of backend lesson nodes.
+ * Logs clear diagnostic messages identifying section and node id, and substitutes safely
+ * to prevent uncaught runtime errors from breaking the lesson player UI.
+ */
+export function validateAndSanitizeNode(
+  raw: any,
+  sectionSlugOrOrder: string | number
+): BackendLessonNode | null {
+  if (!raw || typeof raw !== 'object') {
+    console.error(`[lessonApi] Section ${sectionSlugOrOrder}: Invalid non-object node encountered`, raw);
+    return null;
+  }
+
+  const id = typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : `fallback-node-${Date.now()}`;
+  const type = raw.type;
+
+  switch (type) {
+    case 'message': {
+      const text = typeof raw.text === 'string' ? raw.text : typeof raw.content === 'string' ? raw.content : '';
+      if (!text && !raw.media) {
+        console.error(`[lessonApi] Section ${sectionSlugOrOrder}, Node ${id} (type: message): Missing text content.`);
+      }
+      return {
+        id,
+        type: 'message',
+        text: text || '',
+        content: text || '',
+        speaker: raw.speaker || 'tutor',
+        media: raw.media,
+        layout: raw.layout,
+        pauseAfterMs: typeof raw.pauseAfterMs === 'number' ? raw.pauseAfterMs : undefined,
+      };
+    }
+    case 'visual': {
+      const visualType = raw.visualType || raw.visual || 'unknown';
+      if (!raw.visualType && !raw.visual) {
+        console.error(`[lessonApi] Section ${sectionSlugOrOrder}, Node ${id} (type: visual): Missing visualType.`);
+      }
+      const props = raw.props || raw.data || {};
+      return {
+        id,
+        type: 'visual',
+        visualType,
+        props,
+        data: props,
+        title: raw.title,
+        caption: raw.caption,
+        alt: raw.alt,
+      };
+    }
+    case 'checkpoint': {
+      if (!raw.prompt) {
+        console.error(`[lessonApi] Section ${sectionSlugOrOrder}, Node ${id} (type: checkpoint): Missing prompt.`);
+      }
+      return {
+        id,
+        type: 'checkpoint',
+        prompt: raw.prompt || 'Checkpoint question',
+        conceptTag: raw.conceptTag,
+        minAnswerLength: raw.minAnswerLength,
+        maxFollowups: raw.maxFollowups,
+      };
+    }
+    case 'question_mcq': {
+      if (!raw.prompt || !Array.isArray(raw.options)) {
+        console.error(`[lessonApi] Section ${sectionSlugOrOrder}, Node ${id} (type: question_mcq): Missing prompt or options.`);
+      }
+      return {
+        id,
+        type: 'question_mcq',
+        prompt: raw.prompt || 'Choose the correct option:',
+        options: Array.isArray(raw.options)
+          ? raw.options.map((opt: any) => ({
+              id: String(opt.id),
+              text: String(opt.text || ''),
+            }))
+          : [],
+      };
+    }
+    case 'doubt_gate': {
+      return {
+        id,
+        type: 'doubt_gate',
+        nextLabel: raw.nextLabel,
+        maxTurns: raw.maxTurns,
+        chips: Array.isArray(raw.chips)
+          ? raw.chips.map((c: any) => ({
+              id: String(c.id),
+              label: String(c.label || c.question || ''),
+            }))
+          : [],
+      };
+    }
+    case 'media': {
+      return {
+        id,
+        type: 'media',
+        mediaType: raw.mediaType || 'image',
+        url: raw.url || raw.src || '',
+        caption: raw.caption,
+        alt: raw.alt || '',
+        width: raw.width,
+        height: raw.height,
+      };
+    }
+    default: {
+      console.warn(`[lessonApi] Section ${sectionSlugOrOrder}, Node ${id}: Unknown node type "${type}". Skipping safely.`);
+      return null;
+    }
+  }
+}
+
+/**
  * Fetch a single section's details including sanitized nodes.
  * Caches responses in memory to prevent duplicate requests when navigating back and forth.
  */
@@ -279,9 +407,26 @@ export async function fetchSectionDetail(
     return sectionCache.get(cacheKey)!;
   }
 
-  const res = await apiFetch<LessonSectionDetailResponse>(
+  const raw = await apiFetch<LessonSectionDetailResponse>(
     `/api/lessons/${lessonSlug}/sections/${sectionOrder}`
   );
+
+  // Runtime validation and safe normalization of all nodes
+  const validatedNodes: BackendLessonNode[] = [];
+  if (Array.isArray(raw.nodes)) {
+    for (const node of raw.nodes) {
+      const sanitized = validateAndSanitizeNode(node, raw.slug || sectionOrder);
+      if (sanitized) {
+        validatedNodes.push(sanitized);
+      }
+    }
+  }
+
+  const res: LessonSectionDetailResponse = {
+    ...raw,
+    nodes: validatedNodes,
+  };
+
   sectionCache.set(cacheKey, res);
   return res;
 }
@@ -316,6 +461,7 @@ export function saveProgressBeacon(
   nodeId: string
 ): void {
   if (typeof window === 'undefined') return;
+  if (!lessonSlug || !sectionOrder || !nodeId) return;
 
   const baseUrl = getApiBaseUrl();
   const url = `${baseUrl}/api/lessons/${lessonSlug}/progress`;

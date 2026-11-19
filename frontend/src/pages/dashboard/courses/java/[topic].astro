@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, BookOpen, LayoutGrid } from 'lucide-astro';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import DashboardShell from '../../../../components/dashboard/DashboardShell.astro';
 import { LessonPlayer } from '../../../../components/lesson/LessonPlayer';
+import { LessonErrorBoundary } from '../../../../components/lesson/LessonErrorBoundary';
 import { getCourseTopic, getAdjacentTopics } from '../../../../lib/courseContent';
 
 const { topic: topicSlug } = Astro.params;
@@ -30,7 +31,9 @@ const { prev, next } = getAdjacentTopics('java', topicSlug);
       hideFooter={true}
       fullHeight={true}
     >
-      <LessonPlayer client:load courseSlug="java" lessonSlug={topicSlug} />
+      <LessonErrorBoundary client:load fallbackTitle="Unable to load lesson player">
+        <LessonPlayer client:load courseSlug="java" lessonSlug={topicSlug} />
+      </LessonErrorBoundary>
     </BaseLayout>
   ) : (
     <DashboardShell

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { ArrowDown } from 'lucide-react';
 import type { ChatMessage, Doubt } from './types';
 import { ChatMessageItem } from './ChatMessageItem';
+import { LessonErrorBoundary } from './LessonErrorBoundary';
 
 interface ChatFeedProps {
   messages: ChatMessage[];
@@ -90,22 +91,28 @@ export const ChatFeed: React.FC<ChatFeedProps> = ({
       {/* Main Lane: max-w-[1280px], centered, with 24px gutters (16px on mobile) */}
       <div className="max-w-[1280px] mx-auto w-full flex flex-col space-y-2">
         {messages.map((msg) => (
-          <ChatMessageItem
+          <LessonErrorBoundary
             key={msg.id}
-            message={msg}
-            lessonSlug={lessonSlug}
-            allDoubts={allDoubts}
-            availableDoubtIds={availableDoubtIds}
-            speedWordsPerSec={speedWordsPerSec}
-            pauseAllAnimations={pauseAllAnimations}
-            isCompletedSection={isCompletedSection}
-            onTypingComplete={onTypingComplete}
-            onSelectDoubt={onSelectDoubt}
-            onCompleteSection={onCompleteSection}
-            onAnswerMCQ={onAnswerMCQ}
-            onSelfAssessOpen={onSelfAssessOpen}
-            onReplayLesson={onReplayLesson}
-          />
+            isTurnLevel
+            nodeId={msg.id}
+            nodeType={msg.type}
+          >
+            <ChatMessageItem
+              message={msg}
+              lessonSlug={lessonSlug}
+              allDoubts={allDoubts}
+              availableDoubtIds={availableDoubtIds}
+              speedWordsPerSec={speedWordsPerSec}
+              pauseAllAnimations={pauseAllAnimations}
+              isCompletedSection={isCompletedSection}
+              onTypingComplete={onTypingComplete}
+              onSelectDoubt={onSelectDoubt}
+              onCompleteSection={onCompleteSection}
+              onAnswerMCQ={onAnswerMCQ}
+              onSelfAssessOpen={onSelfAssessOpen}
+              onReplayLesson={onReplayLesson}
+            />
+          </LessonErrorBoundary>
         ))}
         <div ref={bottomAnchorRef} aria-hidden="true" className="h-4" />
       </div>

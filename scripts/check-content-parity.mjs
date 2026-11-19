@@ -144,7 +144,7 @@ export function compareLesson(topicSlug, tsRelativePath, jsonRelativePath) {
             conceptTag: q.conceptTag,
             hints: q.rubric?.hints || [],
             whyItMatters: q.rubric?.reason || null,
-            rubricItems: (q.rubric?.mustInclude || []).map((t, i) => ({ id: `r${i+1}`, text: t }))
+            rubricItems: (q.rubric?.mustInclude || []).map((t, i) => ({ id: `r${i + 1}`, text: t }))
           });
         } else if (q.type === 'mcq') {
           expectedNodes.push({
@@ -231,7 +231,7 @@ export function compareLesson(topicSlug, tsRelativePath, jsonRelativePath) {
         }
         for (let r = 0; r < Math.min(exp.rubricItems.length, actRubric.length); r++) {
           if (normalizeWs(exp.rubricItems[r].text) !== normalizeWs(actRubric[r].text)) {
-            mismatches.push(`${nPrefix} rubric item ${r+1} mismatch:\n  TS:   "${exp.rubricItems[r].text}"\n  JSON: "${actRubric[r].text}"`);
+            mismatches.push(`${nPrefix} rubric item ${r + 1} mismatch:\n  TS:   "${exp.rubricItems[r].text}"\n  JSON: "${actRubric[r].text}"`);
           }
         }
       } else if (exp.type === 'question_mcq') {
@@ -289,7 +289,7 @@ export function compareLesson(topicSlug, tsRelativePath, jsonRelativePath) {
       for (let q = 0; q < Math.min(expQ.length, actQ.length); q++) {
         const eq = expQ[q];
         const aq = actQ[q];
-        const qPrefix = `${sPrefix} Question ${q+1} [${aq.id}]`;
+        const qPrefix = `${sPrefix} Question ${q + 1} [${aq.id}]`;
 
         if (eq.id !== aq.id) mismatches.push(`${qPrefix} id mismatch: TS '${eq.id}' !== JSON '${aq.id}'`);
         if (normalizeWs(eq.prompt) !== normalizeWs(aq.prompt)) mismatches.push(`${qPrefix} prompt mismatch: TS '${eq.prompt}' !== JSON '${aq.prompt}'`);
@@ -314,7 +314,7 @@ export function compareLesson(topicSlug, tsRelativePath, jsonRelativePath) {
     console.log(`[PASS] Parity check PASSED with 0 mismatches.`);
   } else {
     console.log(`[FAIL] Parity check FOUND ${mismatches.length} MISMATCHES:`);
-    mismatches.forEach((m, i) => console.log(`  ${i+1}. ${m}`));
+    mismatches.forEach((m, i) => console.log(`  ${i + 1}. ${m}`));
   }
 
   return mismatches;

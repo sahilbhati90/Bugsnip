@@ -16,13 +16,14 @@ export const StreamingTutorTurn: React.FC<StreamingTutorTurnProps> = ({
   onTypingComplete,
   onStartStreaming,
 }) => {
+  const safeText = text || '';
   if (!isTyping) {
-    return <MarkdownText text={text} />;
+    return <MarkdownText text={safeText} />;
   }
 
   return (
     <ActiveStreamingTurn
-      text={text}
+      text={safeText}
       speedWordsPerSec={speedWordsPerSec}
       onTypingComplete={onTypingComplete}
       onStartStreaming={onStartStreaming}
@@ -56,9 +57,10 @@ const ActiveStreamingTurn: React.FC<ActiveStreamingTurnProps> = ({
 
   // Split text into tokenized words while preserving spacing and newlines
   const tokens = React.useMemo(() => {
+    const safeText = text || '';
     // Matches whitespace/newlines or non-whitespace words
     const regex = /(\s+)/;
-    const rawTokens = text.split(regex);
+    const rawTokens = safeText.split(regex);
     const wordList: { word: string; isWhitespace: boolean; trailingPause: number }[] = [];
 
     for (let i = 0; i < rawTokens.length; i++) {
@@ -100,6 +102,13 @@ const ActiveStreamingTurn: React.FC<ActiveStreamingTurnProps> = ({
   const totalWords = tokens.filter((t) => !t.isWhitespace).length;
 
   useEffect(() => {
+    // If text is empty, complete immediately
+    if (!text || text.trim().length === 0) {
+      setPhase('done');
+      setVisibleWordCount(0);
+      onTypingCompleteRef.current?.();
+      return;
+    }
     // Check prefers-reduced-motion
     if (
       typeof window !== 'undefined' &&

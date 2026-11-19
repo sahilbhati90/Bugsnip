@@ -402,13 +402,19 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       nodes.forEach((node) => {
         if (node.type === 'message') {
           const { isRunStart, showTutorLabel } = computeRunProps(populatedMessages);
+          const isTakeaway = node.speaker === 'takeaway';
+          const text = node.text || node.content || '';
           populatedMessages.push({
             id: `msg-${node.id}`,
             type: 'tutor',
-            text: node.content,
+            text,
+            media: node.media,
+            layout: node.layout,
+            pauseAfterMs: node.pauseAfterMs,
             isTyping: false,
-            isRunStart,
-            showTutorLabel,
+            isRunStart: isTakeaway ? true : isRunStart,
+            showTutorLabel: isTakeaway ? false : showTutorLabel,
+            badge: isTakeaway ? 'TAKEAWAY' : undefined,
           });
         } else if (node.type === 'visual') {
           populatedMessages.push({
@@ -416,7 +422,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
             type: 'visual',
             data: {
               visual: node.visualType,
-              ...node.data,
+              ...(node.props || node.data || {}),
               title: node.title,
               caption: node.caption,
               alt: node.alt,
@@ -529,13 +535,19 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
             const node = nodes[i];
             if (node.type === 'message') {
               const { isRunStart, showTutorLabel } = computeRunProps(catchUpMessages);
+              const isTakeaway = node.speaker === 'takeaway';
+              const text = node.text || node.content || '';
               catchUpMessages.push({
                 id: `msg-${node.id}`,
                 type: 'tutor',
-                text: node.content,
+                text,
+                media: node.media,
+                layout: node.layout,
+                pauseAfterMs: node.pauseAfterMs,
                 isTyping: false,
-                isRunStart,
-                showTutorLabel,
+                isRunStart: isTakeaway ? true : isRunStart,
+                showTutorLabel: isTakeaway ? false : showTutorLabel,
+                badge: isTakeaway ? 'TAKEAWAY' : undefined,
               });
             } else if (node.type === 'visual') {
               catchUpMessages.push({
@@ -543,7 +555,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                 type: 'visual',
                 data: {
                   visual: node.visualType,
-                  ...node.data,
+                  ...(node.props || node.data || {}),
                   title: node.title,
                   caption: node.caption,
                   alt: node.alt,
@@ -606,17 +618,22 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
           if (nextNode.type === 'message') {
             const { isRunStart, showTutorLabel } = computeRunProps(currentState.messages);
             const isTakeaway = nextNode.speaker === 'takeaway';
+            const textToDisplay = nextNode.text || nextNode.content || '';
 
             const msg: ChatMessage = {
               id: `msg-${nextNode.id}-${Date.now()}`,
               type: 'tutor',
-              text: nextNode.content,
+              text: textToDisplay,
+              media: nextNode.media,
+              layout: nextNode.layout,
+              pauseAfterMs: nextNode.pauseAfterMs,
               isTyping: true,
               isRunStart: isTakeaway ? true : isRunStart,
               showTutorLabel: isTakeaway ? false : showTutorLabel,
+              badge: isTakeaway ? 'TAKEAWAY' : undefined,
             };
 
-            setLiveAnnouncement(nextNode.content);
+            setLiveAnnouncement(textToDisplay);
 
             setSectionStates((prev) => ({
               ...prev,
@@ -635,7 +652,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               type: 'visual',
               data: {
                 visual: nextNode.visualType,
-                ...nextNode.data,
+                ...(nextNode.props || nextNode.data || {}),
                 title: nextNode.title,
                 caption: nextNode.caption,
                 alt: nextNode.alt,
@@ -1136,7 +1153,10 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         let whyItMatters = '';
         try {
           const revealRes = await revealCheckpoint(effectiveLessonSlug, q.id);
-          mustIncludeItems = revealRes.rubricItems?.map((r) => r.text) || [];
+          const rawRubric = (revealRes as any).rubric || revealRes.rubricItems || [];
+          mustIncludeItems = Array.isArray(rawRubric)
+            ? rawRubric.map((r: any) => (typeof r === 'string' ? r : r.text || ''))
+            : [];
           whyItMatters = revealRes.whyItMatters || '';
         } catch (err) {
           console.error('Failed to reveal checkpoint rubric:', err);

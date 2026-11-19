@@ -84,7 +84,7 @@ export const OpenQuestionRubric: React.FC<OpenQuestionRubricProps> = ({
 
       {/* Must include checklist */}
       <ul className="space-y-2">
-        {rubric.mustInclude.map((item, idx) => (
+        {(rubric?.mustInclude || []).map((item, idx) => (
           <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--color-text)] leading-relaxed">
             <span className="shrink-0 w-4 h-4 rounded bg-[var(--color-surface-raised)] border border-[var(--color-border-strong)] flex items-center justify-center mt-0.5 text-[var(--color-text-muted)]">
               <Check size={11} strokeWidth={2.5} />
@@ -95,10 +95,12 @@ export const OpenQuestionRubric: React.FC<OpenQuestionRubricProps> = ({
       </ul>
 
       {/* Author's reason */}
-      <div className="p-3 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)] leading-relaxed">
-        <strong className="text-[var(--color-text)] font-semibold">Why this matters: </strong>
-        {rubric.reason}
-      </div>
+      {rubric?.reason && (
+        <div className="p-3 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)] leading-relaxed">
+          <strong className="text-[var(--color-text)] font-semibold">Why this matters: </strong>
+          {rubric.reason}
+        </div>
+      )}
 
       {/* Revealed hints */}
       {hintsRevealed > 0 && (

@@ -25,6 +25,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -62,14 +63,18 @@ public class LessonController {
 
     /**
      * Update user's progress (current section and node ID).
+     * Accepts both PUT (standard fetch) and POST (navigator.sendBeacon during page unload).
      */
-    @PutMapping("/{lessonSlug}/progress")
+    @RequestMapping(value = "/{lessonSlug}/progress", method = {RequestMethod.PUT, RequestMethod.POST})
     public ResponseEntity<LessonProgressResponse> updateProgress(
             @PathVariable String lessonSlug,
-            @Valid @RequestBody UpdateProgressRequest request,
+            @Valid @RequestBody(required = false) UpdateProgressRequest request,
             @AuthenticationPrincipal UserPrincipal userPrincipal
     ) {
         if (userPrincipal == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        if (request == null || request.getSectionOrder() == null || request.getNodeId() == null) {
+            return ResponseEntity.ok(lessonProgressService.getLessonProgress(userPrincipal.getId(), lessonSlug));
+        }
         return ResponseEntity.ok(lessonProgressService.updateProgress(userPrincipal.getId(), lessonSlug, request));
     }
 
