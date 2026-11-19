@@ -86,6 +86,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/submissions", "/api/submissions/**").authenticated()
                         // Public GET problems list and detail
                         .requestMatchers(HttpMethod.GET, "/api/problems", "/api/problems/*").permitAll()
+                        // Public GET courses list
+                        .requestMatchers(HttpMethod.GET, "/api/courses").permitAll()
                         // All other endpoints require authentication
                         .anyRequest().authenticated()
                 )

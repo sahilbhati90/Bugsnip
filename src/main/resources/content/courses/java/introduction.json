@@ -1,0 +1,1692 @@
+{
+  "schemaVersion": 1,
+  "courseSlug": "java",
+  "lessonSlug": "introduction",
+  "title": "Introduction to Java",
+  "displayOrder": 1,
+  "published": true,
+  "sections": [
+    {
+      "sectionOrder": 1,
+      "slug": "what-is-programming",
+      "title": "What is programming?",
+      "nodes": [
+        {
+          "id": "node-what-is-programming-msg-1",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Let’s start with something you have probably done. You walk up to an ATM, put in your card, enter your PIN and ask for ₹5,000. A few seconds later, cash comes out.\n\nIn those few seconds the machine checked your card, verified your PIN, talked to your bank, looked at your balance and counted out the notes.",
+          "media": {
+            "src": "/lessons/java-introduction/atm-inside.webp",
+            "alt": "An ATM and the five steps it performs: verify card, check PIN, contact the bank, check balance, dispense cash.",
+            "caption": "What happens inside the ATM",
+            "width": 1600,
+            "height": 1000
+          },
+          "layout": "right"
+        },
+        {
+          "id": "node-what-is-programming-msg-2",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Here is a question to think about for a moment: does the ATM *think* like a human? Does it understand what you want?",
+          "pauseAfterMs": 1500
+        },
+        {
+          "id": "node-what-is-programming-msg-3",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "It doesn’t. Somebody sat down and wrote exact instructions for every situation: what to do if the PIN is wrong, what to do if your balance is too low, what to do if the machine runs out of cash. That set of instructions is called a **program**, and writing it is **programming**."
+        },
+        {
+          "id": "node-what-is-programming-msg-4",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "More formally, programming means writing instructions that tell a computer how to perform a task. We write those instructions in a programming language such as Java, Python, C, C++ or JavaScript. In this course, we will use **Java**."
+        },
+        {
+          "id": "node-what-is-programming-msg-5",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Think of a computer as an intelligent but very literal assistant. If you ask a person to “make tea”, they just get on with it. A computer has no idea what tea is, so every step has to be spelled out:",
+          "media": {
+            "src": "/lessons/java-introduction/tea-human-vs-computer.webp",
+            "alt": "Two panels: a person who understands “make tea”, and a computer that needs every step spelled out.",
+            "caption": "A person versus a computer",
+            "width": 1600,
+            "height": 1000
+          },
+          "layout": "left"
+        },
+        {
+          "id": "node-what-is-programming-vis-1",
+          "type": "visual",
+          "visualType": "steps",
+          "autoplay": true,
+          "props": {
+            "loop": true,
+            "items": [
+              "Take a cup",
+              "Add water to a container",
+              "Heat the water",
+              "Add tea leaves",
+              "Add milk and sugar",
+              "Boil the mixture",
+              "Pour it into the cup"
+            ]
+          }
+        },
+        {
+          "id": "node-what-is-programming-msg-6",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Nothing in that list is difficult. The real skill is breaking a job into small, exact steps. Here is the whole idea in one picture:"
+        },
+        {
+          "id": "node-what-is-programming-vis-2",
+          "type": "visual",
+          "visualType": "flow",
+          "autoplay": true,
+          "props": {
+            "id": "programming-process",
+            "loop": true,
+            "nodes": [
+              "Programmer",
+              "Instructions in a language",
+              "Computer",
+              "Result on screen"
+            ]
+          }
+        },
+        {
+          "id": "node-what-is-programming-msg-7",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Now it’s your turn. Imagine you want a computer to work out the total price of two products: product A costs ₹500 and product B costs ₹300."
+        },
+        {
+          "id": "q-total-price",
+          "type": "checkpoint",
+          "prompt": "What instructions would you give the computer? Write them in your own words, step by step.",
+          "conceptTag": "programming-basics",
+          "rubric": [
+            {
+              "id": "r1",
+              "text": "store or note both prices"
+            },
+            {
+              "id": "r2",
+              "text": "add them"
+            },
+            {
+              "id": "r3",
+              "text": "display the total"
+            }
+          ],
+          "whyItMatters": "Programming is breaking a problem into small steps the computer can follow. The answer ₹800 comes from the steps.",
+          "hints": [
+            "First, where would the computer keep the two prices?",
+            "After storing both, what operation gives the total, and what must happen to show it?"
+          ],
+          "followUp": "Good. If a third product costs ₹200, which step of your instructions changes?",
+          "commonWrong": [
+            {
+              "answer": "just says 800",
+              "feedback": "₹800 is the result. Which instructions would make the computer produce it?"
+            }
+          ],
+          "maxFollowups": 1
+        },
+        {
+          "id": "node-what-is-programming-takeaway",
+          "type": "message",
+          "speaker": "takeaway",
+          "text": "The big idea: programming isn’t really about typing code. It’s about breaking a problem into small, exact instructions that a computer can follow."
+        },
+        {
+          "id": "node-what-is-programming-doubt-gate",
+          "type": "doubt_gate",
+          "nextLabel": "No doubt, next section",
+          "maxTurns": 5,
+          "chips": [
+            {
+              "id": "chip-what-is-programming-1",
+              "label": "Why can’t I just tell the computer what to do in English?",
+              "answer": "English is ambiguous, but a computer needs each instruction to mean exactly one thing. Programming languages give every instruction one precise meaning."
+            },
+            {
+              "id": "chip-what-is-programming-2",
+              "label": "Does the computer understand my intention?",
+              "answer": "No. It only follows the instructions you wrote, exactly. If the steps are wrong, the result is wrong."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sectionOrder": 2,
+      "slug": "what-is-java",
+      "title": "What is Java?",
+      "nodes": [
+        {
+          "id": "node-what-is-java-msg-1",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Java is a high-level, general-purpose, class-based programming language."
+        },
+        {
+          "id": "node-what-is-java-msg-2",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "It was developed by Sun Microsystems, with James Gosling leading the original team, and publicly announced in 1995."
+        },
+        {
+          "id": "node-what-is-java-msg-3",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Its famous philosophy is Write Once, Run Anywhere, or WORA. We will see how that works when we reach the JVM."
+        },
+        {
+          "id": "node-what-is-java-msg-4",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Think of writing a message in English, Hindi or French. The reader must understand the language. Programming languages work the same way for computers."
+        },
+        {
+          "id": "node-what-is-java-msg-5",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "One twist: computers ultimately run machine-level instructions, so Java uses an intermediate format called bytecode, which a suitable Java Virtual Machine runs."
+        },
+        {
+          "id": "node-what-is-java-msg-6",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "High-level means the code reads closer to human language than raw machine instructions:"
+        },
+        {
+          "id": "node-what-is-java-vis-1",
+          "type": "visual",
+          "visualType": "code",
+          "autoplay": true,
+          "props": {
+            "language": "java",
+            "code": "int total = 100 + 200;"
+          }
+        },
+        {
+          "id": "node-what-is-java-msg-7",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "So you focus on your application’s logic instead of writing machine instructions by hand. Here is what Java is used for:"
+        },
+        {
+          "id": "node-what-is-java-vis-2",
+          "type": "visual",
+          "visualType": "table",
+          "autoplay": true,
+          "props": {
+            "headers": [
+              "Area",
+              "Example"
+            ],
+            "rows": [
+              [
+                "Backend development",
+                "REST APIs and server applications"
+              ],
+              [
+                "Banking",
+                "Financial and transaction systems"
+              ],
+              [
+                "Enterprise software",
+                "Business management applications"
+              ],
+              [
+                "Cloud applications",
+                "Distributed backend services"
+              ],
+              [
+                "Android",
+                "Android applications"
+              ],
+              [
+                "Big data",
+                "Data processing systems"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "node-what-is-java-msg-8",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Picture a banking app. You check your balance and transfer money. The backend must process the request, verify you, talk to databases and return the result. Java, often with Spring Boot, can build that backend."
+        },
+        {
+          "id": "q-java-meaning",
+          "type": "question_mcq",
+          "prompt": "Which statement best describes Java?",
+          "conceptTag": "java-intro",
+          "options": [
+            {
+              "id": "a",
+              "text": "Java is only a database management system.",
+              "correct": false,
+              "explanation": "A database stores data. Java is a language used to write programs, including ones that use databases."
+            },
+            {
+              "id": "b",
+              "text": "Java is a high-level, general-purpose programming language.",
+              "correct": true,
+              "explanation": "Right. It is used to build many kinds of software."
+            },
+            {
+              "id": "c",
+              "text": "Java is an operating system.",
+              "correct": false,
+              "explanation": "An operating system runs your computer. Java programs run on top of one."
+            },
+            {
+              "id": "d",
+              "text": "Java is a hardware component.",
+              "correct": false,
+              "explanation": "Java is software, a language and its runtime, not hardware."
+            }
+          ]
+        },
+        {
+          "id": "q-java-creator",
+          "type": "question_mcq",
+          "prompt": "Who led the original development of Java?",
+          "conceptTag": "java-intro",
+          "options": [
+            {
+              "id": "a",
+              "text": "Dennis Ritchie",
+              "correct": false,
+              "explanation": "Dennis Ritchie created C."
+            },
+            {
+              "id": "b",
+              "text": "James Gosling",
+              "correct": true,
+              "explanation": "Right. James Gosling led the original Java team at Sun Microsystems."
+            },
+            {
+              "id": "c",
+              "text": "Guido van Rossum",
+              "correct": false,
+              "explanation": "Guido van Rossum created Python."
+            },
+            {
+              "id": "d",
+              "text": "Brendan Eich",
+              "correct": false,
+              "explanation": "Brendan Eich created JavaScript."
+            }
+          ]
+        },
+        {
+          "id": "node-what-is-java-takeaway",
+          "type": "message",
+          "speaker": "takeaway",
+          "text": "Java is a general-purpose programming language used to build many types of software."
+        },
+        {
+          "id": "node-what-is-java-doubt-gate",
+          "type": "doubt_gate",
+          "nextLabel": "No doubt, next section",
+          "maxTurns": 5,
+          "chips": [
+            {
+              "id": "chip-what-is-java-1",
+              "label": "Is Java the same as JavaScript?",
+              "answer": "No. They are different languages with different syntax, ecosystems and uses. The similar name is a historical accident."
+            },
+            {
+              "id": "chip-what-is-java-2",
+              "label": "What does “high-level” mean?",
+              "answer": "It means the code is written in a form closer to human language, and the tools translate it down to what the machine runs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sectionOrder": 3,
+      "slug": "why-learn-java",
+      "title": "Why learn Java?",
+      "nodes": [
+        {
+          "id": "node-why-learn-java-msg-1",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Now let’s see why developers and companies still use Java."
+        },
+        {
+          "id": "node-why-learn-java-msg-2",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "First, platform independence. A Java app built on Windows can run on Linux, provided a compatible Java runtime is installed there."
+        },
+        {
+          "id": "node-why-learn-java-msg-3",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Think of a PDF: the same file opens on different devices with a compatible reader. Java bytecode runs on different systems with a compatible JVM."
+        },
+        {
+          "id": "node-why-learn-java-msg-4",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Second, object-oriented programming. Code is organised into classes and objects, like Customer, Account and Transaction objects in a bank app. We study OOP in a later chapter."
+        },
+        {
+          "id": "node-why-learn-java-msg-5",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Third, automatic memory management. A garbage collector reclaims the memory of objects the running program can no longer reach, like a cleaning system clearing a room."
+        },
+        {
+          "id": "node-why-learn-java-msg-6",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Fourth, security features such as bytecode verification, runtime checks and type safety. Java still does not make an app secure by itself. Developers must write secure code."
+        },
+        {
+          "id": "node-why-learn-java-msg-7",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Fifth, a rich ecosystem of tools:"
+        },
+        {
+          "id": "node-why-learn-java-vis-1",
+          "type": "visual",
+          "visualType": "table",
+          "autoplay": true,
+          "props": {
+            "headers": [
+              "Technology",
+              "Purpose"
+            ],
+            "rows": [
+              [
+                "Spring Boot",
+                "Backend application development"
+              ],
+              [
+                "Hibernate",
+                "Object-relational mapping"
+              ],
+              [
+                "Maven",
+                "Build and dependency management"
+              ],
+              [
+                "JUnit",
+                "Unit testing"
+              ],
+              [
+                "JDBC",
+                "Database connectivity"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "q-platform-independence",
+          "type": "checkpoint",
+          "prompt": "Which Java feature lets the same bytecode run on different operating systems?",
+          "conceptTag": "java-features",
+          "rubric": [
+            {
+              "id": "r1",
+              "text": "platform independence"
+            },
+            {
+              "id": "r2",
+              "text": "compatible JVM on each system"
+            }
+          ],
+          "whyItMatters": "Bytecode is portable, and each platform has its own JVM that can run it.",
+          "hints": [
+            "Think about the PDF example. What makes the same file work everywhere?"
+          ],
+          "followUp": "Good. What must be installed on each system for this to work?",
+          "commonWrong": [
+            {
+              "answer": "OOP",
+              "feedback": "OOP is about organising code. Which feature is about running on different operating systems?"
+            }
+          ],
+          "maxFollowups": 1
+        },
+        {
+          "id": "q-garbage-collection",
+          "type": "checkpoint",
+          "prompt": "Which Java feature reclaims the memory of objects that are no longer reachable?",
+          "conceptTag": "java-features",
+          "rubric": [
+            {
+              "id": "r1",
+              "text": "garbage collection"
+            }
+          ],
+          "whyItMatters": "The garbage collector finds objects the program can no longer reach and frees their memory.",
+          "hints": [
+            "Remember the cleaning-system analogy. What is it called in Java?"
+          ],
+          "followUp": "Good. In one sentence, what does “no longer reachable” mean?",
+          "commonWrong": [
+            {
+              "answer": "the compiler",
+              "feedback": "The compiler translates code before it runs. Who cleans up while the program runs?"
+            }
+          ],
+          "maxFollowups": 1
+        },
+        {
+          "id": "node-why-learn-java-takeaway",
+          "type": "message",
+          "speaker": "takeaway",
+          "text": "Java offers portability, OOP support, automatic memory management and a mature ecosystem."
+        },
+        {
+          "id": "node-why-learn-java-doubt-gate",
+          "type": "doubt_gate",
+          "nextLabel": "No doubt, next section",
+          "maxTurns": 5,
+          "chips": [
+            {
+              "id": "chip-why-learn-java-1",
+              "label": "What exactly is bytecode?",
+              "answer": "Bytecode is the intermediate instruction format the Java compiler produces. We look at it properly in Section 5."
+            },
+            {
+              "id": "chip-why-learn-java-2",
+              "label": "Does garbage collection mean I never think about memory?",
+              "answer": "Java frees unreachable objects for you, but you can still waste memory by keeping references to things you no longer need."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sectionOrder": 4,
+      "slug": "jdk-jre-jvm",
+      "title": "Understanding JDK, JRE and JVM",
+      "nodes": [
+        {
+          "id": "node-jdk-jre-jvm-msg-1",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Many students confuse these three terms. Let’s separate them, one analogy each."
+        },
+        {
+          "id": "node-jdk-jre-jvm-msg-2",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "JVM, the Java Virtual Machine, is the runtime engine that executes Java bytecode. It loads classes, verifies bytecode, executes it, manages runtime memory and supports garbage collection."
+        },
+        {
+          "id": "node-jdk-jre-jvm-msg-3",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Important: JVM implementations are platform-specific. A Windows JVM and a Linux JVM are different programs."
+        },
+        {
+          "id": "node-jdk-jre-jvm-msg-4",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "JRE, the Java Runtime Environment, is traditionally what you need to run Java applications. It includes the JVM and the required runtime libraries. Like a media player plus the components needed to watch a movie."
+        },
+        {
+          "id": "node-jdk-jre-jvm-msg-5",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "JDK, the Java Development Kit, is what you need to develop applications. It includes javac (the compiler), java (the launcher), debugging tools and other utilities. Like the tools and materials to build a house."
+        },
+        {
+          "id": "node-jdk-jre-jvm-vis-1",
+          "type": "visual",
+          "visualType": "jdk-jre-jvm",
+          "autoplay": true,
+          "props": {
+            "note": "Traditional conceptual model. Modern Java distributions may package runtime components differently, and a separate JRE is not always available."
+          }
+        },
+        {
+          "id": "node-jdk-jre-jvm-vis-2",
+          "type": "visual",
+          "visualType": "table",
+          "autoplay": true,
+          "props": {
+            "headers": [
+              "Feature",
+              "JDK",
+              "JRE",
+              "JVM"
+            ],
+            "rows": [
+              [
+                "Full form",
+                "Java Development Kit",
+                "Java Runtime Environment",
+                "Java Virtual Machine"
+              ],
+              [
+                "Purpose",
+                "Develop applications",
+                "Run applications",
+                "Execute bytecode"
+              ],
+              [
+                "Compiler",
+                "Included",
+                "Not traditionally included",
+                "No"
+              ],
+              [
+                "Runtime",
+                "Included",
+                "Yes",
+                "Yes"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "node-jdk-jre-jvm-msg-6",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Scenario: Rahul wants to write, compile and run a Java application on his laptop."
+        },
+        {
+          "id": "q-which-to-install",
+          "type": "question_mcq",
+          "prompt": "What should Rahul install?",
+          "conceptTag": "jdk-jre-jvm",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the JVM",
+              "correct": false,
+              "explanation": "The JVM only executes bytecode. Something has to create the bytecode first."
+            },
+            {
+              "id": "b",
+              "text": "Only the JRE",
+              "correct": false,
+              "explanation": "The JRE can run programs but traditionally has no compiler. Which step would be missing?"
+            },
+            {
+              "id": "c",
+              "text": "The JDK",
+              "correct": true,
+              "explanation": "Right. The JDK has the compiler and launcher, so he can write, compile and run."
+            },
+            {
+              "id": "d",
+              "text": "None of these",
+              "correct": false,
+              "explanation": "He needs one of them. Think about which one contains the compiler (javac)."
+            }
+          ]
+        },
+        {
+          "id": "node-jdk-jre-jvm-takeaway",
+          "type": "message",
+          "speaker": "takeaway",
+          "text": "JDK is development tools plus runtime. JRE is the traditional runtime environment. JVM executes Java bytecode."
+        },
+        {
+          "id": "node-jdk-jre-jvm-doubt-gate",
+          "type": "doubt_gate",
+          "nextLabel": "No doubt, next section",
+          "maxTurns": 5,
+          "chips": [
+            {
+              "id": "chip-jdk-jre-jvm-1",
+              "label": "Do I still need to install the JRE separately?",
+              "answer": "Usually not. A JDK installation includes what you need to run programs, and separate JRE downloads are not always offered in modern distributions."
+            },
+            {
+              "id": "chip-jdk-jre-jvm-2",
+              "label": "Why is the JVM platform-specific if Java is portable?",
+              "answer": "Each platform has its own JVM that knows how to run the same bytecode there. Portable bytecode plus a platform-specific JVM is what makes Java portable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sectionOrder": 5,
+      "slug": "java-execution",
+      "title": "How does Java code execute?",
+      "nodes": [
+        {
+          "id": "node-java-execution-msg-1",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Now let’s follow a Java program from source code to output."
+        },
+        {
+          "id": "node-java-execution-msg-2",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Step 1: write the source code and save it as Main.java."
+        },
+        {
+          "id": "node-java-execution-vis-1",
+          "type": "visual",
+          "visualType": "code",
+          "autoplay": true,
+          "props": {
+            "language": "java",
+            "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n    }\n}"
+          }
+        },
+        {
+          "id": "node-java-execution-msg-3",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Step 2: compile it. The Java compiler, javac, converts the source code into bytecode. The command is javac Main.java."
+        },
+        {
+          "id": "node-java-execution-msg-4",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Step 3: after successful compilation a file named Main.class appears. That file holds the bytecode."
+        },
+        {
+          "id": "node-java-execution-msg-5",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Bytecode is an intermediate format. It is not human-readable Java source, and it is not native machine code either."
+        },
+        {
+          "id": "node-java-execution-msg-6",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Step 4: the JVM loads and verifies the bytecode, then runs it using interpretation and Just-In-Time (JIT) compilation. Frequently used code can be compiled into native machine instructions to run faster."
+        },
+        {
+          "id": "node-java-execution-msg-7",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Step 5: the program prints Hello, Java!"
+        },
+        {
+          "id": "node-java-execution-vis-2",
+          "type": "visual",
+          "visualType": "pipeline",
+          "autoplay": true,
+          "props": {
+            "id": "java-execution",
+            "stages": [
+              {
+                "label": "Main.java",
+                "caption": "Source code"
+              },
+              {
+                "label": "javac",
+                "caption": "Compiler"
+              },
+              {
+                "label": "Main.class",
+                "caption": "Bytecode"
+              },
+              {
+                "label": "JVM",
+                "caption": "Interpretation and JIT"
+              },
+              {
+                "label": "Hello, Java!",
+                "caption": "Output"
+              }
+            ]
+          }
+        },
+        {
+          "id": "node-java-execution-msg-8",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Three commands you will see often:"
+        },
+        {
+          "id": "node-java-execution-vis-3",
+          "type": "visual",
+          "visualType": "table",
+          "autoplay": true,
+          "props": {
+            "headers": [
+              "Command",
+              "Purpose"
+            ],
+            "rows": [
+              [
+                "javac Main.java",
+                "Compiles source code into bytecode"
+              ],
+              [
+                "java Main",
+                "Launches the compiled class"
+              ],
+              [
+                "java Main.java",
+                "Runs a single-file source program (Java 11 and later)"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "node-java-execution-msg-9",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Note that java Main.java is source-file mode. It is not interchangeable with javac. When you want to see the .class file being created, use javac Main.java, then java Main."
+        },
+        {
+          "id": "q-compiler-output",
+          "type": "question_mcq",
+          "prompt": "What does the Java compiler generate after successfully compiling a source file?",
+          "conceptTag": "compilation",
+          "options": [
+            {
+              "id": "a",
+              "text": ".java",
+              "correct": false,
+              "explanation": "A .java file is what you write. The compiler reads it."
+            },
+            {
+              "id": "b",
+              "text": ".class",
+              "correct": true,
+              "explanation": "Right. The compiler produces a .class file containing bytecode."
+            },
+            {
+              "id": "c",
+              "text": ".html",
+              "correct": false,
+              "explanation": "HTML is for web pages. The compiler does not produce it."
+            },
+            {
+              "id": "d",
+              "text": ".exe",
+              "correct": false,
+              "explanation": "An .exe is a Windows executable. Java produces bytecode, not a native executable."
+            }
+          ]
+        },
+        {
+          "id": "q-who-executes",
+          "type": "checkpoint",
+          "prompt": "Which component actually executes Java bytecode?",
+          "conceptTag": "bytecode",
+          "rubric": [
+            {
+              "id": "r1",
+              "text": "JVM"
+            }
+          ],
+          "whyItMatters": "The JVM loads, verifies and executes bytecode on the target platform.",
+          "hints": [
+            "Think about the last two boxes of the pipeline."
+          ],
+          "followUp": "Good. Why can the same bytecode run on Windows and Linux?",
+          "commonWrong": [
+            {
+              "answer": "the compiler (javac)",
+              "feedback": "javac only translates source into bytecode. Who runs it afterwards?"
+            },
+            {
+              "answer": "JDK",
+              "feedback": "The JDK is a toolkit that includes the runtime. Which specific component runs bytecode?"
+            }
+          ],
+          "maxFollowups": 1
+        },
+        {
+          "id": "node-java-execution-takeaway",
+          "type": "message",
+          "speaker": "takeaway",
+          "text": "Java source code is compiled into bytecode, and the JVM executes that bytecode on the target platform."
+        },
+        {
+          "id": "node-java-execution-doubt-gate",
+          "type": "doubt_gate",
+          "nextLabel": "No doubt, next section",
+          "maxTurns": 5,
+          "chips": [
+            {
+              "id": "chip-java-execution-1",
+              "label": "Is bytecode the same as machine code?",
+              "answer": "No. Bytecode is an intermediate format the JVM understands. Machine code is what the CPU runs. The JVM interprets bytecode and JIT-compiles frequently used parts into machine code."
+            },
+            {
+              "id": "chip-java-execution-2",
+              "label": "Why not compile straight to machine code?",
+              "answer": "Machine code is tied to one operating system and CPU. Bytecode lets one compiled file run anywhere a JVM exists."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sectionOrder": 6,
+      "slug": "first-program",
+      "title": "Your first Java program",
+      "nodes": [
+        {
+          "id": "node-first-program-msg-1",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "It’s time to write your first program. Don’t worry if you don’t understand every keyword yet. We will unpack them in later chapters."
+        },
+        {
+          "id": "node-first-program-msg-2",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Create a file named Main.java with this code:"
+        },
+        {
+          "id": "node-first-program-vis-1",
+          "type": "visual",
+          "visualType": "annotated-code",
+          "autoplay": true,
+          "props": {
+            "language": "java",
+            "code": "public class Main {\n\n    public static void main(String[] args) {\n\n        System.out.println(\"Hello, World!\");\n\n    }\n}",
+            "output": "Hello, World!",
+            "parts": [
+              {
+                "text": "public class Main",
+                "label": "Declares a class named Main. A class is a blueprint that organises Java code."
+              },
+              {
+                "text": "public static void main(String[] args)",
+                "label": "The main method, the conventional entry point the Java launcher starts."
+              },
+              {
+                "text": "System.out.println(\"Hello, World!\");",
+                "label": "Prints text to the console and moves to the next line."
+              }
+            ]
+          }
+        },
+        {
+          "id": "node-first-program-msg-3",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Line 1: public is an access modifier, class declares a class, and Main is its name."
+        },
+        {
+          "id": "node-first-program-msg-4",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Line 2, the main method, keyword by keyword:"
+        },
+        {
+          "id": "node-first-program-vis-2",
+          "type": "visual",
+          "visualType": "table",
+          "autoplay": true,
+          "props": {
+            "headers": [
+              "Keyword",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "public",
+                "Makes the method accessible to the launcher"
+              ],
+              [
+                "static",
+                "Allows calling it without creating a Main object"
+              ],
+              [
+                "void",
+                "Returns no value"
+              ],
+              [
+                "main",
+                "The recognised entry-point name"
+              ],
+              [
+                "String[] args",
+                "Receives command-line arguments"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "node-first-program-msg-5",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Line 3: System is a predefined class, out is the standard output stream, and println() prints the content and moves to the next line."
+        },
+        {
+          "id": "node-first-program-msg-6",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Notice the semicolon at the end. Most Java statements end with one, like int age = 21;"
+        },
+        {
+          "id": "node-first-program-msg-7",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Java is also case-sensitive. Main, main and MAIN are three different identifiers."
+        },
+        {
+          "id": "node-first-program-msg-8",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "One more rule. If a file contains a public top-level class, the filename must match the class name. A public class Student must live in Student.java. Saved as Main.java, it will not compile."
+        },
+        {
+          "id": "q-filename",
+          "type": "question_mcq",
+          "prompt": "A file contains public class Employee. What should its filename be?",
+          "conceptTag": "first-program",
+          "options": [
+            {
+              "id": "a",
+              "text": "Main.java",
+              "correct": false,
+              "explanation": "The filename must match the public class name, not the word Main."
+            },
+            {
+              "id": "b",
+              "text": "Employee.java",
+              "correct": true,
+              "explanation": "Right. A public top-level class must be in a file with the same name."
+            },
+            {
+              "id": "c",
+              "text": "employee.java",
+              "correct": false,
+              "explanation": "Java is case-sensitive, so the capital E matters."
+            },
+            {
+              "id": "d",
+              "text": "Class.java",
+              "correct": false,
+              "explanation": "The filename follows the class name, not the keyword class."
+            }
+          ]
+        },
+        {
+          "id": "node-first-program-takeaway",
+          "type": "message",
+          "speaker": "takeaway",
+          "text": "A Java program starts at main, statements end with semicolons, Java is case-sensitive, and a public class name must match its filename."
+        },
+        {
+          "id": "node-first-program-doubt-gate",
+          "type": "doubt_gate",
+          "nextLabel": "No doubt, next section",
+          "maxTurns": 5,
+          "chips": [
+            {
+              "id": "chip-first-program-1",
+              "label": "What happens if I forget the semicolon?",
+              "answer": "The compiler stops with an error pointing near that line, and no .class file is created until you fix it."
+            },
+            {
+              "id": "chip-first-program-2",
+              "label": "Why public static void main?",
+              "answer": "The launcher needs to find and call it without creating an object first. We unpack each keyword in later chapters."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sectionOrder": 7,
+      "slug": "real-world-java",
+      "title": "Where is Java used?",
+      "nodes": [
+        {
+          "id": "node-real-world-java-msg-1",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Let’s connect this to real software."
+        },
+        {
+          "id": "node-real-world-java-msg-2",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Banking: transaction processing, banking APIs, account management and payment services."
+        },
+        {
+          "id": "node-real-world-java-msg-3",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Backend development: with Spring Boot you can build REST APIs, authentication systems, database-driven apps and microservices."
+        },
+        {
+          "id": "node-real-world-java-msg-4",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Enterprise applications: inventory management, employee management, ERP and CRM systems."
+        },
+        {
+          "id": "node-real-world-java-msg-5",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Android: Java has been important in Android development and is still supported, though Kotlin is also widely used."
+        },
+        {
+          "id": "node-real-world-java-msg-6",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Distributed and data-processing systems: Java helps build applications that process large amounts of data across multiple machines."
+        },
+        {
+          "id": "q-fintech-java",
+          "type": "checkpoint",
+          "prompt": "You are building a fintech backend: register users, authenticate them, show transactions, store financial data and process transfers. Why could Java with Spring Boot be a suitable choice?",
+          "conceptTag": "java-usage",
+          "rubric": [
+            {
+              "id": "r1",
+              "text": "mature ecosystem"
+            },
+            {
+              "id": "r2",
+              "text": "Spring Boot helps build APIs / handle business logic / integrate databases"
+            }
+          ],
+          "whyItMatters": "Java has a mature ecosystem and Spring Boot provides tools for APIs, business logic, database integration and enterprise applications.",
+          "hints": [
+            "Which part of the stack handles APIs and database work for you?"
+          ],
+          "followUp": "Good. Name one other Java technology from Section 3 that such a backend might use.",
+          "commonWrong": [
+            {
+              "answer": "because Java is the fastest language",
+              "feedback": "Speed alone is not the main reason. Think about tools and maturity for building backends."
+            }
+          ],
+          "maxFollowups": 1
+        },
+        {
+          "id": "node-real-world-java-takeaway",
+          "type": "message",
+          "speaker": "takeaway",
+          "text": "Java is used well beyond classrooms: banking, backend services, enterprise software, Android and data systems."
+        },
+        {
+          "id": "node-real-world-java-doubt-gate",
+          "type": "doubt_gate",
+          "nextLabel": "No doubt, next section",
+          "maxTurns": 5,
+          "chips": [
+            {
+              "id": "chip-real-world-java-1",
+              "label": "Is Java still used for Android?",
+              "answer": "Yes, it is still supported, though many new Android apps are written in Kotlin."
+            },
+            {
+              "id": "chip-real-world-java-2",
+              "label": "Do I need Spring Boot to use Java?",
+              "answer": "No. Spring Boot is a framework for backend apps. You can write plain Java programs without it, and we will start there."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sectionOrder": 8,
+      "slug": "misconceptions",
+      "title": "Common beginner misconceptions",
+      "nodes": [
+        {
+          "id": "node-misconceptions-msg-1",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Before moving on, let’s clear up some common misunderstandings."
+        },
+        {
+          "id": "node-misconceptions-vis-1",
+          "type": "visual",
+          "visualType": "myth-fact",
+          "autoplay": true,
+          "props": {
+            "items": [
+              {
+                "myth": "Java and JavaScript are the same.",
+                "fact": "They are different languages with different syntax, ecosystems and uses."
+              },
+              {
+                "myth": "Java is only used for desktop applications.",
+                "fact": "It is used in backend systems, enterprise software, cloud applications and more."
+              },
+              {
+                "myth": "JVM and JDK are the same.",
+                "fact": "The JVM executes bytecode, while the JDK provides the tools required to develop Java."
+              },
+              {
+                "myth": "The JVM is platform-independent.",
+                "fact": "JVM implementations are platform-specific. Java bytecode is the portable part."
+              },
+              {
+                "myth": "Java automatically makes applications secure.",
+                "fact": "Java offers security mechanisms, but developers must still write secure code."
+              }
+            ]
+          }
+        },
+        {
+          "id": "q-which-is-portable",
+          "type": "question_mcq",
+          "prompt": "Which is platform-independent: Java bytecode or the JVM?",
+          "conceptTag": "bytecode",
+          "options": [
+            {
+              "id": "a",
+              "text": "Java bytecode",
+              "correct": true,
+              "explanation": "Right. Bytecode is portable. Each platform has its own JVM to run it."
+            },
+            {
+              "id": "b",
+              "text": "The JVM",
+              "correct": false,
+              "explanation": "JVM implementations are platform-specific. A Windows JVM and a Linux JVM are different."
+            },
+            {
+              "id": "c",
+              "text": "Both are the same",
+              "correct": false,
+              "explanation": "They are different things: bytecode is the code, the JVM is the engine that runs it."
+            },
+            {
+              "id": "d",
+              "text": "Neither",
+              "correct": false,
+              "explanation": "Bytecode is designed to be portable across compatible JVMs."
+            }
+          ]
+        },
+        {
+          "id": "node-misconceptions-takeaway",
+          "type": "message",
+          "speaker": "takeaway",
+          "text": "Bytecode is portable, the JVM is platform-specific, and Java does not secure your app for you."
+        },
+        {
+          "id": "node-misconceptions-doubt-gate",
+          "type": "doubt_gate",
+          "nextLabel": "No doubt, next section",
+          "maxTurns": 5,
+          "chips": [
+            {
+              "id": "chip-misconceptions-1",
+              "label": "Why is Java called platform-independent if the JVM is not?",
+              "answer": "Your program is compiled once into portable bytecode. Each platform supplies its own JVM that runs that bytecode, so your code does not change."
+            },
+            {
+              "id": "chip-misconceptions-2",
+              "label": "Is JavaScript a lighter version of Java?",
+              "answer": "No. They are separate languages with different designs. The similar name is a historical accident."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sectionOrder": 9,
+      "slug": "chapter-summary",
+      "title": "Chapter summary",
+      "nodes": [
+        {
+          "id": "node-chapter-summary-msg-1",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "Let’s revise the chapter in one table."
+        },
+        {
+          "id": "node-chapter-summary-vis-1",
+          "type": "visual",
+          "visualType": "table",
+          "autoplay": true,
+          "props": {
+            "headers": [
+              "Concept",
+              "Summary"
+            ],
+            "rows": [
+              [
+                "Programming",
+                "Giving instructions to computers"
+              ],
+              [
+                "Java",
+                "High-level, general-purpose programming language"
+              ],
+              [
+                "WORA",
+                "Write Once, Run Anywhere"
+              ],
+              [
+                "JVM",
+                "Executes Java bytecode"
+              ],
+              [
+                "JRE",
+                "Traditional runtime environment"
+              ],
+              [
+                "JDK",
+                "Java development tools and runtime components"
+              ],
+              [
+                "Compiler",
+                "Converts source code into bytecode"
+              ],
+              [
+                "Bytecode",
+                "Intermediate instruction format"
+              ],
+              [
+                ".java",
+                "Java source file extension"
+              ],
+              [
+                ".class",
+                "Compiled Java bytecode file extension"
+              ],
+              [
+                "main()",
+                "Conventional application entry point"
+              ],
+              [
+                "Spring Boot",
+                "Framework for backend development"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "node-chapter-summary-msg-2",
+          "type": "message",
+          "speaker": "tutor",
+          "text": "You should now be able to explain what programming is, what Java is, why it is popular, how JDK, JRE and JVM differ, how Java code executes, how to write your first program and where Java is used."
+        },
+        {
+          "id": "node-chapter-summary-takeaway",
+          "type": "message",
+          "speaker": "takeaway",
+          "text": "Ready for the final assessment."
+        },
+        {
+          "id": "node-chapter-summary-doubt-gate",
+          "type": "doubt_gate",
+          "nextLabel": "No doubt, continue to the assessment",
+          "maxTurns": 5,
+          "chips": [
+            {
+              "id": "chip-chapter-summary-1",
+              "label": "Which section should I revisit first?",
+              "answer": "Section 4 and Section 5 (JDK, JRE, JVM and execution) are where most beginners need a second pass."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "id": "final-assessment",
+    "title": "Final assessment",
+    "passScore": 7,
+    "rules": [
+      "One question at a time",
+      "Short feedback after each answer",
+      "Score and explanations at the end",
+      "Recommend revision by conceptTag"
+    ],
+    "bands": [
+      {
+        "min": 9,
+        "label": "Excellent"
+      },
+      {
+        "min": 7,
+        "label": "Good"
+      },
+      {
+        "min": 5,
+        "label": "Needs improvement"
+      },
+      {
+        "min": 0,
+        "label": "Revision recommended"
+      }
+    ],
+    "questions": [
+      {
+        "id": "fa-1",
+        "type": "mcq",
+        "conceptTag": "java-intro",
+        "prompt": "Who led the original development of Java?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dennis Ritchie",
+            "correct": false,
+            "explanation": "He created C."
+          },
+          {
+            "id": "b",
+            "text": "James Gosling",
+            "correct": true,
+            "explanation": "He led the original Java team at Sun Microsystems."
+          },
+          {
+            "id": "c",
+            "text": "Guido van Rossum",
+            "correct": false,
+            "explanation": "Guido van Rossum created Python."
+          },
+          {
+            "id": "d",
+            "text": "Brendan Eich",
+            "correct": false,
+            "explanation": "Brendan Eich created JavaScript."
+          }
+        ]
+      },
+      {
+        "id": "fa-2",
+        "type": "mcq",
+        "conceptTag": "java-intro",
+        "prompt": "What does WORA stand for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Write Only Run Anywhere",
+            "correct": false,
+            "explanation": "It is not “only”. Think of the philosophy: write once."
+          },
+          {
+            "id": "b",
+            "text": "Write Once Run Anywhere",
+            "correct": true,
+            "explanation": "Write your program once and run it on any platform with a compatible JVM."
+          },
+          {
+            "id": "c",
+            "text": "Write Once Read Anywhere",
+            "correct": false,
+            "explanation": "It is about running, not reading."
+          },
+          {
+            "id": "d",
+            "text": "Work Once Run Always",
+            "correct": false,
+            "explanation": "Not the phrase. WORA is Write Once, Run Anywhere."
+          }
+        ]
+      },
+      {
+        "id": "fa-3",
+        "type": "mcq",
+        "conceptTag": "jdk-jre-jvm",
+        "prompt": "Which component contains the Java compiler?",
+        "options": [
+          {
+            "id": "a",
+            "text": "JVM",
+            "correct": false,
+            "explanation": "The JVM executes bytecode and does not compile source."
+          },
+          {
+            "id": "b",
+            "text": "JRE",
+            "correct": false,
+            "explanation": "The JRE is the runtime environment, traditionally without the compiler."
+          },
+          {
+            "id": "c",
+            "text": "JDK",
+            "correct": true,
+            "explanation": "The JDK includes javac, the Java compiler."
+          },
+          {
+            "id": "d",
+            "text": "Operating system",
+            "correct": false,
+            "explanation": "The operating system does not include the Java compiler."
+          }
+        ]
+      },
+      {
+        "id": "fa-4",
+        "type": "mcq",
+        "conceptTag": "compilation",
+        "prompt": "Which command compiles Main.java into bytecode?",
+        "options": [
+          {
+            "id": "a",
+            "text": "java Main.java",
+            "correct": false,
+            "explanation": "That runs a single-file source program (Java 11+). It is not the compile step that produces a .class file."
+          },
+          {
+            "id": "b",
+            "text": "javac Main.java",
+            "correct": true,
+            "explanation": "javac is the Java compiler and produces Main.class."
+          },
+          {
+            "id": "c",
+            "text": "run Main.java",
+            "correct": false,
+            "explanation": "There is no such Java command."
+          },
+          {
+            "id": "d",
+            "text": "execute Main",
+            "correct": false,
+            "explanation": "There is no such Java command."
+          }
+        ]
+      },
+      {
+        "id": "fa-5",
+        "type": "mcq",
+        "conceptTag": "bytecode",
+        "prompt": "Which file extension is associated with compiled Java bytecode?",
+        "options": [
+          {
+            "id": "a",
+            "text": ".java",
+            "correct": false,
+            "explanation": "That is the source file."
+          },
+          {
+            "id": "b",
+            "text": ".class",
+            "correct": true,
+            "explanation": "Compiled bytecode is stored in .class files."
+          },
+          {
+            "id": "c",
+            "text": ".js",
+            "correct": false,
+            "explanation": "That is JavaScript."
+          },
+          {
+            "id": "d",
+            "text": ".py",
+            "correct": false,
+            "explanation": "That is Python."
+          }
+        ]
+      },
+      {
+        "id": "fa-6",
+        "type": "mcq",
+        "conceptTag": "bytecode",
+        "prompt": "Which of the following is platform-independent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "JVM",
+            "correct": false,
+            "explanation": "JVM implementations are platform-specific."
+          },
+          {
+            "id": "b",
+            "text": "Operating system",
+            "correct": false,
+            "explanation": "Operating systems are platform-specific by definition."
+          },
+          {
+            "id": "c",
+            "text": "Java bytecode",
+            "correct": true,
+            "explanation": "Bytecode is portable across compatible JVMs."
+          },
+          {
+            "id": "d",
+            "text": "Hardware",
+            "correct": false,
+            "explanation": "Hardware is the platform itself."
+          }
+        ]
+      },
+      {
+        "id": "fa-7",
+        "type": "mcq",
+        "conceptTag": "jdk-jre-jvm",
+        "prompt": "What is the primary responsibility of the JVM?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Writing Java source code",
+            "correct": false,
+            "explanation": "Programmers write source code."
+          },
+          {
+            "id": "b",
+            "text": "Executing Java bytecode",
+            "correct": true,
+            "explanation": "The JVM loads, verifies and executes bytecode."
+          },
+          {
+            "id": "c",
+            "text": "Designing websites",
+            "correct": false,
+            "explanation": "That is unrelated to the JVM."
+          },
+          {
+            "id": "d",
+            "text": "Managing databases",
+            "correct": false,
+            "explanation": "Databases are managed by database systems."
+          }
+        ]
+      },
+      {
+        "id": "fa-8",
+        "type": "mcq",
+        "conceptTag": "main-method",
+        "prompt": "Which is the conventional entry-point method for a standard Java application?",
+        "options": [
+          {
+            "id": "a",
+            "text": "start()",
+            "correct": false,
+            "explanation": "Not the entry-point name the launcher looks for."
+          },
+          {
+            "id": "b",
+            "text": "execute()",
+            "correct": false,
+            "explanation": "Not the entry-point name the launcher looks for."
+          },
+          {
+            "id": "c",
+            "text": "public static void main(String[] args)",
+            "correct": true,
+            "explanation": "This is the conventional entry point."
+          },
+          {
+            "id": "d",
+            "text": "run()",
+            "correct": false,
+            "explanation": "run() belongs to other concepts, not the program entry point."
+          }
+        ]
+      },
+      {
+        "id": "fa-9",
+        "type": "mcq",
+        "conceptTag": "first-program",
+        "prompt": "A Java source file contains public class Student { }. What should its filename be?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Main.java",
+            "correct": false,
+            "explanation": "The filename must match the public class name."
+          },
+          {
+            "id": "b",
+            "text": "Student.java",
+            "correct": true,
+            "explanation": "A public top-level class must be in a file named after it."
+          },
+          {
+            "id": "c",
+            "text": "Class.java",
+            "correct": false,
+            "explanation": "The filename follows the class name."
+          },
+          {
+            "id": "d",
+            "text": "Java.java",
+            "correct": false,
+            "explanation": "The filename follows the class name."
+          }
+        ]
+      },
+      {
+        "id": "fa-10",
+        "type": "mcq",
+        "conceptTag": "bytecode",
+        "prompt": "Why can Java bytecode execute on different operating systems?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Every operating system uses identical hardware.",
+            "correct": false,
+            "explanation": "Hardware differs. That is why each platform needs its own JVM."
+          },
+          {
+            "id": "b",
+            "text": "The compiler generates separate bytecode for each OS.",
+            "correct": false,
+            "explanation": "The compiler generates one portable bytecode."
+          },
+          {
+            "id": "c",
+            "text": "Compatible JVM implementations execute the portable bytecode on their platforms.",
+            "correct": true,
+            "explanation": "Right. Portable bytecode plus a platform-specific JVM."
+          },
+          {
+            "id": "d",
+            "text": "Java does not require an operating system.",
+            "correct": false,
+            "explanation": "Java runs on top of an operating system."
+          }
+        ]
+      }
+    ]
+  }
+}
