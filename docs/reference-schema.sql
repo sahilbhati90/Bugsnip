@@ -39,3 +39,63 @@ CREATE TABLE IF NOT EXISTS lesson_sections (
     CONSTRAINT fk_sections_lesson FOREIGN KEY (lesson_id) REFERENCES lessons (id) ON DELETE CASCADE,
     CONSTRAINT uk_sections_lesson_order UNIQUE (lesson_id, section_order)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS lesson_progress (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    lesson_id BIGINT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'NOT_STARTED',
+    current_section_order INT NULL,
+    current_node_id VARCHAR(100) NULL,
+    content_version_at_save VARCHAR(64) NULL,
+    completed_at DATETIME(6) NULL,
+    updated_at DATETIME(6) NOT NULL,
+    CONSTRAINT fk_lesson_progress_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT fk_lesson_progress_lesson FOREIGN KEY (lesson_id) REFERENCES lessons (id) ON DELETE CASCADE,
+    CONSTRAINT uk_lesson_progress_user_lesson UNIQUE (user_id, lesson_id),
+    INDEX idx_lesson_progress_user_lesson (user_id, lesson_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS section_progress (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    lesson_id BIGINT NOT NULL,
+    section_order INT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'IN_PROGRESS',
+    completed_at DATETIME(6) NULL,
+    CONSTRAINT fk_section_progress_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT fk_section_progress_lesson FOREIGN KEY (lesson_id) REFERENCES lessons (id) ON DELETE CASCADE,
+    CONSTRAINT uk_section_progress_user_lesson_sec UNIQUE (user_id, lesson_id, section_order),
+    INDEX idx_section_progress_user_lesson (user_id, lesson_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS checkpoint_attempts (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    lesson_id BIGINT NOT NULL,
+    node_id VARCHAR(100) NOT NULL,
+    attempts INT NOT NULL DEFAULT 0,
+    answered BOOLEAN NOT NULL DEFAULT FALSE,
+    correct_first_try BOOLEAN NULL,
+    revealed BOOLEAN NOT NULL DEFAULT FALSE,
+    updated_at DATETIME(6) NOT NULL,
+    CONSTRAINT fk_checkpoint_attempts_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT fk_checkpoint_attempts_lesson FOREIGN KEY (lesson_id) REFERENCES lessons (id) ON DELETE CASCADE,
+    CONSTRAINT uk_checkpoint_attempts_user_lesson_node UNIQUE (user_id, lesson_id, node_id),
+    INDEX idx_checkpoint_attempts_user_lesson (user_id, lesson_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS assessment_results (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    lesson_id BIGINT NOT NULL,
+    score INT NOT NULL,
+    total INT NOT NULL,
+    passed BOOLEAN NOT NULL,
+    band VARCHAR(50) NOT NULL,
+    breakdown LONGTEXT NULL,
+    created_at DATETIME(6) NOT NULL,
+    CONSTRAINT fk_assessment_results_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT fk_assessment_results_lesson FOREIGN KEY (lesson_id) REFERENCES lessons (id) ON DELETE CASCADE,
+    INDEX idx_assessment_results_user_lesson (user_id, lesson_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
