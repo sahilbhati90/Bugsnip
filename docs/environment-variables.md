@@ -32,6 +32,23 @@ Configuration is loaded from the root `.env` file upon startup (or via system en
 | `JUDGE0_API_KEY` | *(empty)* | RapidAPI Key if using RapidAPI Judge0 |
 | `MAIL_HOST` | `localhost` | SMTP host (e.g. MailDev for local testing) |
 | `MAIL_PORT` | `1025` | SMTP port |
+| `AI_ENABLED` | `true` | Globally enable or disable backend AI capabilities |
+| `GEMINI_API_KEY` | *(empty)* | Google Gemini API Key (sent via `x-goog-api-key` header; missing key defaults AI to safe disabled mode) |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Default Gemini model identifier |
+| `GEMINI_BASE_URL` | `https://generativelanguage.googleapis.com` | Gemini REST endpoint base URL |
+| `GEMINI_CONNECT_TIMEOUT_MS` | `3000` | HTTP connect timeout in milliseconds |
+| `GEMINI_READ_TIMEOUT_MS` | `20000` | HTTP read timeout in milliseconds |
+| `GEMINI_DEFAULT_TEMPERATURE` | `0.1` | Sampling temperature for generative requests |
+| `GEMINI_DEFAULT_THINKING_LEVEL` | `low` | Reasoning depth tier (`minimal`, `low`, `medium`, `high`) |
+| `GEMINI_MAX_OUTPUT_TOKENS_CAP` | `2048` | Maximum output token generation ceiling |
+| `GEMINI_TOTAL_TIMEOUT_BUDGET_MS` | `25000` | Max cumulative wall-clock budget for request attempts and retries |
+| `AI_RATE_LIMIT_PER_MINUTE` | `10` | Per-user rate limit (AI calls per 60 seconds) |
+| `AI_RATE_LIMIT_PER_DAY` | `100` | Per-user daily rate limit (AI calls per 24 hours) |
+| `AI_TOKENS_PER_USER_PER_DAY` | `50000` | Per-user daily token ceiling |
+| `AI_GLOBAL_DAILY_TOKEN_CAP` | `500000` | Global daily token consumption ceiling |
+| `AI_MAX_LEARNER_TEXT_LENGTH` | `2000` | Maximum length of learner input before sanitization truncation |
+| `AI_CIRCUIT_BREAKER_FAILURE_THRESHOLD` | `5` | Consecutive failures before circuit transitions to OPEN |
+| `AI_CIRCUIT_BREAKER_COOLDOWN_MS` | `60000` | Cooldown period before trial call in HALF_OPEN |
 
 ---
 
