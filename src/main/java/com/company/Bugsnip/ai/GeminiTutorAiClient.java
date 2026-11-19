@@ -102,7 +102,20 @@ public class GeminiTutorAiClient implements TutorAiClient {
     }
 
     public boolean isAiConfigured() {
-        return properties.isEnabled() && StringUtils.hasText(properties.getGemini().getApiKey());
+        return properties.isEnabled() && StringUtils.hasText(getSanitizedApiKey());
+    }
+
+    public String getSanitizedApiKey() {
+        String key = properties.getGemini() != null ? properties.getGemini().getApiKey() : null;
+        if (key == null) {
+            return "";
+        }
+        String trimmed = key.trim();
+        if ((trimmed.startsWith("\"") && trimmed.endsWith("\"")) ||
+            (trimmed.startsWith("'") && trimmed.endsWith("'"))) {
+            trimmed = trimmed.substring(1, trimmed.length() - 1).trim();
+        }
+        return trimmed;
     }
 
     @Override
@@ -213,17 +226,18 @@ public class GeminiTutorAiClient implements TutorAiClient {
                     continue;
                 }
 
+                String responseDetail = redactApiKey(ex.getResponseBodyAsString());
                 if (status == 429) {
                     int secondsRemaining = parseRetryAfterSeconds(retryAfter);
                     throw new AiRateLimitedException(
-                            "Gemini API rate limit reached. Please wait " + secondsRemaining + " seconds.",
+                            "Gemini API rate limit reached. Please wait " + secondsRemaining + " seconds. " + responseDetail,
                             secondsRemaining
                     );
                 } else if (status >= 500) {
-                    throw new AiUnavailableException("Gemini service encountered server error (HTTP " + status + ")", ex);
+                    throw new AiUnavailableException("Gemini service encountered server error (HTTP " + status + "): " + responseDetail, ex);
                 } else {
                     // 4xx other than 429 (e.g. 400, 401, 403): do NOT retry
-                    throw new AiUnavailableException("Gemini API error (HTTP " + status + ")", ex);
+                    throw new AiUnavailableException("Gemini API error (HTTP " + status + "): " + responseDetail, ex);
                 }
             } catch (RestClientException ex) {
                 // Network timeout or connection drop -> eligible for retry
@@ -250,7 +264,7 @@ public class GeminiTutorAiClient implements TutorAiClient {
 
         ResponseEntity<String> responseEntity = restClient.post()
                 .uri("/v1beta/models/{model}:generateContent", model)
-                .header(API_KEY_HEADER, geminiProps.getApiKey())
+                .header(API_KEY_HEADER, getSanitizedApiKey())
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(payload)
                 .retrieve()
@@ -456,6 +470,17 @@ public class GeminiTutorAiClient implements TutorAiClient {
             } catch (NumberFormatException ignored) {}
         }
         return 60; // Default fallback wait
+    }
+
+    private String redactApiKey(String text) {
+        if (!StringUtils.hasText(text)) {
+            return "";
+        }
+        String key = getSanitizedApiKey();
+        if (StringUtils.hasText(key) && key.length() > 4) {
+            text = text.replace(key, "[REDACTED_API_KEY]");
+        }
+        return text;
     }
 
     private void recordUsageLog(AiRequest request,

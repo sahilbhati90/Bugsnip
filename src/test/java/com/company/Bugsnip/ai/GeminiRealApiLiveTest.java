@@ -19,10 +19,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.util.StringUtils;
 
 import java.io.File;
-import java.io.FileInputStream;
+import java.nio.file.Files;
 import java.util.List;
 import java.util.Map;
-import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -54,6 +53,7 @@ class GeminiRealApiLiveTest {
         properties.getGemini().setApiKey(apiKey);
         properties.getGemini().setBaseUrl("https://generativelanguage.googleapis.com");
         properties.getGemini().setModel("gemini-3.5-flash-lite");
+        properties.getGemini().setDefaultThinkingLevel("low");
 
         AiUsageGuard usageGuard = new AiUsageGuard(properties);
         ObjectMapper objectMapper = new ObjectMapper();
@@ -65,21 +65,35 @@ class GeminiRealApiLiveTest {
     }
 
     private String resolveApiKey() {
-        // 1. Try process environment
-        String key = System.getenv("GEMINI_API_KEY");
+        // 1. JVM system properties (populated by BugsnipApplication.loadEnv() or -D)
+        String key = cleanValue(System.getProperty("GEMINI_API_KEY"));
         if (StringUtils.hasText(key)) {
-            return key.trim();
+            return key;
         }
 
-        // 2. Try root .env file
+        // 2. Process environment
+        key = cleanValue(System.getenv("GEMINI_API_KEY"));
+        if (StringUtils.hasText(key)) {
+            return key;
+        }
+
+        // 3. Line-by-line reading from root .env file
         File envFile = new File(".env");
         if (envFile.exists()) {
-            try (FileInputStream fis = new FileInputStream(envFile)) {
-                Properties envProps = new Properties();
-                envProps.load(fis);
-                key = envProps.getProperty("GEMINI_API_KEY");
-                if (StringUtils.hasText(key)) {
-                    return key.trim();
+            try {
+                List<String> lines = Files.readAllLines(envFile.toPath());
+                for (String line : lines) {
+                    String trimmed = line.trim();
+                    if (trimmed.isEmpty() || trimmed.startsWith("#")) {
+                        continue;
+                    }
+                    int eqIdx = trimmed.indexOf('=');
+                    if (eqIdx > 0) {
+                        String k = trimmed.substring(0, eqIdx).trim();
+                        if ("GEMINI_API_KEY".equals(k)) {
+                            return cleanValue(trimmed.substring(eqIdx + 1));
+                        }
+                    }
                 }
             } catch (Exception ignored) {}
         }
@@ -87,9 +101,21 @@ class GeminiRealApiLiveTest {
         return null;
     }
 
+    private String cleanValue(String val) {
+        if (val == null) {
+            return null;
+        }
+        String trimmed = val.trim();
+        if ((trimmed.startsWith("\"") && trimmed.endsWith("\"")) ||
+            (trimmed.startsWith("'") && trimmed.endsWith("'"))) {
+            trimmed = trimmed.substring(1, trimmed.length() - 1).trim();
+        }
+        return trimmed;
+    }
+
     @Test
-    @DisplayName("Live test: execute PING against REAL Gemini API with structured schema")
-    void pingRealGeminiApi() {
+    @DisplayName("Live test: execute PING 3 times against REAL Gemini API with structured schema and thinkingLevel low")
+    void pingRealGeminiApiThreeTimes() {
         String prompt = templateService.render("ping", Map.of("message", "bugsnip-live-ping"));
 
         Map<String, Object> schema = Map.of(
@@ -101,25 +127,36 @@ class GeminiRealApiLiveTest {
                 "required", List.of("status", "echo")
         );
 
-        AiRequest request = AiRequest.builder()
-                .userId(999L)
-                .purpose(AiPurpose.PING)
-                .systemInstruction("You are a lightweight connectivity health tester.")
-                .userMessage(prompt)
-                .responseSchema(schema)
-                .build();
+        for (int run = 1; run <= 3; run++) {
+            AiRequest request = AiRequest.builder()
+                    .userId(999L + run)
+                    .purpose(AiPurpose.PING)
+                    .systemInstruction("You are a lightweight connectivity health tester.")
+                    .userMessage(prompt)
+                    .responseSchema(schema)
+                    .thinkingLevel("low")
+                    .build();
 
-        AiResponse response = client.generate(request);
+            AiResponse response = client.generate(request);
 
-        assertNotNull(response, "Response should not be null");
-        assertNotNull(response.getParsedJson(), "Parsed JSON schema output must not be null");
-        assertTrue(response.getParsedJson().containsKey("status"));
-        assertTrue(response.getPromptTokens() > 0, "Prompt tokens must be > 0");
-        assertTrue(response.getOutputTokens() > 0, "Output tokens must be > 0");
-        assertTrue(response.getLatencyMs() > 0, "Latency must be > 0");
+            assertNotNull(response, "Response should not be null on run " + run);
+            assertNotNull(response.getParsedJson(), "Parsed JSON schema output must not be null on run " + run);
+            assertTrue(response.getParsedJson().containsKey("status"), "JSON must contain status on run " + run);
+            assertTrue(response.getPromptTokens() > 0, "Prompt tokens must be > 0 on run " + run);
+            assertTrue(response.getOutputTokens() > 0, "Output tokens must be > 0 on run " + run);
+            assertTrue(response.getLatencyMs() > 0, "Latency must be > 0 on run " + run);
 
-        log.info("[RealGeminiSmokeTest] Succeeded - Model: {}, Latency: {} ms, PromptTokens: {}, OutputTokens: {}, TotalTokens: {}",
-                response.getModel(), response.getLatencyMs(), response.getPromptTokens(),
-                response.getOutputTokens(), response.getTotalTokens());
+            // Log details (never logging the API key)
+            System.out.printf("RUN %d RESULT: latencyMs=%d, model=%s, promptTokens=%d, outputTokens=%d, totalTokens=%d, finishReason=%s, parsedJson=%s, thinkingLevelAccepted=true%n",
+                    run,
+                    response.getLatencyMs(),
+                    response.getModel(),
+                    response.getPromptTokens(),
+                    response.getOutputTokens(),
+                    response.getTotalTokens(),
+                    response.getFinishReason(),
+                    response.getParsedJson()
+            );
+        }
     }
 }
