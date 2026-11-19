@@ -1,7 +1,6 @@
 package com.company.Bugsnip.ai.safety;
 
 import com.company.Bugsnip.config.AiProperties;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.regex.Pattern;
@@ -15,7 +14,6 @@ import java.util.regex.Pattern;
  * - Encapsulated within <learner_answer>...</learner_answer> tags.
  */
 @Component
-@RequiredArgsConstructor
 public class PromptSafety {
 
     public static final int DEFAULT_MAX_LENGTH = 2000;
@@ -30,11 +28,16 @@ public class PromptSafety {
 
     private final AiProperties aiProperties;
 
+    @org.springframework.beans.factory.annotation.Autowired
+    public PromptSafety(AiProperties aiProperties) {
+        this.aiProperties = aiProperties != null ? aiProperties : new AiProperties();
+    }
+
     /**
      * Default constructor for non-Spring unit tests.
      */
     public PromptSafety() {
-        this.aiProperties = new AiProperties();
+        this(new AiProperties());
     }
 
     /**

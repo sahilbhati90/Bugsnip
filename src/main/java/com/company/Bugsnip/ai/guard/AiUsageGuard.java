@@ -46,6 +46,7 @@ public class AiUsageGuard {
 
     public record TokenEntry(long timestamp, int tokens) {}
 
+    @org.springframework.beans.factory.annotation.Autowired
     public AiUsageGuard(AiProperties aiProperties) {
         this(aiProperties, System::currentTimeMillis);
     }
