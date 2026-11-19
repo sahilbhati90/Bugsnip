@@ -13,6 +13,10 @@ public class BugsnipApplication {
 		return new ObjectMapper();
 	}
 
+	static {
+		loadEnv();
+	}
+
 	public static void main(String[] args) {
 		loadEnv();
 		SpringApplication.run(BugsnipApplication.class, args);
