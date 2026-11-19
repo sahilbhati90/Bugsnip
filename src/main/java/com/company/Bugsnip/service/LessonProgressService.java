@@ -328,9 +328,6 @@ public class LessonProgressService {
                         .revealed(false)
                         .build());
 
-        // Increment attempts on every call
-        attempt.setAttempts(attempt.getAttempts() + 1);
-
         if (request.isShowAnswer()) {
             // Must have tried at least twice before Show Answer is permitted
             if (attempt.getAttempts() < 2) {
@@ -350,6 +347,9 @@ public class LessonProgressService {
                     .revealed(true)
                     .build();
         }
+
+        // Increment attempts on every option submission
+        attempt.setAttempts(attempt.getAttempts() + 1);
 
         if (selectedOpt == null) {
             throw new ResourceNotFoundException("Option '" + request.getOptionId() + "' not found for question: " + questionId);

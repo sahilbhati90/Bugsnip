@@ -260,7 +260,7 @@ class LessonProgressServiceTest {
                 .user(userA)
                 .lesson(lesson)
                 .nodeId("mcq-1")
-                .attempts(0) // increment will make it 1
+                .attempts(1)
                 .build();
         when(checkpointAttemptRepository.findByUserIdAndLessonIdAndNodeId(1L, 10L, "mcq-1")).thenReturn(Optional.of(attemptAfterOne));
 
@@ -270,12 +270,12 @@ class LessonProgressServiceTest {
         );
         assertTrue(blockedEx.getMessage().contains("at least 2 attempts"));
 
-        // Attempt 2: wrong answer again
+        // Now attempt 2 happens: user attempts wrong answer 'c'
         CheckpointAttempt attemptAfterTwo = CheckpointAttempt.builder()
                 .user(userA)
                 .lesson(lesson)
                 .nodeId("mcq-1")
-                .attempts(1) // increment will make it 2
+                .attempts(2)
                 .build();
         when(checkpointAttemptRepository.findByUserIdAndLessonIdAndNodeId(1L, 10L, "mcq-1")).thenReturn(Optional.of(attemptAfterTwo));
 
