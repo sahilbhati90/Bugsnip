@@ -227,6 +227,40 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
+    @ExceptionHandler(AiUnavailableException.class)
+    public ResponseEntity<ErrorResponse> handleAiUnavailableException(AiUnavailableException ex) {
+        ErrorResponse error = ErrorResponse.builder()
+                .status(HttpStatus.SERVICE_UNAVAILABLE.value())
+                .errorCode("AI_UNAVAILABLE")
+                .message(ex.getMessage() != null ? ex.getMessage() : "AI service is currently unavailable.")
+                .timestamp(LocalDateTime.now())
+                .build();
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(error);
+    }
+
+    @ExceptionHandler(AiRateLimitedException.class)
+    public ResponseEntity<ErrorResponse> handleAiRateLimitedException(AiRateLimitedException ex) {
+        ErrorResponse error = ErrorResponse.builder()
+                .status(HttpStatus.TOO_MANY_REQUESTS.value())
+                .errorCode("AI_RATE_LIMITED")
+                .message(ex.getMessage())
+                .secondsRemaining(ex.getSecondsRemaining())
+                .timestamp(LocalDateTime.now())
+                .build();
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(error);
+    }
+
+    @ExceptionHandler(AiBadResponseException.class)
+    public ResponseEntity<ErrorResponse> handleAiBadResponseException(AiBadResponseException ex) {
+        ErrorResponse error = ErrorResponse.builder()
+                .status(HttpStatus.BAD_GATEWAY.value())
+                .errorCode("AI_BAD_RESPONSE")
+                .message(ex.getMessage() != null ? ex.getMessage() : "Invalid or unparseable response from AI service.")
+                .timestamp(LocalDateTime.now())
+                .build();
+        return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(error);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGenericException(Exception ex) {
         ErrorResponse error = ErrorResponse.builder()
