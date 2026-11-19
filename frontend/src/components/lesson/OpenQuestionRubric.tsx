@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Check, Lightbulb, CheckCircle2, ChevronRight } from 'lucide-react';
 import type { OpenQuestion } from '../../types/lesson';
+import { fetchCheckpointHints } from '../../lib/lessonApi';
 
 interface OpenQuestionRubricProps {
   question: OpenQuestion;
+  lessonSlug?: string;
   onSelfAssess: (covered: boolean) => void;
   onShowHint?: (label: string) => void;
   isCompleted?: boolean;
@@ -11,17 +13,34 @@ interface OpenQuestionRubricProps {
 
 export const OpenQuestionRubric: React.FC<OpenQuestionRubricProps> = ({
   question,
+  lessonSlug,
   onSelfAssess,
   onShowHint,
   isCompleted = false,
 }) => {
   const [hintsRevealed, setHintsRevealed] = useState<number>(0);
   const [done, setDone] = useState<boolean>(isCompleted);
+  const [dynamicHints, setDynamicHints] = useState<string[]>(question.rubric?.hints || []);
   const { rubric } = question;
 
-  const totalHints = rubric.hints.length;
+  const activeHints = dynamicHints.length > 0 ? dynamicHints : (rubric?.hints || []);
+  const totalHints = activeHints.length;
 
-  const handleShowHint = () => {
+  const handleShowHint = async () => {
+    if (activeHints.length === 0 && lessonSlug) {
+      try {
+        const res = await fetchCheckpointHints(lessonSlug, question.id);
+        if (res.hints && res.hints.length > 0) {
+          setDynamicHints(res.hints);
+          setHintsRevealed(1);
+          onShowHint?.('Show a hint');
+          return;
+        }
+      } catch (e) {
+        console.error('Failed to load hints', e);
+      }
+    }
+
     if (hintsRevealed < totalHints) {
       const nextCount = hintsRevealed + 1;
       setHintsRevealed(nextCount);
@@ -84,7 +103,7 @@ export const OpenQuestionRubric: React.FC<OpenQuestionRubricProps> = ({
       {/* Revealed hints */}
       {hintsRevealed > 0 && (
         <div className="space-y-2 pt-2 border-t border-[var(--color-border)]">
-          {rubric.hints.slice(0, hintsRevealed).map((hint, idx) => (
+          {activeHints.slice(0, hintsRevealed).map((hint, idx) => (
             <div
               key={idx}
               className="p-3 rounded-[var(--radius-control)] bg-[var(--color-info-bg)] border border-[var(--color-info-border)] text-xs text-[var(--color-text)] flex items-start gap-2.5 animate-in fade-in duration-200"

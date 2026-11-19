@@ -19,6 +19,22 @@ export interface CourseOutlineResponse {
   lessons: LessonSummaryResponse[];
 }
 
+export interface SectionSummaryResponse {
+  sectionOrder: number;
+  slug: string;
+  title: string;
+}
+
+export interface LessonOutlineResponse {
+  courseSlug: string;
+  lessonSlug: string;
+  title: string;
+  displayOrder: number;
+  contentVersion: string;
+  hasAssessment: boolean;
+  sections: SectionSummaryResponse[];
+}
+
 export interface BackendNodeBase {
   id: string;
   type: 'message' | 'visual' | 'media' | 'checkpoint' | 'question_mcq' | 'doubt_gate';
@@ -237,6 +253,16 @@ export function clearLessonApiCache(): void {
  */
 export async function fetchCourseOutline(courseSlug: string): Promise<CourseOutlineResponse> {
   return apiFetch<CourseOutlineResponse>(`/api/courses/${courseSlug}`);
+}
+
+/**
+ * Fetch lesson outline with section list and assessment flag.
+ */
+export async function fetchLessonOutline(
+  courseSlug: string,
+  lessonSlug: string
+): Promise<LessonOutlineResponse> {
+  return apiFetch<LessonOutlineResponse>(`/api/courses/${courseSlug}/lessons/${lessonSlug}`);
 }
 
 /**

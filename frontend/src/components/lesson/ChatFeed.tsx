@@ -5,6 +5,7 @@ import { ChatMessageItem } from './ChatMessageItem';
 
 interface ChatFeedProps {
   messages: ChatMessage[];
+  lessonSlug?: string;
   allDoubts: Doubt[];
   availableDoubtIds: string[];
   liveAnnouncement: string;
@@ -21,6 +22,7 @@ interface ChatFeedProps {
 
 export const ChatFeed: React.FC<ChatFeedProps> = ({
   messages,
+  lessonSlug,
   allDoubts,
   availableDoubtIds,
   liveAnnouncement,
@@ -91,6 +93,7 @@ export const ChatFeed: React.FC<ChatFeedProps> = ({
           <ChatMessageItem
             key={msg.id}
             message={msg}
+            lessonSlug={lessonSlug}
             allDoubts={allDoubts}
             availableDoubtIds={availableDoubtIds}
             speedWordsPerSec={speedWordsPerSec}

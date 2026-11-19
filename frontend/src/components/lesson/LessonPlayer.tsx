@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useReducer } from 'react';
+import { Loader2, AlertCircle, RotateCcw } from 'lucide-react';
 import type {
   Chapter,
   Section,
@@ -22,8 +23,28 @@ import {
   type ProgressStore,
   defaultProgressStore,
 } from './seams/progress';
+import {
+  fetchLessonOutline,
+  fetchSectionDetail,
+  fetchLessonProgress,
+  updateLessonProgress,
+  saveProgressBeacon,
+  completeSection,
+  fetchDoubtAnswer,
+  revealCheckpoint,
+  fetchAssessment,
+  type LessonOutlineResponse,
+  type LessonProgressResponse,
+  type LessonSectionDetailResponse,
+  type BackendLessonNode,
+  type AssessmentResponse,
+  type DoubtChip,
+} from '../../lib/lessonApi';
+import { playerReducer, initialPlayerContext } from './lessonPlayerMachine';
 
 interface LessonPlayerProps {
+  courseSlug?: string;
+  lessonSlug?: string;
   chapter?: Chapter;
   // Backwards compatibility prop name
   lesson?: Chapter;
@@ -36,48 +57,50 @@ interface SectionSessionState {
   messages: ChatMessage[];
   currentBeatIndex: number;
   doubtGateOpen: boolean;
-  availableDoubtQuestions: string[];
+  availableDoubtChips: DoubtChip[];
   activeQuestion: OpenQuestion | null;
   takeawayShown: boolean;
   isHolding?: boolean;
 }
 
 export const LessonPlayer: React.FC<LessonPlayerProps> = ({
+  courseSlug = 'java',
+  lessonSlug: propLessonSlug,
   chapter,
   lesson,
   tutorBackend = defaultTutorBackend,
   progressStore = defaultProgressStore,
 }) => {
   const currentChapter = chapter || lesson;
-  if (!currentChapter) {
-    throw new Error('LessonPlayer requires a chapter or lesson prop.');
-  }
+  const effectiveLessonSlug = propLessonSlug || currentChapter?.id || 'introduction';
+  const effectiveCourseSlug = courseSlug || currentChapter?.courseSlug || 'java';
 
-  const { sections, assessment } = currentChapter;
-
-  // Initialize section states dictionary
-  const [sectionStates, setSectionStates] = useState<Record<string, SectionSessionState>>(() => {
-    const initial: Record<string, SectionSessionState> = {};
-    sections.forEach((sec) => {
-      initial[sec.id] = {
-        status: 'not_started',
-        messages: [],
-        currentBeatIndex: 0,
-        doubtGateOpen: false,
-        availableDoubtQuestions: sec.doubts.map((d) => d.question),
-        activeQuestion: null,
-        takeawayShown: false,
-        isHolding: false,
-      };
-    });
-    return initial;
+  // State machine reducer
+  const [machineState, dispatch] = useReducer(playerReducer, {
+    status: 'LOADING',
+    context: {
+      ...initialPlayerContext,
+      courseSlug: effectiveCourseSlug,
+      lessonSlug: effectiveLessonSlug,
+    },
   });
 
-  // Navigation states
-  const [activeSectionIndex, setActiveSectionIndex] = useState<number>(0);
+  // Loaded API Data
+  const [outline, setOutline] = useState<LessonOutlineResponse | null>(null);
+  const [savedProgress, setSavedProgress] = useState<LessonProgressResponse | null>(null);
+  const [assessmentData, setAssessmentData] = useState<AssessmentResponse | null>(null);
+  const [activeSectionDetail, setActiveSectionDetail] = useState<LessonSectionDetailResponse | null>(null);
+  const [initError, setInitError] = useState<string | null>(null);
+  const [isInitializing, setIsInitializing] = useState<boolean>(true);
+
+  // Active section order (1-indexed)
+  const [activeSectionOrder, setActiveSectionOrder] = useState<number>(1);
   const [isAssessmentActive, setIsAssessmentActive] = useState<boolean>(false);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>('');
+
+  // Section states map keyed by sectionOrder
+  const [sectionStates, setSectionStates] = useState<Record<number, SectionSessionState>>({});
 
   // Pacing speed: Slow (3), Normal (4.5), Fast (8) with localStorage persistence
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(() => {
@@ -88,9 +111,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         const val = Number(saved);
         if (val === 3 || val === 4.5 || val === 8) return val;
       }
-    } catch {
-      // localStorage may fail in sandboxed or private contexts
-    }
+    } catch {}
     return 4.5;
   });
 
@@ -123,19 +144,8 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
   // Abort controller ref for managing playback cancellations
   const abortControllerRef = useRef<AbortController | null>(null);
-  const isMountedRef = useRef<boolean>(false);
-
-  const activeSection = sections[activeSectionIndex] || sections[0];
-  const activeState = sectionStates[activeSection?.id] || {
-    status: 'not_started',
-    messages: [],
-    currentBeatIndex: 0,
-    doubtGateOpen: false,
-    availableDoubtQuestions: activeSection?.doubts.map((d) => d.question) || [],
-    activeQuestion: null,
-    takeawayShown: false,
-    isHolding: false,
-  };
+  const lastSavedNodeRef = useRef<string | null>(null);
+  const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Helper to compute run start and tutor label
   const computeRunProps = useCallback((existingMessages: ChatMessage[]) => {
@@ -148,87 +158,210 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     return { isRunStart, showTutorLabel };
   }, []);
 
-  // Sync section or assessment from/to URL
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
+  // Debounced progress updater
+  const triggerProgressSave = useCallback(
+    (sectionOrder: number, nodeId: string) => {
+      if (lastSavedNodeRef.current === nodeId) return;
+      lastSavedNodeRef.current = nodeId;
 
-    if (!isMountedRef.current) {
-      isMountedRef.current = true;
-      const params = new URLSearchParams(window.location.search);
-      const sectionParam = params.get('section');
-
-      if (sectionParam === 'assessment' && assessment) {
-        setIsAssessmentActive(true);
-        return;
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
       }
 
-      if (sectionParam) {
-        const secIdx = sections.findIndex((s) => s.id === sectionParam);
-        if (secIdx !== -1) {
-          setActiveSectionIndex(secIdx);
-          setIsAssessmentActive(false);
-          return;
+      saveTimeoutRef.current = setTimeout(async () => {
+        try {
+          await updateLessonProgress(effectiveLessonSlug, sectionOrder, nodeId);
+        } catch (err) {
+          console.error('Progress save failed:', err);
+        }
+      }, 500);
+    },
+    [effectiveLessonSlug]
+  );
+
+  // Save on page exit / unload
+  useEffect(() => {
+    const handleUnload = () => {
+      if (lastSavedNodeRef.current) {
+        saveProgressBeacon(
+          effectiveLessonSlug,
+          activeSectionOrder,
+          lastSavedNodeRef.current
+        );
+      }
+    };
+
+    window.addEventListener('beforeunload', handleUnload);
+    window.addEventListener('pagehide', handleUnload);
+    return () => {
+      window.removeEventListener('beforeunload', handleUnload);
+      window.removeEventListener('pagehide', handleUnload);
+    };
+  }, [effectiveLessonSlug, activeSectionOrder]);
+
+  // ==========================================
+  // INITIALIZATION: Load Outline, Progress, and Initial Section
+  // ==========================================
+  const loadInitialData = useCallback(async () => {
+    setIsInitializing(true);
+    setInitError(null);
+
+    try {
+      // 1. Fetch outline and user progress in parallel
+      const [outlineRes, progressRes] = await Promise.all([
+        fetchLessonOutline(effectiveCourseSlug, effectiveLessonSlug),
+        fetchLessonProgress(effectiveLessonSlug),
+      ]);
+
+      setOutline(outlineRes);
+      setSavedProgress(progressRes);
+
+      // 2. Fetch assessment if lesson has one
+      let assessRes: AssessmentResponse | null = null;
+      if (outlineRes.hasAssessment) {
+        try {
+          assessRes = await fetchAssessment(effectiveLessonSlug);
+          setAssessmentData(assessRes);
+        } catch (err) {
+          console.warn('Could not load assessment:', err);
         }
       }
 
-      // Default to section 1
-      const url = new URL(window.location.href);
-      url.searchParams.set('section', sections[0].id);
-      window.history.replaceState({}, '', url.toString());
-      return;
-    }
+      // 3. Determine initial section from URL query param or saved progress
+      let targetSectionOrder = 1;
+      let startInAssessment = false;
 
-    // Reflect current view in URL
-    const url = new URL(window.location.href);
-    if (isAssessmentActive) {
-      url.searchParams.set('section', 'assessment');
-    } else {
-      url.searchParams.set('section', activeSection.id);
-    }
-    window.history.replaceState({}, '', url.toString());
-  }, [activeSectionIndex, activeSection?.id, assessment, isAssessmentActive, sections]);
+      if (typeof window !== 'undefined') {
+        const urlParams = new URLSearchParams(window.location.search);
+        const sectionParam = urlParams.get('section');
 
-  // Safe Section Switcher
+        if (sectionParam === 'assessment' && outlineRes.hasAssessment) {
+          startInAssessment = true;
+        } else if (sectionParam) {
+          const matchingSec = outlineRes.sections.find(
+            (s) => s.slug === sectionParam || String(s.sectionOrder) === sectionParam
+          );
+          if (matchingSec) {
+            targetSectionOrder = matchingSec.sectionOrder;
+          }
+        } else if (progressRes.currentSectionOrder) {
+          targetSectionOrder = progressRes.currentSectionOrder;
+        }
+      } else if (progressRes.currentSectionOrder) {
+        targetSectionOrder = progressRes.currentSectionOrder;
+      }
+
+      // 4. Fetch the initial section detail
+      const sectionDetailRes = await fetchSectionDetail(
+        effectiveLessonSlug,
+        targetSectionOrder
+      );
+
+      setActiveSectionDetail(sectionDetailRes);
+      setActiveSectionOrder(targetSectionOrder);
+      setIsAssessmentActive(startInAssessment);
+
+      // 5. Build initial section states for all outline sections
+      const initialStates: Record<number, SectionSessionState> = {};
+      outlineRes.sections.forEach((sec) => {
+        const isDone = progressRes.completedSections.includes(sec.sectionOrder);
+        initialStates[sec.sectionOrder] = {
+          status: isDone ? 'done' : 'not_started',
+          messages: [],
+          currentBeatIndex: 0,
+          doubtGateOpen: false,
+          availableDoubtChips: [],
+          activeQuestion: null,
+          takeawayShown: false,
+          isHolding: false,
+        };
+      });
+
+      setSectionStates(initialStates);
+
+      dispatch({
+        type: 'INIT_SUCCESS',
+        payload: {
+          outline: outlineRes,
+          progress: progressRes,
+          section: sectionDetailRes,
+          assessment: assessRes,
+          isAssessmentActive: startInAssessment,
+        },
+      });
+
+      // Update URL query param to reflect starting section
+      if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href);
+        if (startInAssessment) {
+          url.searchParams.set('section', 'assessment');
+        } else {
+          url.searchParams.set('section', sectionDetailRes.slug);
+        }
+        window.history.replaceState({}, '', url.toString());
+      }
+    } catch (err: any) {
+      console.error('Lesson initialization error:', err);
+      setInitError(err.message || 'Failed to load lesson content. Please retry.');
+      dispatch({ type: 'INIT_ERROR', error: err.message || 'Initialization failed' });
+    } finally {
+      setIsInitializing(false);
+    }
+  }, [effectiveCourseSlug, effectiveLessonSlug]);
+
+  useEffect(() => {
+    loadInitialData();
+  }, [loadInitialData]);
+
+  // ==========================================
+  // SECTION SWITCHER
+  // ==========================================
   const changeActiveSection = useCallback(
-    (newIndex: number) => {
-      if (newIndex < 0 || newIndex >= sections.length) return;
+    async (newOrder: number) => {
+      if (!outline || newOrder < 1 || newOrder > outline.sections.length) return;
 
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
         abortControllerRef.current = null;
       }
 
-      // Finalize any typing message in current section instantly before switching
+      // Finalize typing in previous section
       setSectionStates((prev) => {
-        const curId = sections[activeSectionIndex]?.id;
-        if (!curId) return prev;
-        const cur = prev[curId];
+        const cur = prev[activeSectionOrder];
         if (!cur) return prev;
-
         const hasTyping = cur.messages.some((m) => m.type === 'tutor' && m.isTyping);
         if (!hasTyping) return prev;
-
         const updated = cur.messages.map((m) =>
           m.type === 'tutor' && m.isTyping ? { ...m, isTyping: false } : m
         );
-
-        return {
-          ...prev,
-          [curId]: {
-            ...cur,
-            messages: updated,
-          },
-        };
+        return { ...prev, [activeSectionOrder]: { ...cur, messages: updated } };
       });
 
-      setIsAssessmentActive(false);
-      setActiveSectionIndex(newIndex);
+      try {
+        const sectionDetail = await fetchSectionDetail(effectiveLessonSlug, newOrder);
+        setActiveSectionDetail(sectionDetail);
+        setActiveSectionOrder(newOrder);
+        setIsAssessmentActive(false);
+
+        dispatch({
+          type: 'SWITCH_SECTION',
+          payload: { sectionOrder: newOrder, sectionDetail },
+        });
+
+        if (typeof window !== 'undefined') {
+          const url = new URL(window.location.href);
+          url.searchParams.set('section', sectionDetail.slug);
+          window.history.replaceState({}, '', url.toString());
+        }
+      } catch (err) {
+        console.error('Failed to switch section:', err);
+      }
     },
-    [activeSectionIndex, sections]
+    [activeSectionOrder, effectiveLessonSlug, outline]
   );
 
   const openAssessment = useCallback(() => {
-    if (!assessment) return;
+    if (!assessmentData) return;
 
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
@@ -236,36 +369,221 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     }
 
     setIsAssessmentActive(true);
-  }, [assessment]);
+    dispatch({ type: 'OPEN_ASSESSMENT' });
 
-  // Section Playback Engine
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('section', 'assessment');
+      window.history.replaceState({}, '', url.toString());
+    }
+  }, [assessmentData]);
+
+  // ==========================================
+  // PLAYBACK ENGINE
+  // ==========================================
   useEffect(() => {
-    if (isAssessmentActive) return;
+    if (isAssessmentActive || isInitializing || !activeSectionDetail || !outline) return;
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
     const signal = controller.signal;
 
-    const secId = activeSection.id;
-    const currentState = sectionStates[secId];
-    if (!currentState) return;
+    const secOrder = activeSectionOrder;
+    const currentState = sectionStates[secOrder];
+    const isCompletedSection = savedProgress?.completedSections.includes(secOrder);
 
-    // 1. If section has not started, start it
-    if (currentState.status === 'not_started') {
-      progressStore.record('section_started', { sectionId: secId });
+    // Case 1: Completed section being revisited -> instant render of all nodes without typing/pauses
+    if (isCompletedSection && currentState && currentState.status !== 'done') {
+      const nodes = activeSectionDetail.nodes;
+      const populatedMessages: ChatMessage[] = [];
+      const doubtNode = nodes.find((n) => n.type === 'doubt_gate');
+      const doubtChips = doubtNode && 'chips' in doubtNode ? doubtNode.chips : [];
+
+      nodes.forEach((node) => {
+        if (node.type === 'message') {
+          const { isRunStart, showTutorLabel } = computeRunProps(populatedMessages);
+          populatedMessages.push({
+            id: `msg-${node.id}`,
+            type: 'tutor',
+            text: node.content,
+            isTyping: false,
+            isRunStart,
+            showTutorLabel,
+          });
+        } else if (node.type === 'visual') {
+          populatedMessages.push({
+            id: `vis-${node.id}`,
+            type: 'visual',
+            data: {
+              visual: node.visualType,
+              ...node.data,
+              title: node.title,
+              caption: node.caption,
+              alt: node.alt,
+            },
+          });
+        } else if (node.type === 'media') {
+          populatedMessages.push({
+            id: `media-${node.id}`,
+            type: 'media_beat',
+            media: {
+              type: node.mediaType === 'video' ? 'video' : 'image',
+              src: node.url,
+              alt: node.alt || '',
+              caption: node.caption,
+              width: node.width || 800,
+              height: node.height || 450,
+            },
+          });
+        } else if (node.type === 'checkpoint') {
+          populatedMessages.push({
+            id: `cp-${node.id}`,
+            type: 'tutor',
+            text: node.prompt,
+            isTyping: false,
+            isRunStart: true,
+          });
+          populatedMessages.push({
+            id: `rubric-${node.id}`,
+            type: 'question',
+            question: {
+              id: node.id,
+              type: 'open',
+              conceptTag: node.conceptTag || '',
+              prompt: node.prompt,
+              rubric: {
+                mustInclude: [],
+                reason: '',
+                commonWrong: [],
+                hints: [],
+                followUp: 'Key takeaway reviewed.',
+              },
+            },
+            status: 'answered',
+            covered: true,
+          });
+        } else if (node.type === 'question_mcq') {
+          populatedMessages.push({
+            id: `mcq-${node.id}`,
+            type: 'question',
+            question: {
+              id: node.id,
+              type: 'mcq',
+              conceptTag: '',
+              prompt: node.prompt,
+              options: node.options.map((o) => ({
+                id: o.id,
+                text: o.text,
+                correct: true,
+                explanation: '',
+              })),
+            },
+            status: 'answered',
+          });
+        } else if (node.type === 'doubt_gate') {
+          populatedMessages.push({
+            id: `gate-${node.id}`,
+            type: 'doubt_gate',
+            sectionId: String(secOrder),
+            isCompleted: true,
+            isLastSection: secOrder === outline.sections.length,
+          });
+        }
+      });
 
       setSectionStates((prev) => ({
         ...prev,
-        [secId]: {
-          ...prev[secId],
-          status: 'playing',
-          currentBeatIndex: 0,
+        [secOrder]: {
+          status: 'done',
+          messages: populatedMessages,
+          currentBeatIndex: nodes.length,
+          doubtGateOpen: false,
+          availableDoubtChips: doubtChips,
+          activeQuestion: null,
+          takeawayShown: true,
+          isHolding: false,
         },
       }));
       return;
     }
 
-    // 2. If playing, check if there is an unfinished typing bubble or active question
+    // Case 2: Section not started -> start playing and perform instant catch-up if resuming
+    if (!currentState || currentState.status === 'not_started') {
+      const nodes = activeSectionDetail.nodes;
+      const doubtNode = nodes.find((n) => n.type === 'doubt_gate');
+      const doubtChips = doubtNode && 'chips' in doubtNode ? doubtNode.chips : [];
+
+      let catchUpIndex = 0;
+      const catchUpMessages: ChatMessage[] = [];
+
+      // Resume catch-up: if this is currentSectionOrder and saved currentNodeId exists, catch up instantly
+      if (
+        savedProgress &&
+        savedProgress.currentSectionOrder === secOrder &&
+        savedProgress.currentNodeId
+      ) {
+        const foundIdx = nodes.findIndex((n) => n.id === savedProgress.currentNodeId);
+        if (foundIdx > 0) {
+          catchUpIndex = foundIdx;
+          for (let i = 0; i < foundIdx; i++) {
+            const node = nodes[i];
+            if (node.type === 'message') {
+              const { isRunStart, showTutorLabel } = computeRunProps(catchUpMessages);
+              catchUpMessages.push({
+                id: `msg-${node.id}`,
+                type: 'tutor',
+                text: node.content,
+                isTyping: false,
+                isRunStart,
+                showTutorLabel,
+              });
+            } else if (node.type === 'visual') {
+              catchUpMessages.push({
+                id: `vis-${node.id}`,
+                type: 'visual',
+                data: {
+                  visual: node.visualType,
+                  ...node.data,
+                  title: node.title,
+                  caption: node.caption,
+                  alt: node.alt,
+                },
+              });
+            } else if (node.type === 'media') {
+              catchUpMessages.push({
+                id: `media-${node.id}`,
+                type: 'media_beat',
+                media: {
+                  type: node.mediaType === 'video' ? 'video' : 'image',
+                  src: node.url,
+                  alt: node.alt || '',
+                  caption: node.caption,
+                  width: node.width || 800,
+                  height: node.height || 450,
+                },
+              });
+            }
+          }
+        }
+      }
+
+      setSectionStates((prev) => ({
+        ...prev,
+        [secOrder]: {
+          status: 'playing',
+          messages: catchUpMessages,
+          currentBeatIndex: catchUpIndex,
+          doubtGateOpen: false,
+          availableDoubtChips: doubtChips,
+          activeQuestion: null,
+          takeawayShown: false,
+          isHolding: false,
+        },
+      }));
+      return;
+    }
+
+    // Case 3: In progress playing state
     if (currentState.status === 'playing') {
       const isTyping = currentState.messages.some((m) => m.type === 'tutor' && m.isTyping);
       const isQuestionActive = currentState.activeQuestion !== null;
@@ -274,74 +592,106 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       );
       const isHolding = !!currentState.isHolding;
 
-      // If nothing is typing, not holding, no question is waiting, and doubt gate is not open:
       if (!isTyping && !isHolding && !isQuestionActive && !isMcqActive && !currentState.doubtGateOpen) {
         const beatIdx = currentState.currentBeatIndex;
+        const nodes = activeSectionDetail.nodes;
 
-        // A. Execute Beats in Order
-        if (beatIdx < activeSection.beats.length) {
-          const nextBeat = activeSection.beats[beatIdx];
+        if (beatIdx < nodes.length) {
+          const nextNode: BackendLessonNode = nodes[beatIdx];
 
-          // String Beat
-          if (typeof nextBeat === 'string') {
+          // Save progress safely
+          triggerProgressSave(secOrder, nextNode.id);
+
+          // 3a. Message Node
+          if (nextNode.type === 'message') {
             const { isRunStart, showTutorLabel } = computeRunProps(currentState.messages);
-            const beatMsg: ChatMessage = {
-              id: `beat-${secId}-${beatIdx}-${Date.now()}`,
+            const isTakeaway = nextNode.speaker === 'takeaway';
+
+            const msg: ChatMessage = {
+              id: `msg-${nextNode.id}-${Date.now()}`,
               type: 'tutor',
-              text: nextBeat,
+              text: nextNode.content,
               isTyping: true,
-              isRunStart,
-              showTutorLabel,
+              isRunStart: isTakeaway ? true : isRunStart,
+              showTutorLabel: isTakeaway ? false : showTutorLabel,
             };
 
-            setLiveAnnouncement(nextBeat);
+            setLiveAnnouncement(nextNode.content);
 
             setSectionStates((prev) => ({
               ...prev,
-              [secId]: {
-                ...prev[secId],
-                messages: [...prev[secId].messages, beatMsg],
+              [secOrder]: {
+                ...prev[secOrder],
+                messages: [...prev[secOrder].messages, msg],
                 currentBeatIndex: beatIdx + 1,
+                takeawayShown: isTakeaway ? true : prev[secOrder].takeawayShown,
               },
             }));
           }
-          // TutorText Object Beat ({ text, media?, layout?, pauseAfterMs? })
-          else if ('text' in nextBeat) {
-            const { isRunStart, showTutorLabel } = computeRunProps(currentState.messages);
-            const beatMsg: ChatMessage = {
-              id: `beat-${secId}-${beatIdx}-${Date.now()}`,
-              type: 'tutor',
-              text: nextBeat.text,
-              media: nextBeat.media,
-              layout: nextBeat.layout,
-              pauseAfterMs: nextBeat.pauseAfterMs,
-              isTyping: true,
-              isRunStart,
-              showTutorLabel,
+          // 3b. Visual Node
+          else if (nextNode.type === 'visual') {
+            const visualMsg: ChatMessage = {
+              id: `vis-${nextNode.id}-${Date.now()}`,
+              type: 'visual',
+              data: {
+                visual: nextNode.visualType,
+                ...nextNode.data,
+                title: nextNode.title,
+                caption: nextNode.caption,
+                alt: nextNode.alt,
+              },
             };
 
-            setLiveAnnouncement(nextBeat.text);
+            setLiveAnnouncement(`Visual representation: ${nextNode.visualType}`);
+
+            const isReducedMotion =
+              typeof window !== 'undefined' &&
+              window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const delay = isReducedMotion ? 0 : 1800;
 
             setSectionStates((prev) => ({
               ...prev,
-              [secId]: {
-                ...prev[secId],
-                messages: [...prev[secId].messages, beatMsg],
+              [secOrder]: {
+                ...prev[secOrder],
+                messages: [...prev[secOrder].messages, visualMsg],
                 currentBeatIndex: beatIdx + 1,
+                isHolding: delay > 0,
               },
             }));
+
+            if (delay > 0) {
+              const timer = setTimeout(() => {
+                if (signal.aborted) return;
+                setSectionStates((prev) => {
+                  const cur = prev[secOrder];
+                  if (!cur) return prev;
+                  return { ...prev, [secOrder]: { ...cur, isHolding: false } };
+                });
+              }, delay);
+
+              return () => {
+                clearTimeout(timer);
+                controller.abort();
+              };
+            }
           }
-          // Standalone Media Beat ({ media: Media })
-          else if ('media' in nextBeat && !('text' in nextBeat)) {
+          // 3c. Standalone Media Node
+          else if (nextNode.type === 'media') {
             const mediaMsg: ChatMessage = {
-              id: `media-${secId}-${beatIdx}-${Date.now()}`,
+              id: `media-${nextNode.id}-${Date.now()}`,
               type: 'media_beat',
-              media: (nextBeat as { media: Media }).media,
+              media: {
+                type: nextNode.mediaType === 'video' ? 'video' : 'image',
+                src: nextNode.url,
+                alt: nextNode.alt || '',
+                caption: nextNode.caption,
+                width: nextNode.width || 800,
+                height: nextNode.height || 450,
+              },
             };
 
             setLiveAnnouncement(`Figure: ${mediaMsg.media.alt}`);
 
-            // Standalone media observation hold (1800ms)
             const isReducedMotion =
               typeof window !== 'undefined' &&
               window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -349,9 +699,9 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
             setSectionStates((prev) => ({
               ...prev,
-              [secId]: {
-                ...prev[secId],
-                messages: [...prev[secId].messages, mediaMsg],
+              [secOrder]: {
+                ...prev[secOrder],
+                messages: [...prev[secOrder].messages, mediaMsg],
                 currentBeatIndex: beatIdx + 1,
                 isHolding: delay > 0,
               },
@@ -361,12 +711,9 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               const timer = setTimeout(() => {
                 if (signal.aborted) return;
                 setSectionStates((prev) => {
-                  const cur = prev[secId];
+                  const cur = prev[secOrder];
                   if (!cur) return prev;
-                  return {
-                    ...prev,
-                    [secId]: { ...cur, isHolding: false },
-                  };
+                  return { ...prev, [secOrder]: { ...cur, isHolding: false } };
                 });
               }, delay);
 
@@ -376,141 +723,98 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               };
             }
           }
-          // Question Beat
-          else if ('question' in nextBeat) {
-            const q = nextBeat.question;
-
-            if (q.type === 'mcq') {
-              const qMsg: ChatMessage = {
-                id: `q-${secId}-${beatIdx}-${Date.now()}`,
-                type: 'question',
-                question: q,
-                status: 'active',
-              };
-
-              setLiveAnnouncement(`Question: ${q.prompt}`);
-
-              setSectionStates((prev) => ({
-                ...prev,
-                [secId]: {
-                  ...prev[secId],
-                  messages: [...prev[secId].messages, qMsg],
-                  currentBeatIndex: beatIdx + 1,
-                },
-              }));
-            } else if (q.type === 'open') {
-              // Open question: show prompt as tutor message and activate input bar
-              const { isRunStart, showTutorLabel } = computeRunProps(currentState.messages);
-              const promptMsg: ChatMessage = {
-                id: `open-prompt-${secId}-${beatIdx}-${Date.now()}`,
-                type: 'tutor',
-                text: q.prompt,
-                isTyping: true,
-                isRunStart,
-                showTutorLabel,
-              };
-
-              setLiveAnnouncement(`Question: ${q.prompt}`);
-
-              setSectionStates((prev) => ({
-                ...prev,
-                [secId]: {
-                  ...prev[secId],
-                  messages: [...prev[secId].messages, promptMsg],
-                  activeQuestion: q,
-                  currentBeatIndex: beatIdx + 1,
-                },
-              }));
-            }
-          }
-          // Visual Beat
-          else if ('visual' in nextBeat) {
-            const visualMsg: ChatMessage = {
-              id: `visual-${secId}-${beatIdx}-${Date.now()}`,
-              type: 'visual',
-              data: nextBeat,
+          // 3d. MCQ Node
+          else if (nextNode.type === 'question_mcq') {
+            const qMsg: ChatMessage = {
+              id: `q-${nextNode.id}-${Date.now()}`,
+              type: 'question',
+              question: {
+                id: nextNode.id,
+                type: 'mcq',
+                conceptTag: '',
+                prompt: nextNode.prompt,
+                options: nextNode.options.map((o) => ({
+                  id: o.id,
+                  text: o.text,
+                  correct: false,
+                  explanation: '',
+                })),
+              },
+              status: 'active',
             };
 
-            setLiveAnnouncement(`Visual representation: ${nextBeat.visual}`);
-
-            // Observation hold after visual appears (1800ms)
-            const isReducedMotion =
-              typeof window !== 'undefined' &&
-              window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const delay = isReducedMotion ? 0 : 1800;
+            setLiveAnnouncement(`Question: ${nextNode.prompt}`);
 
             setSectionStates((prev) => ({
               ...prev,
-              [secId]: {
-                ...prev[secId],
-                messages: [...prev[secId].messages, visualMsg],
+              [secOrder]: {
+                ...prev[secOrder],
+                messages: [...prev[secOrder].messages, qMsg],
                 currentBeatIndex: beatIdx + 1,
-                isHolding: delay > 0,
+              },
+            }));
+          }
+          // 3e. Checkpoint (Open Question) Node
+          else if (nextNode.type === 'checkpoint') {
+            const { isRunStart, showTutorLabel } = computeRunProps(currentState.messages);
+            const promptMsg: ChatMessage = {
+              id: `cp-prompt-${nextNode.id}-${Date.now()}`,
+              type: 'tutor',
+              text: nextNode.prompt,
+              isTyping: true,
+              isRunStart,
+              showTutorLabel,
+            };
+
+            setLiveAnnouncement(`Question: ${nextNode.prompt}`);
+
+            setSectionStates((prev) => ({
+              ...prev,
+              [secOrder]: {
+                ...prev[secOrder],
+                messages: [...prev[secOrder].messages, promptMsg],
+                activeQuestion: {
+                  id: nextNode.id,
+                  type: 'open',
+                  conceptTag: nextNode.conceptTag || '',
+                  prompt: nextNode.prompt,
+                  rubric: {
+                    mustInclude: [],
+                    reason: '',
+                    commonWrong: [],
+                    hints: [],
+                    followUp: 'Think about how this applies in your code.',
+                  },
+                },
+                currentBeatIndex: beatIdx + 1,
               },
             }));
 
-            if (delay > 0) {
-              const timer = setTimeout(() => {
-                if (signal.aborted) return;
-                setSectionStates((prev) => {
-                  const cur = prev[secId];
-                  if (!cur) return prev;
-                  return {
-                    ...prev,
-                    [secId]: { ...cur, isHolding: false },
-                  };
-                });
-              }, delay);
-
-              return () => {
-                clearTimeout(timer);
-                controller.abort();
-              };
-            }
+            dispatch({ type: 'CHECKPOINT_REQUIRED', checkpointId: nextNode.id });
           }
-        }
-        // B. All Beats Done: Show Key Takeaway as distinct tutor turn
-        else if (!currentState.takeawayShown) {
-          const { isRunStart, showTutorLabel } = computeRunProps(currentState.messages);
-          const takeawayMsg: ChatMessage = {
-            id: `takeaway-${secId}-${Date.now()}`,
-            type: 'tutor',
-            text: activeSection.takeaway,
-            isTyping: true,
-            isRunStart,
-            showTutorLabel,
-          };
+          // 3f. Doubt Gate Node
+          else if (nextNode.type === 'doubt_gate') {
+            const isLast = secOrder === outline.sections.length;
+            const gateMsg: ChatMessage = {
+              id: `gate-${nextNode.id}-${Date.now()}`,
+              type: 'doubt_gate',
+              sectionId: String(secOrder),
+              isCompleted: false,
+              isLastSection: isLast,
+            };
 
-          setLiveAnnouncement(`Key takeaway: ${activeSection.takeaway}`);
+            setSectionStates((prev) => ({
+              ...prev,
+              [secOrder]: {
+                ...prev[secOrder],
+                messages: [...prev[secOrder].messages, gateMsg],
+                doubtGateOpen: true,
+                availableDoubtChips: nextNode.chips || [],
+              },
+            }));
 
-          setSectionStates((prev) => ({
-            ...prev,
-            [secId]: {
-              ...prev[secId],
-              takeawayShown: true,
-              messages: [...prev[secId].messages, takeawayMsg],
-            },
-          }));
-        }
-        // C. Takeaway Done: Open Doubt Gate
-        else {
-          const isLast = activeSectionIndex === sections.length - 1;
-          const gateMsg: ChatMessage = {
-            id: `gate-${secId}-${Date.now()}`,
-            type: 'doubt_gate',
-            sectionId: secId,
-            isCompleted: false,
-            isLastSection: isLast,
-          };
-
-          setSectionStates((prev) => ({
-            ...prev,
-            [secId]: {
-              ...prev[secId],
-              messages: [...prev[secId].messages, gateMsg],
-              doubtGateOpen: true,
-            },
-          }));
+            dispatch({ type: 'DOUBT_GATE_REACHED' });
+          }
         }
       }
     }
@@ -518,59 +822,68 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     return () => {
       controller.abort();
     };
-  }, [activeSection, isAssessmentActive, sectionStates, activeSectionIndex, sections.length, progressStore, computeRunProps]);
+  }, [
+    activeSectionDetail,
+    activeSectionOrder,
+    computeRunProps,
+    isAssessmentActive,
+    isInitializing,
+    outline,
+    savedProgress,
+    sectionStates,
+    triggerProgressSave,
+  ]);
 
-  // Handler when a tutor turn completes typing / streaming
+  // ==========================================
+  // HANDLERS FOR TURNS AND INTERACTIONS
+  // ==========================================
+
+  // Typing Completed Handler
   const handleTypingComplete = useCallback(
     (messageId: string) => {
-      const secId = activeSection.id;
+      const secOrder = activeSectionOrder;
       const isReducedMotion =
         typeof window !== 'undefined' &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const currentState = sectionStates[secId];
+      const currentState = sectionStates[secOrder];
       if (!currentState) return;
       const targetMsg = currentState.messages.find((m) => m.id === messageId);
       if (!targetMsg || !targetMsg.isTyping) return;
 
-      // Pacing delays: 800ms between turns (400ms reduced motion) + extra pauseAfterMs
       const baseDelay = isReducedMotion ? 400 : 800;
       const extraPause = (targetMsg.type === 'tutor' && targetMsg.pauseAfterMs) || 0;
       const totalDelay = baseDelay + extraPause;
 
-      // Step 1: Mark typing as completed immediately so cursor stops, and enter holding state
+      // 1. Mark typing completed immediately
       setSectionStates((prev) => {
-        const cur = prev[secId];
+        const cur = prev[secOrder];
         if (!cur) return prev;
-
-        const updatedMessages = cur.messages.map((m) =>
+        const updated = cur.messages.map((m) =>
           m.id === messageId ? { ...m, isTyping: false } : m
         );
-
         return {
           ...prev,
-          [secId]: {
+          [secOrder]: {
             ...cur,
-            messages: updatedMessages,
+            messages: updated,
             isHolding: totalDelay > 0,
           },
         };
       });
 
-      // Step 2: After the calm pause, release holding state and show follow-up if needed
+      // 2. Release hold after pause
       const timer = setTimeout(() => {
         setSectionStates((prev) => {
-          const cur = prev[secId];
+          const cur = prev[secOrder];
           if (!cur) return prev;
 
-          if (
-            messageId.startsWith('tutor-ans-') ||
-            messageId.startsWith('tutor-custom-ans-')
-          ) {
+          // If this was a doubt answer, show follow-up turn
+          if (messageId.startsWith('tutor-ans-') || messageId.startsWith('tutor-custom-ans-')) {
             const followUpText = 'Clear now? Ask another one or move on.';
             const { isRunStart, showTutorLabel } = computeRunProps(cur.messages);
             const followUpMsg: ChatMessage = {
-              id: `tutor-followup-${secId}-${Date.now()}`,
+              id: `tutor-followup-${secOrder}-${Date.now()}`,
               type: 'tutor',
               text: followUpText,
               isTyping: true,
@@ -580,7 +893,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
             return {
               ...prev,
-              [secId]: {
+              [secOrder]: {
                 ...cur,
                 messages: [...cur.messages, followUpMsg],
                 doubtGateOpen: false,
@@ -589,19 +902,20 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
             };
           }
 
+          // If this was follow-up, re-open gate
           if (messageId.startsWith('tutor-followup-')) {
-            const isLast = activeSectionIndex === sections.length - 1;
+            const isLast = secOrder === (outline?.sections.length || 1);
             const gateMsg: ChatMessage = {
-              id: `gate-${secId}-${Date.now()}`,
+              id: `gate-${secOrder}-${Date.now()}`,
               type: 'doubt_gate',
-              sectionId: secId,
+              sectionId: String(secOrder),
               isCompleted: false,
               isLastSection: isLast,
             };
 
             return {
               ...prev,
-              [secId]: {
+              [secOrder]: {
                 ...cur,
                 messages: [...cur.messages, gateMsg],
                 doubtGateOpen: true,
@@ -612,7 +926,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
           return {
             ...prev,
-            [secId]: {
+            [secOrder]: {
               ...cur,
               isHolding: false,
             },
@@ -622,20 +936,31 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
       return () => clearTimeout(timer);
     },
-    [activeSection.id, activeSectionIndex, computeRunProps, sectionStates, sections.length]
+    [activeSectionOrder, computeRunProps, outline?.sections.length, sectionStates]
   );
 
-  // Skip Current Turn immediately
+  // Skip Current Turn
+  const activeState = sectionStates[activeSectionOrder] || {
+    status: 'not_started',
+    messages: [],
+    currentBeatIndex: 0,
+    doubtGateOpen: false,
+    availableDoubtChips: [],
+    activeQuestion: null,
+    takeawayShown: false,
+    isHolding: false,
+  };
+
   const canSkip =
     activeState.messages.some((m) => m.type === 'tutor' && m.isTyping) ||
     !!activeState.isHolding;
 
   const handleSkipCurrentTurn = useCallback(() => {
-    const secId = activeSection.id;
+    const secOrder = activeSectionOrder;
     const typingMsg = activeState.messages.find((m) => m.type === 'tutor' && m.isTyping);
 
     setSectionStates((prev) => {
-      const cur = prev[secId];
+      const cur = prev[secOrder];
       if (!cur) return prev;
 
       const updated = typingMsg
@@ -646,35 +971,27 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
       return {
         ...prev,
-        [secId]: {
+        [secOrder]: {
           ...cur,
           isHolding: false,
           messages: updated,
         },
       };
     });
-  }, [activeSection.id, activeState.messages]);
+  }, [activeSectionOrder, activeState.messages]);
 
-  // MCQ Answer Handler: Generates student bubble with chosen option text
+  // MCQ Answer Handler
   const handleAnswerMCQ = useCallback(
     (questionId: string, correct: boolean, attempts: number, optionId: string) => {
-      const secId = activeSection.id;
-      const q = activeSection.beats
-        .map((b) => (typeof b === 'object' && 'question' in b ? b.question : null))
-        .find((q) => q?.id === questionId);
-
-      const selectedOption = (q as MCQQuestion)?.options?.find((o) => o.id === optionId);
+      const secOrder = activeSectionOrder;
+      const nodes = activeSectionDetail?.nodes || [];
+      const qNode = nodes.find((n) => n.id === questionId);
+      const selectedOption =
+        qNode && 'options' in qNode
+          ? qNode.options.find((o) => o.id === optionId)
+          : null;
       const optionText = selectedOption ? selectedOption.text : optionId;
 
-      progressStore.record('question_answered', {
-        questionId,
-        conceptTag: q?.conceptTag || '',
-        correct,
-        attempts,
-        selfAssessed: false,
-      });
-
-      // Generate student response bubble on the right
       const studentMsg: ChatMessage = {
         id: `student-mcq-${Date.now()}`,
         type: 'student',
@@ -682,7 +999,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       };
 
       setSectionStates((prev) => {
-        const cur = prev[secId];
+        const cur = prev[secOrder];
         if (!cur) return prev;
 
         const updatedMessages = cur.messages.map((m) =>
@@ -693,29 +1010,20 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
         return {
           ...prev,
-          [secId]: {
+          [secOrder]: {
             ...cur,
             messages: [...updatedMessages, studentMsg],
           },
         };
       });
     },
-    [activeSection, progressStore]
+    [activeSectionDetail, activeSectionOrder]
   );
 
-  // Open Question Self-Check Complete Handler: Generates student bubble with action label
+  // Open Question Self-Check Handler
   const handleSelfAssessOpen = useCallback(
     (questionId: string, covered: boolean) => {
-      const secId = activeSection.id;
-      const q = activeState.activeQuestion;
-      if (!q) return;
-
-      progressStore.record('question_answered', {
-        questionId,
-        conceptTag: q.conceptTag,
-        attempts: 1,
-        selfAssessed: true,
-      });
+      const secOrder = activeSectionOrder;
 
       const studentMsg: ChatMessage = {
         id: `student-rubric-${Date.now()}`,
@@ -724,17 +1032,17 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       };
 
       const followUpMsg: ChatMessage = {
-        id: `followup-${secId}-${Date.now()}`,
+        id: `followup-${secOrder}-${Date.now()}`,
         type: 'tutor',
-        text: q.rubric.followUp,
+        text: 'Keep that principle in mind as we proceed.',
         isTyping: true,
         isRunStart: true,
       };
 
-      setLiveAnnouncement(`Think about it: ${q.rubric.followUp}`);
+      setLiveAnnouncement('Keep that principle in mind as we proceed.');
 
       setSectionStates((prev) => {
-        const cur = prev[secId];
+        const cur = prev[secOrder];
         if (!cur) return prev;
 
         const updatedMessages = cur.messages.map((m) =>
@@ -745,71 +1053,77 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
         return {
           ...prev,
-          [secId]: {
+          [secOrder]: {
             ...cur,
             activeQuestion: null,
             messages: [...updatedMessages, studentMsg, followUpMsg],
           },
         };
       });
+
+      dispatch({ type: 'CHECKPOINT_RESOLVED', checkpointId: questionId });
     },
-    [activeSection.id, activeState.activeQuestion, progressStore]
+    [activeSectionOrder]
   );
 
-  // Select Doubt Chip
+  // Doubt Chip Selection
   const handleSelectDoubt = useCallback(
-    (doubt: Doubt) => {
-      const secId = activeSection.id;
-
-      progressStore.record('doubt_asked', {
-        sectionId: secId,
-        question: doubt.question,
-        source: 'chip',
-      });
+    async (chip: Doubt) => {
+      const secOrder = activeSectionOrder;
 
       const studentMsg: ChatMessage = {
         id: `student-q-${Date.now()}`,
         type: 'student',
-        text: doubt.question,
+        text: chip.question,
       };
 
-      const tutorAnsMsg: ChatMessage = {
-        id: `tutor-ans-${Date.now()}`,
-        type: 'tutor',
-        text: doubt.answer,
-        isTyping: true,
-        isRunStart: true,
-      };
+      try {
+        const doubtRes = await fetchDoubtAnswer(effectiveLessonSlug, chip.id || chip.question);
 
-      setLiveAnnouncement(`${doubt.question}. Answer: ${doubt.answer}`);
-
-      setSectionStates((prev) => {
-        const cur = prev[secId];
-        if (!cur) return prev;
-
-        const remainingDoubts = cur.availableDoubtQuestions.filter((q) => q !== doubt.question);
-        const withoutGate = cur.messages.filter((m) => !(m.type === 'doubt_gate' && !m.isCompleted));
-
-        return {
-          ...prev,
-          [secId]: {
-            ...cur,
-            doubtGateOpen: false,
-            availableDoubtQuestions: remainingDoubts,
-            messages: [...withoutGate, studentMsg, tutorAnsMsg],
-          },
+        const tutorAnsMsg: ChatMessage = {
+          id: `tutor-ans-${Date.now()}`,
+          type: 'tutor',
+          text: doubtRes.answer,
+          isTyping: true,
+          isRunStart: true,
         };
-      });
+
+        setLiveAnnouncement(`${chip.question}. Answer: ${doubtRes.answer}`);
+
+        setSectionStates((prev) => {
+          const cur = prev[secOrder];
+          if (!cur) return prev;
+
+          const remainingChips = cur.availableDoubtChips.filter(
+            (c) => c.label !== chip.question && c.id !== chip.id
+          );
+          const withoutGate = cur.messages.filter(
+            (m) => !(m.type === 'doubt_gate' && !m.isCompleted)
+          );
+
+          return {
+            ...prev,
+            [secOrder]: {
+              ...cur,
+              doubtGateOpen: false,
+              availableDoubtChips: remainingChips,
+              messages: [...withoutGate, studentMsg, tutorAnsMsg],
+            },
+          };
+        });
+      } catch (err) {
+        console.error('Failed to fetch doubt answer:', err);
+      }
     },
-    [activeSection.id, progressStore]
+    [activeSectionOrder, effectiveLessonSlug]
   );
 
-  // Bottom Input Submission (Handles Open Question Answer OR Free Doubt)
+  // Input Submission (Open Question Answer OR Free-form doubt)
   const handleInputSubmit = useCallback(
     async (text: string) => {
-      const secId = activeSection.id;
+      const secOrder = activeSectionOrder;
 
-      // Case 1: Student is answering an active open question
+      // Case 1: Student is answering an open question
       if (activeState.activeQuestion) {
         const q = activeState.activeQuestion;
         const studentMsg: ChatMessage = {
@@ -818,24 +1132,40 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
           text,
         };
 
-        // Evaluate via seam
-        await tutorBackend.evaluateOpenAnswer(q, text, 1);
+        let mustIncludeItems: string[] = [];
+        let whyItMatters = '';
+        try {
+          const revealRes = await revealCheckpoint(effectiveLessonSlug, q.id);
+          mustIncludeItems = revealRes.rubricItems?.map((r) => r.text) || [];
+          whyItMatters = revealRes.whyItMatters || '';
+        } catch (err) {
+          console.error('Failed to reveal checkpoint rubric:', err);
+        }
 
         const rubricMsg: ChatMessage = {
-          id: `rubric-${secId}-${Date.now()}`,
+          id: `rubric-${secOrder}-${Date.now()}`,
           type: 'question',
-          question: q,
+          question: {
+            ...q,
+            rubric: {
+              mustInclude: mustIncludeItems,
+              reason: whyItMatters,
+              commonWrong: [],
+              hints: [],
+              followUp: 'Think about how this applies in your code.',
+            },
+          },
           status: 'active',
           studentAnswer: text,
         };
 
         setSectionStates((prev) => {
-          const cur = prev[secId];
+          const cur = prev[secOrder];
           if (!cur) return prev;
 
           return {
             ...prev,
-            [secId]: {
+            [secOrder]: {
               ...cur,
               messages: [...cur.messages, studentMsg, rubricMsg],
             },
@@ -844,21 +1174,15 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         return;
       }
 
-      // Case 2: Student typed a free-form doubt
+      // Case 2: Free doubt
       if (activeState.doubtGateOpen) {
-        progressStore.record('doubt_asked', {
-          sectionId: secId,
-          question: text,
-          source: 'free',
-        });
-
         const studentMsg: ChatMessage = {
           id: `student-custom-${Date.now()}`,
           type: 'student',
           text,
         };
 
-        const tutorResponseText = await tutorBackend.answerDoubt(secId, text);
+        const tutorResponseText = await tutorBackend.answerDoubt(String(secOrder), text);
 
         const tutorMsg: ChatMessage = {
           id: `tutor-custom-ans-${Date.now()}`,
@@ -871,14 +1195,16 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         setLiveAnnouncement(`${text}. ${tutorResponseText}`);
 
         setSectionStates((prev) => {
-          const cur = prev[secId];
+          const cur = prev[secOrder];
           if (!cur) return prev;
 
-          const withoutGate = cur.messages.filter((m) => !(m.type === 'doubt_gate' && !m.isCompleted));
+          const withoutGate = cur.messages.filter(
+            (m) => !(m.type === 'doubt_gate' && !m.isCompleted)
+          );
 
           return {
             ...prev,
-            [secId]: {
+            [secOrder]: {
               ...cur,
               doubtGateOpen: false,
               messages: [...withoutGate, studentMsg, tutorMsg],
@@ -887,90 +1213,173 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
         });
       }
     },
-    [activeSection.id, activeState.activeQuestion, activeState.doubtGateOpen, progressStore, tutorBackend]
+    [activeSectionOrder, activeState.activeQuestion, activeState.doubtGateOpen, effectiveLessonSlug, tutorBackend]
   );
 
   // Complete Section Handler
-  const handleCompleteSection = useCallback(() => {
-    const secId = activeSection.id;
-    const isLastSection = activeSectionIndex === sections.length - 1;
+  const handleCompleteSection = useCallback(async () => {
+    const secOrder = activeSectionOrder;
+    const isLastSection = secOrder === (outline?.sections.length || 1);
 
-    progressStore.record('section_completed', { sectionId: secId });
+    try {
+      const progressRes = await completeSection(effectiveLessonSlug, secOrder);
+      setSavedProgress(progressRes);
 
-    setSectionStates((prev) => {
-      const cur = prev[secId];
-      if (!cur) return prev;
+      setSectionStates((prev) => {
+        const cur = prev[secOrder];
+        if (!cur) return prev;
 
-      const updated = cur.messages.map((m) =>
-        m.type === 'doubt_gate' ? { ...m, isCompleted: true } : m
-      );
+        const updated = cur.messages.map((m) =>
+          m.type === 'doubt_gate' ? { ...m, isCompleted: true } : m
+        );
 
-      return {
-        ...prev,
-        [secId]: {
-          ...cur,
-          status: 'done',
-          doubtGateOpen: false,
-          messages: updated,
+        return {
+          ...prev,
+          [secOrder]: {
+            ...cur,
+            status: 'done',
+            doubtGateOpen: false,
+            messages: updated,
+          },
+        };
+      });
+
+      dispatch({
+        type: 'SECTION_COMPLETED',
+        payload: {
+          completedSections: progressRes.completedSections,
+          isLastSection,
+          lessonCompleted: progressRes.status === 'COMPLETED',
         },
-      };
-    });
+      });
 
-    if (isLastSection) {
-      if (assessment) {
-        openAssessment();
+      if (isLastSection) {
+        if (outline?.hasAssessment && assessmentData) {
+          openAssessment();
+        }
+      } else {
+        changeActiveSection(secOrder + 1);
       }
-    } else {
-      changeActiveSection(activeSectionIndex + 1);
+    } catch (err) {
+      console.error('Failed to complete section:', err);
     }
-  }, [activeSection.id, activeSectionIndex, assessment, changeActiveSection, openAssessment, progressStore, sections.length]);
+  }, [
+    activeSectionOrder,
+    assessmentData,
+    changeActiveSection,
+    effectiveLessonSlug,
+    openAssessment,
+    outline?.hasAssessment,
+    outline?.sections.length,
+  ]);
 
-  // Replay chapter from beginning
+  // Replay chapter handler
   const handleReplayChapter = useCallback(() => {
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
       abortControllerRef.current = null;
     }
 
-    const reset: Record<string, SectionSessionState> = {};
-    sections.forEach((sec) => {
-      reset[sec.id] = {
+    const reset: Record<number, SectionSessionState> = {};
+    outline?.sections.forEach((sec) => {
+      reset[sec.sectionOrder] = {
         status: 'not_started',
         messages: [],
         currentBeatIndex: 0,
         doubtGateOpen: false,
-        availableDoubtQuestions: sec.doubts.map((d) => d.question),
+        availableDoubtChips: [],
         activeQuestion: null,
         takeawayShown: false,
+        isHolding: false,
       };
     });
 
     setSectionStates(reset);
     setIsAssessmentActive(false);
-    setActiveSectionIndex(0);
+    changeActiveSection(1);
+  }, [changeActiveSection, outline?.sections]);
 
-    const url = new URL(window.location.href);
-    url.searchParams.set('section', sections[0].id);
-    window.history.replaceState({}, '', url.toString());
-  }, [sections]);
+  // ==========================================
+  // RENDER HELPERS
+  // ==========================================
 
-  // Section statuses for sidebar
+  // Loading skeleton screen
+  if (isInitializing) {
+    return (
+      <div className="h-[100dvh] min-h-[100dvh] flex flex-col bg-[var(--color-canvas)] text-[var(--color-text)] items-center justify-center p-6 space-y-4">
+        <Loader2 size={32} className="animate-spin text-[var(--color-accent)]" />
+        <p className="text-sm font-mono text-[var(--color-text-muted)]">
+          Loading lesson content...
+        </p>
+      </div>
+    );
+  }
+
+  // Error screen with retry
+  if (initError || !outline || !activeSectionDetail) {
+    return (
+      <div className="h-[100dvh] min-h-[100dvh] flex flex-col bg-[var(--color-canvas)] text-[var(--color-text)] items-center justify-center p-6 space-y-4 text-center">
+        <div className="w-12 h-12 rounded-full bg-[var(--color-surface-raised)] border border-[var(--color-error-border)] flex items-center justify-center text-[var(--color-error)] mx-auto">
+          <AlertCircle size={24} />
+        </div>
+        <h2 className="text-lg font-semibold text-[var(--color-text)]">
+          Failed to load lesson
+        </h2>
+        <p className="text-sm text-[var(--color-text-muted)] max-w-md">
+          {initError || 'An error occurred while fetching lesson content.'}
+        </p>
+        <button
+          type="button"
+          onClick={loadInitialData}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-[var(--color-on-accent)] font-medium text-xs transition-colors cursor-pointer"
+        >
+          <RotateCcw size={14} />
+          <span>Retry</span>
+        </button>
+      </div>
+    );
+  }
+
+  // Map outline sections to Sidebar-friendly Section[]
+  const sidebarSections: Section[] = outline.sections.map((s) => ({
+    id: s.slug,
+    title: s.title,
+    conceptTags: [],
+    beats: [],
+    takeaway: '',
+    doubts: [],
+  }));
+
+  // Sidebar statuses map
   const sectionStatuses: Record<string, SectionStatus> = {};
-  sections.forEach((s) => {
-    sectionStatuses[s.id] = sectionStates[s.id]?.status || 'not_started';
+  outline.sections.forEach((s) => {
+    const isDone = savedProgress?.completedSections.includes(s.sectionOrder);
+    const sessionStatus = sectionStates[s.sectionOrder]?.status;
+    sectionStatuses[s.slug] = isDone ? 'done' : sessionStatus || 'not_started';
   });
 
-  const completedCount = Object.values(sectionStatuses).filter((s) => s === 'done').length;
+  const completedCount = savedProgress?.completedSections.length || 0;
+
+  // Convert doubts for ChatFeed
+  const doubtsForChatFeed: Doubt[] = (activeState.availableDoubtChips || []).map((c) => ({
+    id: c.id,
+    question: c.label,
+    answer: '',
+  }));
+
+  const activeSectionSlug =
+    outline.sections.find((s) => s.sectionOrder === activeSectionOrder)?.slug ||
+    activeSectionDetail.slug;
 
   return (
     <div className="h-[100dvh] min-h-[100dvh] flex flex-col bg-[var(--color-canvas)] text-[var(--color-text)] overflow-hidden">
       {/* Lesson Header with Pacing Speed, Pause All & Skip Controls */}
       <LessonHeader
-        courseTitle={currentChapter.courseSlug.toUpperCase()}
-        courseHref={`/dashboard/courses/${currentChapter.courseSlug}`}
-        topicTitle={currentChapter.title}
-        currentSectionIndex={activeSectionIndex}
-        totalSections={sections.length}
+        courseTitle={effectiveCourseSlug.toUpperCase()}
+        courseHref={`/dashboard/courses/${effectiveCourseSlug}`}
+        topicTitle={outline.title}
+        currentSectionIndex={activeSectionOrder - 1}
+        totalSections={outline.sections.length}
         completedSectionsCount={completedCount}
         isAssessmentActive={isAssessmentActive}
         speedWordsPerSec={playbackSpeed}
@@ -986,14 +1395,14 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       <div className="flex-1 min-h-0 flex overflow-hidden">
         {/* Sections Sidebar */}
         <ConceptsSidebar
-          sections={sections}
-          activeSectionId={activeSection.id}
+          sections={sidebarSections}
+          activeSectionId={activeSectionSlug}
           sectionStatuses={sectionStatuses}
-          hasAssessment={!!assessment}
+          hasAssessment={outline.hasAssessment}
           isAssessmentActive={isAssessmentActive}
-          onSelectSection={(id) => {
-            const idx = sections.findIndex((s) => s.id === id);
-            if (idx !== -1) changeActiveSection(idx);
+          onSelectSection={(slug) => {
+            const sec = outline.sections.find((s) => s.slug === slug);
+            if (sec) changeActiveSection(sec.sectionOrder);
           }}
           onSelectAssessment={openAssessment}
           isMobileOpen={isMobileDrawerOpen}
@@ -1002,16 +1411,27 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
         {/* Full-width Center Feed & Input Bar Column */}
         <main className="flex-1 h-full min-h-0 flex flex-col items-center overflow-hidden bg-[var(--color-canvas)]">
-          {isAssessmentActive && assessment ? (
+          {isAssessmentActive && assessmentData ? (
             <div className="flex-1 w-full overflow-y-auto px-4 py-4">
               <AssessmentView
-                assessment={assessment}
-                sections={sections}
-                courseSlug={currentChapter.courseSlug}
+                assessment={{
+                  id: assessmentData.id,
+                  title: assessmentData.title,
+                  passScore: assessmentData.passScore,
+                  rules: assessmentData.rules,
+                  bands: assessmentData.bands,
+                  questions: assessmentData.questions as any,
+                }}
+                sections={sidebarSections}
+                courseSlug={effectiveCourseSlug}
+                lessonSlug={effectiveLessonSlug}
                 progressStore={progressStore}
-                onSelectSection={(secId) => {
-                  const idx = sections.findIndex((s) => s.id === secId);
-                  if (idx !== -1) changeActiveSection(idx);
+                onSelectSection={(slug) => {
+                  const sec = outline.sections.find((s) => s.slug === slug);
+                  if (sec) changeActiveSection(sec.sectionOrder);
+                }}
+                onAssessmentCompleted={(_score, _passed) => {
+                  fetchLessonProgress(effectiveLessonSlug).then((p) => setSavedProgress(p)).catch(() => {});
                 }}
               />
             </div>
@@ -1019,12 +1439,13 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
             <>
               <ChatFeed
                 messages={activeState.messages}
-                allDoubts={activeSection.doubts}
-                availableDoubtIds={activeState.availableDoubtQuestions}
+                lessonSlug={effectiveLessonSlug}
+                allDoubts={doubtsForChatFeed}
+                availableDoubtIds={activeState.availableDoubtChips.map((c) => c.label)}
                 liveAnnouncement={liveAnnouncement}
                 speedWordsPerSec={playbackSpeed}
                 pauseAllAnimations={pauseAllAnimations}
-                isCompletedSection={activeState.status === 'done'}
+                isCompletedSection={savedProgress?.completedSections.includes(activeSectionOrder)}
                 onTypingComplete={handleTypingComplete}
                 onSelectDoubt={handleSelectDoubt}
                 onCompleteSection={handleCompleteSection}

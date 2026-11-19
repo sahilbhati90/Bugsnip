@@ -10,13 +10,16 @@ import {
 } from 'lucide-react';
 import type { Assessment, Section, MCQQuestion, Opt } from '../../types/lesson';
 import type { ProgressStore } from './seams/progress';
+import { checkAssessmentQuestion, submitAssessment } from '../../lib/lessonApi';
 
 interface AssessmentViewProps {
   assessment: Assessment;
   sections: Section[];
   courseSlug: string;
+  lessonSlug?: string;
   progressStore?: ProgressStore;
   onSelectSection: (sectionId: string) => void;
+  onAssessmentCompleted?: (score: number, passed: boolean) => void;
 }
 
 interface AnswerRecord {
@@ -30,8 +33,10 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
   assessment,
   sections,
   courseSlug,
+  lessonSlug,
   progressStore,
   onSelectSection,
+  onAssessmentCompleted,
 }) => {
   const { questions: rawQuestions, bands, passScore, title } = assessment;
 
@@ -48,42 +53,90 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
   const [answers, setAnswers] = useState<Record<string, AnswerRecord>>({});
   const [activeChoiceId, setActiveChoiceId] = useState<string | null>(null);
   const [isFinished, setIsFinished] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [serverResults, setServerResults] = useState<Record<string, { correct: boolean; selectedOptionId: string; explanation: string }> | null>(null);
+  const [serverScore, setServerScore] = useState<number | null>(null);
+  const [serverPassed, setServerPassed] = useState<boolean | null>(null);
+  const [serverBand, setServerBand] = useState<string | null>(null);
 
   const currentQ: MCQQuestion | undefined = questions[currentQIndex];
   const currentAnswer = currentQ ? answers[currentQ.id] : undefined;
 
-  const handleSelectOption = (opt: Opt) => {
-    if (currentAnswer || !currentQ) return;
+  const handleSelectOption = async (opt: Opt) => {
+    if (currentAnswer || !currentQ || isSubmitting) return;
 
     setActiveChoiceId(opt.id);
-    const isCorrect = opt.correct;
+
+    let isCorrect = opt.correct;
+    let explanation = opt.explanation || '';
+
+    if (lessonSlug && isCorrect === undefined) {
+      setIsSubmitting(true);
+      try {
+        const checkRes = await checkAssessmentQuestion(lessonSlug, currentQ.id, opt.id);
+        isCorrect = checkRes.correct;
+        explanation = checkRes.explanation || '';
+      } catch (e) {
+        console.error('Failed to check assessment question', e);
+      } finally {
+        setIsSubmitting(false);
+      }
+    }
+
     const record: AnswerRecord = {
       questionId: currentQ.id,
       selectedOptionId: opt.id,
-      isCorrect,
-      explanation: opt.explanation,
+      isCorrect: !!isCorrect,
+      explanation,
     };
 
     const nextAnswers = { ...answers, [currentQ.id]: record };
     setAnswers(nextAnswers);
-
-    // If last question, finish immediately or wait for Next
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (currentQIndex < questions.length - 1) {
       setCurrentQIndex(currentQIndex + 1);
       setActiveChoiceId(null);
     } else {
       // Finished all questions
       const finalAnswers = { ...answers };
-      const score = Object.values(finalAnswers).filter((a) => a.isCorrect).length;
-      const passed = score >= passScore;
+      let score = Object.values(finalAnswers).filter((a) => a.isCorrect).length;
+      let passed = score >= passScore;
       const sortedBands = [...bands].sort((a, b) => b.min - a.min);
-      const band = sortedBands.find((b) => score >= b.min)?.label || 'Completed';
+      let band = sortedBands.find((b) => score >= b.min)?.label || 'Completed';
       const missedIds = questions
         .filter((q) => !finalAnswers[q.id]?.isCorrect)
         .map((q) => q.id);
+
+      if (lessonSlug) {
+        setIsSubmitting(true);
+        try {
+          const answersMap: Record<string, string> = {};
+          Object.values(finalAnswers).forEach((a) => {
+            answersMap[a.questionId] = a.selectedOptionId;
+          });
+          const submitRes = await submitAssessment(lessonSlug, answersMap);
+          score = submitRes.score;
+          passed = submitRes.passed;
+          band = typeof submitRes.band === 'object' && submitRes.band?.label
+            ? submitRes.band.label
+            : String(submitRes.band || band);
+          setServerScore(score);
+          setServerPassed(passed);
+          setServerBand(band);
+
+          const resMap: Record<string, { correct: boolean; selectedOptionId: string; explanation: string }> = {};
+          submitRes.results?.forEach((r) => {
+            resMap[r.questionId] = r;
+          });
+          setServerResults(resMap);
+        } catch (e) {
+          console.error('Failed to submit assessment to backend', e);
+        } finally {
+          setIsSubmitting(false);
+        }
+      }
 
       progressStore?.record('assessment_completed', {
         score,
@@ -93,6 +146,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
         missedQuestionIds: missedIds,
       });
 
+      onAssessmentCompleted?.(score, passed);
       setIsFinished(true);
     }
   };
@@ -101,16 +155,20 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
     setAnswers({});
     setCurrentQIndex(0);
     setActiveChoiceId(null);
+    setServerResults(null);
+    setServerScore(null);
+    setServerPassed(null);
+    setServerBand(null);
     setIsFinished(false);
   };
 
   // --- RESULTS SCREEN ---
   if (isFinished) {
-    const score = Object.values(answers).filter((a) => a.isCorrect).length;
+    const score = serverScore !== null ? serverScore : Object.values(answers).filter((a) => a.isCorrect).length;
     const total = questions.length;
-    const passed = score >= passScore;
+    const passed = serverPassed !== null ? serverPassed : score >= passScore;
     const sortedBands = [...bands].sort((a, b) => b.min - a.min);
-    const bandLabel = sortedBands.find((b) => score >= b.min)?.label || 'Completed';
+    const bandLabel = serverBand || sortedBands.find((b) => score >= b.min)?.label || 'Completed';
 
     const missedQuestions = questions.filter((q) => !answers[q.id]?.isCorrect);
     const missedTags = new Set(missedQuestions.map((q) => q.conceptTag));
@@ -301,7 +359,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
               'border-[var(--color-border)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] hover:border-[var(--color-border-strong)] text-[var(--color-text)]';
 
             if (isAnswered && isSelected) {
-              if (opt.correct) {
+              if (currentAnswer.isCorrect) {
                 btnStyles =
                   'border-[var(--color-success-border)] bg-[var(--color-success-bg)] text-[var(--color-text)]';
               } else {
@@ -323,14 +381,14 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                 <div
                   className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 text-xs font-mono font-medium ${
                     isAnswered && isSelected
-                      ? opt.correct
+                      ? currentAnswer.isCorrect
                         ? 'border-[var(--color-success)] bg-[var(--color-success)] text-[var(--color-on-accent)]'
                         : 'border-[var(--color-error)] bg-[var(--color-error)] text-[var(--color-on-accent)]'
                       : 'border-[var(--color-border-strong)] bg-[var(--color-canvas)] text-[var(--color-text-muted)]'
                   }`}
                 >
                   {isAnswered && isSelected ? (
-                    opt.correct ? (
+                    currentAnswer.isCorrect ? (
                       <CheckCircle2 size={13} strokeWidth={2.5} />
                     ) : (
                       <XCircle size={13} strokeWidth={2.5} />

@@ -9,6 +9,7 @@ import { OpenQuestionRubric } from './OpenQuestionRubric';
 
 interface ChatMessageItemProps {
   message: ChatMessage;
+  lessonSlug?: string;
   allDoubts?: Doubt[];
   availableDoubtIds?: string[];
   speedWordsPerSec?: number;
@@ -24,6 +25,7 @@ interface ChatMessageItemProps {
 
 export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
   message,
+  lessonSlug,
   allDoubts = [],
   availableDoubtIds = [],
   speedWordsPerSec = 4.5,
@@ -166,6 +168,7 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
         {q.type === 'mcq' ? (
           <QuestionCard
             question={q}
+            lessonSlug={lessonSlug}
             isCompleted={message.status === 'answered'}
             onAnswer={(correct, attempts, optId) => {
               onAnswerMCQ?.(q.id, correct, attempts, optId);
@@ -174,6 +177,7 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
         ) : (
           <OpenQuestionRubric
             question={q}
+            lessonSlug={lessonSlug}
             isCompleted={message.status === 'answered'}
             onSelfAssess={(covered) => {
               onSelfAssessOpen?.(q.id, covered);

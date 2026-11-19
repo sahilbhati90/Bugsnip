@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
 import { CheckCircle2, XCircle, HelpCircle, ArrowRight } from 'lucide-react';
 import type { MCQQuestion, Opt } from '../../types/lesson';
+import { checkMcqAnswer } from '../../lib/lessonApi';
 
 interface QuestionCardProps {
   question: MCQQuestion;
+  lessonSlug?: string;
   onAnswer: (correct: boolean, attempts: number, optionId: string) => void;
   isCompleted?: boolean;
 }
 
 export const QuestionCard: React.FC<QuestionCardProps> = ({
   question,
+  lessonSlug,
   onAnswer,
   isCompleted = false,
 }) => {
@@ -17,30 +20,82 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   const [attempts, setAttempts] = useState<number>(0);
   const [showAnswerForced, setShowAnswerForced] = useState<boolean>(false);
   const [done, setDone] = useState<boolean>(isCompleted);
+  const [isChecking, setIsChecking] = useState<boolean>(false);
+
+  // Server-supplied state
+  const [isCurrentCorrect, setIsCurrentCorrect] = useState<boolean | null>(null);
+  const [selectedExplanation, setSelectedExplanation] = useState<string>('');
+  const [revealedCorrectOptId, setRevealedCorrectOptId] = useState<string | null>(null);
+  const [revealedExplanation, setRevealedExplanation] = useState<string>('');
 
   const selectedOpt = question.options.find((o) => o.id === selectedOptId);
   const correctOpt = question.options.find((o) => o.correct);
 
-  const handleSelect = (opt: Opt) => {
-    if (done) return;
+  const handleSelect = async (opt: Opt) => {
+    if (done || isChecking) return;
 
     setSelectedOptId(opt.id);
-    const newAttempts = attempts + 1;
-    setAttempts(newAttempts);
 
-    if (opt.correct) {
-      setDone(true);
-      onAnswer(true, newAttempts, opt.id);
+    if (lessonSlug) {
+      setIsChecking(true);
+      try {
+        const res = await checkMcqAnswer(lessonSlug, question.id, opt.id, false);
+        const newAttempts = res.attempts ?? (attempts + 1);
+        setAttempts(newAttempts);
+        setIsCurrentCorrect(res.correct);
+        setSelectedExplanation(res.explanation || '');
+
+        if (res.correct) {
+          setDone(true);
+          onAnswer(true, newAttempts, opt.id);
+        }
+      } catch (err) {
+        console.error('Failed to check MCQ answer', err);
+      } finally {
+        setIsChecking(false);
+      }
+    } else {
+      const newAttempts = attempts + 1;
+      setAttempts(newAttempts);
+      setIsCurrentCorrect(!!opt.correct);
+      setSelectedExplanation(opt.explanation || '');
+
+      if (opt.correct) {
+        setDone(true);
+        onAnswer(true, newAttempts, opt.id);
+      }
     }
   };
 
-  const handleShowAnswer = () => {
-    setShowAnswerForced(true);
-    setDone(true);
-    if (correctOpt) {
-      setSelectedOptId(correctOpt.id);
+  const handleShowAnswer = async () => {
+    if (isChecking) return;
+
+    if (lessonSlug) {
+      setIsChecking(true);
+      try {
+        const res = await checkMcqAnswer(lessonSlug, question.id, null, true);
+        if (res.correctOptionId) {
+          setRevealedCorrectOptId(res.correctOptionId);
+          setRevealedExplanation(res.explanation || '');
+          setShowAnswerForced(true);
+          setDone(true);
+          onAnswer(false, attempts, res.correctOptionId);
+        }
+      } catch (err) {
+        console.error('Failed to reveal answer', err);
+      } finally {
+        setIsChecking(false);
+      }
+    } else {
+      setShowAnswerForced(true);
+      setDone(true);
+      if (correctOpt) {
+        setSelectedOptId(correctOpt.id);
+        setRevealedCorrectOptId(correctOpt.id);
+        setRevealedExplanation(correctOpt.explanation || '');
+      }
+      onAnswer(false, attempts, correctOpt?.id || '');
     }
-    onAnswer(false, attempts, correctOpt?.id || '');
   };
 
   return (
@@ -76,8 +131,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       >
         {question.options.map((opt) => {
           const isSelected = selectedOptId === opt.id;
-          const isCorrect = opt.correct;
-          const isRevealedAnswer = showAnswerForced && isCorrect;
+          const isCorrect = isCurrentCorrect !== null && isSelected ? isCurrentCorrect : !!opt.correct;
+          const isRevealedAnswer = showAnswerForced && (revealedCorrectOptId === opt.id || opt.correct);
 
           let btnStyles =
             'border-[var(--color-border)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] hover:border-[var(--color-border-strong)] text-[var(--color-text)]';
@@ -142,7 +197,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                         : 'border-[var(--color-error-border)] text-[var(--color-error)]'
                     }`}
                   >
-                    {opt.explanation}
+                    {isRevealedAnswer
+                      ? (revealedExplanation || opt.explanation)
+                      : (selectedExplanation || opt.explanation)}
                   </p>
                 )}
               </div>
@@ -152,7 +209,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       </div>
 
       {/* Show Answer option after 2 wrong attempts */}
-      {!done && attempts >= 2 && selectedOpt && !selectedOpt.correct && (
+      {!done && attempts >= 2 && selectedOpt && (isCurrentCorrect === false || !selectedOpt.correct) && (
         <div className="pt-2 flex items-center justify-between border-t border-[var(--color-border)]">
           <span className="text-xs text-[var(--color-text-muted)]">
             Tried {attempts} times?
@@ -160,6 +217,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           <button
             type="button"
             onClick={handleShowAnswer}
+            disabled={isChecking}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-surface-raised)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] hover:border-[var(--color-border-strong)] text-xs font-medium text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] cursor-pointer"
           >
             <span>Show the answer</span>

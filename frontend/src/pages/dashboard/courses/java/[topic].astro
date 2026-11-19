@@ -4,7 +4,6 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import DashboardShell from '../../../../components/dashboard/DashboardShell.astro';
 import { LessonPlayer } from '../../../../components/lesson/LessonPlayer';
 import { getCourseTopic, getAdjacentTopics } from '../../../../lib/courseContent';
-import { getChapterBySlug } from '../../../../data/lessons';
 
 const { topic: topicSlug } = Astro.params;
 
@@ -18,20 +17,20 @@ if (!topic) {
   return Astro.redirect('/404');
 }
 
-const chapter = getChapterBySlug(topicSlug);
+const isPublishedLesson = topicSlug === 'introduction' || topicSlug === 'variables-and-datatypes';
 const { prev, next } = getAdjacentTopics('java', topicSlug);
 ---
 
 {
-  chapter ? (
+  isPublishedLesson ? (
     <BaseLayout
-      title={`${chapter.title} — Java Course | Bugsnip`}
-      description={`Learn ${chapter.title} with interactive explanations, questions, and animations.`}
+      title={`${topic.title} — Java Course | Bugsnip`}
+      description={`Learn ${topic.title} with interactive explanations, questions, and animations.`}
       hideNavbar={true}
       hideFooter={true}
       fullHeight={true}
     >
-      <LessonPlayer client:load chapter={chapter} />
+      <LessonPlayer client:load courseSlug="java" lessonSlug={topicSlug} />
     </BaseLayout>
   ) : (
     <DashboardShell
