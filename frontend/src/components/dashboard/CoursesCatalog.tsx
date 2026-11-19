@@ -7,10 +7,12 @@ import {
   computeLearningProgress,
   type UserLearningProgress,
 } from '../../lib/dashboard';
+import { fetchCourseProgress, type CourseProgressResponse } from '../../lib/lessonApi';
 import { CourseCard } from './CourseCard';
 
 export const CoursesCatalog: React.FC = () => {
   const [progress, setProgress] = useState<UserLearningProgress | null>(null);
+  const [javaProgress, setJavaProgress] = useState<CourseProgressResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -18,12 +20,16 @@ export const CoursesCatalog: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const [problems, submissions] = await Promise.all([
+      const [problems, submissions, javaRes] = await Promise.all([
         fetchProblems().catch(() => []),
         fetchUserSubmissions().catch(() => []),
+        fetchCourseProgress('java').catch(() => null),
       ]);
       const computed = computeLearningProgress(problems, submissions);
       setProgress(computed);
+      if (javaRes) {
+        setJavaProgress(javaRes);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load courses progress.');
     } finally {
@@ -34,6 +40,10 @@ export const CoursesCatalog: React.FC = () => {
   useEffect(() => {
     void loadData();
   }, [loadData]);
+
+  const javaCompletedCount =
+    javaProgress?.lessons.filter((l) => l.status === 'COMPLETED').length || 0;
+  const javaTotalCount = javaProgress?.lessons.length || 2;
 
   return (
     <div className="space-y-6">
@@ -78,8 +88,20 @@ export const CoursesCatalog: React.FC = () => {
           <CourseCard
             key={course.slug}
             course={course}
-            solvedCount={course.slug === 'dsa' ? progress?.solvedCount ?? 0 : 0}
-            totalCount={course.slug === 'dsa' ? progress?.totalCount ?? 0 : 0}
+            solvedCount={
+              course.slug === 'dsa'
+                ? progress?.solvedCount ?? 0
+                : course.slug === 'java'
+                  ? javaCompletedCount
+                  : 0
+            }
+            totalCount={
+              course.slug === 'dsa'
+                ? progress?.totalCount ?? 0
+                : course.slug === 'java'
+                  ? javaTotalCount
+                  : 0
+            }
             loading={loading}
           />
         ))}

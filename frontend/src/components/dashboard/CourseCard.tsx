@@ -57,9 +57,9 @@ export const CourseCard: React.FC<CourseCardProps> = ({
         </p>
       </div>
 
-      {/* Bottom Area: Real progress bar for DSA or topic count/status */}
+      {/* Bottom Area: Real progress bar for DSA & Java or topic count/status */}
       <div className="mt-5 pt-3.5 border-t border-[var(--color-border)]">
-        {course.slug === 'dsa' ? (
+        {course.slug === 'dsa' || course.slug === 'java' ? (
           <div>
             {loading ? (
               <div className="animate-pulse space-y-2">
@@ -70,7 +70,9 @@ export const CourseCard: React.FC<CourseCardProps> = ({
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="text-[var(--color-text-muted)]">
-                    Solved {solvedCount} of {totalCount} problems
+                    {course.slug === 'dsa'
+                      ? `Solved ${solvedCount} of ${totalCount} problems`
+                      : `Completed ${solvedCount} of ${totalCount} lessons`}
                   </span>
                   <span className="text-[var(--color-text)] font-medium">
                     {progressPercent}%
