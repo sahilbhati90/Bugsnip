@@ -322,13 +322,13 @@ export function compareLesson(topicSlug, tsRelativePath, jsonRelativePath) {
 
 const introMismatches = compareLesson(
   'introduction',
-  'frontend/src/data/lessons/java-introduction.ts',
+  'frontend/tests/fixtures/lessons/java-introduction.ts',
   'src/main/resources/content/courses/java/introduction.json'
 );
 
 const varMismatches = compareLesson(
   'variables-and-datatypes',
-  'frontend/src/data/lessons/java-variables-and-datatypes.ts',
+  'frontend/tests/fixtures/lessons/java-variables-and-datatypes.ts',
   'src/main/resources/content/courses/java/variables-and-datatypes.json'
 );
 

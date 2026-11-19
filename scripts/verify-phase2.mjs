@@ -180,6 +180,16 @@ async function runVerification() {
 
   // CHECK 6: MCQ retry + Show Answer rule (>= 2 attempts required)
   console.log('\n[Check 6] MCQ retry + Show Answer fallback rule...');
+  // Ensure clean attempt slate for user 6 on test question
+  try {
+    let dbUser = 'root', dbPass = '', dbName = 'bugsnip_db';
+    for (const line of envContent.split('\n')) {
+      if (line.startsWith('DB_USERNAME=')) dbUser = line.split('=')[1].trim();
+      if (line.startsWith('DB_PASSWORD=')) dbPass = line.split('=')[1].trim();
+      if (line.startsWith('DB_NAME=')) dbName = line.split('=')[1].trim();
+    }
+    execSync(`mysql -u "${dbUser}" -p"${dbPass}" "${dbName}" -e "DELETE FROM checkpoint_attempts WHERE user_id = 6 AND node_id = 'q-which-to-install';"`, { stdio: 'ignore' });
+  } catch {}
   // Use User 6 and question q-which-to-install (correct answer: 'c')
   const mcq1 = await api('/api/lessons/introduction/mcq/q-which-to-install/check', {
     method: 'POST',
