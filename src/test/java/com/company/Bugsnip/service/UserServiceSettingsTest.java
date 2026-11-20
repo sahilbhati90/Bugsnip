@@ -8,6 +8,9 @@ import com.company.Bugsnip.entity.AuthProvider;
 import com.company.Bugsnip.entity.Problem;
 import com.company.Bugsnip.entity.Submission;
 import com.company.Bugsnip.entity.SubmissionVerdict;
+import com.company.Bugsnip.entity.TutorInteraction;
+import com.company.Bugsnip.entity.TutorInteractionOutcome;
+import com.company.Bugsnip.entity.TutorInteractionType;
 import com.company.Bugsnip.entity.User;
 import com.company.Bugsnip.entity.UserPreference;
 import com.company.Bugsnip.exception.SettingsValidationException;
@@ -15,6 +18,7 @@ import com.company.Bugsnip.repository.EmailVerificationCodeRepository;
 import com.company.Bugsnip.repository.PasswordResetCodeRepository;
 import com.company.Bugsnip.repository.PasswordResetTokenRepository;
 import com.company.Bugsnip.repository.SubmissionRepository;
+import com.company.Bugsnip.repository.TutorInteractionRepository;
 import com.company.Bugsnip.repository.UserPreferenceRepository;
 import com.company.Bugsnip.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
@@ -47,6 +51,9 @@ class UserServiceSettingsTest {
 
     @Mock
     private SubmissionRepository submissionRepository;
+
+    @Mock
+    private TutorInteractionRepository tutorInteractionRepository;
 
     @Mock
     private EmailVerificationCodeRepository emailVerificationCodeRepository;
@@ -208,6 +215,18 @@ class UserServiceSettingsTest {
         when(submissionRepository.findByUserIdOrderByCreatedAtDesc(100L))
                 .thenReturn(List.of(submission));
 
+        TutorInteraction interaction = TutorInteraction.builder()
+                .id(50L)
+                .user(testUser)
+                .nodeId("q-test")
+                .type(TutorInteractionType.CHECKPOINT)
+                .userText("Learner answer")
+                .outcome(TutorInteractionOutcome.SELF_CHECK)
+                .createdAt(LocalDateTime.of(2026, 11, 10, 15, 30))
+                .build();
+        when(tutorInteractionRepository.findByUserIdOrderByCreatedAtDesc(100L))
+                .thenReturn(List.of(interaction));
+
         UserDataExportResponse export = userService.exportUserData(100L);
 
         assertNotNull(export.getExportedAt());
@@ -217,6 +236,9 @@ class UserServiceSettingsTest {
         assertEquals(1, export.getSubmissions().size());
         assertEquals("Two Sum", export.getSubmissions().get(0).getProblemTitle());
         assertEquals(SubmissionVerdict.ACCEPTED, export.getSubmissions().get(0).getVerdict());
+        assertEquals(1, export.getTutorInteractions().size());
+        assertEquals("q-test", export.getTutorInteractions().get(0).getNodeId());
+        assertEquals("Learner answer", export.getTutorInteractions().get(0).getUserText());
     }
 
     @Test
@@ -248,6 +270,7 @@ class UserServiceSettingsTest {
         verify(passwordResetCodeRepository).deleteByUser(testUser);
         verify(passwordResetTokenRepository).deleteByUser(testUser);
         verify(submissionRepository).deleteByUserId(100L);
+        verify(tutorInteractionRepository).deleteByUserId(100L);
         verify(userRepository).delete(testUser);
         verify(rateLimiterService).resetForUser(100L);
         verify(authService).logout(httpRequest, httpResponse);

@@ -32,6 +32,7 @@ import {
   completeSection,
   fetchDoubtAnswer,
   revealCheckpoint,
+  answerCheckpoint,
   fetchAssessment,
   type LessonOutlineResponse,
   type LessonProgressResponse,
@@ -98,6 +99,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   const [isAssessmentActive, setIsAssessmentActive] = useState<boolean>(false);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>('');
+  const [isSubmittingAnswer, setIsSubmittingAnswer] = useState<boolean>(false);
 
   // Section states map keyed by sectionOrder
   const [sectionStates, setSectionStates] = useState<Record<number, SectionSessionState>>({});
@@ -1142,6 +1144,9 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
       // Case 1: Student is answering an open question
       if (activeState.activeQuestion) {
+        if (isSubmittingAnswer) return;
+        setIsSubmittingAnswer(true);
+
         const q = activeState.activeQuestion;
         const studentMsg: ChatMessage = {
           id: `student-ans-${Date.now()}`,
@@ -1149,49 +1154,131 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
           text,
         };
 
-        let mustIncludeItems: string[] = [];
-        let whyItMatters = '';
-        try {
-          const revealRes = await revealCheckpoint(effectiveLessonSlug, q.id);
-          const rawRubric = (revealRes as any).rubric || revealRes.rubricItems || [];
-          mustIncludeItems = Array.isArray(rawRubric)
-            ? rawRubric.map((r: any) => (typeof r === 'string' ? r : r.text || ''))
-            : [];
-          whyItMatters = revealRes.whyItMatters || '';
-        } catch (err) {
-          console.error('Failed to reveal checkpoint rubric:', err);
-        }
-
-        const rubricMsg: ChatMessage = {
-          id: `rubric-${secOrder}-${Date.now()}`,
-          type: 'question',
-          question: {
-            ...q,
-            rubric: {
-              mustInclude: mustIncludeItems,
-              reason: whyItMatters,
-              commonWrong: [],
-              hints: [],
-              followUp: 'Think about how this applies in your code.',
-            },
-          },
-          status: 'active',
-          studentAnswer: text,
+        const loadingId = `tutor-loading-${Date.now()}`;
+        const loadingMsg: ChatMessage = {
+          id: loadingId,
+          type: 'tutor',
+          text: 'Tutor is looking at your answer...',
+          isTyping: false,
+          isRunStart: true,
+          showTutorLabel: true,
         };
 
+        // Immediately show student message and tutor loading bubble
         setSectionStates((prev) => {
           const cur = prev[secOrder];
           if (!cur) return prev;
-
           return {
             ...prev,
             [secOrder]: {
               ...cur,
-              messages: [...cur.messages, studentMsg, rubricMsg],
+              messages: [...cur.messages, studentMsg, loadingMsg],
             },
           };
         });
-        return;
+
+        try {
+          const answerRes = await answerCheckpoint(effectiveLessonSlug, q.id, text);
+
+          // Handle NUDGE
+          if (answerRes.status === 'NUDGE') {
+            const nudgeText = answerRes.message || 'Could you explain a bit more?';
+            const { isRunStart, showTutorLabel } = computeRunProps(
+              (sectionStates[secOrder]?.messages || []).filter((m) => m.id !== loadingId)
+            );
+            const nudgeMsg: ChatMessage = {
+              id: `tutor-nudge-${Date.now()}`,
+              type: 'tutor',
+              text: nudgeText,
+              isTyping: true,
+              isRunStart,
+              showTutorLabel,
+            };
+
+            setLiveAnnouncement(nudgeText);
+
+            setSectionStates((prev) => {
+              const cur = prev[secOrder];
+              if (!cur) return prev;
+              const withoutLoading = cur.messages.filter((m) => m.id !== loadingId);
+              return {
+                ...prev,
+                [secOrder]: {
+                  ...cur,
+                  messages: [...withoutLoading, nudgeMsg],
+                },
+              };
+            });
+            setIsSubmittingAnswer(false);
+            return;
+          }
+
+          // Handle SELF_CHECK or ASSESSED
+          // TODO: Phase 4b - when ASSESSED, render full AI assessment feedback and per-rubric results
+          const rawRubric = answerRes.rubric || [];
+          const mustIncludeItems = Array.isArray(rawRubric)
+            ? rawRubric.map((r: any) => (typeof r === 'string' ? r : r.text || ''))
+            : [];
+          const whyItMatters = answerRes.whyItMatters || '';
+
+          const rubricMsg: ChatMessage = {
+            id: `rubric-${secOrder}-${Date.now()}`,
+            type: 'question',
+            question: {
+              ...q,
+              rubric: {
+                mustInclude: mustIncludeItems,
+                reason: whyItMatters,
+                commonWrong: [],
+                hints: [],
+                followUp: answerRes.followUp || 'Think about how this applies in your code.',
+              },
+            },
+            status: 'active',
+            studentAnswer: text,
+          };
+
+          setSectionStates((prev) => {
+            const cur = prev[secOrder];
+            if (!cur) return prev;
+            const withoutLoading = cur.messages.filter((m) => m.id !== loadingId);
+            return {
+              ...prev,
+              [secOrder]: {
+                ...cur,
+                messages: [...withoutLoading, rubricMsg],
+              },
+            };
+          });
+          setIsSubmittingAnswer(false);
+          return;
+        } catch (err) {
+          console.error('Failed to submit checkpoint answer:', err);
+
+          const errorMsg: ChatMessage = {
+            id: `tutor-err-${Date.now()}`,
+            type: 'tutor',
+            text: 'I had trouble checking that answer. Please try again.',
+            isTyping: true,
+            isRunStart: true,
+            showTutorLabel: true,
+          };
+
+          setSectionStates((prev) => {
+            const cur = prev[secOrder];
+            if (!cur) return prev;
+            const withoutLoading = cur.messages.filter((m) => m.id !== loadingId);
+            return {
+              ...prev,
+              [secOrder]: {
+                ...cur,
+                messages: [...withoutLoading, errorMsg],
+              },
+            };
+          });
+          setIsSubmittingAnswer(false);
+          return;
+        }
       }
 
       // Case 2: Free doubt
@@ -1478,6 +1565,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               <ChatInputBar
                 isGateOpen={activeState.doubtGateOpen}
                 isOpenQuestionActive={activeState.activeQuestion !== null}
+                isSubmitting={isSubmittingAnswer}
                 onSubmit={handleInputSubmit}
               />
             </>

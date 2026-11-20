@@ -1,11 +1,20 @@
 package com.company.Bugsnip.service;
 
+import com.company.Bugsnip.ai.checkpoint.AssessmentRequest;
+import com.company.Bugsnip.ai.checkpoint.AssessmentOutcome;
+import com.company.Bugsnip.ai.checkpoint.CheckpointAnswerPreCheck;
+import com.company.Bugsnip.ai.checkpoint.CheckpointAssessor;
+import com.company.Bugsnip.ai.checkpoint.PreCheckResult;
+import com.company.Bugsnip.config.AiProperties;
 import com.company.Bugsnip.dto.request.AssessmentSubmitRequest;
 import com.company.Bugsnip.dto.request.CheckAnswerRequest;
+import com.company.Bugsnip.dto.request.CheckpointAnswerRequest;
 import com.company.Bugsnip.dto.request.UpdateProgressRequest;
 import com.company.Bugsnip.dto.response.AnswerCheckResponse;
 import com.company.Bugsnip.dto.response.AssessmentSubmitResponse;
 import com.company.Bugsnip.dto.response.AssessmentSummaryDto;
+import com.company.Bugsnip.dto.response.CheckpointAnswerResponse;
+import com.company.Bugsnip.dto.response.CheckpointAnswerStatus;
 import com.company.Bugsnip.dto.response.CheckpointHintsResponse;
 import com.company.Bugsnip.dto.response.CheckpointRevealResponse;
 import com.company.Bugsnip.dto.response.CheckpointStateDto;
@@ -21,8 +30,12 @@ import com.company.Bugsnip.entity.LessonProgressStatus;
 import com.company.Bugsnip.entity.LessonSection;
 import com.company.Bugsnip.entity.SectionProgress;
 import com.company.Bugsnip.entity.SectionProgressStatus;
+import com.company.Bugsnip.entity.TutorInteraction;
+import com.company.Bugsnip.entity.TutorInteractionOutcome;
+import com.company.Bugsnip.entity.TutorInteractionType;
 import com.company.Bugsnip.entity.User;
 import com.company.Bugsnip.exception.BadRequestException;
+import com.company.Bugsnip.exception.ConflictException;
 import com.company.Bugsnip.exception.ResourceNotFoundException;
 import com.company.Bugsnip.repository.AssessmentResultRepository;
 import com.company.Bugsnip.repository.CheckpointAttemptRepository;
@@ -31,6 +44,7 @@ import com.company.Bugsnip.repository.LessonProgressRepository;
 import com.company.Bugsnip.repository.LessonRepository;
 import com.company.Bugsnip.repository.LessonSectionRepository;
 import com.company.Bugsnip.repository.SectionProgressRepository;
+import com.company.Bugsnip.repository.TutorInteractionRepository;
 import com.company.Bugsnip.repository.UserRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -61,6 +75,10 @@ public class LessonProgressService {
     private final CheckpointAttemptRepository checkpointAttemptRepository;
     private final AssessmentResultRepository assessmentResultRepository;
     private final CourseLessonService courseLessonService;
+    private final TutorInteractionRepository tutorInteractionRepository;
+    private final CheckpointAnswerPreCheck preCheck;
+    private final CheckpointAssessor checkpointAssessor;
+    private final AiProperties aiProperties;
     private final ObjectMapper objectMapper;
 
     /**
@@ -374,14 +392,52 @@ public class LessonProgressService {
     }
 
     /**
-     * Reveal open checkpoint and record attempt state.
+     * Submit an open checkpoint answer. Validates answer length, runs heuristic pre-check,
+     * updates attempts on substantive answers, invokes assessor seam, and persists interaction.
      */
     @Transactional
-    public CheckpointRevealResponse revealCheckpoint(Long userId, String lessonSlug, String checkpointId) {
+    public CheckpointAnswerResponse answerCheckpoint(
+            Long userId,
+            String lessonSlug,
+            String checkpointId,
+            CheckpointAnswerRequest request
+    ) {
+        if (request == null || request.getAnswer() == null) {
+            throw new BadRequestException("Answer text is required.");
+        }
+
+        String rawAnswer = request.getAnswer();
+        int maxLen = aiProperties != null && aiProperties.getSafety() != null
+                ? aiProperties.getSafety().getMaxLearnerTextLength()
+                : 2000;
+
+        if (rawAnswer.trim().length() > maxLen) {
+            throw new BadRequestException("Answer exceeds maximum allowed length of " + maxLen + " characters.");
+        }
+
         User user = getUser(userId);
         Lesson lesson = getPublishedLesson(lessonSlug);
 
-        CheckpointAttempt attempt = checkpointAttemptRepository.findByUserIdAndLessonIdAndNodeId(userId, lesson.getId(), checkpointId)
+        JsonNode node = courseLessonService.findNodeInLesson(lessonSlug, checkpointId);
+        if (node == null || !"checkpoint".equals(node.path("type").asText())) {
+            throw new ResourceNotFoundException("Checkpoint not found: " + checkpointId);
+        }
+
+        // Get previous interaction for duplicate check
+        Optional<TutorInteraction> prevInteraction = tutorInteractionRepository
+                .findFirstByUserIdAndLessonIdAndNodeIdOrderByCreatedAtDesc(userId, lesson.getId(), checkpointId);
+        String previousAnswer = prevInteraction.map(TutorInteraction::getUserText).orElse(null);
+
+        // First hint if available
+        String firstHint = null;
+        if (node.has("hints") && node.get("hints").isArray() && !node.get("hints").isEmpty()) {
+            firstHint = node.get("hints").get(0).asText();
+        }
+
+        PreCheckResult preCheckResult = preCheck.check(rawAnswer, previousAnswer, firstHint);
+
+        CheckpointAttempt attempt = checkpointAttemptRepository
+                .findByUserIdAndLessonIdAndNodeId(userId, lesson.getId(), checkpointId)
                 .orElseGet(() -> CheckpointAttempt.builder()
                         .user(user)
                         .lesson(lesson)
@@ -391,8 +447,98 @@ public class LessonProgressService {
                         .revealed(false)
                         .build());
 
-        attempt.setRevealed(true);
+        if (!preCheckResult.isPassed()) {
+            // NUDGE: Do NOT increment attempts, do NOT mark answered, do NOT reveal rubric.
+            TutorInteraction interaction = TutorInteraction.builder()
+                    .user(user)
+                    .lesson(lesson)
+                    .nodeId(checkpointId)
+                    .type(TutorInteractionType.CHECKPOINT)
+                    .userText(rawAnswer)
+                    .aiResponse(preCheckResult.getNudgeMessage())
+                    .outcome(TutorInteractionOutcome.NUDGE)
+                    .build();
+            tutorInteractionRepository.save(interaction);
+
+            return CheckpointAnswerResponse.builder()
+                    .status(CheckpointAnswerStatus.NUDGE)
+                    .message(preCheckResult.getNudgeMessage())
+                    .attempt(attempt.getAttempts())
+                    .build();
+        }
+
+        // Substantive answer: increment attempts and mark answered
+        int newAttemptCount = attempt.getAttempts() + 1;
+        attempt.setAttempts(newAttemptCount);
         attempt.setAnswered(true);
+        checkpointAttemptRepository.save(attempt);
+
+        // Assessor seam (Phase 4a: FallbackCheckpointAssessor)
+        AssessmentRequest assessmentRequest = AssessmentRequest.builder()
+                .userId(userId)
+                .lessonSlug(lessonSlug)
+                .checkpointId(checkpointId)
+                .learnerAnswer(rawAnswer)
+                .checkpointNode(node)
+                .attempt(newAttemptCount)
+                .build();
+
+        AssessmentOutcome outcome = checkpointAssessor.assess(assessmentRequest);
+
+        String rubricJson = null;
+        if (outcome.getRubric() != null) {
+            try {
+                rubricJson = objectMapper.writeValueAsString(outcome.getRubric());
+            } catch (JsonProcessingException e) {
+                log.error("Failed to serialize rubric result", e);
+            }
+        }
+
+        TutorInteraction interaction = TutorInteraction.builder()
+                .user(user)
+                .lesson(lesson)
+                .nodeId(checkpointId)
+                .type(TutorInteractionType.CHECKPOINT)
+                .userText(rawAnswer)
+                .rubricResult(rubricJson)
+                .outcome(outcome.getInteractionOutcome() != null ? outcome.getInteractionOutcome() : TutorInteractionOutcome.SELF_CHECK)
+                .promptTokens(outcome.getPromptTokens())
+                .outputTokens(outcome.getOutputTokens())
+                .latencyMs(outcome.getLatencyMs())
+                .build();
+        tutorInteractionRepository.save(interaction);
+
+        return CheckpointAnswerResponse.builder()
+                .status(outcome.getStatus())
+                .message(outcome.getMessage())
+                .rubric(outcome.getRubric())
+                .results(outcome.getResults())
+                .feedback(outcome.getFeedback())
+                .whyItMatters(outcome.getWhyItMatters())
+                .followUp(outcome.getFollowUp())
+                .attempt(newAttemptCount)
+                .build();
+    }
+
+    /**
+     * Reveal open checkpoint and record attempt state.
+     * Gated in Phase 4a: only permits reveal if user has already submitted a substantive answer.
+     * @deprecated Phase 4 replaces this with AI assessment / answer flow.
+     */
+    @Deprecated
+    @Transactional
+    public CheckpointRevealResponse revealCheckpoint(Long userId, String lessonSlug, String checkpointId) {
+        User user = getUser(userId);
+        Lesson lesson = getPublishedLesson(lessonSlug);
+
+        CheckpointAttempt attempt = checkpointAttemptRepository.findByUserIdAndLessonIdAndNodeId(userId, lesson.getId(), checkpointId)
+                .orElse(null);
+
+        if (attempt == null || !attempt.isAnswered()) {
+            throw new ConflictException("Cannot reveal checkpoint rubric without submitting a substantive answer first.");
+        }
+
+        attempt.setRevealed(true);
         checkpointAttemptRepository.save(attempt);
 
         return courseLessonService.revealCheckpoint(lessonSlug, checkpointId);

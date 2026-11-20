@@ -1,6 +1,7 @@
 package com.company.Bugsnip.controller;
 
 import com.company.Bugsnip.dto.response.*;
+import com.company.Bugsnip.exception.ConflictException;
 import com.company.Bugsnip.exception.GlobalExceptionHandler;
 import com.company.Bugsnip.service.CourseLessonService;
 import com.company.Bugsnip.service.LessonProgressService;
@@ -328,5 +329,62 @@ class LessonApiControllerTest {
                 .andExpect(jsonPath("$.score").value(8))
                 .andExpect(jsonPath("$.passed").value(true))
                 .andExpect(jsonPath("$.band.label").value("Good"));
+    }
+
+    @Test
+    @DisplayName("POST /api/lessons/{slug}/checkpoints/{id}/answer returns NUDGE on low-effort response")
+    void testAnswerCheckpoint_Nudge() throws Exception {
+        CheckpointAnswerResponse response = CheckpointAnswerResponse.builder()
+                .status(CheckpointAnswerStatus.NUDGE)
+                .message("Take a moment to describe what steps the computer should take.")
+                .attempt(0)
+                .build();
+
+        when(lessonProgressService.answerCheckpoint(eq(1L), eq("introduction"), eq("q-total-price"), any()))
+                .thenReturn(response);
+
+        mockMvc.perform(post("/api/lessons/introduction/checkpoints/q-total-price/answer")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"answer\":\"ok\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("NUDGE"))
+                .andExpect(jsonPath("$.message").value("Take a moment to describe what steps the computer should take."))
+                .andExpect(jsonPath("$.rubric").doesNotExist())
+                .andExpect(jsonPath("$.attempt").value(0));
+    }
+
+    @Test
+    @DisplayName("POST /api/lessons/{slug}/checkpoints/{id}/answer returns SELF_CHECK and rubric on substantive response")
+    void testAnswerCheckpoint_SelfCheck() throws Exception {
+        RubricItemDto r1 = new RubricItemDto("r1", "Store both prices");
+        CheckpointAnswerResponse response = CheckpointAnswerResponse.builder()
+                .status(CheckpointAnswerStatus.SELF_CHECK)
+                .rubric(List.of(r1))
+                .whyItMatters("Variables hold numbers")
+                .attempt(1)
+                .build();
+
+        when(lessonProgressService.answerCheckpoint(eq(1L), eq("introduction"), eq("q-total-price"), any()))
+                .thenReturn(response);
+
+        mockMvc.perform(post("/api/lessons/introduction/checkpoints/q-total-price/answer")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"answer\":\"Store both prices in memory and add them\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("SELF_CHECK"))
+                .andExpect(jsonPath("$.rubric[0].id").value("r1"))
+                .andExpect(jsonPath("$.whyItMatters").value("Variables hold numbers"))
+                .andExpect(jsonPath("$.attempt").value(1));
+    }
+
+    @Test
+    @DisplayName("GET /api/lessons/{slug}/checkpoints/{id}/reveal returns 409 Conflict when not answered")
+    void testRevealCheckpoint_ConflictWhenUnanswered() throws Exception {
+        when(lessonProgressService.revealCheckpoint(1L, "introduction", "q-total-price"))
+                .thenThrow(new ConflictException("Cannot reveal checkpoint rubric without submitting a substantive answer first."));
+
+        mockMvc.perform(get("/api/lessons/introduction/checkpoints/q-total-price/reveal"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value("Cannot reveal checkpoint rubric without submitting a substantive answer first."));
     }
 }

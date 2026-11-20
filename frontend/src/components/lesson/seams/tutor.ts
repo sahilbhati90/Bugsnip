@@ -14,6 +14,17 @@ export interface TutorBackend {
   ): Promise<EvaluationResult> | EvaluationResult;
 }
 
+/**
+ * Tutor backend seam interface.
+ *
+ * NOTE (Phase 4a):
+ * In Phase 4a, student open-question answers are evaluated via the backend REST API
+ * (POST /api/lessons/{lessonSlug}/checkpoints/{checkpointId}/answer), which executes
+ * heuristic pre-checks and the backend CheckpointAssessor seam.
+ *
+ * This frontend seam remains available for offline simulation, unit testing, and Phase 5
+ * client-side doubt dispatch.
+ */
 export class ScriptedTutorBackend implements TutorBackend {
   answerDoubt(_sectionId: string, _text: string): string {
     return 'Free-form doubts will be answered by the AI tutor in a later version. I have saved your question.';

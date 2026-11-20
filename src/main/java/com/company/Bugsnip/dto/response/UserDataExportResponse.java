@@ -3,6 +3,9 @@ package com.company.Bugsnip.dto.response;
 import com.company.Bugsnip.entity.AuthProvider;
 import com.company.Bugsnip.entity.Submission;
 import com.company.Bugsnip.entity.SubmissionVerdict;
+import com.company.Bugsnip.entity.TutorInteraction;
+import com.company.Bugsnip.entity.TutorInteractionOutcome;
+import com.company.Bugsnip.entity.TutorInteractionType;
 import com.company.Bugsnip.entity.User;
 import com.company.Bugsnip.entity.UserPreference;
 import lombok.AllArgsConstructor;
@@ -27,6 +30,7 @@ public class UserDataExportResponse {
     private ProfileExport profile;
     private PreferencesExport preferences;
     private List<SubmissionExport> submissions;
+    private List<TutorInteractionExport> tutorInteractions;
 
     @Getter
     @Setter
@@ -78,10 +82,40 @@ public class UserDataExportResponse {
         private LocalDateTime createdAt;
     }
 
+    @Getter
+    @Setter
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class TutorInteractionExport {
+        private Long id;
+        private Long lessonId;
+        private String lessonSlug;
+        private String nodeId;
+        private TutorInteractionType type;
+        private String userText;
+        private String aiResponse;
+        private String rubricResult;
+        private TutorInteractionOutcome outcome;
+        private Integer promptTokens;
+        private Integer outputTokens;
+        private Long latencyMs;
+        private LocalDateTime createdAt;
+    }
+
     public static UserDataExportResponse from(
             User user,
             UserPreference preference,
             List<Submission> submissions
+    ) {
+        return from(user, preference, submissions, Collections.emptyList());
+    }
+
+    public static UserDataExportResponse from(
+            User user,
+            UserPreference preference,
+            List<Submission> submissions,
+            List<TutorInteraction> tutorInteractions
     ) {
         ProfileExport profileExport = ProfileExport.builder()
                 .id(user.getId())
@@ -128,11 +162,32 @@ public class UserDataExportResponse {
                 .collect(Collectors.toList())
                 : Collections.emptyList();
 
+        List<TutorInteractionExport> interactionExports = tutorInteractions != null
+                ? tutorInteractions.stream()
+                .map(ti -> TutorInteractionExport.builder()
+                        .id(ti.getId())
+                        .lessonId(ti.getLesson() != null ? ti.getLesson().getId() : null)
+                        .lessonSlug(ti.getLesson() != null ? ti.getLesson().getSlug() : null)
+                        .nodeId(ti.getNodeId())
+                        .type(ti.getType())
+                        .userText(ti.getUserText())
+                        .aiResponse(ti.getAiResponse())
+                        .rubricResult(ti.getRubricResult())
+                        .outcome(ti.getOutcome())
+                        .promptTokens(ti.getPromptTokens())
+                        .outputTokens(ti.getOutputTokens())
+                        .latencyMs(ti.getLatencyMs())
+                        .createdAt(ti.getCreatedAt())
+                        .build())
+                .collect(Collectors.toList())
+                : Collections.emptyList();
+
         return UserDataExportResponse.builder()
                 .exportedAt(LocalDateTime.now())
                 .profile(profileExport)
                 .preferences(prefExport)
                 .submissions(submissionExports)
+                .tutorInteractions(interactionExports)
                 .build();
     }
 }

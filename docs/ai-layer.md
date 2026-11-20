@@ -139,6 +139,18 @@ All AI layer exceptions map cleanly to `GlobalExceptionHandler` and emit `ErrorR
 ## 7. How Phase 4 and Phase 5 Should Call This Layer
 
 ### Phase 4: Open-Answer Checkpoint Assessment
+Phase 4 implements a two-stage evaluation architecture for open checkpoint answers:
+1. **Phase 4a (Deterministic Pre-Check & Fallback Seam)**:
+   - Endpoint: `POST /api/lessons/{lessonSlug}/checkpoints/{checkpointId}/answer`
+   - Validates learner answer length (max 2000 chars via `AI_MAX_LEARNER_TEXT_LENGTH`).
+   - In-memory heuristic check via `CheckpointAnswerPreCheck`: filters low-effort phrases ("ok", "idk", "asdf"), repeated characters, low unique-character ratios, emoji-only strings, and identical previous submissions. Returns status `NUDGE` without incrementing attempts or revealing the rubric.
+   - Decoupled assessor seam via `CheckpointAssessor` interface. In Phase 4a, `FallbackCheckpointAssessor` returns status `SELF_CHECK`, reveals the rubric, and records substantive submissions in `tutor_interactions`.
+   - The legacy `GET .../checkpoints/{checkpointId}/reveal` endpoint is strictly gated with HTTP 409 Conflict until a substantive answer is submitted.
+   - GDPR compliant: Interactions are included in user data exports, removed upon account deletion, and automatically purged after 90 days (`tutor.interactions.retention-days`).
+2. **Phase 4b (Gemini LLM Assessment)**:
+   - Integrates `GeminiCheckpointAssessor` implementation into the `CheckpointAssessor` seam.
+   - On LLM failure or timeout, gracefully degrades to `FallbackCheckpointAssessor` (`SELF_CHECK`).
+
 ```java
 @RestController
 @RequestMapping("/api/lessons/{lessonSlug}/sections/{sectionOrder}/checkpoints")

@@ -2,10 +2,12 @@ package com.company.Bugsnip.controller;
 
 import com.company.Bugsnip.dto.request.AssessmentSubmitRequest;
 import com.company.Bugsnip.dto.request.CheckAnswerRequest;
+import com.company.Bugsnip.dto.request.CheckpointAnswerRequest;
 import com.company.Bugsnip.dto.request.UpdateProgressRequest;
 import com.company.Bugsnip.dto.response.AnswerCheckResponse;
 import com.company.Bugsnip.dto.response.AssessmentResponse;
 import com.company.Bugsnip.dto.response.AssessmentSubmitResponse;
+import com.company.Bugsnip.dto.response.CheckpointAnswerResponse;
 import com.company.Bugsnip.dto.response.CheckpointHintsResponse;
 import com.company.Bugsnip.dto.response.CheckpointRevealResponse;
 import com.company.Bugsnip.dto.response.DoubtAnswerResponse;
@@ -89,6 +91,21 @@ public class LessonController {
     ) {
         if (userPrincipal == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         return ResponseEntity.ok(lessonProgressService.completeSection(userPrincipal.getId(), lessonSlug, sectionOrder));
+    }
+
+    /**
+     * Submit an answer for an open checkpoint.
+     * Evaluates via pre-check heuristic and assessor seam (Phase 4a returns NUDGE or SELF_CHECK).
+     */
+    @PostMapping("/{lessonSlug}/checkpoints/{checkpointId}/answer")
+    public ResponseEntity<CheckpointAnswerResponse> answerCheckpoint(
+            @PathVariable String lessonSlug,
+            @PathVariable String checkpointId,
+            @RequestBody CheckpointAnswerRequest request,
+            @AuthenticationPrincipal UserPrincipal userPrincipal
+    ) {
+        if (userPrincipal == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        return ResponseEntity.ok(lessonProgressService.answerCheckpoint(userPrincipal.getId(), lessonSlug, checkpointId, request));
     }
 
     /**

@@ -253,7 +253,17 @@ async function runVerification() {
   const doubtRes = await api('/api/lessons/introduction/doubts/chip-what-is-programming-1', {
     token: tokenUser6,
   });
-  // Check reveal endpoint returns rubric on demand
+  // Check reveal endpoint is gated (returns 409 Conflict prior to substantive answer submission)
+  const revealGatedRes = await api('/api/lessons/introduction/checkpoints/q-total-price/reveal', {
+    token: tokenUser6,
+  });
+  // Submit substantive answer to checkpoint
+  const answerRes = await api('/api/lessons/introduction/checkpoints/q-total-price/answer', {
+    method: 'POST',
+    token: tokenUser6,
+    body: { answer: 'Store both prices in memory, add them together, and display the final total' },
+  });
+  // Check reveal endpoint returns rubric once answered
   const revealRes = await api('/api/lessons/introduction/checkpoints/q-total-price/reveal', {
     token: tokenUser6,
   });
@@ -267,6 +277,9 @@ async function runVerification() {
     gateHasNoAnswer &&
     doubtRes.status === 200 &&
     doubtRes.data.answer?.length > 0 &&
+    revealGatedRes.status === 409 &&
+    answerRes.status === 200 &&
+    answerRes.data.status === 'SELF_CHECK' &&
     revealRes.status === 200 &&
     revealRes.data.rubric?.length > 0 &&
     hintsRes.status === 200 &&
@@ -274,14 +287,19 @@ async function runVerification() {
   ) {
     console.log('  ✓ Section detail strictly sanitizes rubrics and doubt answers');
     console.log('  ✓ Doubt endpoint returns answer on demand');
-    console.log('  ✓ Reveal endpoint returns rubric on demand (' + revealRes.data.rubric.length + ' items)');
+    console.log('  ✓ Reveal endpoint is gated with 409 Conflict prior to answering');
+    console.log('  ✓ Checkpoint answer endpoint accepts substantive answer and returns SELF_CHECK');
+    console.log('  ✓ Reveal endpoint returns rubric once answered (' + revealRes.data.rubric.length + ' items)');
     console.log('  ✓ Hints endpoint returns hints on demand (' + hintsRes.data.hints.length + ' hints)');
     passedChecks++;
   } else {
-    console.error('  ✗ Answer stripping or reveal check failed:', {
+    console.error('  ✗ Answer stripping, reveal gating, or answer submission check failed:', {
       cpHasNoRubric,
       gateHasNoAnswer,
       doubtStatus: doubtRes.status,
+      revealGatedStatus: revealGatedRes.status,
+      answerStatus: answerRes.status,
+      answerOutcome: answerRes.data?.status,
       revealStatus: revealRes.status,
       hintsStatus: hintsRes.status,
     });

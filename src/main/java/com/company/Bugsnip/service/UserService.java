@@ -8,6 +8,7 @@ import com.company.Bugsnip.dto.response.UserProfileResponse;
 import com.company.Bugsnip.dto.response.UserResponse;
 import com.company.Bugsnip.dto.response.UserSettingsResponse;
 import com.company.Bugsnip.entity.Submission;
+import com.company.Bugsnip.entity.TutorInteraction;
 import com.company.Bugsnip.entity.User;
 import com.company.Bugsnip.entity.UserPreference;
 import com.company.Bugsnip.exception.ProfileValidationException;
@@ -17,6 +18,7 @@ import com.company.Bugsnip.repository.EmailVerificationCodeRepository;
 import com.company.Bugsnip.repository.PasswordResetCodeRepository;
 import com.company.Bugsnip.repository.PasswordResetTokenRepository;
 import com.company.Bugsnip.repository.SubmissionRepository;
+import com.company.Bugsnip.repository.TutorInteractionRepository;
 import com.company.Bugsnip.repository.UserPreferenceRepository;
 import com.company.Bugsnip.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
@@ -48,6 +50,7 @@ public class UserService {
     private final UserRepository userRepository;
     private final UserPreferenceRepository userPreferenceRepository;
     private final SubmissionRepository submissionRepository;
+    private final TutorInteractionRepository tutorInteractionRepository;
     private final EmailVerificationCodeRepository emailVerificationCodeRepository;
     private final PasswordResetCodeRepository passwordResetCodeRepository;
     private final PasswordResetTokenRepository passwordResetTokenRepository;
@@ -80,7 +83,8 @@ public class UserService {
             cleanedDisplayName = sanitizeText(request.getDisplayName(), false);
             if (cleanedDisplayName == null || cleanedDisplayName.isEmpty()) {
                 errors.put("displayName", "Display name cannot be blank");
-            } else if (cleanedDisplayName.length() < DISPLAY_NAME_MIN || cleanedDisplayName.length() > DISPLAY_NAME_MAX) {
+            } else if (cleanedDisplayName.length() < DISPLAY_NAME_MIN
+                    || cleanedDisplayName.length() > DISPLAY_NAME_MAX) {
                 errors.put("displayName", "Display name must be between 2 and 50 characters");
             }
         }
@@ -222,7 +226,8 @@ public class UserService {
         User user = findUser(userId);
         UserPreference preference = userPreferenceRepository.findByUserId(userId).orElse(null);
         List<Submission> submissions = submissionRepository.findByUserIdOrderByCreatedAtDesc(userId);
-        return UserDataExportResponse.from(user, preference, submissions);
+        List<TutorInteraction> interactions = tutorInteractionRepository.findByUserIdOrderByCreatedAtDesc(userId);
+        return UserDataExportResponse.from(user, preference, submissions, interactions);
     }
 
     @Transactional
@@ -230,8 +235,7 @@ public class UserService {
             Long userId,
             DeleteAccountRequest request,
             HttpServletRequest httpRequest,
-            HttpServletResponse httpResponse
-    ) {
+            HttpServletResponse httpResponse) {
         User user = findUser(userId);
 
         if (request == null || request.getConfirmationEmail() == null || request.getConfirmationEmail().isBlank()) {
@@ -241,7 +245,8 @@ public class UserService {
         String inputEmail = request.getConfirmationEmail().trim();
         String userEmail = user.getEmail().trim();
         if (!inputEmail.equalsIgnoreCase(userEmail)) {
-            throw new SettingsValidationException("confirmationEmail", "Confirmation email does not match your account email.");
+            throw new SettingsValidationException("confirmationEmail",
+                    "Confirmation email does not match your account email.");
         }
 
         // Atomically delete all user-owned data in a single transaction
@@ -250,6 +255,7 @@ public class UserService {
         passwordResetCodeRepository.deleteByUser(user);
         passwordResetTokenRepository.deleteByUser(user);
         submissionRepository.deleteByUserId(user.getId());
+        tutorInteractionRepository.deleteByUserId(user.getId());
         userRepository.delete(user);
 
         rateLimiterService.resetForUser(userId);
@@ -270,7 +276,8 @@ public class UserService {
     }
 
     /**
-     * Strips script/style blocks, HTML tags, and control characters, then trims surrounding whitespace.
+     * Strips script/style blocks, HTML tags, and control characters, then trims
+     * surrounding whitespace.
      */
     static String sanitizeText(String raw, boolean preserveNewlines) {
         if (raw == null) {

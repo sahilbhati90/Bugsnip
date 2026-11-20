@@ -49,6 +49,7 @@ Configuration is loaded from the root `.env` file upon startup (or via system en
 | `AI_MAX_LEARNER_TEXT_LENGTH` | `2000` | Maximum length of learner input before sanitization truncation |
 | `AI_CIRCUIT_BREAKER_FAILURE_THRESHOLD` | `5` | Consecutive failures before circuit transitions to OPEN |
 | `AI_CIRCUIT_BREAKER_COOLDOWN_MS` | `60000` | Cooldown period before trial call in HALF_OPEN |
+| `TUTOR_INTERACTIONS_RETENTION_DAYS` | `90` | Data retention policy: days after which student tutor interactions are permanently purged by scheduled cleanup job |
 
 ---
 

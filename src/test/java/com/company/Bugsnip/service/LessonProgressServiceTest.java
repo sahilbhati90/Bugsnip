@@ -1,14 +1,23 @@
 package com.company.Bugsnip.service;
 
+import com.company.Bugsnip.ai.checkpoint.CheckpointAnswerPreCheck;
+import com.company.Bugsnip.ai.checkpoint.FallbackCheckpointAssessor;
+import com.company.Bugsnip.config.AiProperties;
 import com.company.Bugsnip.dto.request.CheckAnswerRequest;
+import com.company.Bugsnip.dto.request.CheckpointAnswerRequest;
 import com.company.Bugsnip.dto.request.UpdateProgressRequest;
 import com.company.Bugsnip.dto.response.AnswerCheckResponse;
+import com.company.Bugsnip.dto.response.CheckpointAnswerResponse;
+import com.company.Bugsnip.dto.response.CheckpointAnswerStatus;
+import com.company.Bugsnip.dto.response.CheckpointRevealResponse;
 import com.company.Bugsnip.dto.response.CourseProgressResponse;
 import com.company.Bugsnip.dto.response.LessonProgressResponse;
 import com.company.Bugsnip.entity.*;
 import com.company.Bugsnip.exception.BadRequestException;
+import com.company.Bugsnip.exception.ConflictException;
 import com.company.Bugsnip.exception.ResourceNotFoundException;
 import com.company.Bugsnip.repository.*;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -16,6 +25,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -49,8 +59,13 @@ class LessonProgressServiceTest {
     private AssessmentResultRepository assessmentResultRepository;
     @Mock
     private CourseLessonService courseLessonService;
+    @Mock
+    private TutorInteractionRepository tutorInteractionRepository;
 
     private ObjectMapper objectMapper;
+    private CheckpointAnswerPreCheck preCheck;
+    private FallbackCheckpointAssessor fallbackAssessor;
+    private AiProperties aiProperties;
     private LessonProgressService lessonProgressService;
 
     private User userA;
@@ -62,6 +77,9 @@ class LessonProgressServiceTest {
     @BeforeEach
     void setUp() {
         objectMapper = new ObjectMapper();
+        preCheck = new CheckpointAnswerPreCheck();
+        fallbackAssessor = new FallbackCheckpointAssessor();
+        aiProperties = new AiProperties();
         lessonProgressService = new LessonProgressService(
                 userRepository,
                 courseRepository,
@@ -72,6 +90,10 @@ class LessonProgressServiceTest {
                 checkpointAttemptRepository,
                 assessmentResultRepository,
                 courseLessonService,
+                tutorInteractionRepository,
+                preCheck,
+                fallbackAssessor,
+                aiProperties,
                 objectMapper
         );
 
@@ -328,5 +350,158 @@ class LessonProgressServiceTest {
         assertEquals(1, resp.getLessons().size());
         assertEquals(0, resp.getLessons().get(0).getProgressPercent());
         assertEquals("IN_PROGRESS", resp.getLessons().get(0).getStatus());
+    }
+
+    private JsonNode createCheckpointNode(String id) {
+        ObjectNode node = objectMapper.createObjectNode();
+        node.put("id", id);
+        node.put("type", "checkpoint");
+        node.put("prompt", "How would you calculate total price?");
+        node.put("whyItMatters", "Variables store intermediate results in memory.");
+        node.put("followUp", "Think about what happens if quantity is zero.");
+        ArrayNode hints = node.putArray("hints");
+        hints.add("Store both prices in memory");
+        ArrayNode rubric = node.putArray("rubric");
+        ObjectNode r1 = rubric.addObject();
+        r1.put("id", "r1");
+        r1.put("text", "Uses variables to store values");
+        ObjectNode r2 = rubric.addObject();
+        r2.put("id", "r2");
+        r2.put("text", "Calculates total using addition");
+        return node;
+    }
+
+    @Test
+    @DisplayName("answerCheckpoint with low-effort answer returns NUDGE, does not increment attempts")
+    void testAnswerCheckpoint_LowEffort_ReturnsNudge() {
+        when(userRepository.findById(1L)).thenReturn(Optional.of(userA));
+        when(lessonRepository.findBySlug("introduction")).thenReturn(Optional.of(lesson));
+        when(courseLessonService.findNodeInLesson("introduction", "q-total-price"))
+                .thenReturn(createCheckpointNode("q-total-price"));
+        when(tutorInteractionRepository.findFirstByUserIdAndLessonIdAndNodeIdOrderByCreatedAtDesc(1L, 10L, "q-total-price"))
+                .thenReturn(Optional.empty());
+        when(checkpointAttemptRepository.findByUserIdAndLessonIdAndNodeId(1L, 10L, "q-total-price"))
+                .thenReturn(Optional.empty());
+
+        CheckpointAnswerRequest req = new CheckpointAnswerRequest("ok");
+        CheckpointAnswerResponse resp = lessonProgressService.answerCheckpoint(1L, "introduction", "q-total-price", req);
+
+        assertEquals(CheckpointAnswerStatus.NUDGE, resp.getStatus());
+        assertNotNull(resp.getMessage());
+        assertTrue(resp.getMessage().contains("Store both prices in memory"));
+        assertNull(resp.getRubric());
+        assertEquals(0, resp.getAttempt());
+
+        // Attempts must NOT be saved/incremented
+        verify(checkpointAttemptRepository, never()).save(any());
+
+        // Interaction must be logged with NUDGE
+        ArgumentCaptor<TutorInteraction> captor = ArgumentCaptor.forClass(TutorInteraction.class);
+        verify(tutorInteractionRepository).save(captor.capture());
+        assertEquals(TutorInteractionOutcome.NUDGE, captor.getValue().getOutcome());
+        assertEquals("ok", captor.getValue().getUserText());
+    }
+
+    @Test
+    @DisplayName("answerCheckpoint with substantive answer returns SELF_CHECK, increments attempts, reveals rubric")
+    void testAnswerCheckpoint_SubstantiveAnswer_ReturnsSelfCheck() {
+        when(userRepository.findById(1L)).thenReturn(Optional.of(userA));
+        when(lessonRepository.findBySlug("introduction")).thenReturn(Optional.of(lesson));
+        when(courseLessonService.findNodeInLesson("introduction", "q-total-price"))
+                .thenReturn(createCheckpointNode("q-total-price"));
+        when(tutorInteractionRepository.findFirstByUserIdAndLessonIdAndNodeIdOrderByCreatedAtDesc(1L, 10L, "q-total-price"))
+                .thenReturn(Optional.empty());
+        when(checkpointAttemptRepository.findByUserIdAndLessonIdAndNodeId(1L, 10L, "q-total-price"))
+                .thenReturn(Optional.empty());
+
+        String substantiveAnswer = "Store both prices in memory, add them together, and display the final total";
+        CheckpointAnswerRequest req = new CheckpointAnswerRequest(substantiveAnswer);
+        CheckpointAnswerResponse resp = lessonProgressService.answerCheckpoint(1L, "introduction", "q-total-price", req);
+
+        assertEquals(CheckpointAnswerStatus.SELF_CHECK, resp.getStatus());
+        assertNotNull(resp.getRubric());
+        assertEquals(2, resp.getRubric().size());
+        assertEquals("Variables store intermediate results in memory.", resp.getWhyItMatters());
+        assertEquals(1, resp.getAttempt());
+
+        // Attempts MUST be incremented and marked answered
+        ArgumentCaptor<CheckpointAttempt> attemptCaptor = ArgumentCaptor.forClass(CheckpointAttempt.class);
+        verify(checkpointAttemptRepository).save(attemptCaptor.capture());
+        assertEquals(1, attemptCaptor.getValue().getAttempts());
+        assertTrue(attemptCaptor.getValue().isAnswered());
+
+        // Interaction must be saved with SELF_CHECK
+        ArgumentCaptor<TutorInteraction> interactionCaptor = ArgumentCaptor.forClass(TutorInteraction.class);
+        verify(tutorInteractionRepository).save(interactionCaptor.capture());
+        assertEquals(TutorInteractionOutcome.SELF_CHECK, interactionCaptor.getValue().getOutcome());
+        assertEquals(substantiveAnswer, interactionCaptor.getValue().getUserText());
+    }
+
+    @Test
+    @DisplayName("answerCheckpoint throws BadRequestException if answer exceeds max length")
+    void testAnswerCheckpoint_ExceedsMaxLength_ThrowsBadRequest() {
+        String longAnswer = "a".repeat(2001);
+        CheckpointAnswerRequest req = new CheckpointAnswerRequest(longAnswer);
+
+        BadRequestException ex = assertThrows(BadRequestException.class, () ->
+                lessonProgressService.answerCheckpoint(1L, "introduction", "q-total-price", req)
+        );
+        assertTrue(ex.getMessage().contains("exceeds maximum allowed length"));
+    }
+
+    @Test
+    @DisplayName("answerCheckpoint throws BadRequestException if request or answer is null")
+    void testAnswerCheckpoint_NullAnswer_ThrowsBadRequest() {
+        BadRequestException ex = assertThrows(BadRequestException.class, () ->
+                lessonProgressService.answerCheckpoint(1L, "introduction", "q-total-price", new CheckpointAnswerRequest(null))
+        );
+        assertTrue(ex.getMessage().contains("Answer text is required"));
+    }
+
+    @Test
+    @DisplayName("revealCheckpoint throws ConflictException (409) if no substantive answer submitted")
+    void testRevealCheckpoint_NotAnswered_ThrowsConflict() {
+        when(userRepository.findById(1L)).thenReturn(Optional.of(userA));
+        when(lessonRepository.findBySlug("introduction")).thenReturn(Optional.of(lesson));
+        when(checkpointAttemptRepository.findByUserIdAndLessonIdAndNodeId(1L, 10L, "q-total-price"))
+                .thenReturn(Optional.empty());
+
+        ConflictException ex = assertThrows(ConflictException.class, () ->
+                lessonProgressService.revealCheckpoint(1L, "introduction", "q-total-price")
+        );
+        assertTrue(ex.getMessage().contains("substantive answer"));
+    }
+
+    @Test
+    @DisplayName("revealCheckpoint succeeds if substantive answer was previously submitted")
+    void testRevealCheckpoint_Answered_ReturnsRubric() {
+        when(userRepository.findById(1L)).thenReturn(Optional.of(userA));
+        when(lessonRepository.findBySlug("introduction")).thenReturn(Optional.of(lesson));
+
+        CheckpointAttempt answeredAttempt = CheckpointAttempt.builder()
+                .user(userA)
+                .lesson(lesson)
+                .nodeId("q-total-price")
+                .attempts(1)
+                .answered(true)
+                .revealed(false)
+                .build();
+        when(checkpointAttemptRepository.findByUserIdAndLessonIdAndNodeId(1L, 10L, "q-total-price"))
+                .thenReturn(Optional.of(answeredAttempt));
+        when(courseLessonService.revealCheckpoint("introduction", "q-total-price"))
+                .thenReturn(CheckpointRevealResponse.builder()
+                        .checkpointId("q-total-price")
+                        .rubric(List.of("Uses variables to store values", "Calculates total using addition"))
+                        .whyItMatters("Variables store intermediate results in memory.")
+                        .build());
+
+        CheckpointRevealResponse resp = lessonProgressService.revealCheckpoint(1L, "introduction", "q-total-price");
+        assertNotNull(resp);
+        assertEquals("q-total-price", resp.getCheckpointId());
+        assertNotNull(resp.getRubric());
+        assertEquals(2, resp.getRubric().size());
+        assertEquals("Variables store intermediate results in memory.", resp.getWhyItMatters());
+        assertTrue(answeredAttempt.isRevealed());
+        verify(checkpointAttemptRepository).save(answeredAttempt);
     }
 }

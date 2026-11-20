@@ -187,6 +187,21 @@ export interface CheckpointHintsResponse {
   hints: string[];
 }
 
+export interface CheckpointAnswerResponse {
+  status: 'NUDGE' | 'SELF_CHECK' | 'ASSESSED';
+  message?: string | null;
+  rubric?: Array<{ id: string; text: string } | string> | null;
+  results?: Array<{ rubricId: string; met: boolean }> | null;
+  feedback?: string | null;
+  whyItMatters?: string | null;
+  followUp?: string | null;
+  attempt?: {
+    attemptNumber: number;
+    revealed: boolean;
+    answered: boolean;
+  } | null;
+}
+
 export interface AssessmentQuestionOption {
   id: string;
   text: string;
@@ -552,6 +567,24 @@ export async function revealCheckpoint(
 ): Promise<CheckpointRevealResponse> {
   return apiFetch<CheckpointRevealResponse>(
     `/api/lessons/${lessonSlug}/checkpoints/${checkpointId}/reveal`
+  );
+}
+
+/**
+ * Submit answer for open checkpoint evaluation.
+ * Evaluates via pre-check heuristic and assessor seam (NUDGE, SELF_CHECK, or ASSESSED).
+ */
+export async function answerCheckpoint(
+  lessonSlug: string,
+  checkpointId: string,
+  answer: string
+): Promise<CheckpointAnswerResponse> {
+  return apiFetch<CheckpointAnswerResponse>(
+    `/api/lessons/${lessonSlug}/checkpoints/${checkpointId}/answer`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ answer }),
+    }
   );
 }
 

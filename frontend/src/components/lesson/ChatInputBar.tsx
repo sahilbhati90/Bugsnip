@@ -4,18 +4,20 @@ import { Send } from 'lucide-react';
 interface ChatInputBarProps {
   isGateOpen: boolean;
   isOpenQuestionActive?: boolean;
+  isSubmitting?: boolean;
   onSubmit: (text: string) => void;
 }
 
 export const ChatInputBar: React.FC<ChatInputBarProps> = ({
   isGateOpen,
   isOpenQuestionActive = false,
+  isSubmitting = false,
   onSubmit,
 }) => {
   const [value, setValue] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const isEnabled = isGateOpen || isOpenQuestionActive;
+  const isEnabled = (isGateOpen || isOpenQuestionActive) && !isSubmitting;
 
   // Auto-focus only when gate/question opens on desktop (pointer: fine)
   useEffect(() => {
